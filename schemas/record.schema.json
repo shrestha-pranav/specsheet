@@ -102,7 +102,7 @@
         "last_verified": {
           "type": "string",
           "format": "date",
-          "description": "Delisted records only (review-11): date of the newest stored snapshot behind the kept claims. state is then 'unknown' (not 'current') unless the maker said discontinued."
+          "description": "Delisted records (review-11), carried-forward configs (delisted_at, r14) and recall-only records (r14): date of the newest stored snapshot behind the kept claims. state is then 'unknown' (not 'current') unless the maker said discontinued."
         },
         "gone_since": {
           "type": [

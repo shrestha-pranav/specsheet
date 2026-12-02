@@ -59,5 +59,42 @@ class EcovacsNoAlias(unittest.TestCase):
         self.assertEqual([r.key for r in disc.refs], ["deebot-t30"])
 
 
+class LifecycleR14(unittest.TestCase):
+    """r14: a carried-forward config and a recall-only record never publish lifecycle current."""
+    @staticmethod
+    def mods():
+        import importlib.util
+        sys.path.insert(0, str(ROOT / "scripts"))
+        out = []
+        for n, f in (("import_r14", "import.py"), ("v1pub_r14", "v1_publish.py")):
+            sp = importlib.util.spec_from_file_location(n, ROOT / "scripts" / f)
+            m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); out.append(m)
+        return out
+
+    def test_config_carried_forward_is_unknown_with_last_verified(self):
+        imp, v1 = self.mods()
+        e, other = imp.Ent("laptops", "configuration", "asus"), imp.Ent("laptops", "configuration", "asus")
+        e.idents[("mfr_sku", "P1")] = {"value": "P1", "value_raw": "p1"}
+        other.idents[("mfr_sku", "P2")] = {"value": "P2", "value_raw": "P2"}
+        e.obs = other.obs = {("asus", "u/", "sha:1")}
+        w = type("W", (), {"ents": [e, other]})()
+        imp.mark_delisted_configs({"l": w}, {("asus", "P1"): "2026-12-01"}, {("asus", "sha:1"): "2026-11-20T00:00:00Z"})
+        self.assertNotIn("listing", other.extra)
+        lc = v1.lifecycle_of("current", json.dumps(e.extra))
+        self.assertEqual(lc, {"state": "unknown", "listing": "delisted", "delisted_at": "2026-12-01", "last_verified": "2026-11-20"})
+
+    def test_recall_only_is_unknown_not_current(self):
+        imp, v1 = self.mods()
+        e = imp.Ent("power-banks", "model", "x"); e.lifecycle = "current"
+        e.claims = [({"key": "gen.record_kind", "value": "recall_only"}, ("cpsc", "r", "sha:9"))]
+        e.obs = {("cpsc", "r", "sha:9")}
+        imp.mark_recall_only({"p": type("W", (), {"ents": [e]})()}, {("cpsc", "sha:9"): "2026-11-30T01:00:00Z"})
+        self.assertIsNone(e.lifecycle)
+        self.assertEqual(v1.lifecycle_of(e.lifecycle, json.dumps(e.extra)), {"state": "unknown", "last_verified": "2026-11-30"})
+        plain = imp.Ent("power-banks", "model", "x"); plain.lifecycle = "current"
+        imp.mark_recall_only({"p": type("W", (), {"ents": [plain]})()}, {})
+        self.assertEqual(plain.lifecycle, "current")
+
+
 if __name__ == "__main__":
     unittest.main()

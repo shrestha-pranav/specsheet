@@ -58,3 +58,6 @@ Still held (licensing-driven, not a data gap): claim/mfr-monitor-aoc@3 (www.aoc.
 | 2026-12-01 | claim/mfr-laptop-lg@1 | see report | r13+r14 (2026-12-01) |
 | 2026-12-01 | rel/appliances-siblings-es-pattern-coverage@1 | see report | r13+r14 (2026-12-01) |
 | 2026-12-01 | rel/source-stated-hierarchy@19 | see report | r13+r14 (2026-12-01) |
+| 2026-12-01 | claim/mfr-baseus-chargers@3 | see report | r14b (2026-12-01) |
+| 2026-12-01 | claim/mfr-baseus-powerbanks@3 | see report | r14b (2026-12-01) |
+| 2026-12-01 | claim/mfr-power-stations-r14@1 | see report | r14b (2026-12-01) |

@@ -1702,60 +1702,44 @@ claim_policies:
     keys:
       dabbsson-us-stations: [bat.chemistry, bat.cycle_life, cap.energy_wh, gen.warranty_years, in.ac_w, in.solar_voltage, in.solar_w, out.ac_continuous_w, out.ac_surge_w, out.ac_voltage, out.ac_waveform, out.car_w, out.usb_a_count, out.usb_c_count, phys.dimensions, phys.weight, ups.switchover_ms]
       fossibot-us-stations: [bat.chemistry, bat.cycle_life, cap.energy_wh, gen.warranty_years, in.ac_w, in.solar_voltage, in.solar_w, out.ac_continuous_w, out.ac_surge_w, out.ac_voltage, out.ac_waveform, out.car_w, out.usb_a_count, out.usb_c_count, phys.dimensions, phys.weight, ups.switchover_ms]
-- id: claim/mfr-baseus-chargers@2
+- id: claim/mfr-baseus-chargers@3
   since: '2026-12-01'
-  supersedes: claim/mfr-baseus-chargers@1
-  rationale: 'A2-baseus (brief coord-2026-12-01-baseus), chargers half of the split of the retired claim/mfr-baseus@1 (one extractor per policy: the review-3 roster test pins power-bank extractors). OWNER OVERRIDE 2026-12-01 (source-policy 2026-12-01.1: www.baseus.com crawl human_only -> agent despite
-    the ToS automated-collection clause; honest UA, robots.txt + Crawl-delay, 1 req/s, facts + source link only). New sources baseus-us-chargers and
-    baseus-us-powerbanks (crawler/adapters/baseus_store.py). The store pages carry NO labelled electrical spec rows (the body_html Specs block is an
-    Amazon-attribute template), so only three narrow readers can mint accepted values: (1) exact headline phrases in the product''s own gallery images (fetch-time
-    tesseract, every word of the line at conf >= 80, no negation, two disagreeing images -> unknown): ''Single-Port 140W Max'' -> out.max_single_port_w, a
-    standalone PPS token -> pd.pps true (affirmative only), ''Weighs 323g'' / ''18.2 oz 2.95 x 1.02 x 6.50 in'' -> phys.weight; (2) the maker''s PDF user
-    manual from the download-center page, accepted only when its Capacity line equals the title mAh and V x Ah = Wh (cap.energy_wh; the manual cap.cell_mah is never emitted for a series pack, the Anker A1657 rule), out.max_single_port_w only when every port line parses strictly AND the best port equals the title headline W
-    (fail closed: all 14 stored manuals currently fail the OCR gates, so this reader mints nothing today). Identity = title model token / SKU stem
-    (research/*/identity.md). @2 (coordinator ruling 2026-12-01): the maker''s own-store title headline figure is now accepted for out.max_total_w (chargers, W) / cap.cell_mah (power banks, mAh) only when the page is a single minted model and the title has exactly one figure of that unit; value_raw is the literal figure; never for pd.*, per-port values or anything else. Port counts and id.msrp_us stay preview.'
+  supersedes: claim/mfr-baseus-chargers@2
+  rationale: 'r14 A2-docs (brief coord-2026-12-01-r14-A2-docs): the Baseus PDF user-manual reader is rebuilt (baseus_store@2). The manuals are one big sheet each (4-6 panels, text outlined, no text layer): crawler/manualocr.py renders the page at ~500 dpi, cuts it into panels (XY-cut at blank gaps, frame lines blank), thresholds, and reads every panel twice (tesseract psm 6 and psm 4). A value is accepted only when >= 2 independent reads (layout pass x repeated language copy) agree and none disagrees; a conflicting or single read is unresolved and emits nothing. Identity gates (the file-name SKU is only a pointer): power banks need a Capacity line carrying the title mAh whose Wh is a cell-level figure (3.4-4.0 Wh per Ah; the Adaman2 print 10000mAh/7.4V/74Wh rejects the manual); chargers need exactly one W figure in the title, every output port row resolved, the best port equal to that W and a title port count (N Ports, Dual Port, NC+MU) equal to the ports the manual names. Per output port row (separators the OCR reads as = - ~ accepted, combination / power-tier / input / total rows skipped): out.max_single_port_w = largest port V x A, only when it equals the title headline W; NEW key pd.max_fixed_voltage = highest fixed voltage over the resolved Type-C rows (same gates, best port is a Type-C row); pd.pps true only for a printed 3.3-xV range or a protocol list naming PPS in both layout passes (never false: a fixed PDO list omits APDOs, the Belkin leaflet rule); phys.weight = agreeing ''Product Weight'' reads, never a ''(240W)'' variant weight; cap.energy_wh as above. Stricter than @2 on capacity identity, wider only by pd.max_fixed_voltage. Everything else (gallery phrases, title headline figures out.max_total_w / cap.cell_mah) is unchanged from the superseded @2.'
   audit:
-    by: A2-baseus
+    by: A2-docs r14
     at: '2026-12-01'
-    evidence: 'team/reports/2026-12-01-A2-baseus.md; raw/baseus-us-chargers (29 pages), raw/baseus-us-powerbanks (59 pages); tests/test_a2_baseus.py'
+    evidence: 'team/reports/2026-12-01-A2-docs-r14.md; 14 stored Baseus manuals (raw/_documents) re-read with crawler/manualocr.py; tests/test_a2_baseus.py, tests/test_a2_docs_r14.py'
     parsers:
-      baseus_chargers@1: 'sha256:96a4b741170150656038'
+      baseus_chargers@2: 'sha256:2e1d4a9159784c2f0b2b'
   approval: {state: approved, by: coordinator-delegated, at: "2026-12-01"}
   match:
-    extractors: [baseus_chargers@1]
+    extractors: [baseus_chargers@2]
     source_ids: [baseus-us-chargers]
     kinds: [official]
     tiers: [manufacturer]
     statuses: [known]
     keys:
-      baseus-us-chargers: [out.max_single_port_w, out.max_total_w, pd.pps, phys.weight]
-- id: claim/mfr-baseus-powerbanks@2
+      baseus-us-chargers: [out.max_single_port_w, out.max_total_w, pd.max_fixed_voltage, pd.pps, phys.weight]
+- id: claim/mfr-baseus-powerbanks@3
   since: '2026-12-01'
-  supersedes: claim/mfr-baseus-powerbanks@1
-  rationale: 'A2-baseus (brief coord-2026-12-01-baseus), power-banks half of the split of the retired claim/mfr-baseus@1 (one extractor per policy: the review-3 roster test pins power-bank extractors). OWNER OVERRIDE 2026-12-01 (source-policy 2026-12-01.1: www.baseus.com crawl human_only -> agent despite
-    the ToS automated-collection clause; honest UA, robots.txt + Crawl-delay, 1 req/s, facts + source link only). New sources baseus-us-chargers and
-    baseus-us-powerbanks (crawler/adapters/baseus_store.py). The store pages carry NO labelled electrical spec rows (the body_html Specs block is an
-    Amazon-attribute template), so only three narrow readers can mint accepted values: (1) exact headline phrases in the product''s own gallery images (fetch-time
-    tesseract, every word of the line at conf >= 80, no negation, two disagreeing images -> unknown): ''Single-Port 140W Max'' -> out.max_single_port_w, a
-    standalone PPS token -> pd.pps true (affirmative only), ''Weighs 323g'' / ''18.2 oz 2.95 x 1.02 x 6.50 in'' -> phys.weight; (2) the maker''s PDF user
-    manual from the download-center page, accepted only when its Capacity line equals the title mAh and V x Ah = Wh (cap.energy_wh; the manual cap.cell_mah is never emitted for a series pack, the Anker A1657 rule), out.max_single_port_w only when every port line parses strictly AND the best port equals the title headline W
-    (fail closed: all 14 stored manuals currently fail the OCR gates, so this reader mints nothing today). Identity = title model token / SKU stem
-    (research/*/identity.md). @2 (coordinator ruling 2026-12-01): the maker''s own-store title headline figure is now accepted for out.max_total_w (chargers, W) / cap.cell_mah (power banks, mAh) only when the page is a single minted model and the title has exactly one figure of that unit; value_raw is the literal figure; never for pd.*, per-port values or anything else. Port counts and id.msrp_us stay preview.'
+  supersedes: claim/mfr-baseus-powerbanks@2
+  rationale: 'r14 A2-docs (brief coord-2026-12-01-r14-A2-docs): the Baseus PDF user-manual reader is rebuilt (baseus_store@2). The manuals are one big sheet each (4-6 panels, text outlined, no text layer): crawler/manualocr.py renders the page at ~500 dpi, cuts it into panels (XY-cut at blank gaps, frame lines blank), thresholds, and reads every panel twice (tesseract psm 6 and psm 4). A value is accepted only when >= 2 independent reads (layout pass x repeated language copy) agree and none disagrees; a conflicting or single read is unresolved and emits nothing. Identity gates (the file-name SKU is only a pointer): power banks need a Capacity line carrying the title mAh whose Wh is a cell-level figure (3.4-4.0 Wh per Ah; the Adaman2 print 10000mAh/7.4V/74Wh rejects the manual); chargers need exactly one W figure in the title, every output port row resolved, the best port equal to that W and a title port count (N Ports, Dual Port, NC+MU) equal to the ports the manual names. Per output port row (separators the OCR reads as = - ~ accepted, combination / power-tier / input / total rows skipped): out.max_single_port_w = largest port V x A, only when it equals the title headline W; NEW key pd.max_fixed_voltage = highest fixed voltage over the resolved Type-C rows (same gates, best port is a Type-C row); pd.pps true only for a printed 3.3-xV range or a protocol list naming PPS in both layout passes (never false: a fixed PDO list omits APDOs, the Belkin leaflet rule); phys.weight = agreeing ''Product Weight'' reads, never a ''(240W)'' variant weight; cap.energy_wh as above. Stricter than @2 on capacity identity, wider only by pd.max_fixed_voltage. Everything else (gallery phrases, title headline figures out.max_total_w / cap.cell_mah) is unchanged from the superseded @2.'
   audit:
-    by: A2-baseus
+    by: A2-docs r14
     at: '2026-12-01'
-    evidence: 'team/reports/2026-12-01-A2-baseus.md; raw/baseus-us-chargers (29 pages), raw/baseus-us-powerbanks (59 pages); tests/test_a2_baseus.py'
+    evidence: 'team/reports/2026-12-01-A2-docs-r14.md; 14 stored Baseus manuals (raw/_documents) re-read with crawler/manualocr.py; tests/test_a2_baseus.py, tests/test_a2_docs_r14.py'
     parsers:
-      baseus_powerbanks@1: 'sha256:96a4b741170150656038'
+      baseus_powerbanks@2: 'sha256:2e1d4a9159784c2f0b2b'
   approval: {state: approved, by: coordinator-delegated, at: "2026-12-01"}
   match:
-    extractors: [baseus_powerbanks@1]
+    extractors: [baseus_powerbanks@2]
     source_ids: [baseus-us-powerbanks]
     kinds: [official]
     tiers: [manufacturer]
     statuses: [known]
     keys:
-      baseus-us-powerbanks: [cap.cell_mah, cap.energy_wh, out.max_single_port_w, pd.pps, phys.weight]
+      baseus-us-powerbanks: [cap.cell_mah, cap.energy_wh, out.max_single_port_w, pd.max_fixed_voltage, pd.pps, phys.weight]
 - id: claim/mfr-laptop-lg@1
   since: '2026-12-01'
   rationale: 'New source lg-us-laptops (crawler/adapters/lg_laptops.py, lg_laptops@1; lane A2-dev, brief coord-2026-12-01-A2-dev; www.lg.com crawl agent since
@@ -1783,6 +1767,34 @@ claim_policies:
       lg-us-laptops: [cpu.model, disp.gamut, disp.panel_type, disp.resolution, disp.size, disp.touch, gen.color, gen.release_year, gpu.model, in.fingerprint,
         in.kb_backlit, in.speakers, in.webcam, mem.size, phys.material, phys.weight, pwr.battery_wh, pwr.charger_w, stor.size, sw.os, sw.warranty, wl.bluetooth,
         wl.wifi]
+- id: claim/mfr-power-stations-r14@1
+  since: '2026-12-01'
+  rationale: 'r14 A2-dji (brief coord-2026-12-01-r14-A2-dji; source-policy 2026-12-01.2 flipped www.dji.com and vtoman.com to crawl agent). New modules dji_stations and vtoman_stations
+    (shopify_powerstations, shopify_pwr_r13 unchanged). DJI (www.dji.com/power-500|1000|2000/specs, server-rendered, robots-open): one page serves the US DYM<n>L (120 V) and the 220 V
+    DYM<n>H variants, so a per-variant cell splitter keeps only the cleanly separable US value (cells naming no model are kept as printed; mixed cells need exactly one tagged US and one
+    tagged 220 V line and no untagged line, else unresolved; footnotes dropped; approximate values never emitted); identity = the US model number DYM<n>L, the 220 V number is an alias.
+    VTOMAN (vtoman.com Shopify, PageFly pages): per-product spec table whose Product Name row names the unit SKU stem (JUMP600X, FlashSpeed 2400), plus the page''s own column of a multi-model
+    comparison table only when its header names exactly one distinct VTOMAN model per column and exactly one column is the page''s own model; a key where the table and the comparison
+    column disagree, or whose two table copies disagree, is dropped. Other-market (ONLY MEX / CANADA) and panel / kit pages are not discovered. Keys = a narrow reviewed subset
+    (out.ports / usb counts / voltage / in.ac_w / cert.marks and every unreviewed row are not allowlisted).'
+  audit:
+    by: A2-dji r14
+    at: '2026-12-01'
+    evidence: 'team/reports/2026-12-01-A2-dji-r14.md; stored snapshots: DJI 3 pages -> 3 models, VTOMAN 5 unit pages -> 5 models; tests/test_a2_dji_r14.py'
+    parsers:
+      dji_stations@1: 'sha256:565e39fa858a3e9d8662'
+      vtoman_stations@1: 'sha256:ba58cbb352e710aa9923'
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-01"}
+  match:
+    extractors: [dji_stations@1, vtoman_stations@1]
+    source_ids: [dji-us-stations, vtoman-us-stations]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    require_normalized: true
+    keys:
+      dji-us-stations: [bat.chemistry, bat.cycle_life, cap.energy_wh, out.ac_continuous_w, out.ac_surge_w, phys.dimensions]
+      vtoman-us-stations: [bat.chemistry, bat.cycle_life, cap.energy_wh, in.solar_w, out.ac_continuous_w, out.ac_surge_w, out.ac_waveform, phys.dimensions, phys.weight]
 relation_policies:
 - id: rel/appliances-siblings-es-pattern-coverage@1
   since: '2026-11-27'
@@ -9698,3 +9710,59 @@ retired_policies:
     types: [configuration_of]
     parsers: [crawlpy-strips@1]
   retired: {at: '2026-12-01', superseded_by: rel/source-stated-hierarchy@19, reason: 'parser pin only: asus.discover change (sales model carry-forward); meaning frozen as locked'}
+- id: claim/mfr-baseus-chargers@2
+  since: '2026-12-01'
+  supersedes: claim/mfr-baseus-chargers@1
+  rationale: 'A2-baseus (brief coord-2026-12-01-baseus), chargers half of the split of the retired claim/mfr-baseus@1 (one extractor per policy: the review-3 roster test pins power-bank extractors). OWNER OVERRIDE 2026-12-01 (source-policy 2026-12-01.1: www.baseus.com crawl human_only -> agent despite
+    the ToS automated-collection clause; honest UA, robots.txt + Crawl-delay, 1 req/s, facts + source link only). New sources baseus-us-chargers and
+    baseus-us-powerbanks (crawler/adapters/baseus_store.py). The store pages carry NO labelled electrical spec rows (the body_html Specs block is an
+    Amazon-attribute template), so only three narrow readers can mint accepted values: (1) exact headline phrases in the product''s own gallery images (fetch-time
+    tesseract, every word of the line at conf >= 80, no negation, two disagreeing images -> unknown): ''Single-Port 140W Max'' -> out.max_single_port_w, a
+    standalone PPS token -> pd.pps true (affirmative only), ''Weighs 323g'' / ''18.2 oz 2.95 x 1.02 x 6.50 in'' -> phys.weight; (2) the maker''s PDF user
+    manual from the download-center page, accepted only when its Capacity line equals the title mAh and V x Ah = Wh (cap.energy_wh; the manual cap.cell_mah is never emitted for a series pack, the Anker A1657 rule), out.max_single_port_w only when every port line parses strictly AND the best port equals the title headline W
+    (fail closed: all 14 stored manuals currently fail the OCR gates, so this reader mints nothing today). Identity = title model token / SKU stem
+    (research/*/identity.md). @2 (coordinator ruling 2026-12-01): the maker''s own-store title headline figure is now accepted for out.max_total_w (chargers, W) / cap.cell_mah (power banks, mAh) only when the page is a single minted model and the title has exactly one figure of that unit; value_raw is the literal figure; never for pd.*, per-port values or anything else. Port counts and id.msrp_us stay preview.'
+  audit:
+    by: A2-baseus
+    at: '2026-12-01'
+    evidence: 'team/reports/2026-12-01-A2-baseus.md; raw/baseus-us-chargers (29 pages), raw/baseus-us-powerbanks (59 pages); tests/test_a2_baseus.py'
+    parsers:
+      baseus_chargers@1: 'sha256:96a4b741170150656038'
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-01"}
+  match:
+    extractors: [baseus_chargers@1]
+    source_ids: [baseus-us-chargers]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    keys:
+      baseus-us-chargers: [out.max_single_port_w, out.max_total_w, pd.pps, phys.weight]
+  retired: {at: '2026-12-01', superseded_by: claim/mfr-baseus-chargers@3, reason: 'r14 A2-docs: manual reader rebuilt (panel OCR + two-read agreement, pd.max_fixed_voltage); parser pin moved; @2 meaning frozen as locked'}
+- id: claim/mfr-baseus-powerbanks@2
+  since: '2026-12-01'
+  supersedes: claim/mfr-baseus-powerbanks@1
+  rationale: 'A2-baseus (brief coord-2026-12-01-baseus), power-banks half of the split of the retired claim/mfr-baseus@1 (one extractor per policy: the review-3 roster test pins power-bank extractors). OWNER OVERRIDE 2026-12-01 (source-policy 2026-12-01.1: www.baseus.com crawl human_only -> agent despite
+    the ToS automated-collection clause; honest UA, robots.txt + Crawl-delay, 1 req/s, facts + source link only). New sources baseus-us-chargers and
+    baseus-us-powerbanks (crawler/adapters/baseus_store.py). The store pages carry NO labelled electrical spec rows (the body_html Specs block is an
+    Amazon-attribute template), so only three narrow readers can mint accepted values: (1) exact headline phrases in the product''s own gallery images (fetch-time
+    tesseract, every word of the line at conf >= 80, no negation, two disagreeing images -> unknown): ''Single-Port 140W Max'' -> out.max_single_port_w, a
+    standalone PPS token -> pd.pps true (affirmative only), ''Weighs 323g'' / ''18.2 oz 2.95 x 1.02 x 6.50 in'' -> phys.weight; (2) the maker''s PDF user
+    manual from the download-center page, accepted only when its Capacity line equals the title mAh and V x Ah = Wh (cap.energy_wh; the manual cap.cell_mah is never emitted for a series pack, the Anker A1657 rule), out.max_single_port_w only when every port line parses strictly AND the best port equals the title headline W
+    (fail closed: all 14 stored manuals currently fail the OCR gates, so this reader mints nothing today). Identity = title model token / SKU stem
+    (research/*/identity.md). @2 (coordinator ruling 2026-12-01): the maker''s own-store title headline figure is now accepted for out.max_total_w (chargers, W) / cap.cell_mah (power banks, mAh) only when the page is a single minted model and the title has exactly one figure of that unit; value_raw is the literal figure; never for pd.*, per-port values or anything else. Port counts and id.msrp_us stay preview.'
+  audit:
+    by: A2-baseus
+    at: '2026-12-01'
+    evidence: 'team/reports/2026-12-01-A2-baseus.md; raw/baseus-us-chargers (29 pages), raw/baseus-us-powerbanks (59 pages); tests/test_a2_baseus.py'
+    parsers:
+      baseus_powerbanks@1: 'sha256:96a4b741170150656038'
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-01"}
+  match:
+    extractors: [baseus_powerbanks@1]
+    source_ids: [baseus-us-powerbanks]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    keys:
+      baseus-us-powerbanks: [cap.cell_mah, cap.energy_wh, out.max_single_port_w, pd.pps, phys.weight]
+  retired: {at: '2026-12-01', superseded_by: claim/mfr-baseus-powerbanks@3, reason: 'r14 A2-docs: manual reader rebuilt (panel OCR + two-read agreement, pd.max_fixed_voltage); parser pin moved; @2 meaning frozen as locked'}

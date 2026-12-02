@@ -218,3 +218,6 @@
 {"at": "2026-12-01T23:42:35Z", "id": "claim/mfr-routers-class@6", "sha256": "sha256:f353a41cd4055ad55dfc0b9edca34c4e450325d15402f7db0a95b547cc1c8459"}
 {"at": "2026-12-01T23:42:35Z", "id": "claim/mfr-robovac-structured@6", "sha256": "sha256:8308ec668bbdd47f20cae76c54fbea80560c506ff848e5d5763a43dd63270d0d"}
 {"at": "2026-12-01T23:42:35Z", "id": "rel/source-stated-hierarchy@19", "sha256": "sha256:a299ce1dac80dc0d0b545c926faed772b045c4ab3a8dadf87bcb21c76915b574"}
+{"at": "2026-12-02T03:23:56Z", "id": "claim/mfr-power-stations-r14@1", "sha256": "sha256:a422bec8a080b8b9eaf4f5ce24cfad86e9b033b47acd5a42408bfec441090c0d"}
+{"at": "2026-12-02T04:15:51Z", "id": "claim/mfr-baseus-chargers@3", "sha256": "sha256:cebaac09e46d4b74f325d7cf54b95b3471d9684c326fc49dc5f91c1176f3ce3f"}
+{"at": "2026-12-02T04:15:51Z", "id": "claim/mfr-baseus-powerbanks@3", "sha256": "sha256:d88c9ed8886d68d56ee16a0fd1e03ced7eb525efd8b3759f57d6f22bac17cf34"}

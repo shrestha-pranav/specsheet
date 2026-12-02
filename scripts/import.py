@@ -203,6 +203,41 @@ def mark_delisted(worlds, listing, seen=None):
     return n
 
 
+def mark_delisted_configs(worlds, cfg_gone, seen=None):
+    """r14 A3: a configuration the list API stopped giving for a page that IS still listed (asus.discover carry-forward: hints.configs[].delisted_at)
+    keeps its record and claims but is not asserted current: extra.listing delisted (-> lifecycle unknown + last_verified, v1_publish.lifecycle_of).
+    cfg_gone: {(source_id, PART_NO upper): delisted_at}. Only configuration entities with a mfr_sku key from a source that dropped that part number;
+    a fresh list row clears the mark in discovery, so it clears here on the next import."""
+    n = 0
+    for w in worlds.values():
+        for e in w.ents:
+            if e.kind != "configuration" or "listing" in e.extra:
+                continue
+            skus = {str(v.get(f)).upper() for (sch, _), v in e.idents.items() if sch == "mfr_sku" for f in ("value", "value_raw") if v.get(f)}
+            gone = {sid: d for sid, _r, _s in e.obs for (g, pn), d in cfg_gone.items() if g == sid and pn in skus}
+            if gone:
+                e.extra["listing"] = {"state": "delisted", "since": min(gone.values()), "sources": sorted(gone)}
+                lv = [str(seen[(sid, snap)])[:10] for sid, _r, snap in e.obs if sid in gone and (seen or {}).get((sid, snap))]
+                if lv:
+                    e.extra["listing"]["last_verified"] = max(lv)
+                n += 1
+    return n
+
+
+def mark_recall_only(worlds, seen=None):
+    """r14 A3: a recall-only record (gen.record_kind recall_only, CPSC overlay: identity + recall facts, no maker or certifier record) never
+    asserts lifecycle current: nothing shows the product is sold. extra.recall_only = last_verified date (newest CPSC snapshot behind it)."""
+    n = 0
+    for w in worlds.values():
+        for e in w.ents:
+            if any(c.get("key") == "gen.record_kind" and c.get("value") == "recall_only" for c, _ob in e.claims):
+                lv = [str(seen[(sid, snap)])[:10] for sid, _r, snap in e.obs if (seen or {}).get((sid, snap))]
+                e.extra["recall_only"] = {"last_verified": max(lv)} if lv else {}
+                e.lifecycle = None
+                n += 1
+    return n
+
+
 def obs_of(sid, rec):
     return (sid, str(rec["ref"]), rec["snapshot"])
 
@@ -1089,6 +1124,7 @@ def main():
     if a.reverse_sources:
         srcs.reverse()
     listing = {}         # (source_id, ref) -> delisted_at | None (listed), for sources with a discovery.json
+    cfg_gone = {}        # (source_id, PART_NO) -> delisted_at, configs carried forward by discover (hints.configs[].delisted_at)
     for sid, meta in srcs:
         if a.source and sid not in a.source:
             continue
@@ -1107,6 +1143,10 @@ def main():
             for k_, r_ in disc.items():    # r11 delisting safety: refs a later discovery stopped listing stay (crawler/adapters/_run.carry_delisted)
                 listing[(sid, k_)] = r_.get("delisted_at") if r_.get("listing") == "delisted" else None
             st["delisted_refs"] = sum(1 for k_ in disc if listing[(sid, k_)])
+            for r_ in disc.values():
+                for c_ in r_.get("configs") or []:
+                    if isinstance(c_, dict) and c_.get("delisted_at") and c_.get("part_no"):
+                        cfg_gone[(sid, str(c_["part_no"]).upper())] = c_["delisted_at"]
         n = 0
         cstats = {}
         PARSER["current"] = parsers[sid]["parser"]
@@ -1143,7 +1183,10 @@ def main():
     HA.apply(worlds, events, doc_stats)            # kind: hub pages (data/document-hubs.yaml) -> bound only by the document's own text (scripts/hubattach.py)
     usbif_stats = UI.apply(worlds, events, collections.Counter())      # r12: USB-IF listing -> cert.usb_if on existing entities, exact maker model (scripts/usbif.py)
     raw_digest_rows += UI.digest_rows(); print(f"usbif: {dict(sorted(usbif_stats.items()))}", file=sys.stderr)
-    mark_delisted(worlds, listing, {(r[1], r[0]): r[4] for r in obs_rows})
+    seen_ = {(r[1], r[0]): r[4] for r in obs_rows}
+    mark_delisted(worlds, listing, seen_)
+    mark_delisted_configs(worlds, cfg_gone, seen_)
+    mark_recall_only(worlds, seen_)
     ignored_rows = []
     rules = {c: load_label_rules(c) for c in worlds}
     for sid, st in stats.items():
