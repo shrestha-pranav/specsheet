@@ -94,6 +94,8 @@ SOURCES = {
     "dreame-us-robovac": {"brand": "dreame", "brand_name": "Dreame", "category": "robot-vacuums", "module": "dreame_robovac", "importer": "model"},
     "roborock-us-robovac": {"brand": "roborock", "brand_name": "Roborock", "category": "robot-vacuums", "module": "roborock_robovac", "importer": "model"},
     "switchbot-us-robovac": {"brand": "switchbot", "brand_name": "SwitchBot", "category": "robot-vacuums", "module": "switchbot_robovac", "importer": "model"},   # 2026-12-01 A2-home2
+    "tapo-us-robovac": {"brand": "tapo", "brand_name": "Tapo", "category": "robot-vacuums", "module": "tapo_robovac", "importer": "model"},   # 2026-12-01 A2-vac2 r16
+    "proscenic-us-robovac": {"brand": "proscenic", "brand_name": "Proscenic", "category": "robot-vacuums", "module": "proscenic_robovac", "importer": "model"},   # 2026-12-01 A2-vac2 r16 (browser fetch)
     "narwal-us-robovac": {"brand": "narwal", "brand_name": "Narwal", "category": "robot-vacuums", "module": "narwal_robovac", "importer": "model"},
     "ecovacs-us-robovac": {"brand": "ecovacs", "brand_name": "ECOVACS", "category": "robot-vacuums", "module": "ecovacs_robovac", "importer": "model"},
     "irobot-us-robovac": {"brand": "irobot", "brand_name": "iRobot", "category": "robot-vacuums", "module": "irobot_robovac", "importer": "model"},
@@ -101,6 +103,7 @@ SOURCES = {
     "csa-dcl-robovac": {"brand": "csa", "brand_name": "CSA Matter DCL (cross-brand)", "category": "robot-vacuums", "module": "csa_dcl_robovac", "importer": "model"},
     "energystar-tvs": {"brand": "energystar", "brand_name": "ENERGY STAR (cross-brand)", "category": "tvs", "module": "energystar_tvs", "importer": "model"},
     "samsung-us-tvs": {"brand": "samsung", "brand_name": "Samsung", "category": "tvs", "module": "samsung_tvs", "importer": "model"},
+    "samsung-us-monitors": {"brand": "samsung", "brand_name": "Samsung", "category": "monitors", "module": "samsung_monitors", "importer": "model"},
     "lg-us-tvs": {"brand": "lg", "brand_name": "LG", "category": "tvs", "module": "lg_tvs", "importer": "model"},
     "tcl-us-tvs": {"brand": "tcl", "brand_name": "TCL", "category": "tvs", "module": "tcl_tvs", "importer": "model"},
     "vizio-us-tvs": {"brand": "vizio", "brand_name": "Vizio", "category": "tvs", "module": "vizio_tvs", "importer": "model"},

@@ -1,7 +1,7 @@
 {
  "generated_from": "data/source-policy.yaml",
- "policy_version": "2026-12-01.6",
- "policy_sha256": "1b2133befae598768b97f94a48dc7bc04ce380fb18bf624a5f00e23eaceedd81",
+ "policy_version": "2026-12-01.9",
+ "policy_sha256": "ca9fdcd489842e65815e36270c559a0fcc1859b810864aa3270193767cb1001f",
  "license_scope": "compilation + values whose sources[] include licence_grant:true; other values are facts with links, not licensed by us",
  "granted": [
   {
@@ -150,7 +150,8 @@
    "credit": "Samsung official specification pages",
    "categories": [
     "ssds",
-    "tvs"
+    "tvs",
+    "monitors"
    ],
    "to_clear": "Samsung permission. Existing stored values stay published as facts + link pending owner decision; no new agent fetches."
   },
@@ -1194,6 +1195,82 @@
    "categories": [
     "monitors"
    ]
+  },
+  {
+   "domain": "support.hp.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "HP Support product specifications",
+   "categories": [
+    "laptops",
+    "monitors"
+   ],
+   "to_clear": "Terms unreadable by a non-browser fetch and spec pages are a client-rendered SPA; a person may cite. Same owner as www.hp.com."
+  },
+  {
+   "domain": "h20195.www2.hp.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "HP QuickSpecs",
+   "crawl": "human_only",
+   "categories": [
+    "laptops",
+    "monitors"
+   ]
+  },
+  {
+   "domain": "store.acer.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "Acer Store",
+   "crawl": "human_only",
+   "categories": [
+    "laptops",
+    "monitors"
+   ]
+  },
+  {
+   "domain": "static.acer.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "Acer static assets",
+   "crawl": "human_only",
+   "categories": [
+    "laptops",
+    "monitors"
+   ]
+  },
+  {
+   "domain": "images.acer.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "Acer images",
+   "crawl": "human_only",
+   "categories": [
+    "laptops",
+    "monitors"
+   ]
+  },
+  {
+   "domain": "www.aorus.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "AORUS (GIGABYTE) product pages",
+   "crawl": "human_only",
+   "categories": [
+    "laptops",
+    "monitors"
+   ]
+  },
+  {
+   "domain": "eprel.ec.europa.eu",
+   "match": "exact",
+   "kind": "government",
+   "credit": "European Commission, EPREL (European Product Registry for Energy Labelling)",
+   "categories": [
+    "monitors"
+   ],
+   "to_clear": "No adapter built: public site is a client-rendered SPA and the API requires registration; confirm EPREL API terms before any key use. Manufacturer-filed rows may include third-party content."
   },
   {
    "domain": "www.eaton.com",
