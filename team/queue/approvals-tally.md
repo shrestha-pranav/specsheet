@@ -61,3 +61,4 @@ Still held (licensing-driven, not a data gap): claim/mfr-monitor-aoc@3 (www.aoc.
 | 2026-12-01 | claim/mfr-baseus-chargers@3 | see report | r14b (2026-12-01) |
 | 2026-12-01 | claim/mfr-baseus-powerbanks@3 | see report | r14b (2026-12-01) |
 | 2026-12-01 | claim/mfr-power-stations-r14@1 | see report | r14b (2026-12-01) |
+| 2026-12-01 | claim/hub-document-power-pdo@4 | see report | r15 (2026-12-01) |

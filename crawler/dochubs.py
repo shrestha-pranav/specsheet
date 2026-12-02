@@ -6,7 +6,7 @@ discover merges these as found_on edges {source_id: None, link_role: hub, hub: u
 
     python3 -I crawler/dochubs.py fetch | links
 """
-import gzip, hashlib, json, sys, time
+import gzip, hashlib, json, re, sys, time, urllib.parse
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -49,6 +49,16 @@ def fetch():
     return out
 
 
+def _sf_downloads(body, rx):
+    """{downloadLink: title} of the product page's own downloads whose title matches rx (English manuals; DoC / other-language files drop)."""
+    m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', body, re.S)
+    try:
+        ds = json.loads(m[1])["props"]["pageProps"]["sfProductInfo"]["data"]["downloads"] if m else []
+    except (ValueError, KeyError, TypeError):
+        ds = []
+    return {d["downloadLink"]: d["title"] for d in ds if d.get("downloadLink") and re.search(rx, d.get("title") or "", re.I)}
+
+
 def links():
     latest = {}
     for r in log():
@@ -60,7 +70,13 @@ def links():
         if not r:
             continue
         body = gzip.decompress((DIR / r["blob"]).read_bytes()).decode("utf-8", "replace")
-        for u, t in sorted(D.links_in(r.get("final_url") or h["url"], body).items()):
+        found = D.links_in(r.get("final_url") or h["url"], body)
+        if h.get("link_hosts"):          # r15 A2-support: only these hosts (Anker pages also link CDN / China-bucket PDFs we have no policy for)
+            found = {u: x for u, x in found.items() if urllib.parse.urlsplit(u).netloc.lower() in h["link_hosts"]}
+        if h.get("sf_downloads_rx"):     # r15: Anker support pages list the product's downloads in __NEXT_DATA__ with their titles; link text is empty
+            keep = _sf_downloads(body, h["sf_downloads_rx"])
+            found = {u: x for u, x in found.items() if u in keep}
+        for u, t in sorted(found.items()):
             res.append({"url": u, "text": t, "hub": h["url"], "brand": h["brand"], "categories": h["categories"], "hub_snapshot": r["snapshot"],
                         "hub_fetched_at": r["fetched_at"]})
     (C.ROOT / "raw" / "_documents" / "hub-links.json").write_text(json.dumps({"format": 1, "links": res}, indent=0))

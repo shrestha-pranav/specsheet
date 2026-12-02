@@ -1,7 +1,7 @@
 {
  "generated_from": "data/source-policy.yaml",
- "policy_version": "2026-12-01.4",
- "policy_sha256": "a3f148a996550d2a25117ddb7236e5475c2432e33c106eadbacc54b39b0ca32b",
+ "policy_version": "2026-12-01.6",
+ "policy_sha256": "1b2133befae598768b97f94a48dc7bc04ce380fb18bf624a5f00e23eaceedd81",
  "license_scope": "compilation + values whose sources[] include licence_grant:true; other values are facts with links, not licensed by us",
  "granted": [
   {
@@ -690,6 +690,89 @@
     "power-strips"
    ],
    "to_clear": "OWNER OVERRIDE 2026-12-01.1: crawled despite the ToS automated-collection clause (no Baseus consent). Baseus written consent would clear it; on any objection flip to human_only and take down."
+  },
+  {
+   "domain": "support.anker.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "Anker support centre",
+   "categories": [
+    "chargers",
+    "power-banks"
+   ]
+  },
+  {
+   "domain": "service.anker.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "Anker support centre (service.anker.com, the host support.anker.com article and product URLs 301 to)",
+   "categories": [
+    "chargers",
+    "power-banks"
+   ]
+  },
+  {
+   "domain": "support.baseus.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "Baseus support centre",
+   "crawl": "human_only",
+   "categories": [
+    "chargers",
+    "power-banks"
+   ]
+  },
+  {
+   "domain": "support.cuktech.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "CUKTECH support centre",
+   "crawl": "human_only",
+   "categories": [
+    "chargers",
+    "power-banks"
+   ]
+  },
+  {
+   "domain": "support.satechi.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "Satechi help centre (Zendesk)",
+   "crawl": "human_only",
+   "categories": [
+    "chargers"
+   ]
+  },
+  {
+   "domain": "www.ugreen.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "UGREEN global store",
+   "crawl": "human_only",
+   "categories": [
+    "chargers",
+    "power-banks"
+   ]
+  },
+  {
+   "domain": "www.support.ugreen.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "UGREEN Support Center",
+   "categories": [
+    "chargers",
+    "power-banks"
+   ]
+  },
+  {
+   "domain": "ugdash.wapitee.io",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "UGREEN Support Center data API (third-party CMS host)",
+   "categories": [
+    "chargers",
+    "power-banks"
+   ]
   },
   {
    "domain": "furmanpower.com",
