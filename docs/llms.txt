@@ -23,7 +23,7 @@
 - light-bulbs: Light bulbs (2091 products)
 - monitors: Monitors (4466 products)
 - power-banks: Power banks (242 products)
-- power-stations: Portable power stations (102 products)
+- power-stations: Portable power stations (110 products)
 - power-strips: Power strips & surge protectors (591 products)
 - refrigerators: Refrigerators (4411 products)
 - robot-vacuums: Robot vacuums & mops (149 products)

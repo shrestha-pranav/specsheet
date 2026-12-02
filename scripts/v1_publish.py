@@ -44,7 +44,11 @@ def lifecycle_of(lifecycle, extra_json):
     Review-11: a delisted entity is not asserted `current` (nothing re-verified it): state `unknown` + last_verified (date of the newest
     stored snapshot behind its claims). discontinued stays discontinued (a maker statement, still true)."""
     lc = {"current": "current", "discontinued": "discontinued"}.get(lifecycle, "unknown")
-    lst = (json.loads(extra_json or "{}").get("listing") or {})
+    ex = json.loads(extra_json or "{}")
+    if "recall_only" in ex and (ex.get("listing") or {}).get("state") != "delisted":     # r14: recall-only record: never current
+        lv = ex["recall_only"].get("last_verified")
+        return {"state": "unknown" if lc == "current" else lc, **({"last_verified": lv} if lv else {})}
+    lst = ex.get("listing") or {}
     if lst.get("state") != "delisted":
         return {"state": lc}
     return {"state": "unknown" if lc == "current" else lc, "listing": "delisted", "delisted_at": lst["since"],

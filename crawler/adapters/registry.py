@@ -89,6 +89,8 @@ SOURCES = {
     "lention-us-chargers": {"brand": "lention", "brand_name": "LENTION", "category": "chargers", "module": "shopify_pwr_r13", "importer": "model"},   # r13 A2-pwr
     "dabbsson-us-stations": {"brand": "dabbsson", "brand_name": "Dabbsson", "category": "power-stations", "module": "shopify_pwr_r13", "importer": "model"},   # r13 A2-pwr
     "fossibot-us-stations": {"brand": "fossibot", "brand_name": "FOSSiBOT", "category": "power-stations", "module": "shopify_pwr_r13", "importer": "model"},   # r13 A2-pwr
+    "dji-us-stations": {"brand": "dji", "brand_name": "DJI", "category": "power-stations", "module": "dji_stations", "importer": "model"},   # r14 A2-dji
+    "vtoman-us-stations": {"brand": "vtoman", "brand_name": "VTOMAN", "category": "power-stations", "module": "vtoman_stations", "importer": "model"},   # r14 A2-dji
     "dreame-us-robovac": {"brand": "dreame", "brand_name": "Dreame", "category": "robot-vacuums", "module": "dreame_robovac", "importer": "model"},
     "roborock-us-robovac": {"brand": "roborock", "brand_name": "Roborock", "category": "robot-vacuums", "module": "roborock_robovac", "importer": "model"},
     "switchbot-us-robovac": {"brand": "switchbot", "brand_name": "SwitchBot", "category": "robot-vacuums", "module": "switchbot_robovac", "importer": "model"},   # 2026-12-01 A2-home2

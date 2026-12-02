@@ -26,7 +26,7 @@ import _powerbank as P
 import _lt as L
 import _run
 
-VERSION = 1
+VERSION = 2          # r14: manual reader = panel-aware OCR + two-read agreement (manual_claims), pd.max_fixed_voltage
 OCR_ID = "baseus-gallery-ocr@1"       # tesseract --psm 3 TSV on the downloaded gallery image, native resolution
 DELAY = 1.0
 BASE = "https://www.baseus.com"
@@ -152,54 +152,183 @@ def gallery_claims(pr, adapter, snap, model, images):
             P.emit(pr, adapter, snap, key, hits[0][0], hits[0][1], "gallery image", model, quote=hits[0][2])
 
 
-VOLT_AMP = re.compile(r"(\d+(?:\.\d+)?)\s*V\s*=\s*(\d+(?:\.\d+)?)\s*A", re.I)
-PPS_RANGE = re.compile(r"\b3\.3\s*[-~]\s*\d+(?:\.\d+)?\s*V\s*[=⎓-]+\s*\d+(?:\.\d+)?\s*A|\bPPS\b")
+# ---- user manuals (r14 A2-docs): panel-aware OCR (crawler/manualocr.py, two layout passes psm 6 + psm 4) read by a two-read-agreement parser.
+PORT_LABEL = re.compile(r"^\W*((?:Type-?\s?C|USB-?\s?C|USB-?\s?A|USB|iP|Micro)[^\d\n:;=]{0,6}[A-Za-z0-9/ ()\-]{0,40}?)\s*(Output|Input)?\b", re.I)
+FIRST_V = re.compile(r"(?<![A-Za-z0-9.])\d+(?:\.\d+)?\s*(?:-\s*\d+(?:\.\d+)?\s*)?V\b")
+CHUNK = re.compile(r"^(\d+(?:\.\d+)?)(?:\s*[-~]\s*(\d+(?:\.\d+)?))?\s*V((?:\s*/\s*\d+(?:\.\d+)?\s*V)*)\s*[=\-–—~:]{1,3}\s*(\d+(?:\.\d+)?)\s*A\s*(?:\(\s*SCP\s*[)}\]]?)?$", re.I)
+PPS_PROTO = re.compile(r"(?i)\b(?:PD\s*3\.[01]|QC\s*\d(?:\.\d)?)[^.\n]{0,40}[,/]\s*PPS\b|\bsupports?\s+PPS\b")
+PORT_ID = r"(?:typec|usbc|usba|usb|ip|micro)\d?"
+LABEL_OK = re.compile(r"^" + PORT_ID + r"(?:/" + PORT_ID + r")*$")
+TIER_W = re.compile(r"\d\s*W\b", re.I)
 
 
-def manual_claims(pr, adapter, snap, model, title, man):
-    """Facts from the maker's user-manual 'Product Specification' block (fetch-time OCR of the PDF). Gate: the manual must carry the page title's
-    capacity ('10000mAh/7.4V/74Wh' on the Capacity line, the same mAh as the title; a title without one reads nothing) -- file-name SKU alone is
-    never identity. Per output port ('Type-C Output: 5V=3A; 9V=3A; 20V=1.5A') the port's max W = the largest V x A pair; out.max_single_port_w =
-    the largest port; pd.pps true only when a port line prints a 3.3-xV range or 'PPS' (never false). Capacity line -> cap.cell_mah / cap.energy_wh;
-    weight line ('About 480g') -> phys.weight. Anything unparsable is silently not read."""
-    if not man or not man.get("text"):
+def _norm_label(lab):
+    t = re.sub(r"(?i)\b(?:output|input)\b|\(.*?\)|cable", "", lab)
+    t = re.sub(r"[^A-Za-z0-9/+]", "", t).lower()
+    t = re.sub(r"(typec|usb[ac]?)([li])(?=/|\+|$)", r"\g<1>1", t)            # Type-Cl / USBI = Type-C1 / USB1 (OCR l / I for 1)
+    return t
+
+
+def _port_count(norm):
+    """Distinct ports a row label names ('typec1/typec2' = 2, 'usb1/usb2' = 2, 'usba' = 1)."""
+    return len([x for x in norm.split("/") if x])
+
+
+def parse_ports(text):
+    """-> [(label_norm, status, pairs, raw)] one per output port row read in `text` (psm pass). status 'ok' = every chunk parsed, else 'bad'.
+    pairs = frozenset of (v_lo, v_hi, amps) per fixed / PPS-range chunk. Rows naming a combination ('Type-C1+Type-C2'), a power tier ('Type-C 30W'),
+    an input, a 'Total' row or no port are not port capability rows and are skipped."""
+    out, section = [], None
+    for ln in text.splitlines():
+        ln = ln.strip()
+        if not ln:
+            continue
+        mh = re.match(r"(?i)^\W*(input|output)\W*$", ln)
+        if mh:
+            section = mh[1].lower()
+            continue
+        mv = FIRST_V.search(ln)
+        ml = PORT_LABEL.match(ln)
+        if not (mv and ml) or re.match(r"(?i)^\W*total\b", ln):
+            continue
+        label = ln[:mv.start()]
+        lab = ml[1]
+        direction = (ml[2] or ("output" if re.search(r"(?i)\boutput\b", label) else "") or (section or "")).lower()
+        if re.search(r"(?i)\binput\b", label) or direction != "output":
+            continue
+        pre = re.split(r"(?i)\boutput\b", label)[0]            # a '+' after the word Output is OCR noise from the CJK caption ('Type-C1 Output /H470 + 5V')
+        if "+" in pre or TIER_W.search(pre) or re.search(r"(?i)wireless|total", label):
+            continue
+        norm = _norm_label(re.split(r"(?i)\boutput\b", label)[0] or lab)
+        if not LABEL_OK.match(norm):            # prose ('USB port, maximum output is 60W'), other-language rows ('Type-C Entree') and the like are not port rows
+            continue
+        val = ln[mv.start():].replace("|", ";").strip().rstrip(" .|;,")      # a | inside the value is an OCR table-border mark between two pairs
+        chunks = [c.strip() for c in re.split(r"[;,]", val) if c.strip()]
+        pairs, ok = set(), bool(chunks)
+        for c in chunks:
+            m = CHUNK.match(c)
+            if not m:
+                ok = False
+                break
+            lo, hi, more, amps = float(m[1]), (float(m[2]) if m[2] else None), m[3], float(m[4])
+            if hi:                                     # a 3.3-11V range = a PPS span
+                pairs.add((lo, hi, amps))
+            else:
+                for v in [lo] + [float(x) for x in re.findall(r"\d+(?:\.\d+)?", more)]:
+                    pairs.add((v, v, amps))
+        out.append((norm, "ok" if ok else "bad", frozenset(pairs) if ok else frozenset(), re.sub(r"\s+", " ", ln)[:200]))
+    return out
+
+
+def _agree(reads):
+    """>= 2 independent reads (passes x language copies) and all equal -> the value, else None."""
+    return reads[0] if len(reads) >= 2 and all(r == reads[0] for r in reads) else None
+
+
+def _capline(text):
+    """-> [(mAh, Wh)] pairs printed on 'Capacity:' lines ('10000mAh/3.7V/37Wh', '5000mAh/14.8V/74Wh(20000mAh/3.7V)', '10000MAh 3.85V 38.5Wh')."""
+    out = []
+    for m in re.finditer(r"(?im)^\W*(?:Battery\s+)?Capacity\s*[:：]\s*(.+)$", text):
+        ln = m[1]
+        wh = re.findall(r"(\d+(?:\.\d+)?)\s*Wh\b", ln, re.I)
+        mah = [int(re.sub(r"\D", "", x)) for x in re.findall(r"(\d{1,2}[, ]?\d{3})\s*mAh", ln, re.I)]
+        if len(wh) == 1:
+            out.append((tuple(mah), float(wh[0]), ln.strip()))
+    return out
+
+
+def _weight(text):
+    out = []
+    for m in re.finditer(r"(?im)^\W*(?:Product\s+|Net\s+)?Weight\s*[:：]\s*(?:About\s+|~|=)?\s*(\d{2,4}(?:\.\d)?)\s*g\b(.*)$", text):
+        if re.search(r"\d\s*W\s*\)", m[2]):            # '301g (240W)': a weight of another power variant
+            continue
+        out.append((float(m[1]), m[0].strip()))
+    return out
+
+
+def title_ports(title):
+    """Port count the maker's title states ('3 Ports', 'Dual Port', '2C+U'), else None."""
+    m = re.search(r"\b(\d)\s*[- ]?ports?\b", title, re.I)
+    if m:
+        return int(m[1])
+    if re.search(r"\bdual[- ]ports?\b", title, re.I):
+        return 2
+    m = re.search(r"\b(\d)C\s*\+\s*(\d)?U\b", title)
+    return int(m[1]) + int(m[2] or 1) if m else None
+
+
+def manual_claims(pr, adapter, snap, model, title, man, category):
+    """Facts from the maker's user-manual 'Product Parameter' block (fetch-time panel-aware OCR of the PDF, crawler/manualocr.py: two layout
+    passes, psm 6 + psm 4). The file-name SKU is only a pointer to the PDF; the content must pass an identity gate and every value needs TWO
+    independent reads (pass x repeated language copy) that agree. Conflicting or single reads = unresolved, nothing emitted.
+    Gate, power banks: a Capacity line carrying the title mAh whose Wh is a cell-level figure (3.4-4.0 Wh per Ah; a 10000mAh/7.4V/74Wh print is
+    inconsistent and rejects the manual). Chargers: no capacity line, so the title must carry exactly one W figure, the best port read must equal
+    it, and a port count in the title (N Ports, Dual Port, NC+MU) must equal the ports the manual names.
+    Per output port row ('Type-C1/Type-C2 Output: 5V/9V/12V/15V=3A; 20V=3.25A', separators the OCR reads as = - ~ accepted): max W = the largest
+    V x A; out.max_single_port_w = the largest port, only when EVERY port row is resolved and it equals the title headline W (a title W that is
+    a total never matches a smaller port); pd.max_fixed_voltage = highest fixed voltage over the resolved Type-C rows (same gates, best port is a
+    Type-C row); pd.pps true only when a port row prints a 3.3-xV range or the protocol list names PPS in >= 2 reads (never false: a fixed list
+    omits PPS, the Belkin leaflet rule). Weight ('Product Weight: About 480g'): agreeing reads, never a '(240W)' variant weight."""
+    if not man or not (man.get("text") or man.get("text4")):
         return
+    texts = [t for t in (man.get("text"), man.get("text4")) if t]
     ms = {int(re.sub(r"\D", "", x)) for x in re.findall(r"(\d{1,2}[, ]?\d{3})\s*mAh", title, re.I)}
-    text = man["text"]
-    cap = re.search(r"(?im)^\s*(?:Battery\s+)?Capacity\s*[:：]\s*(\d{1,2}[, ]?\d{3})\s*mAh\s*/\s*(\d+(?:\.\d+)?)\s*V\s*/\s*(\d+(?:\.\d+)?)\s*Wh", text)
-    if len(ms) != 1 or not cap or int(re.sub(r"\D", "", cap[1])) not in ms:
-        pr.fingerprints["manual"] = "rejected: capacity line missing or different from the title"
-        return
     src = f"user manual {man['url'].rsplit('/', 1)[-1]} OCR"
+    hl = {float(x) for x in re.findall(r"(?<![\d.])(\d+(?:\.\d+)?)\s*W\b", title)}
+
     def add(k, v, raw):
         P.emit(pr, adapter, snap, k, v, raw, "user manual", model, quote=f"{src}: {raw}"[:290])
-    mah, volt, wh = int(re.sub(r"\D", "", cap[1])), float(cap[2]), float(cap[3])
-    if abs(volt * mah / 1000 - wh) <= 0.06 * wh:                # the printed Wh must equal V x Ah (OCR digit guard)
-        if volt < 5:                                   # a series pack ('10000mAh/7.4V/74Wh' = 2S) is not a 3.6 V cell figure (the Anker A1657 rule): Wh only
-            add("cap.cell_mah", mah, cap[0].strip())
-        add("cap.energy_wh", wh, cap[0].strip())
-    ports = []
-    for m in re.finditer(r"(?im)^\s*((?:Type-?C|USB-?C|USB-?A|USB\s?\d?)[^:\n]{0,12})\s*Output\s*[:：]\s*(.+)$", text):
-        chunks = [c.strip() for c in re.split(r"[;,]", m[2].rstrip(". ")) if c.strip()]
-        pairs = [VOLT_AMP.fullmatch(c) for c in chunks]
-        pps = bool(PPS_RANGE.search(m[2]))
-        if not chunks or not all(pairs):          # one misread chunk ('5 Ve3A', '12V-2.5A') = the whole line is unreadable: fail closed
-            ports.append((m[0].strip(), None, pps))
+    rows = [r for t in texts for r in parse_ports(t)]
+    by = {}
+    for norm, st, pairs, raw in rows:
+        by.setdefault(norm, []).append((st, pairs, raw))
+    resolved, bad = {}, []
+    for norm, copies in by.items():
+        good = [c for c in copies if c[0] == "ok"]
+        pset = _agree([c[1] for c in good])
+        if pset is None or len({c[1] for c in good}) > 1:
+            bad.append(norm)
         else:
-            ports.append((m[0].strip(), max(float(x[1]) * float(x[2]) for x in pairs), pps))
-    if ports:
-        raw = " ; ".join(p[0] for p in ports)
-        ws = [p[1] for p in ports]
-        hl = {float(x) for x in re.findall(r"(?<![\d.])(\d+(?:\.\d+)?)\s*W\b", title)}
-        if None not in ws and len(hl) == 1 and round(max(ws), 1) == next(iter(hl)):     # complete read AND the best port equals the title's headline W
-            add("out.max_single_port_w", round(max(ws), 1), raw)
-        else:
-            pr.fingerprints["manual_single_port"] = f"not emitted: ports {ws} vs title W {sorted(hl)}"
-        if any(p[2] for p in ports):
-            add("pd.pps", True, next(p[0] for p in ports if p[2]))
-    w = re.search(r"(?im)^\s*Product\s+Weight\s*[:：]\s*(?:About\s+)?(\d{2,4})\s*g\b", text)
-    if w:
-        add("phys.weight", float(w[1]), w[0].strip())
+            resolved[norm] = (pset, good[0][2])
+    wmax = {n: round(max(hi * a for lo, hi, a in ps), 1) for n, (ps, _) in resolved.items()}
+    best = max(wmax.values()) if wmax else None
+    complete = bool(resolved) and not bad
+    if category == "power-banks":
+        if len(ms) != 1:
+            pr.fingerprints["manual"] = "rejected: the title has no single mAh figure"
+            return
+        mah = next(iter(ms))
+        caps = [(wh, ln) for mahs, wh, ln in _capline(man.get("text") or "") if mah in mahs and 3.4 * mah / 1000 <= wh <= 4.0 * mah / 1000]
+        caps4 = [(wh, ln) for mahs, wh, ln in _capline(man.get("text4") or "") if mah in mahs and 3.4 * mah / 1000 <= wh <= 4.0 * mah / 1000]
+        wh = _agree([c[0] for c in caps + caps4])
+        if wh is None:
+            pr.fingerprints["manual"] = "rejected: no agreeing Capacity line with the title mAh and a cell-level Wh"
+            return
+        add("cap.energy_wh", wh, (caps + caps4)[0][1])
+        gate = True
+    else:
+        np_ = title_ports(title)
+        names = sum(_port_count(n) for n in resolved)
+        gate = len(hl) == 1 and not re.search(r"\b\d+\s*W\b.*\b\d+\s*W\b", title) and complete and best == next(iter(hl)) and (np_ is None or np_ == names)
+        if not gate:
+            pr.fingerprints["manual"] = f"rejected: charger gate (title W {sorted(hl)}, best port {best}, ports {names} vs title {np_}, unresolved {bad})"
+            return
+    if complete and len(hl) == 1 and best == next(iter(hl)):
+        raw = " ; ".join(r[1] for r in resolved.values())
+        add("out.max_single_port_w", best, raw)
+        tc = {n: v for n, v in resolved.items() if n.startswith(("typec", "usbc"))}
+        if tc and max(wmax[n] for n in tc) == best:
+            vmax = max(lo for ps, _ in tc.values() for lo, hi, a in ps if lo == hi)
+            add("pd.max_fixed_voltage", vmax, " ; ".join(v[1] for v in tc.values()))
+    else:
+        pr.fingerprints["manual_single_port"] = f"not emitted: ports {wmax} unresolved {bad} vs title W {sorted(hl)}"
+    pps_rows = [r for r in rows if r[1] == "ok" and any(lo != hi for lo, hi, a in r[2])]
+    reads = [bool(PPS_PROTO.search(t)) for t in texts]
+    if pps_rows or (len(reads) == 2 and all(reads)):
+        add("pd.pps", True, (pps_rows[0][3] if pps_rows else PPS_PROTO.search(texts[0])[0]))
+    w = _agree([x[0] for t in texts for x in _weight(t)])
+    if w is not None:
+        add("phys.weight", w, next(x[1] for t in texts for x in _weight(t)))
 
 
 class _Baseus:
@@ -272,10 +401,10 @@ class _Baseus:
         return self._manuals
 
     def manual(self, prod, net):
-        """The PDF manual whose file-name SKU is one of the product's variant SKUs, OCR'd at fetch (pdftoppm 200 dpi + tesseract psm 3, English
-        pages included): {url, sha256, text}. The file name is only a pointer: parse() accepts the manual's content only when it also names this
+        """The PDF manual whose file-name SKU is one of the product's variant SKUs, OCR'd at fetch (crawler/manualocr.py: panel-aware, ~500 dpi,
+        tesseract psm 6 and psm 4, first two pages): {url, sha256, text, text4}. The file name is only a pointer: parse() accepts the manual's content only when it also names this
         product's capacity (Baseus files the 20000mAh PPADM30 manual under the 10000mAh Adaman2 SKU)."""
-        import subprocess, tempfile
+        import tempfile
         mm = self.manual_map(net)
         for v in (prod or {}).get("variants") or []:
             u = mm.get((v.get("sku") or "").upper())
@@ -286,14 +415,16 @@ class _Baseus:
         r = net.get(u, DELAY)
         if not hasattr(r, "status_code") or r.status_code != 200 or not r.content[:4] == b"%PDF":
             return {"url": u, "status": getattr(r, "status_code", str(r))}
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+        import manualocr as MO
         with tempfile.TemporaryDirectory() as td:
             f = Path(td) / "m.pdf"
             f.write_bytes(r.content)
-            subprocess.run(["pdftoppm", "-q", "-r", "200", "-f", "1", "-l", "2", "-png", str(f), f"{td}/p"], capture_output=True, timeout=300)
-            text = ""
-            for png in sorted(Path(td).glob("p*.png")):
-                text += subprocess.run(["tesseract", str(png), "-", "-l", "eng", "--psm", "3"], capture_output=True, timeout=300).stdout.decode("utf-8", "replace") + "\n"
-        return {"url": u, "status": 200, "sha256": hashlib.sha256(r.content).hexdigest(), "ocr_id": "baseus-manual-ocr@1", "text": text}
+            res = MO.ocr_pdf(f, max_pages=2)
+        pages = res["page_texts"]
+        return {"url": u, "status": 200, "sha256": hashlib.sha256(r.content).hexdigest(), "ocr_id": "baseus-manual-ocr@2 (" + MO.EXTRACTOR + ")",
+                "text": "\n".join(p["passes"].get("psm6", "") for p in pages), "text4": "\n".join(p["passes"].get("psm4", "") for p in pages),
+                "panels": [p["panels"] for p in pages], "dpi": [p["dpi"] for p in pages]}
 
     def gallery(self, prod, net):
         """The product's own gallery images (Shopify product JSON `images`, cdn.shopify.com, same crawl.Net path: robots + 1 req/s), each OCR'd
@@ -362,7 +493,7 @@ class _Baseus:
         pr.fingerprints.update({"model_basis": basis, "kind": kind})
         self.title_claims(pr, snap, model, title)
         gallery_claims(pr, self.adapter, snap, model, d.get("images") or [])
-        manual_claims(pr, self.adapter, snap, model, title, d.get("manual"))
+        manual_claims(pr, self.adapter, snap, model, title, d.get("manual"), self.category)
         return pr
 
     def title_claims(self, pr, snap, model, title):

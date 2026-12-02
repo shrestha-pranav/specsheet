@@ -61,7 +61,7 @@ class Gallery(unittest.TestCase):
     def run_(self, lines, conf=95):
         pr = C.ParseResult()
         im = {"src": "https://cdn.shopify.com/s/files/x/FC41_12.jpg", "lines": [[[w, conf] for w in l.split()] for l in lines]}
-        B.gallery_claims(pr, "baseus_powerbanks@1", snap(), "FC41", [im])
+        B.gallery_claims(pr, "baseus_powerbanks@2", snap(), "FC41", [im])
         return {c["key"]: c for c in pr.claims}
 
     def test_phrases(self):
@@ -130,8 +130,8 @@ class Policy(unittest.TestCase):
         d = yaml.safe_load((ROOT / "data" / "decisions" / "policies.yaml").read_text())
         act = {x["id"]: x for x in d["claim_policies"]}
         self.assertNotIn("claim/mfr-baseus@1", act, "split into one policy per extractor; @1 is retired")
-        for pid, src, ext in (("claim/mfr-baseus-chargers@2", "baseus-us-chargers", "baseus_chargers@1"),
-                              ("claim/mfr-baseus-powerbanks@2", "baseus-us-powerbanks", "baseus_powerbanks@1")):
+        for pid, src, ext in (("claim/mfr-baseus-chargers@3", "baseus-us-chargers", "baseus_chargers@2"),
+                              ("claim/mfr-baseus-powerbanks@3", "baseus-us-powerbanks", "baseus_powerbanks@2")):
             p = act[pid]
             ap = p["approval"]
             self.assertTrue(ap["state"] == "pending" or (ap.get("by") and ap.get("at")), "pending, or approved with by + at")
@@ -140,7 +140,7 @@ class Policy(unittest.TestCase):
             self.assertEqual(set(p["match"]["keys"]), {src})
             self.assertFalse(set(p["match"]["keys"][src]) & {"out.usb_c_count", "out.usb_a_count", "out.port_count", "id.msrp_us"},
                              "port counts and msrp stay preview")
-            self.assertFalse([k for k in p["match"]["keys"][src] if k.startswith("pd.") and k != "pd.pps"])
+            self.assertFalse([k for k in p["match"]["keys"][src] if k.startswith("pd.") and k not in ("pd.pps", "pd.max_fixed_voltage")])
             self.assertIn("out.max_total_w" if src.endswith("chargers") else "cap.cell_mah", p["match"]["keys"][src])
             self.assertEqual(R.SOURCES[src]["module"], "baseus_store")
 

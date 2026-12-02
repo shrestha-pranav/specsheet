@@ -29907,3 +29907,24 @@
 {"anchors": ["v2|laptops|configuration|mfr_sku|lg|GRAM-15Z960-A.AA75U1|"], "at": "2026-12-01T22:49:24Z", "category": "laptops", "id": "lg-gram-15z960-a-aa75u1", "kind": "configuration"}
 {"anchors": ["v2|laptops|configuration|mfr_sku|lg|GRAM-15Z960-T.AA52U1|"], "at": "2026-12-01T22:49:24Z", "category": "laptops", "id": "lg-gram-15z960-t-aa52u1", "kind": "configuration"}
 {"anchors": ["v2|laptops|configuration|mfr_sku|lg|GRAM-15Z960-T.AA75U1|"], "at": "2026-12-01T22:49:24Z", "category": "laptops", "id": "lg-gram-15z960-t-aa75u1", "kind": "configuration"}
+{"anchors": ["v2|power-stations|model|mfr_model|dji|DYM500L|"], "at": "2026-12-02T03:27:49Z", "category": "power-stations", "id": "dji-dym500l", "kind": "model"}
+{"anchors": ["v2|power-stations|model|mfr_model|dji|DYM1000L|"], "at": "2026-12-02T03:27:49Z", "category": "power-stations", "id": "dji-dym1000l", "kind": "model"}
+{"anchors": ["v2|power-stations|model|mfr_model|dji|DYM2000L|"], "at": "2026-12-02T03:27:49Z", "category": "power-stations", "id": "dji-dym2000l", "kind": "model"}
+{"anchors": ["v2|power-stations|model|mfr_model|vtoman|JUMP300|"], "at": "2026-12-02T03:27:49Z", "category": "power-stations", "id": "vtoman-jump300", "kind": "model"}
+{"anchors": ["v2|power-stations|model|mfr_model|vtoman|JUMP1800|"], "at": "2026-12-02T03:27:49Z", "category": "power-stations", "id": "vtoman-jump1800", "kind": "model"}
+{"anchors": ["v2|power-stations|model|mfr_model|vtoman|JUMP600X|"], "at": "2026-12-02T03:27:49Z", "category": "power-stations", "id": "vtoman-jump600x", "kind": "model"}
+{"anchors": ["v2|power-stations|model|mfr_model|vtoman|FLASHSPEED 2400|"], "at": "2026-12-02T03:27:49Z", "category": "power-stations", "id": "vtoman-flashspeed-2400", "kind": "model"}
+{"anchors": ["v2|power-stations|model|mfr_model|vtoman|FLASHSPEED PRO 3600|"], "at": "2026-12-02T03:27:49Z", "category": "power-stations", "id": "vtoman-flashspeed-pro-3600", "kind": "model"}
+{"anchors": ["v2|power-stations|package|mfr_sku|vtoman|A-US-JUMP300-A-US-VS110|"], "at": "2026-12-02T03:27:49Z", "category": "power-stations", "id": "vtoman-a-us-jump300-a-us-vs110", "kind": "package"}
+{"anchors": ["v2|power-stations|package|mfr_sku|vtoman|A-US-JUMP1800-A-US-VS110|"], "at": "2026-12-02T03:27:49Z", "category": "power-stations", "id": "vtoman-a-us-jump1800-a-us-vs110", "kind": "package"}
+{"anchors": ["v2|power-stations|package|mfr_sku|vtoman|A-US-JUMP1800-A-US-VS400|"], "at": "2026-12-02T03:27:49Z", "category": "power-stations", "id": "vtoman-a-us-jump1800-a-us-vs400", "kind": "package"}
+{"anchors": ["v2|power-stations|package|mfr_sku|vtoman|A-US-JUMP1800-A-US-BY1548|"], "at": "2026-12-02T03:27:49Z", "category": "power-stations", "id": "vtoman-a-us-jump1800-a-us-by1548", "kind": "package"}
+{"anchors": ["v2|power-stations|package|mfr_sku|vtoman|A-US-JUMP1800-A-US-VS200-NEW|"], "at": "2026-12-02T03:27:49Z", "category": "power-stations", "id": "vtoman-a-us-jump1800-a-us-vs200-new", "kind": "package"}
+{"anchors": ["v2|power-stations|package|mfr_sku|vtoman|A-US-JUMP600X-NEW-A-US-VS110|"], "at": "2026-12-02T03:27:49Z", "category": "power-stations", "id": "vtoman-a-us-jump600x-new-a-us-vs110", "kind": "package"}
+{"anchors": ["v2|power-stations|package|mfr_sku|vtoman|A-US-FLASHSPEED PRO 3600-A-X7-BL|"], "at": "2026-12-02T03:27:49Z", "category": "power-stations", "id": "vtoman-a-us-flashspeed-pro-3600-a-x7-bl", "kind": "package"}
+{"anchors": ["v2|power-stations|package|mfr_sku|vtoman|A-US-JUMP600X-NEW-A-US-VS200-NEW|"], "at": "2026-12-02T03:27:49Z", "category": "power-stations", "id": "vtoman-a-us-jump600x-new-a-us-vs200-new", "kind": "package"}
+{"anchors": ["v2|power-stations|package|mfr_sku|vtoman|A-US-FLASHSPEED PRO 3600-A-US-VS400|"], "at": "2026-12-02T03:27:49Z", "category": "power-stations", "id": "vtoman-a-us-flashspeed-pro-3600-a-us-vs400", "kind": "package"}
+{"anchors": ["v2|power-stations|package|mfr_sku|vtoman|A-US-JUMP1800-A-US-BY1548-A-US-VS110|"], "at": "2026-12-02T03:27:49Z", "category": "power-stations", "id": "vtoman-a-us-jump1800-a-us-by1548-a-us-vs110", "kind": "package"}
+{"anchors": ["v2|power-stations|package|mfr_sku|vtoman|A-US-JUMP1800-A-US-BY1548-A-US-VS400|"], "at": "2026-12-02T03:27:49Z", "category": "power-stations", "id": "vtoman-a-us-jump1800-a-us-by1548-a-us-vs400", "kind": "package"}
+{"anchors": ["v2|power-stations|package|mfr_sku|vtoman|A-US-FLASHSPEED PRO 3600-A-US-VS200PRO|"], "at": "2026-12-02T03:27:49Z", "category": "power-stations", "id": "vtoman-a-us-flashspeed-pro-3600-a-us-vs200pro", "kind": "package"}
+{"anchors": ["v2|power-stations|package|mfr_sku|vtoman|A-US-JUMP1800-A-US-BY1548-A-US-VS200-NEW|"], "at": "2026-12-02T03:27:49Z", "category": "power-stations", "id": "vtoman-a-us-jump1800-a-us-by1548-a-us-vs200-new", "kind": "package"}

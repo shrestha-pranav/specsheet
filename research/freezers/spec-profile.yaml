@@ -1,8 +1,8 @@
 # A2-appl2 r12 (2026-11-26), following A1's refrigerators profile (research/refrigerators/spec-profile.yaml: category-per-type ruling,
 # wildcard / join rules, transfer list). Freezers = the sibling A1 named there (`freezers`, data.energystar.gov 8t9c-g3tn).
 # Live check 2026-11-26: 680 rows (509 Upright, 162 Compact, 9 Chest), 56 Canada-only; 153 of 618 US models are pattern rows.
-# Dataset metadata (8t9c-g3tn model_number column) DOCUMENTS the wildcard: "an asterisk (*) represents a letter, and a number symbol (#) a
-# digit" (but the same sentence opens "can be replaced by any letter or digit"). A1's appliance matcher uses * = [A-Z0-9]: open for A1.
+# Dataset metadata (8t9c-g3tn model_number column) DOCUMENTS the wildcard: "an asterisk (*) represents a letter, and a number symbol (#) a digit"
+# (the same sentence also opens "can be replaced by any letter or digit"). CLOSED r14 (A3, per the r13 escover_strict ruling): * = one LETTER, # = one digit (strict_letter, scripts/escover_strict.py; research/freezers/category.yaml es_patterns.wildcard).
 profile_format: specsheet.category-profile/1
 category: freezers
 version: 0.1
