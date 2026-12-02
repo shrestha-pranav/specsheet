@@ -21,13 +21,23 @@ const context = vm.createContext({
   matchMedia:()=>({matches:false,addEventListener(){}}),
   fetch:async url => {requests.push(url); try { const body = await json(url.split('?')[0]); return {ok:true,json:async()=>body}; } catch (error) { if (error.code === 'ENOENT') return {ok:false,status:404}; throw error; }}
 });
-const names = ['facetControl','methodsDiffer','methodsFlag','categories','indexFor','detailFor','displayValue','initialState','categoryStateQuery','productUrl','validatedReturnQuery','returnWithIds','matchFacet','missingIssueUrl','correctionIssueUrl','renderTable','renderProduct','renderCompare','previewOverlay','revisionsMarkup','searchRows','extractIdentifiers','differingFields','cellValue','compareUrl','configTable','evidenceMarkup','valueWithContext','renderPage','reportMiss','loadPresets','presetCard','presetGallery','facetPass','facetActive','pdoVerdict','pdoSection','sizeGridRows','sizeGridMarkup','sendEvent','noteUnknown','pct','inPresetScope','provenance','pendingCorrection','kindBreakdown','fillRequestUrl','disagreeRow'];
+const names = ['expandDetail','facetControl','methodsDiffer','methodsFlag','categories','indexFor','detailFor','displayValue','initialState','categoryStateQuery','productUrl','validatedReturnQuery','returnWithIds','matchFacet','missingIssueUrl','correctionIssueUrl','renderTable','renderProduct','renderCompare','previewOverlay','revisionsMarkup','searchRows','extractIdentifiers','differingFields','cellValue','compareUrl','configTable','evidenceMarkup','valueWithContext','renderPage','reportMiss','loadPresets','presetCard','presetGallery','facetPass','facetActive','pdoVerdict','pdoSection','sizeGridRows','sizeGridMarkup','sendEvent','noteUnknown','pct','inPresetScope','provenance','pendingCorrection','kindBreakdown','fillRequestUrl','disagreeRow'];
 const source = await readFile(resolve(root, 'docs/app.js'), 'utf8');
 assert(source.includes('  renderRoute();\n})();'), 'Application bootstrap changed; update harness');
 vm.runInContext(source.replace('  renderRoute();\n})();', `  globalThis.test = {${names.join(',')}};\n})();`), context);
 vm.runInContext(await readFile(resolve(root, 'docs/pages.js'), 'utf8'), context);
 const ui = context.test;
 const categories = await ui.categories();
+{ // docs/app.js DETAIL_DEFAULTS must decode exactly as the published table (manifest.detail_defaults, scripts/detail_codec.py)
+  const t = (await json('api/v1/manifest.json')).detail_defaults['detail/1'];
+  const probe = JSON.parse(JSON.stringify(ui.expandDetail({defaults:'detail/1', review_scope:'trusted', id:'x', specs:{a:{value:1, sources:[]}, b:{value:null, status:'unknown', sources:[], kind:null}}})));
+  assert.deepEqual({...probe, specs:undefined}, {...t.record, review_scope:'trusted', id:'x', specs:undefined}, 'app record defaults == manifest');
+  assert.deepEqual(probe.specs.a, {...t.spec, value:1, sources:[]}, 'app spec defaults == manifest');
+  assert.deepEqual(probe.specs.b, {...t.spec, value:null, status:'unknown', sources:[], kind:null}, 'explicit values win over defaults');
+  assert(!('defaults' in probe), 'decoded record drops the encoding marker');
+  const prev = ui.expandDetail({defaults:'detail/1', review_scope:'preview', specs:{}});
+  assert(!('notes' in prev) && !('identity_caveat' in prev), 'record defaults apply to trusted records only');
+}
 assert(!categories.some(c=>c.id === 'power-strips-demo'), 'Demo category must be hidden');
 assert(categories.some(c=>c.id === 'power-strips'), 'Real power strips must be visible');
 const laptop = categories.find(c=>c.id === 'laptops');
@@ -144,7 +154,7 @@ assert.equal(ui.revisionsMarkup(rcat, {specs:{}}), '');
 
 // Round 4 record semantics: alternatives with basis/mode/source, unknown + alternatives, headline qualifiers, revision applicability.
 {
-  const rec = async (cat, id) => json(`api/v1/${cat}/products/${id}.json`);
+  const rec = async (cat, id) => ui.expandDetail(await json(`api/v1/${cat}/products/${id}.json`));   // detail/1 on disk
   const fieldOf = async (cat, key) => (await json(`api/v1/${cat}/schema.json`)).fields.find(f => f.key === key) || {key};
   const mon = await rec('monitors', 'asus-be249cgn');
   const pw = mon.specs['pwr.typical'];
@@ -173,7 +183,7 @@ assert.equal(ui.revisionsMarkup(rcat, {specs:{}}), '');
   const pb = categories.find(c=>c.id === 'power-banks'); Object.assign(pb, await json('api/v1/power-banks/schema.json'));
   const rv = categories.find(c=>c.id === 'robot-vacuums'); Object.assign(rv, await json('api/v1/robot-vacuums/schema.json'));
   const portsField = pb.fields.find(f=>f.key === 'out.ports');
-  const pbRec = await json('api/v1/power-banks/products/iniu-p73-e1.json');
+  const pbRec = ui.expandDetail(await json('api/v1/power-banks/products/iniu-p73-e1.json'));
   const portHtml = ui.displayValue(pbRec.specs['out.ports'], portsField);
   assert.match(portHtml, /port-table/); assert.match(portHtml, /<th scope="col">Connector<\/th>/); assert.match(portHtml, /Wireless/); assert.match(portHtml, /15 W/); assert.match(portHtml, /5V3A 9V3A/);
   assert.equal((portHtml.match(/<table/g)||[]).length, 1); assert.doesNotMatch(portHtml, /\[object Object\]|undefined/);
@@ -215,7 +225,7 @@ assert.equal(ui.revisionsMarkup(rcat, {specs:{}}), '');
 // Round 6 UI: bundles on a model, package detail pages.
 {
   const ps = categories.find(c=>c.id === 'power-stations'); Object.assign(ps, await json('api/v1/power-stations/schema.json'));
-  const model = await json('api/v1/power-stations/products/ecoflow-efdelta3.json');
+  const model = ui.expandDetail(await json('api/v1/power-stations/products/ecoflow-efdelta3.json'));
   assert(model.bundles?.length, 'Fixture model has bundles');
   await ui.renderProduct(ps, 'ecoflow-efdelta3', new URLSearchParams(), 0);
   await new Promise(resolve => setTimeout(resolve, 20));

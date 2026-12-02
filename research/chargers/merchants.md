@@ -19,7 +19,7 @@ Provisional dispositions are in data/source-policy.yaml 2026-11-26.9 (`note: pro
 | www.belkin.com, s3.belkin.com | human_only | terms-of-use.html bars data mining, robots and similar data-gathering tools |
 | www.choetech.com, www.hypershop.com, www.aukey.com, plugable.com, www.nekteck.com | human_only | Shopify-template terms bar spiders/crawlers/scrapers |
 | satechi.net | human_only | Permitted Use is personal and non-commercial only |
-| www.baseus.com | human_only | systematic or automated data collection barred (also affects A2-bat) |
+| www.baseus.com | agent (owner override 2026-12-01.1) | ToS bars systematic automated collection; collected anyway on the owner's instruction, robots + 1 req/s, facts only; flip back + take down on any Baseus objection |
 | www.otterbox.com, www.esrtech.com, gonimble.com, www.lention.com | human_only | personal/non-commercial use only, or a no-automation clause |
 | kuxiu.com | agent | robots allow /products; terms have no automated-access clause. New adapter kuxiu_chargers (4 models) |
 | www.nativeunion.com, www.mophie.com | agent | reproduction clauses only, no automated-access clause |

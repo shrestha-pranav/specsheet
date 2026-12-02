@@ -81,5 +81,27 @@ class PresetDefsR2(unittest.TestCase):
         self.assertEqual([p["id"] for p in built["presets"]], [p["id"] for p in self.SRC["presets"]])
 
 
+class UpToGate(unittest.TestCase):
+    """r14 ruling: an up_to qualified value never satisfies a >= gate (maybe), in presets.py and docs/app.js (upToMin)."""
+    F = SCHEMA["fields"][0]
+
+    def test_up_to_min_is_unknown_max_is_not_affected(self):
+        r = dict(row("X", {"a": 20}), x={"a": {"qualifier": "up_to"}})
+        self.assertEqual(P._verdict(r, self.F, "min", "10"), "unknown")
+        self.assertEqual(P._verdict(r, self.F, "max", "25"), "match")
+        self.assertEqual(P._verdict(row("X", {"a": 20}), self.F, "min", "10"), "match")
+        self.assertEqual(P._verdict(dict(row("X", {"a": 20}), x={"a": {"qualifier": "approx"}}), self.F, "min", "10"), "match")
+
+    def test_up_to_counts_as_maybe_in_measure(self):
+        rows = [row("X", {"a": 20, "b": True}), dict(row("X", {"a": 30, "b": True}), x={"a": {"qualifier": "up_to"}})]
+        c = P.measure({"id": "p", **PRE}, CAT, SCHEMA, rows, 0.8, default_min_brands=1)[1]
+        self.assertEqual((c["matches"], c["maybe"]), (1, 1))
+
+    def test_app_mirrors_rule(self):
+        src = (Path(__file__).resolve().parent.parent / "docs" / "app.js").read_text()
+        self.assertIn("spec.qualifier === 'up_to'", src)
+        self.assertIn("upToMin(row, field, filters)", src)
+
+
 if __name__ == "__main__":
     unittest.main()

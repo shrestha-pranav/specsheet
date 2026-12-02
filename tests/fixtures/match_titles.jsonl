@@ -37,7 +37,7 @@
 {"title": "Apple 20W USB-C Power Adapter MHJA3AM/A $15.99", "expect": null, "note": "brand not in charger catalogue"}
 {"title": "Samsung 45W Power Adapter EP-T4510 Super Fast Charging 2.0", "expect": null, "note": "not in catalogue"}
 {"title": "UGREEN Nexode Air USB-C Charger 65W GaN Foldable Plug", "expect": null, "note": "lookalike: Air 65W page has no single item number"}
-{"title": "Baseus GaN5 Pro 65W 3-Port Charger $25.99", "expect": null, "note": "Baseus not built"}
+{"title": "Baseus GaN5 Pro 65W 3-Port Charger $25.99", "expect": "baseus-ccgp120101-2", "note": "2026-12-01: Baseus built (A2-baseus); catalogue has exactly one GaN5 Pro 65W 3-port (CCGP120101), so the name match is correct"}
 {"title": "Spigen ArcStation Pro 45W wall charger PE2104", "expect": null, "note": "v0-only, retired"}
 {"title": "Anker Nano Power Bank (30W, Built-In USB-C Cable) 10000mAh $19.99", "expect": "anker-a1259", "note": "alias"}
 {"title": "Anker Prime Power Bank (9.6K, 65W, Fusion) $69.99", "expect": "anker-a1339", "note": "alias"}
@@ -53,7 +53,7 @@
 {"title": "SanDisk 2TB Extreme PRO Portable SSD V2 SDSSDE81-2T00-G25", "expect": "western-digital-sdssde81-2t00-g25", "note": "SKU with dashes"}
 {"title": "Samsung T7 Shield 4TB Portable SSD Beige MU-PE4T0S/AM", "expect": "samsung-mu-pe4t0s-am", "note": "SKU"}
 {"title": "Samsung 990 EVO Plus 4TB PCIe Gen4 SSD MZ-V9S4T0B/AM", "expect": "samsung-mz-v9s4t0b-am", "note": "SKU, capacity lookalike of 1TB/2TB"}
-{"title": "Samsung 980 PRO 2TB NVMe SSD $119", "expect": null, "note": "no SKU; catalogue names carry no reliable capacity"}
+{"title": "Samsung 980 PRO 2TB NVMe SSD $119", "expect": "samsung-mz-v8p2t0b-am", "note": "2026-12-01: Samsung catalogue names now carry capacity (980 PRO 2 TB = MZ-V8P2T0B/AM)"}
 {"title": "Crucial T705 2TB PCIe Gen5 NVMe SSD", "expect": null, "note": "brand not in catalogue"}
 {"title": "TEAMGROUP T-Force CARDEA A440 PRO 4TB M.2 SSD TM8FPR004T0C129", "expect": "team-tm8fpr004t0c129", "note": "SKU"}
 {"title": "LG 27G81ZA 27\" UltraGear OLED Gaming Monitor $599", "expect": "lg-27g81za", "note": "model"}
@@ -62,7 +62,7 @@
 {"title": "BenQ MA320UG 32-inch 4K monitor for Mac $699", "expect": "benq-ma320ug", "note": "model"}
 {"title": "Acer EK241Y 23.8\" Full HD 100Hz monitor $79.99 at Walmart", "expect": "acer-ek241y", "note": "model"}
 {"title": "Lenovo Legion 27U-20 Monitor 68A3GAC3US", "expect": "lenovo-68a3gac3us", "note": "MTM"}
-{"title": "Dell 32 Plus 4K Monitor S3225QS", "expect": null, "note": "not in catalogue"}
+{"title": "Dell 32 Plus 4K Monitor S3225QS", "expect": "dell-s3225qs", "note": "2026-12-01: S3225QS now in catalogue; exact model number"}
 {"title": "Samsung 55\" S90H OLED 4K TV QN55S90HAE $1,099 at Best Buy", "expect": "samsung-qn55s90hae", "note": "model"}
 {"title": "LG 75 inch UA7100 4K Smart TV 75UA7100AUB $449", "expect": "lg-75ua7100aub", "note": "model"}
 {"title": "TCL 115\" QM8 QD-Mini LED 115QM891G Google TV", "expect": "tcl-115qm891g", "note": "model"}

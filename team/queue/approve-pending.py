@@ -3,7 +3,7 @@
 Approves every ACTIVE pending policy except HOLD, and appends each to team/queue/approvals-tally.md.
 Usage (from ~/projects/specsheet): python3 -I team/queue/approve-pending.py "<round label>" [--dry]"""
 import re, sys, datetime
-HOLD = {"claim/mfr-monitor-aoc@3"}          # licensing hold: www.aoc.com free:false, parked owner decision (b)
+HOLD = set()          # AOC hold lifted 2026-12-01: owner "specs should be public data" (source-policy 2026-12-01.2, www.aoc.com free true)
 label = sys.argv[1] if len(sys.argv) > 1 else "unlabelled"; dry = "--dry" in sys.argv
 today = datetime.date.today().isoformat()
 p = "data/decisions/policies.yaml"; lines = open(p).read().split("\n")

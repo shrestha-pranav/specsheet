@@ -91,6 +91,34 @@ class Asus:
     def __init__(self):
         self.store = C.BlobStore(self.source_id)
 
+    def _carry_sales_models(self, by_url):
+        """The list API sometimes drops SalesModelName for a configuration it still lists (r14: 5 ROG configs). The sales model is the retail
+        model code the importer binds the registered entity by, so a config that lost it keeps the one the previous discovery.json held for the
+        same part number (never overwrites a value the API gave; a part number with no prior value stays without one)."""
+        try:
+            prev = json.loads((self.store.dir / "discovery.json").read_text())["refs"]
+        except (OSError, ValueError, KeyError):
+            return
+        old, gone = {}, {}
+        for r in prev:
+            for c in ((r.get("hints") or {}).get("configs") or []):
+                if c.get("part_no"):
+                    gone.setdefault(r["url"], {})[c["part_no"]] = c
+                if c.get("part_no") and c.get("sales_model"):
+                    old.setdefault((r["url"], c["part_no"]), c["sales_model"])
+        today = time.strftime("%Y-%m-%d", time.gmtime())
+        for v in by_url.values():
+            have = {c["part_no"] for c in v["hints"]["configs"]}
+            for c in v["hints"]["configs"]:
+                if not c.get("sales_model") and (v["url"], c["part_no"]) in old:
+                    c["sales_model"] = old[(v["url"], c["part_no"])]
+            # r14 ruling (same rule as _run.carry_delisted, one level down): a part number the list stopped giving for a page that is still listed
+            # keeps its record (identifier still emitted), marked delisted_at (first date it went missing); only a fresh list row clears the mark.
+            if v["hints"]["configs"] or gone.get(v["url"]):
+                for pn, c in (gone.get(v["url"]) or {}).items():
+                    if pn not in have:
+                        v["hints"]["configs"].append(dict(c, delisted_at=c.get("delisted_at") or today))
+
     def discover(self, checkpoint, net):
         r = net.get(API, DELAY)
         if not hasattr(r, "status_code") or r.status_code != 200:
@@ -107,6 +135,7 @@ class Asus:
             if p.get("PartNo"):  # ROG list rows are per-configuration: ASUS part number + retail model code (G835LXG-DB96)
                 ref["hints"]["configs"].append({"part_no": p["PartNo"], "sales_model": p.get("SalesModelName"), "product_id": p.get("ProductID"),
                                                 "summary": re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", p.get("ModelSpec") or "")).strip()})
+        self._carry_sales_models(by_url)
         refs = [C.Ref(self.source_id, v["key"], v["url"], v["hints"]) for v in by_url.values()]
         res = {"TotalCount": len(by_url), "ProductList": res["ProductList"]}
         n_rows = len(res["ProductList"])

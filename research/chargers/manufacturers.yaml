@@ -15,7 +15,7 @@ manufacturers:
   plugable: {status: adapter, module: shopify_chargers, note: "no spec rows; PS-6CC/10CC are USB-C-powered charging hubs", refs: 7}
   nekteck: {status: adapter, module: shopify_chargers, note: "no spec rows", refs: 5}
   sharge: {status: adapter, module: shopify_chargers, note: "charger pages print no Product Model row -> nothing minted", refs: 5}
-  baseus: {status: skipped, note: "products.json 200 (32 charger pages) but specs are images and SKUs are colour SKUs; v0 Baseus ids retired"}
+  baseus: {status: adapter, module: baseus_store, host: www.baseus.com, refs: 29, note: "2026-12-01 owner override (source-policy 2026-12-01.1). 27 models by title token / SKU stem, 2 absences; store pages have no spec rows (gallery marketing images; PDF manuals OCR too noisy): identity + title headline figures (preview) + 2 gallery phrases. v0 Baseus ids stay tombstoned."}
   spigen: {status: skipped, note: "US store lists 2 car chargers, no wall chargers; v0 ArcStation ids retired"}
   ecoflow: {status: skipped, note: "us.ecoflow.com products.json lists no RAPID chargers"}
   lisen: {status: skipped, note: "store SKUs are Amazon ASINs, no maker model numbers"}

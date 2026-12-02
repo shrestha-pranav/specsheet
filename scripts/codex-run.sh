@@ -2,7 +2,7 @@
 # codex-run.sh <brief.md> <sandbox: read-only|workspace-write> <out.md> [model]
 set -u
 cd "$(dirname "$0")/.."
-brief=$1; sb=$2; out=$3; model=${4:-gpt-6-astra}
+brief=$1; sb=$2; out=$3; model=${4:-gpt-6.1-sol}  # astra only for complex design: pass gpt-6-astra explicitly
 log="reviews/$(basename "$out" .md).log"
 codex exec -m "$model" --skip-git-repo-check -C "$PWD" \
   -c sandbox_mode="\"$sb\"" -c features.multi_agent=true \

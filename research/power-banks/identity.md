@@ -15,6 +15,7 @@ Levels follow spec-profile.yaml: family > model > configuration (colour SKU) > p
 | SHARGE | sharge-us-powerbanks | 'Product Model' row: P3, E3, X3, M8 ('M6/M7', 'P7 / P7U' = two models -> not minted; 5K/10K pages not minted) | variant SKU YDD-SG-SX3-HEI | title |
 | KUXIU | kuxiu-us-powerbanks | 'Model' row: S4, B08, K1 Ultra (colour pages print the same model -> one entity, two refs; 'K1 ; K1 Pro' page not minted) | variant SKU S4-10000mAh-Black | title |
 | mophie | mophie-us-powerbanks | no model printed: the page's single 9-digit part number (JSON-LD sku 401109564); licensed/limited skins not discovered | - | title "Powerstation Pro 20K Fabric Power Bank" |
+| Baseus | baseus-us-powerbanks | the model in the title (two letters + two digits: FC41, AM71, AR11, GP12, CR11; one distinct token). A token shared by several PRODUCTS (pages with no common variant SKU) = `<TOKEN>-<capacity mAh>` (FC41-25000), else `<TOKEN>-<W>W` (CR11-100W); an inseparable token (AM31, AM41) mints nothing. No title model (Adaman, Qpow2, Blade...): the part-number stem when the variant SKUs differ only in the colour code (P10063801323-00 / P10063801733-00 -> P10063801; PPCX0102) or the single SKU; mixed stems mint nothing. Colour/edition pages that share a SKU are one model | variant SKUs (E0028H03, PPAD050101) | title |
 
 ## Rules
 1. **Colour = same model.** Every colour/edition SKU of one model number is an alias (configuration level) of that model, never its own model.

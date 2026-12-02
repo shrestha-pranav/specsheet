@@ -81,6 +81,8 @@ class EcovacsRobovac:
         refs = []
         for name, aliases in sorted(groups.items()):
             aliases = sorted({a for a in aliases if a}, key=lambda a: ("care" in a, len(a), a))
+            if not aliases:     # r14: a model group whose list items carry no alias has no PDP handle to fetch (was IndexError); not a ref
+                continue
             key = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
             refs.append(C.Ref(SOURCE, key, PDP.format(aliases[0]), {"model": name, "handles": aliases}))
         return C.Discovery(refs, stop is None, stop, {"items": len(items), "main_goods": sum(map(is_robot, items)), "models": len(refs)})

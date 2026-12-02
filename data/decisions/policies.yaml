@@ -171,6 +171,91 @@ claim_policies:
         form.base, form.diameter_mm, form.enclosed_rated, form.length_mm, form.shape, gen.lamp_category, gen.technology, life.rated_h,
         life.warranty_years, light.beam_angle_deg, light.cbcp_cd, light.cct_k, light.cri, light.efficacy_lm_w, light.lumens, light.r9,
         power.equiv_watts, power.power_factor, power.standby_w, power.watts, smart.color, smart.connected, smart.protocols]
+- id: claim/light-bulbs-signify@1
+  since: '2026-11-27'
+  rationale: 'A2-hue r13 (brief coord-2026-11-27-r13, owner priority: bulb brightness). New maker sources philips-hue-us-bulbs
+    (www.philips-hue.com) and wiz-us-bulbs (www.wizconnected.com), one adapter crawler/adapters/signify_bulbs.py (hue_bulbs@1, wiz_bulbs@1):
+    robots + Signify Terms of Use re-read through crawl.Net 2026-11-27 first; discovery = the /en-us.catalog-sitemap.xml of each host, single
+    bulb pages only (packs, kits, fixtures not fetched); SSR product page stored gzip. Identity = the page''s Material number (12NC) verbatim;
+    bound to an ENERGY STAR model only when exactly one same-brand ES filing lists that 12NC (generated _signify_es.py); 10-digit stem =
+    possible_match proposal only. ONE light.lumens per page with lumens_basis (maker_rated + cct_k from the highest per-CCT row, else maker_max,
+    else the plain row, else the Up-to highlight as maker_up_to); per-CCT pairs in light.lumens_by_cct; ''CCT max lumen output'' is a CCT, never
+    lumens. light.lumens_color_max is NOT in this allowlist: written only from a row that names colour output, none printed on 2026-11-27, so a
+    first such claim stays a candidate for review. CRI only a plain number (a >=80 bound writes nothing); smart.protocols only from the protocol
+    row; form.shape withheld when the URL slug names another shape.'
+  audit:
+    by: A2-hue r13
+    at: '2026-11-27'
+    evidence: 'team/reports/2026-11-27-A2-hue-r13.md; raw/philips-hue-us-bulbs (34 pages), raw/wiz-us-bulbs (17 pages), all 200; tests/test_a2_hue_r13.py'
+    parsers: {'hue_bulbs@1': 'sha256:2e4e116b83006735a649', 'wiz_bulbs@1': 'sha256:2e4e116b83006735a649'}
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-01"}
+  match:
+    extractors: [hue_bulbs@1, wiz_bulbs@1]
+    source_ids: [philips-hue-us-bulbs, wiz-us-bulbs]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    require_normalized: true
+    keys:
+      philips-hue-us-bulbs: [ctl.dimmable, form.base, form.shape, life.rated_h, life.warranty_years, light.cct_k, light.cct_max_k, light.cct_min_k, light.cri,
+        light.efficacy_lm_w, light.lumens, light.lumens_by_cct, power.equiv_watts, power.power_factor, power.standby_w, power.watts, smart.color,
+        smart.connected, smart.protocols]
+      wiz-us-bulbs: [ctl.dimmable, form.base, form.shape, life.rated_h, life.warranty_years, light.cct_k, light.cct_max_k, light.cct_min_k, light.cri,
+        light.efficacy_lm_w, light.lumens, light.lumens_by_cct, power.equiv_watts, power.power_factor, power.standby_w, power.watts, smart.color,
+        smart.connected, smart.protocols]
+- id: claim/light-bulbs-makers@2
+  since: '2026-12-01'
+  supersedes: claim/light-bulbs-makers@1
+  rationale: 'A2-home2 (brief coord-2026-12-01-A2-home2, owner ruling 2026-12-01 "Specs should be public data"). Four new maker sources, all crawl agent
+    since source-policy 2026-12-01.2 (Wyze: light-bulbs added to its categories), robots.txt read through crawl.Net first: feit-us-bulbs (www.feit.com
+    products.json, adapter feit_bulbs@1: the maker''s own structured tags Brightness (Lumens), Energy Used (Wattage), Color Accuracy (CRI), Bulb Shape,
+    Bulb Base Type, Life Hours, Color Temperature; identity = the variant SKU, which is the string ENERGY STAR files, so the two merge by key; a pack
+    whose 1-pack SKU is also listed is not a separate entity, a pack with no listed single stays with gen.pack_count), govee-us-bulbs (Specs rows, model
+    H6006), kasa-us-bulbs (KL110 / KL125 / KL130 spec items), wyze-us-bulbs (Tech specs tab; identity = SKU stem WLPA19C / WLPBR30C), all in maker_bulbs@1.
+    ONE light.lumens per page with lumens_basis (maker_rated; Wyze lumen RANGE 30-1100 -> its top as maker_max); for colour bulbs the printed figure is
+    the white / typical output, NEVER light.lumens_color_max, which is NOT in any allowlist (no page prints a colour-mode figure; a first one stays a
+    candidate for review). @2 = @1 with the claim stage corrected (feed; @1 wrote a stage outside the schema enum and every Feit claim was invalid, nothing was ever released under @1). A single printed Color Temperature on a colour bulb is not a CCT and is not written; CRI only a plain number (90+ / >=90
+    are bounds, no value). Nanoleaf (3 bulb pages, several models per page) and GE / Cree / Sengled / Ledvance are not built (see the report).'
+  audit:
+    by: A2-home2
+    at: '2026-12-01'
+    evidence: 'team/reports/2026-12-01-A2-home2.md; raw/feit-us-bulbs (1733 refs from products.json), raw/govee-us-bulbs (11), raw/kasa-us-bulbs (4), raw/wyze-us-bulbs (2); tests/test_a2_home2_r14.py'
+    parsers: {'feit_bulbs@1': 'sha256:4b3ead0b04690bbedec4', 'govee_bulbs@1': 'sha256:2565d6321c8d4098f922', 'kasa_bulbs@1': 'sha256:2565d6321c8d4098f922', 'wyze_bulbs@1': 'sha256:2565d6321c8d4098f922'}
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-01"}
+  match:
+    extractors: [feit_bulbs@1, govee_bulbs@1, kasa_bulbs@1, wyze_bulbs@1]
+    source_ids: [feit-us-bulbs, govee-us-bulbs, kasa-us-bulbs, wyze-us-bulbs]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    require_normalized: true
+    keys:
+      feit-us-bulbs: [ctl.dimmable, form.base, form.shape, gen.pack_count, gen.technology, life.rated_h, light.beam_angle_deg, light.cct_k, light.cct_max_k, light.cct_min_k, light.cri, light.lumens, power.equiv_watts, power.watts, smart.color, smart.connected, smart.protocols]
+      govee-us-bulbs: [form.base, form.shape, life.rated_h, light.beam_angle_deg, light.cct_k, light.cct_max_k, light.cct_min_k, light.cri, light.lumens, power.equiv_watts, power.watts, smart.color, smart.connected, smart.protocols]
+      kasa-us-bulbs: [form.base, form.shape, life.rated_h, light.beam_angle_deg, light.cct_k, light.cct_max_k, light.cct_min_k, light.cri, light.lumens, power.equiv_watts, power.watts, smart.color, smart.connected, smart.protocols]
+      wyze-us-bulbs: [form.base, form.shape, life.rated_h, light.beam_angle_deg, light.cct_k, light.cct_max_k, light.cct_min_k, light.cri, light.lumens, power.equiv_watts, power.watts, smart.color, smart.connected, smart.protocols]
+- id: claim/mfr-robovac-switchbot@1
+  since: '2026-12-01'
+  rationale: 'A2-home2 (owner ruling 2026-12-01 "Specs should be public data"; us.switch-bot.com crawl agent since source-policy 2026-12-01.2, robots.txt
+    read through crawl.Net first). New source switchbot-us-robovac (adapter switchbot_robovac@1): the page''s Specs table (PageFly th rows) for the robots
+    that print one (K11+, K20+ Pro, S20; S10, K10+ Pro Combo and K11+ Pro have none and stay identity-only). Same value rules as claim/mfr-robovac-structured@5
+    (shared _robovac parsers: robot bounds, Unresolved kept as preview, nav.type only from explicit mechanism phrases). K20+ Pro Mobile Base Weight is not a
+    dock and is not read. smart.matter / dock.* / mop.* are not in the allowlist.'
+  audit:
+    by: A2-home2
+    at: '2026-12-01'
+    evidence: 'team/reports/2026-12-01-A2-home2.md; raw/switchbot-us-robovac (6 pages, all 200, 3 with a Specs table); tests/test_a2_home2_r14.py'
+    parsers: {'switchbot_robovac@1': 'sha256:7bbb796903ed64a0dd91'}
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-01"}
+  match:
+    extractors: [switchbot_robovac@1]
+    source_ids: [switchbot-us-robovac]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    require_normalized: true
+    keys:
+      switchbot-us-robovac: [bat.capacity_mah, clean.suction_pa, nav.type, phys.dock_weight_g, phys.robot_dimensions, phys.robot_height_mm, phys.robot_weight_g]
 - id: claim/appliances-siblings-energystar@1
   since: '2026-11-26'
   rationale: 'A2-appl2 r12 (brief coord-2026-11-26-r12, lane A2-appl2; A1 rulings team/reports/2026-11-26-a1-r11-appliances.md applied to the
@@ -297,17 +382,17 @@ claim_policies:
         load.voltage, outlets.count, outlets.covers, outlets.switch, phys.dimensions, phys.material, phys.mounting, phys.weight_lb, safety.breaker, safety.led_details,
         surge.dataline, surge.emi_rfi, surge.joules, surge.max_spike_voltage, surge.max_surge_current, surge.response_time, surge.vpr_max, type.ul1363_listed,
         type.ul1449_edition, type.ul1449_listed, usb.pd, usb.ports, usb.total_w]
-- id: claim/asus-techspec-typed@5
-  since: '2026-11-26'
-  supersedes: claim/asus-techspec-typed@4
-  rationale: 'Same rules as @3 (labelled ASUS techspec / ROG JSON-LD cells, only values that normalise, explicit key allowlist), re-issued for asus@2 -> @3. WIDENING: port.usbc_list, port.tb_usb4, port.video_out added to the asus-us allowlist. asus@3 reads the I/O Ports cell with crawler/adapters/_xports.asus (same per-port model as Lenovo _lports): one item per physical USB-C port (''2x'' = two items), each fact only from the port group that prints it (protocol = the printed USB/Thunderbolt name, usb_gbps only from one printed ''N Gbps'', dp_alt only when the group names DisplayPort; ''support display'' is not DisplayPort; a bare ''power delivery'' sets no wattage and no charge port); tb_usb4 = highest TB5 > TB4 > USB4 printed on a USB-C group; video_out = the dedicated HDMI groups, literal. Emitted only when every group of the cell is understood and every option of a model-code cell agrees; a hedged USB-C/video group (''Up to 2x ... Type C''), an unknown group or a cell with no USB-C keeps the @3 literal claim. port.charge_port is never written for ASUS (DC-in shape and PD direction are not printed). All other asus claims are byte-identical. WIDENING: port.charge_port added to the asus-us allowlist; only value emitted is dedicated (maker''s I/O Ports cell lists a DC-in), r9: port.charge_port gains the value dedicated (A1 ruling): the maker''s port list names a separate DC-in / power-adapter / power connector of unstated shape; never inferred from absence of USB-C charging. Dedicated + USB-C charging both stated -> list [dedicated, usb-c].'
+- id: claim/asus-techspec-typed@6
+  since: '2026-12-01'
+  supersedes: claim/asus-techspec-typed@5
+  rationale: 'Fingerprint pin only: same extractors, sources, kinds, keys and rules as claim/asus-techspec-typed@5. asus.discover now carries a configuration sales_model forward from the previous discovery.json when the list API drops it, and keeps (marked delisted_at) a part number the list stopped giving for a still-listed page (discover only; parse code and claims byte-identical). A3-fix r14, brief coord-2026-12-01-A3-fix tasks 2/3; team/reports/2026-12-01-A3-fix.md.'
   audit:
-    by: A2-lap2 r9
-    at: '2026-11-26'
-    evidence: 'team/reports/2026-11-26-a2-r9-chargeport.md; scratch import asus@3 vs @4 over 142 stored asus-us pages: +25 port.charge_port=dedicated (DC-in), 0 other claim changes. tests/test_a2_r9_chargeport.py'
+    by: A3-fix r14
+    at: '2026-12-01'
+    evidence: 'team/reports/2026-12-01-A3-fix.md; discover-only edit, parse() source unchanged (git diff of the adapter touches discover only), so every claim is byte-identical to claim/asus-techspec-typed@5; replay green.'
     parsers:
-      asus@4: 'sha256:d7207c7067ec94343149'
-  approval: {state: approved, by: shrestha-pranav, at: '2026-11-26', note: owner standing approval 2026-11-24; coordinator reviewed round 2026-11-26c}
+      asus@4: 'sha256:298fbc2949b7f3065b31'
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-01"}
   match:
     extractors: [asus@4]
     source_ids: [asus-us]
@@ -469,19 +554,19 @@ claim_policies:
       perf.rand_read_iops_qd32, perf.rand_write_iops_qd1, perf.rand_write_iops_qd32, end.tbw, end.warranty_years, end.mtbf, pwr.idle_mw, pwr.l1_2_mw, sec.encryption,
       therm.temp_operating, port.drop]
     require_normalized: true
-- id: claim/mfr-routers-structured@5
-  since: '2026-11-26'
-  supersedes: claim/mfr-routers-structured@4
-  rationale: 'Fingerprint pin only: same extractors, sources, kinds, keys and rules as mfr-routers-structured@3. asus_routers.py imports asus (A.parse_table), which moved to asus@3 for laptop I/O Ports (A2-lap r8); parse_table and asus_routers.py are byte-identical. r9: fingerprint pin only (asus@4).'
+- id: claim/mfr-routers-structured@6
+  since: '2026-12-01'
+  supersedes: claim/mfr-routers-structured@5
+  rationale: 'Fingerprint pin only: same extractors, sources, kinds, keys and rules as claim/mfr-routers-structured@5. asus_routers imports asus, whose discover changed (carry-forward of dropped sales models); parse_table untouched. A3-fix r14, brief coord-2026-12-01-A3-fix tasks 2/3; team/reports/2026-12-01-A3-fix.md.'
   audit:
-    by: A2-lap2 r9
-    at: '2026-11-26'
-    evidence: 'team/reports/2026-11-26-a2-r9-chargeport.md; asus_routers@2 old vs new fingerprint over all stored asus-us-routers pages: 0 claims added/removed (asus_routers imports asus.parse_table only; scratch import shows no router claim change).'
+    by: A3-fix r14
+    at: '2026-12-01'
+    evidence: 'team/reports/2026-12-01-A3-fix.md; discover-only edit, parse() source unchanged (git diff of the adapter touches discover only), so every claim is byte-identical to claim/mfr-routers-structured@5; replay green.'
     parsers:
       tplink_routers@3: 'sha256:19f0ca2101fbc63e219c'
       netgear_routers@2: 'sha256:7a28aa0c5a72eea2a5a2'
-      asus_routers@2: 'sha256:d541e6e55ac029d718c7'
-  approval: {state: approved, by: shrestha-pranav, at: '2026-11-26', note: owner standing approval 2026-11-24; coordinator reviewed round 2026-11-26c}
+      asus_routers@2: 'sha256:a347105ef1df31652156'
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-01"}
   match:
     extractors: [tplink_routers@3, netgear_routers@2, asus_routers@2]
     source_ids: [tplink-us-routers, netgear-us-routers, asus-us-routers]
@@ -494,18 +579,18 @@ claim_policies:
       port.multigig_count, port.wan_lan_configurable, port.usb_count, port.usb_standard, mesh.supported, mesh.systems, mesh.coverage_sqft, sw.vpn_server,
       sw.vpn_client, sw.wireguard, sw.operating_modes, sw.parental_controls, isp.ipv6, phys.weight, phys.dimensions, sup.hardware_version]
     require_normalized: true
-- id: claim/mfr-routers-class@5
-  since: '2026-11-26'
-  supersedes: claim/mfr-routers-class@4
-  rationale: 'Fingerprint pin only: same extractors, sources, kinds, keys and rules as mfr-routers-class@3. asus_routers.py imports asus (A.parse_table), which moved to asus@3 for laptop I/O Ports (A2-lap r8); parse_table and asus_routers.py are byte-identical. r9: fingerprint pin only (asus@4).'
+- id: claim/mfr-routers-class@6
+  since: '2026-12-01'
+  supersedes: claim/mfr-routers-class@5
+  rationale: 'Fingerprint pin only: same extractors, sources, kinds, keys and rules as claim/mfr-routers-class@5. asus_routers imports asus, whose discover changed (carry-forward of dropped sales models); parse_table untouched. A3-fix r14, brief coord-2026-12-01-A3-fix tasks 2/3; team/reports/2026-12-01-A3-fix.md.'
   audit:
-    by: A2-lap2 r9
-    at: '2026-11-26'
-    evidence: 'team/reports/2026-11-26-a2-r9-chargeport.md; asus_routers@2 old vs new fingerprint over all stored asus-us-routers pages: 0 claims added/removed (asus_routers imports asus.parse_table only; scratch import shows no router claim change).'
+    by: A3-fix r14
+    at: '2026-12-01'
+    evidence: 'team/reports/2026-12-01-A3-fix.md; discover-only edit, parse() source unchanged (git diff of the adapter touches discover only), so every claim is byte-identical to claim/mfr-routers-class@5; replay green.'
     parsers:
       tplink_routers@3: 'sha256:19f0ca2101fbc63e219c'
-      asus_routers@2: 'sha256:d541e6e55ac029d718c7'
-  approval: {state: approved, by: shrestha-pranav, at: '2026-11-26', note: owner standing approval 2026-11-24; coordinator reviewed round 2026-11-26c}
+      asus_routers@2: 'sha256:a347105ef1df31652156'
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-01"}
   match:
     extractors: [tplink_routers@3, asus_routers@2]
     source_ids: [tplink-us-routers, asus-us-routers]
@@ -514,34 +599,22 @@ claim_policies:
     statuses: [known]
     keys: [gen.device_type, gen.product_line]
     require_normalized: true
-- id: claim/mfr-robovac-structured@5
-  since: '2026-11-23'
-  supersedes: claim/mfr-robovac-structured@4
-  rationale: 'Robot vacuums, the manufacturer''s own labelled spec rows: ONE consolidated policy for all six US stores (Dreame, Roborock, Narwal, ECOVACS,
-    iRobot, MOVA), replacing the overlapping @2/@3/@4 (which stay in claim_policies only because tests/test_adversarial.py requires retired ids to be @1;
-    they match only the @1/@2 extractor versions, which no longer exist in code, so they accept nothing). Review 3 (reviews/2026-11-23-astra-review-3.md)
-    parser changes, every extractor version-bumped: (1) nav.type / nav.obstacle_sensors / mop.type are emitted only for explicit mechanism phrases (LDS/LiDAR,
-    dToF, vSLAM, gyro; structured light / line laser, RGB/RGBD, ToF; dual + rotating mops, roller, vibrating); generic laser/camera/visual, trademarks,
-    single rotating mops, several mechanisms in one cell and any negation become status-unknown claims (literal + reason, preview only). (2) claim_basis
-    needs an affirmative, figure-specific attribution: ''certified by <certifier>'' -> mfr_reported_certified, in-house lab -> mfr_in_house_lab; negated
-    or bare ''laboratory'' -> mfr_unstated. (3) Bundle members whose model name disagrees with the canonical page beyond pack words (Complete) are quarantined
-    to identity review (no SKU aliases); discovery grouping unions on equal names or SKU + equal pack_base only. (4) Robot dimensions/weight outside the
-    robot bounds and mixed robot+dock cells are kept as status-unknown claims with the literal and the reason instead of being dropped. Keys = @3/@4 per
-    source MINUS smart.matter: Matter is trusted only from claim/dcl-matter-certified (CSA exact match). Only listed keys, only normalised status-known
-    values.'
+- id: claim/mfr-robovac-structured@6
+  since: '2026-12-01'
+  supersedes: claim/mfr-robovac-structured@5
+  rationale: 'Fingerprint pin only: same extractors, sources, kinds, keys and rules as claim/mfr-robovac-structured@5. ecovacs_robovac.discover skips a model group whose list items carry no alias (was IndexError); parse code unchanged. A3-fix r14, brief coord-2026-12-01-A3-fix tasks 2/3; team/reports/2026-12-01-A3-fix.md.'
   audit:
-    by: A3-impl r5 (review-3 fixes)
-    at: '2026-11-23'
-    evidence: Re-parsed every stored robovac bundle under the new parsers; diffed accepted claims against the previous release (team/reports/2026-11-23-a3-impl-r5.md);
-      adversarial fixtures in tests/test_review3.py cover every review-3 exit criterion.
+    by: A3-fix r14
+    at: '2026-12-01'
+    evidence: 'team/reports/2026-12-01-A3-fix.md; discover-only edit, parse() source unchanged (git diff of the adapter touches discover only), so every claim is byte-identical to claim/mfr-robovac-structured@5; replay green.'
     parsers:
       dreame_robovac@2: sha256:82418fe203d439831b23
       roborock_robovac@2: sha256:15fcaedb2dbacaa8e938
       narwal_robovac@2: sha256:2f212aa7076aff13a250
-      ecovacs_robovac@3: sha256:aadfd4932c14646a8025
+      ecovacs_robovac@3: sha256:e81cbd74033aaecf4b0f
       irobot_robovac@3: sha256:9deb0671691dc5ef2498
       mova_robovac@2: sha256:93a8080a92d643647cd7
-  approval: {state: approved, by: shrestha-pranav, at: '2026-11-23', note: approved by the repo owner via coordinator instruction 2026-11-23}
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-01"}
   match:
     extractors:
     - dreame_robovac@2
@@ -1545,7 +1618,7 @@ claim_policies:
     evidence: 'reviews/2026-11-26-astra-review-9.md P2; team/reports/2026-11-26-a3-review9-fixes.md; full scratch import: 164 -> 7 res.refresh_native (157
       absence-based withheld), no other AOC claim changed. tests/test_review9.py AocNative, tests/test_a2_r8_aoc.py'
     parsers: {aoc_monitors@2: 'sha256:47889c43374798345892'}
-  approval: {state: pending}
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-01"}
   match:
     extractors: [aoc_monitors@2]
     source_ids: [aoc-us-monitors]
@@ -1580,7 +1653,163 @@ claim_policies:
     statuses: [known]
     require_normalized: true
     keys: [cert.usb_if, cert.usb_if_tid, cert.usb_if_date, cert.usb_if_product_type]
+- id: claim/mfr-chargers-r13@1
+  since: '2026-12-01'
+  rationale: 'r13 A2-pwr (brief coord-2026-12-01-A2-pwr; owner 2026-12-01 "Specs should be public data", source-policy 2026-12-01.2 flipped these hosts to crawl agent). New module shopify_pwr_r13
+    (shopify_chargers unchanged, so approved claim/mfr-chargers-structured@4 keeps holding). Sources: OtterBox (www.otterbox.com; identity = maker part number 77-xxxxxx, a page with two part numbers and no printed model name mints nothing),
+    Nimble (gonimble.com; identity = maker SKU NB-..-#####, no printed model). Nimble port keys are NOT read by the shared row reader (it mis-reads ''USB-C PD & QC USB-C Output'' labels: the Duo 32W lost its USB-C port):
+    out.max_single_port_w = largest watt figure of a single-port ''... Output'' spec row, pd.pps = True only when the spec feature list names ''Programmable Power Supply (PPS)'' (affirmative only). Not allowlisted: out.ports, pd.max_fixed_voltage,
+    gen.gan, gen.form_factor, id.msrp_us. LENTION (one page, no spec rows) writes identity only. ESR / VTOMAN / Zendure / DJI not built (see report).'
+  audit:
+    by: A2-pwr r13
+    at: '2026-12-01'
+    evidence: 'team/reports/2026-12-01-A2-pwr.md; stored snapshots of the 3 stores parsed (OtterBox 5 pages -> 3 models, Nimble 11 -> 8, LENTION 1 -> 1); tests/test_a2_pwr_r13.py'
+    parsers:
+      otterbox_chargers@1: 'sha256:efac75ee0bcf21b1ae75'
+      nimble_chargers@1: 'sha256:efac75ee0bcf21b1ae75'
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-01"}
+  match:
+    extractors: [otterbox_chargers@1, nimble_chargers@1]
+    source_ids: [otterbox-us-chargers, nimble-us-chargers]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    require_normalized: true
+    keys:
+      otterbox-us-chargers: [in.rating, in.type, in.voltage_range, out.port_count, out.rated_w, phys.dimensions]
+      nimble-us-chargers: [in.rating, in.type, in.voltage_range, out.max_single_port_w, pd.pps, phys.weight]
+- id: claim/mfr-power-stations-r13@1
+  since: '2026-12-01'
+  rationale: 'r13 A2-pwr (brief coord-2026-12-01-A2-pwr; source-policy 2026-12-01.2). New module shopify_pwr_r13 (shopify_powerstations unchanged, so approved claim/mfr-power-stations-structured@10 keeps holding).
+    Dabbsson (www.dabbsson.com): printed Model row identity; labelled spec-cell rows under h3 sections; ''AC + Solar Input'' rows skipped (would write in.ac_w twice). FOSSiBOT (www.fossibot.com): US-version unit SKU identity
+    (USF1800 -> F1800); a spec cell that names both an EU and a US model is dropped (one page serves both markets); EU-only listings mint nothing. Keys = the reviewed subset of @10 that these two parsers produce cleanly;
+    out.ports / out.usb_c_max_w (not parsed from these pages) and recharge-time keys are not allowlisted. DJI, VTOMAN, Zendure not built (see report).'
+  audit:
+    by: A2-pwr r13
+    at: '2026-12-01'
+    evidence: 'team/reports/2026-12-01-A2-pwr.md; stored snapshots: Dabbsson 13 pages -> 13 models, FOSSiBOT 4 -> 4; tests/test_a2_pwr_r13.py'
+    parsers:
+      dabbsson_stations@1: 'sha256:efac75ee0bcf21b1ae75'
+      fossibot_stations@1: 'sha256:efac75ee0bcf21b1ae75'
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-01"}
+  match:
+    extractors: [dabbsson_stations@1, fossibot_stations@1]
+    source_ids: [dabbsson-us-stations, fossibot-us-stations]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    require_normalized: true
+    keys:
+      dabbsson-us-stations: [bat.chemistry, bat.cycle_life, cap.energy_wh, gen.warranty_years, in.ac_w, in.solar_voltage, in.solar_w, out.ac_continuous_w, out.ac_surge_w, out.ac_voltage, out.ac_waveform, out.car_w, out.usb_a_count, out.usb_c_count, phys.dimensions, phys.weight, ups.switchover_ms]
+      fossibot-us-stations: [bat.chemistry, bat.cycle_life, cap.energy_wh, gen.warranty_years, in.ac_w, in.solar_voltage, in.solar_w, out.ac_continuous_w, out.ac_surge_w, out.ac_voltage, out.ac_waveform, out.car_w, out.usb_a_count, out.usb_c_count, phys.dimensions, phys.weight, ups.switchover_ms]
+- id: claim/mfr-baseus-chargers@2
+  since: '2026-12-01'
+  supersedes: claim/mfr-baseus-chargers@1
+  rationale: 'A2-baseus (brief coord-2026-12-01-baseus), chargers half of the split of the retired claim/mfr-baseus@1 (one extractor per policy: the review-3 roster test pins power-bank extractors). OWNER OVERRIDE 2026-12-01 (source-policy 2026-12-01.1: www.baseus.com crawl human_only -> agent despite
+    the ToS automated-collection clause; honest UA, robots.txt + Crawl-delay, 1 req/s, facts + source link only). New sources baseus-us-chargers and
+    baseus-us-powerbanks (crawler/adapters/baseus_store.py). The store pages carry NO labelled electrical spec rows (the body_html Specs block is an
+    Amazon-attribute template), so only three narrow readers can mint accepted values: (1) exact headline phrases in the product''s own gallery images (fetch-time
+    tesseract, every word of the line at conf >= 80, no negation, two disagreeing images -> unknown): ''Single-Port 140W Max'' -> out.max_single_port_w, a
+    standalone PPS token -> pd.pps true (affirmative only), ''Weighs 323g'' / ''18.2 oz 2.95 x 1.02 x 6.50 in'' -> phys.weight; (2) the maker''s PDF user
+    manual from the download-center page, accepted only when its Capacity line equals the title mAh and V x Ah = Wh (cap.energy_wh; the manual cap.cell_mah is never emitted for a series pack, the Anker A1657 rule), out.max_single_port_w only when every port line parses strictly AND the best port equals the title headline W
+    (fail closed: all 14 stored manuals currently fail the OCR gates, so this reader mints nothing today). Identity = title model token / SKU stem
+    (research/*/identity.md). @2 (coordinator ruling 2026-12-01): the maker''s own-store title headline figure is now accepted for out.max_total_w (chargers, W) / cap.cell_mah (power banks, mAh) only when the page is a single minted model and the title has exactly one figure of that unit; value_raw is the literal figure; never for pd.*, per-port values or anything else. Port counts and id.msrp_us stay preview.'
+  audit:
+    by: A2-baseus
+    at: '2026-12-01'
+    evidence: 'team/reports/2026-12-01-A2-baseus.md; raw/baseus-us-chargers (29 pages), raw/baseus-us-powerbanks (59 pages); tests/test_a2_baseus.py'
+    parsers:
+      baseus_chargers@1: 'sha256:96a4b741170150656038'
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-01"}
+  match:
+    extractors: [baseus_chargers@1]
+    source_ids: [baseus-us-chargers]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    keys:
+      baseus-us-chargers: [out.max_single_port_w, out.max_total_w, pd.pps, phys.weight]
+- id: claim/mfr-baseus-powerbanks@2
+  since: '2026-12-01'
+  supersedes: claim/mfr-baseus-powerbanks@1
+  rationale: 'A2-baseus (brief coord-2026-12-01-baseus), power-banks half of the split of the retired claim/mfr-baseus@1 (one extractor per policy: the review-3 roster test pins power-bank extractors). OWNER OVERRIDE 2026-12-01 (source-policy 2026-12-01.1: www.baseus.com crawl human_only -> agent despite
+    the ToS automated-collection clause; honest UA, robots.txt + Crawl-delay, 1 req/s, facts + source link only). New sources baseus-us-chargers and
+    baseus-us-powerbanks (crawler/adapters/baseus_store.py). The store pages carry NO labelled electrical spec rows (the body_html Specs block is an
+    Amazon-attribute template), so only three narrow readers can mint accepted values: (1) exact headline phrases in the product''s own gallery images (fetch-time
+    tesseract, every word of the line at conf >= 80, no negation, two disagreeing images -> unknown): ''Single-Port 140W Max'' -> out.max_single_port_w, a
+    standalone PPS token -> pd.pps true (affirmative only), ''Weighs 323g'' / ''18.2 oz 2.95 x 1.02 x 6.50 in'' -> phys.weight; (2) the maker''s PDF user
+    manual from the download-center page, accepted only when its Capacity line equals the title mAh and V x Ah = Wh (cap.energy_wh; the manual cap.cell_mah is never emitted for a series pack, the Anker A1657 rule), out.max_single_port_w only when every port line parses strictly AND the best port equals the title headline W
+    (fail closed: all 14 stored manuals currently fail the OCR gates, so this reader mints nothing today). Identity = title model token / SKU stem
+    (research/*/identity.md). @2 (coordinator ruling 2026-12-01): the maker''s own-store title headline figure is now accepted for out.max_total_w (chargers, W) / cap.cell_mah (power banks, mAh) only when the page is a single minted model and the title has exactly one figure of that unit; value_raw is the literal figure; never for pd.*, per-port values or anything else. Port counts and id.msrp_us stay preview.'
+  audit:
+    by: A2-baseus
+    at: '2026-12-01'
+    evidence: 'team/reports/2026-12-01-A2-baseus.md; raw/baseus-us-chargers (29 pages), raw/baseus-us-powerbanks (59 pages); tests/test_a2_baseus.py'
+    parsers:
+      baseus_powerbanks@1: 'sha256:96a4b741170150656038'
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-01"}
+  match:
+    extractors: [baseus_powerbanks@1]
+    source_ids: [baseus-us-powerbanks]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    keys:
+      baseus-us-powerbanks: [cap.cell_mah, cap.energy_wh, out.max_single_port_w, pd.pps, phys.weight]
+- id: claim/mfr-laptop-lg@1
+  since: '2026-12-01'
+  rationale: 'New source lg-us-laptops (crawler/adapters/lg_laptops.py, lg_laptops@1; lane A2-dev, brief coord-2026-12-01-A2-dev; www.lg.com crawl agent since
+    source-policy 2026-12-01.2). The SSR product page of every www.lg.com/us/laptops/lg-<slug> URL (326 in sitemap.xml, 324 fetched 200 on 2026-12-01, 238 of them
+    DISCONTINUED by the page itself): __NEXT_DATA__ productData.allInfo labelled rows, raw literal kept, claims at locator.sku. Identity: mfr_sku = product.sku
+    verbatim (16Z90R-K.AAB7U1), mfr_model = the part before the dot, only when the page sku matches the URL slug. Rules: one labelled row -> one key
+    (Operating System, Graphics, RAM / Total Memory, Storage, Resolution, Screen Size, Display Type, Color gamut, Wireless, Bluetooth, Webcam Resolution,
+    Speakers, Fingerprint ID, Backlit Keyboard, Weight, Material, Battery, Adapter, Limited Warranty, Color, Model Year, Touchscreen LCD, Processor); only values
+    that normalise are accepted (require_normalized). NOT in the allowlist: port.usbc_list ("Yes (2) - USB 3.2 Gen 2x1" is not a per-port list), port.ethernet
+    (a USB-C RJ45 adapter line), phys.dimensions (inch strings do not normalise). Never zero or negative values from absence.'
+  audit:
+    by: A2-dev
+    at: '2026-12-01'
+    evidence: 'team/reports/2026-12-01-A2-dev.md; scratch import --source lg-us-laptops: 321 configuration + 135 model entities, 0 invalid claims; tests/test_a2_dev_lg_laptops.py'
+    parsers: {lg_laptops@1: 'sha256:5cfa42bfcbe1be88a2ba'}
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-01"}
+  match:
+    extractors: [lg_laptops@1]
+    source_ids: [lg-us-laptops]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    require_normalized: true
+    keys:
+      lg-us-laptops: [cpu.model, disp.gamut, disp.panel_type, disp.resolution, disp.size, disp.touch, gen.color, gen.release_year, gpu.model, in.fingerprint,
+        in.kb_backlit, in.speakers, in.webcam, mem.size, phys.material, phys.weight, pwr.battery_wh, pwr.charger_w, stor.size, sw.os, sw.warranty, wl.bluetooth,
+        wl.wifi]
 relation_policies:
+- id: rel/appliances-siblings-es-pattern-coverage@1
+  since: '2026-11-27'
+  rationale: 'A2-cov r13 (brief coord-2026-11-27-r13, coordinator wildcard ruling). Directed covered_by_certification edges from a concrete
+    freezer / clothes-washer / clothes-dryer model entity to an ENERGY STAR pattern entity of the same brand (energystar_siblings@1 sources),
+    built by scripts/escover_strict.py (escover@1 code reused unchanged; category.yaml es_patterns.wildcard strict_letter). Coverage, not
+    identity: no merge, no inheritance, no synthetic SKU, no claim transfer. The freezer / dryer dataset metadata says "*" is a letter and "#" a
+    digit but the same sentence says "any letter or digit", so an edge is approvable only when it is right under both readings:
+    es-pattern:listed (the pattern row lists the concrete string verbatim in additional_model_information) and es-pattern:strict-unique (whole
+    string matches with * = one [A-Z], # = one digit, trailing R/L = R or L, other characters literal, AND exactly one pattern of the brand
+    matches with * = one [A-Z0-9]). es-pattern:ambiguous (2+ loose matches), es-pattern:loose-only (the one loose match fails the strict
+    reading) and es-pattern:undocumented-token stay proposals.'
+  audit:
+    by: A2-cov r13
+    at: '2026-11-27'
+    evidence: scripts/escover_strict.py; tests/test_a2_cov_r13.py; team/reports/2026-11-27-A2-cov-r13.md.
+    parsers:
+      energystar_siblings@1: 'sha256:f7e3458108da32fb0699'
+      escover_strict@1: 'sha256:4f322d77063e78a33d06'
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-01"}
+  rules:
+  - method: es-pattern:listed
+    types: [covered_by_certification]
+    parsers: [energystar_siblings@1+escover_strict@1]
+  - method: es-pattern:strict-unique
+    types: [covered_by_certification]
+    parsers: [energystar_siblings@1+escover_strict@1]
 - id: rel/appliances-es-pattern-coverage@2
   since: '2026-11-26'
   supersedes: rel/appliances-es-pattern-coverage@1
@@ -1713,19 +1942,19 @@ relation_policies:
   - method: crosswalk:reviewed
     types: [same_model]
     parsers: [xwalk@1]
-- id: rel/source-stated-hierarchy@18
-  since: '2026-11-26'
-  supersedes: rel/source-stated-hierarchy@17
-  rationale: 'Same rules as rel/source-stated-hierarchy@17; one parser pin moves: surface@3 fingerprint 64272f1d131c238f62cb -> 0944b93214ad06c7130e (A3-rob r11 robots compliance: the Microsoft Store curl transport now goes through crawl.Net with per-hop policy / robots.txt / Crawl-delay checks). Parser output byte-identical; no claim or relation changes.'
+- id: rel/source-stated-hierarchy@19
+  since: '2026-12-01'
+  supersedes: rel/source-stated-hierarchy@18
+  rationale: 'Fingerprint pin only: same extractors, sources, kinds, keys and rules as rel/source-stated-hierarchy@18. asus.discover change (sales model carry-forward); parse code unchanged. A3-fix r14, brief coord-2026-12-01-A3-fix tasks 2/3; team/reports/2026-12-01-A3-fix.md.'
   audit:
-    by: A3-rob r11
-    at: '2026-11-26'
-    evidence: 'team/reports/2026-11-26-a3-rob-r11.md; surface.py transport only: curl -L replaced by crawl.Net.curl_get (per-hop policy + robots.txt + Crawl-delay), parse code unchanged; old (git HEAD) vs new surface.parse over every stored snapshot (15: 8 learn + 7 store): 15/15 byte-identical ParseResult'
-    parsers: {lenovo_psref@5: 'sha256:e5ba2db22c514b340e50', asus@4: 'sha256:d7207c7067ec94343149', dell@4: 'sha256:45e2304acec9f5149909', surface@3: 'sha256:0944b93214ad06c7130e',
+    by: A3-fix r14
+    at: '2026-12-01'
+    evidence: 'team/reports/2026-12-01-A3-fix.md; discover-only edit, parse() source unchanged (git diff of the adapter touches discover only), so every claim is byte-identical to rel/source-stated-hierarchy@18; replay green.'
+    parsers: {lenovo_psref@5: 'sha256:e5ba2db22c514b340e50', asus@4: 'sha256:298fbc2949b7f3065b31', dell@4: 'sha256:45e2304acec9f5149909', surface@3: 'sha256:0944b93214ad06c7130e',
       razer@1: 'sha256:8752d0e2f07ae8b46ff2', samsung@1: 'sha256:d0e9cabff53a15285159', lenovo_monitors@7: 'sha256:bc0b113ba07be6e8e47d', samsung_ssd@4: 'sha256:b1bfbfe652623ee2630c',
       sandisk_ssd@7: 'sha256:f436dae10cc11e468138', teamgroup_ssd@6: 'sha256:75bc6577801ceac73b22', kingston_ssd@4: 'sha256:c93ab26938d6300a1494', tplink_routers@3: 'sha256:19f0ca2101fbc63e219c',
       crawlpy-strips@1: 'sha256:9ec7e1d3fba3aa046c97'}
-  approval: {state: approved, by: coordinator-delegated, at: "2026-11-26"}
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-01"}
   rules:
   - method: adapter:lenovo-psref
     types: [member_of_family, configuration_of]
@@ -9056,3 +9285,416 @@ retired_policies:
     require_normalized: true
     keys: [gen.color, in.type, in.voltage_range, out.max_single_port_w, out.max_total_w, pd.max_fixed_voltage, pd.pps, phys.dimensions, phys.weight]
   retired: {at: '2026-11-26', superseded_by: claim/mfr-chargers-kuxiu@2, reason: 'review-11 parser fix kuxiu_chargers@1 -> kuxiu_chargers@2 (A3-fix r12); stored-snapshot claims byte-identical'}
+- id: claim/light-bulbs-makers@1
+  since: '2026-12-01'
+  rationale: 'A2-home2 (brief coord-2026-12-01-A2-home2, owner ruling 2026-12-01 "Specs should be public data"). Four new maker sources, all crawl agent
+    since source-policy 2026-12-01.2 (Wyze: light-bulbs added to its categories), robots.txt read through crawl.Net first: feit-us-bulbs (www.feit.com
+    products.json, adapter feit_bulbs@1: the maker''s own structured tags Brightness (Lumens), Energy Used (Wattage), Color Accuracy (CRI), Bulb Shape,
+    Bulb Base Type, Life Hours, Color Temperature; identity = the variant SKU, which is the string ENERGY STAR files, so the two merge by key; a pack
+    whose 1-pack SKU is also listed is not a separate entity, a pack with no listed single stays with gen.pack_count), govee-us-bulbs (Specs rows, model
+    H6006), kasa-us-bulbs (KL110 / KL125 / KL130 spec items), wyze-us-bulbs (Tech specs tab; identity = SKU stem WLPA19C / WLPBR30C), all in maker_bulbs@1.
+    ONE light.lumens per page with lumens_basis (maker_rated; Wyze lumen RANGE 30-1100 -> its top as maker_max); for colour bulbs the printed figure is
+    the white / typical output, NEVER light.lumens_color_max, which is NOT in any allowlist (no page prints a colour-mode figure; a first one stays a
+    candidate for review). A single printed Color Temperature on a colour bulb is not a CCT and is not written; CRI only a plain number (90+ / >=90
+    are bounds, no value). Nanoleaf (3 bulb pages, several models per page) and GE / Cree / Sengled / Ledvance are not built (see the report).'
+  audit:
+    by: A2-home2
+    at: '2026-12-01'
+    evidence: 'team/reports/2026-12-01-A2-home2.md; raw/feit-us-bulbs (1733 refs from products.json), raw/govee-us-bulbs (11), raw/kasa-us-bulbs (4), raw/wyze-us-bulbs (2); tests/test_a2_home2_r14.py'
+    parsers: {'feit_bulbs@1': 'sha256:979736b4416950580df6', 'govee_bulbs@1': 'sha256:2565d6321c8d4098f922', 'kasa_bulbs@1': 'sha256:2565d6321c8d4098f922', 'wyze_bulbs@1': 'sha256:2565d6321c8d4098f922'}
+  approval: {state: pending}
+  match:
+    extractors: [feit_bulbs@1, govee_bulbs@1, kasa_bulbs@1, wyze_bulbs@1]
+    source_ids: [feit-us-bulbs, govee-us-bulbs, kasa-us-bulbs, wyze-us-bulbs]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    require_normalized: true
+    keys:
+      feit-us-bulbs: [ctl.dimmable, form.base, form.shape, gen.pack_count, gen.technology, life.rated_h, light.beam_angle_deg, light.cct_k, light.cct_max_k, light.cct_min_k, light.cri, light.lumens, power.equiv_watts, power.watts, smart.color, smart.connected, smart.protocols]
+      govee-us-bulbs: [form.base, form.shape, life.rated_h, light.beam_angle_deg, light.cct_k, light.cct_max_k, light.cct_min_k, light.cri, light.lumens, power.equiv_watts, power.watts, smart.color, smart.connected, smart.protocols]
+      kasa-us-bulbs: [form.base, form.shape, life.rated_h, light.beam_angle_deg, light.cct_k, light.cct_max_k, light.cct_min_k, light.cri, light.lumens, power.equiv_watts, power.watts, smart.color, smart.connected, smart.protocols]
+      wyze-us-bulbs: [form.base, form.shape, life.rated_h, light.beam_angle_deg, light.cct_k, light.cct_max_k, light.cct_min_k, light.cri, light.lumens, power.equiv_watts, power.watts, smart.color, smart.connected, smart.protocols]
+  retired: {at: '2026-12-01', superseded_by: claim/light-bulbs-makers@2, reason: 'feit_bulbs@1 claims carried method.stage structured_tags, which is not in the record schema enum; re-issued with stage feed (A2-home2). Never approved, never released.'}
+- id: claim/mfr-baseus@1
+  since: '2026-12-01'
+  rationale: 'A2-baseus (brief coord-2026-12-01-baseus). OWNER OVERRIDE 2026-12-01 (source-policy 2026-12-01.1: www.baseus.com crawl human_only -> agent despite
+    the ToS automated-collection clause; honest UA, robots.txt + Crawl-delay, 1 req/s, facts + source link only). New sources baseus-us-chargers and
+    baseus-us-powerbanks (crawler/adapters/baseus_store.py). The store pages carry NO labelled electrical spec rows (the body_html Specs block is an
+    Amazon-attribute template), so only three narrow readers can mint accepted values: (1) exact headline phrases in the product''s own gallery images (fetch-time
+    tesseract, every word of the line at conf >= 80, no negation, two disagreeing images -> unknown): ''Single-Port 140W Max'' -> out.max_single_port_w, a
+    standalone PPS token -> pd.pps true (affirmative only), ''Weighs 323g'' / ''18.2 oz 2.95 x 1.02 x 6.50 in'' -> phys.weight; (2) the maker''s PDF user
+    manual from the download-center page, accepted only when its Capacity line equals the title mAh and V x Ah = Wh (cap.energy_wh only: cap.cell_mah is not allowlisted because the
+    title-derived cap.cell_mah shares its key; a series pack is not a cell figure, the Anker A1657 rule), out.max_single_port_w only when every port line parses strictly AND the best port equals the title headline W
+    (fail closed: all 14 stored manuals currently fail the OCR gates, so this reader mints nothing today). Identity = title model token / SKU stem
+    (research/*/identity.md). Title headline figures (cap.cell_mah, out.max_total_w, port counts, id.msrp_us) are PREVIEW ONLY and not allowlisted.'
+  audit:
+    by: A2-baseus
+    at: '2026-12-01'
+    evidence: 'team/reports/2026-12-01-A2-baseus.md; raw/baseus-us-chargers (29 pages), raw/baseus-us-powerbanks (59 pages); tests/test_a2_baseus.py'
+    parsers:
+      baseus_chargers@1: 'sha256:c6b4f47a76354bde7a35'
+      baseus_powerbanks@1: 'sha256:c6b4f47a76354bde7a35'
+  approval: {state: pending}
+  match:
+    extractors: [baseus_chargers@1, baseus_powerbanks@1]
+    source_ids: [baseus-us-chargers, baseus-us-powerbanks]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    keys:
+      baseus-us-chargers: [out.max_single_port_w, pd.pps, phys.weight]
+      baseus-us-powerbanks: [cap.energy_wh, out.max_single_port_w, pd.pps, phys.weight]
+  retired: {at: '2026-12-01', superseded_by: claim/mfr-baseus-chargers@1, reason: 'split into one policy per extractor (claim/mfr-baseus-chargers@1 + claim/mfr-baseus-powerbanks@1); never approved or released; meaning frozen as locked'}
+- id: claim/mfr-baseus-chargers@1
+  since: '2026-12-01'
+  rationale: 'A2-baseus (brief coord-2026-12-01-baseus), chargers half of the split of the retired claim/mfr-baseus@1 (one extractor per policy: the review-3 roster test pins power-bank extractors). OWNER OVERRIDE 2026-12-01 (source-policy 2026-12-01.1: www.baseus.com crawl human_only -> agent despite
+    the ToS automated-collection clause; honest UA, robots.txt + Crawl-delay, 1 req/s, facts + source link only). New sources baseus-us-chargers and
+    baseus-us-powerbanks (crawler/adapters/baseus_store.py). The store pages carry NO labelled electrical spec rows (the body_html Specs block is an
+    Amazon-attribute template), so only three narrow readers can mint accepted values: (1) exact headline phrases in the product''s own gallery images (fetch-time
+    tesseract, every word of the line at conf >= 80, no negation, two disagreeing images -> unknown): ''Single-Port 140W Max'' -> out.max_single_port_w, a
+    standalone PPS token -> pd.pps true (affirmative only), ''Weighs 323g'' / ''18.2 oz 2.95 x 1.02 x 6.50 in'' -> phys.weight; (2) the maker''s PDF user
+    manual from the download-center page, accepted only when its Capacity line equals the title mAh and V x Ah = Wh (cap.energy_wh only: cap.cell_mah is not allowlisted because the
+    title-derived cap.cell_mah shares its key; a series pack is not a cell figure, the Anker A1657 rule), out.max_single_port_w only when every port line parses strictly AND the best port equals the title headline W
+    (fail closed: all 14 stored manuals currently fail the OCR gates, so this reader mints nothing today). Identity = title model token / SKU stem
+    (research/*/identity.md). Title headline figures (cap.cell_mah, out.max_total_w, port counts, id.msrp_us) are PREVIEW ONLY and not allowlisted.'
+  audit:
+    by: A2-baseus
+    at: '2026-12-01'
+    evidence: 'team/reports/2026-12-01-A2-baseus.md; raw/baseus-us-chargers (29 pages), raw/baseus-us-powerbanks (59 pages); tests/test_a2_baseus.py'
+    parsers:
+      baseus_chargers@1: 'sha256:c6b4f47a76354bde7a35'
+  approval: {state: pending}
+  match:
+    extractors: [baseus_chargers@1]
+    source_ids: [baseus-us-chargers]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    keys:
+      baseus-us-chargers: [out.max_single_port_w, pd.pps, phys.weight]
+  retired: {at: '2026-12-01', superseded_by: claim/mfr-baseus-chargers@2, reason: 'coordinator ruling 2026-12-01: title headline figures accepted (single-figure rule); parser baseus_store fingerprint moved; @1 meaning frozen as locked'}
+- id: claim/mfr-baseus-powerbanks@1
+  since: '2026-12-01'
+  rationale: 'A2-baseus (brief coord-2026-12-01-baseus), power-banks half of the split of the retired claim/mfr-baseus@1 (one extractor per policy: the review-3 roster test pins power-bank extractors). OWNER OVERRIDE 2026-12-01 (source-policy 2026-12-01.1: www.baseus.com crawl human_only -> agent despite
+    the ToS automated-collection clause; honest UA, robots.txt + Crawl-delay, 1 req/s, facts + source link only). New sources baseus-us-chargers and
+    baseus-us-powerbanks (crawler/adapters/baseus_store.py). The store pages carry NO labelled electrical spec rows (the body_html Specs block is an
+    Amazon-attribute template), so only three narrow readers can mint accepted values: (1) exact headline phrases in the product''s own gallery images (fetch-time
+    tesseract, every word of the line at conf >= 80, no negation, two disagreeing images -> unknown): ''Single-Port 140W Max'' -> out.max_single_port_w, a
+    standalone PPS token -> pd.pps true (affirmative only), ''Weighs 323g'' / ''18.2 oz 2.95 x 1.02 x 6.50 in'' -> phys.weight; (2) the maker''s PDF user
+    manual from the download-center page, accepted only when its Capacity line equals the title mAh and V x Ah = Wh (cap.energy_wh only: cap.cell_mah is not allowlisted because the
+    title-derived cap.cell_mah shares its key; a series pack is not a cell figure, the Anker A1657 rule), out.max_single_port_w only when every port line parses strictly AND the best port equals the title headline W
+    (fail closed: all 14 stored manuals currently fail the OCR gates, so this reader mints nothing today). Identity = title model token / SKU stem
+    (research/*/identity.md). Title headline figures (cap.cell_mah, out.max_total_w, port counts, id.msrp_us) are PREVIEW ONLY and not allowlisted.'
+  audit:
+    by: A2-baseus
+    at: '2026-12-01'
+    evidence: 'team/reports/2026-12-01-A2-baseus.md; raw/baseus-us-chargers (29 pages), raw/baseus-us-powerbanks (59 pages); tests/test_a2_baseus.py'
+    parsers:
+      baseus_powerbanks@1: 'sha256:c6b4f47a76354bde7a35'
+  approval: {state: pending}
+  match:
+    extractors: [baseus_powerbanks@1]
+    source_ids: [baseus-us-powerbanks]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    keys:
+      baseus-us-powerbanks: [cap.energy_wh, out.max_single_port_w, pd.pps, phys.weight]
+  retired: {at: '2026-12-01', superseded_by: claim/mfr-baseus-powerbanks@2, reason: 'coordinator ruling 2026-12-01: title headline figures accepted (single-figure rule); parser baseus_store fingerprint moved; @1 meaning frozen as locked'}
+- id: claim/asus-techspec-typed@5
+  since: '2026-11-26'
+  supersedes: claim/asus-techspec-typed@4
+  rationale: 'Same rules as @3 (labelled ASUS techspec / ROG JSON-LD cells, only values that normalise, explicit key allowlist), re-issued for asus@2 -> @3. WIDENING: port.usbc_list, port.tb_usb4, port.video_out added to the asus-us allowlist. asus@3 reads the I/O Ports cell with crawler/adapters/_xports.asus (same per-port model as Lenovo _lports): one item per physical USB-C port (''2x'' = two items), each fact only from the port group that prints it (protocol = the printed USB/Thunderbolt name, usb_gbps only from one printed ''N Gbps'', dp_alt only when the group names DisplayPort; ''support display'' is not DisplayPort; a bare ''power delivery'' sets no wattage and no charge port); tb_usb4 = highest TB5 > TB4 > USB4 printed on a USB-C group; video_out = the dedicated HDMI groups, literal. Emitted only when every group of the cell is understood and every option of a model-code cell agrees; a hedged USB-C/video group (''Up to 2x ... Type C''), an unknown group or a cell with no USB-C keeps the @3 literal claim. port.charge_port is never written for ASUS (DC-in shape and PD direction are not printed). All other asus claims are byte-identical. WIDENING: port.charge_port added to the asus-us allowlist; only value emitted is dedicated (maker''s I/O Ports cell lists a DC-in), r9: port.charge_port gains the value dedicated (A1 ruling): the maker''s port list names a separate DC-in / power-adapter / power connector of unstated shape; never inferred from absence of USB-C charging. Dedicated + USB-C charging both stated -> list [dedicated, usb-c].'
+  audit:
+    by: A2-lap2 r9
+    at: '2026-11-26'
+    evidence: 'team/reports/2026-11-26-a2-r9-chargeport.md; scratch import asus@3 vs @4 over 142 stored asus-us pages: +25 port.charge_port=dedicated (DC-in), 0 other claim changes. tests/test_a2_r9_chargeport.py'
+    parsers:
+      asus@4: 'sha256:d7207c7067ec94343149'
+  approval: {state: approved, by: shrestha-pranav, at: '2026-11-26', note: owner standing approval 2026-11-24; coordinator reviewed round 2026-11-26c}
+  match:
+    extractors: [asus@4]
+    source_ids: [asus-us]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known, not_applicable]
+    require_normalized: true
+    keys:
+      asus-us: [cpu.model, disp.size, gen.color, in.webcam, mem.max, mem.size, mem.soldered, phys.weight, port.charge_port, port.tb_usb4, port.usbc_list, port.video_out, pwr.battery_wh, stor.size, sw.os]
+  retired: {at: '2026-12-01', superseded_by: claim/asus-techspec-typed@6, reason: 'parser pin only: asus.discover now carries a configuration sales_model forward from the previous discovery.json when the list API drops it, and keeps (marked delisted_at) a part number the list stopped giving for a still-listed page (discover only; meaning frozen as locked'}
+- id: claim/mfr-routers-structured@5
+  since: '2026-11-26'
+  supersedes: claim/mfr-routers-structured@4
+  rationale: 'Fingerprint pin only: same extractors, sources, kinds, keys and rules as mfr-routers-structured@3. asus_routers.py imports asus (A.parse_table), which moved to asus@3 for laptop I/O Ports (A2-lap r8); parse_table and asus_routers.py are byte-identical. r9: fingerprint pin only (asus@4).'
+  audit:
+    by: A2-lap2 r9
+    at: '2026-11-26'
+    evidence: 'team/reports/2026-11-26-a2-r9-chargeport.md; asus_routers@2 old vs new fingerprint over all stored asus-us-routers pages: 0 claims added/removed (asus_routers imports asus.parse_table only; scratch import shows no router claim change).'
+    parsers:
+      tplink_routers@3: 'sha256:19f0ca2101fbc63e219c'
+      netgear_routers@2: 'sha256:7a28aa0c5a72eea2a5a2'
+      asus_routers@2: 'sha256:d541e6e55ac029d718c7'
+  approval: {state: approved, by: shrestha-pranav, at: '2026-11-26', note: owner standing approval 2026-11-24; coordinator reviewed round 2026-11-26c}
+  match:
+    extractors: [tplink_routers@3, netgear_routers@2, asus_routers@2]
+    source_ids: [tplink-us-routers, netgear-us-routers, asus-us-routers]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known, not_applicable]
+    keys: [gen.pack_count, wifi.generation, wifi.marketing_class, wifi.band_count, wifi.has_6ghz, wifi.rate_24_mbps, wifi.rate_5_mbps, wifi.rate_5_2_mbps,
+      wifi.rate_6_mbps, wifi.streams_24, wifi.streams_5, wifi.streams_5_2, wifi.streams_6, wifi.max_width_5_mhz, wifi.max_width_6_mhz, wifi.qam_max, wifi.mlo,
+      wifi.mu_mimo, wifi.ofdma, wifi.wpa3, hw.cpu_cores, hw.cpu_ghz, hw.ram_mb, hw.flash_mb, port.wan_speed_mbps, port.wan_type, port.lan_count, port.lan_max_mbps,
+      port.multigig_count, port.wan_lan_configurable, port.usb_count, port.usb_standard, mesh.supported, mesh.systems, mesh.coverage_sqft, sw.vpn_server,
+      sw.vpn_client, sw.wireguard, sw.operating_modes, sw.parental_controls, isp.ipv6, phys.weight, phys.dimensions, sup.hardware_version]
+    require_normalized: true
+  retired: {at: '2026-12-01', superseded_by: claim/mfr-routers-structured@6, reason: 'parser pin only: asus_routers imports asus, whose discover changed (carry-forward of dropped sales models); meaning frozen as locked'}
+- id: claim/mfr-routers-class@5
+  since: '2026-11-26'
+  supersedes: claim/mfr-routers-class@4
+  rationale: 'Fingerprint pin only: same extractors, sources, kinds, keys and rules as mfr-routers-class@3. asus_routers.py imports asus (A.parse_table), which moved to asus@3 for laptop I/O Ports (A2-lap r8); parse_table and asus_routers.py are byte-identical. r9: fingerprint pin only (asus@4).'
+  audit:
+    by: A2-lap2 r9
+    at: '2026-11-26'
+    evidence: 'team/reports/2026-11-26-a2-r9-chargeport.md; asus_routers@2 old vs new fingerprint over all stored asus-us-routers pages: 0 claims added/removed (asus_routers imports asus.parse_table only; scratch import shows no router claim change).'
+    parsers:
+      tplink_routers@3: 'sha256:19f0ca2101fbc63e219c'
+      asus_routers@2: 'sha256:d541e6e55ac029d718c7'
+  approval: {state: approved, by: shrestha-pranav, at: '2026-11-26', note: owner standing approval 2026-11-24; coordinator reviewed round 2026-11-26c}
+  match:
+    extractors: [tplink_routers@3, asus_routers@2]
+    source_ids: [tplink-us-routers, asus-us-routers]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    keys: [gen.device_type, gen.product_line]
+    require_normalized: true
+  retired: {at: '2026-12-01', superseded_by: claim/mfr-routers-class@6, reason: 'parser pin only: asus_routers imports asus, whose discover changed (carry-forward of dropped sales models); meaning frozen as locked'}
+- id: claim/mfr-robovac-structured@5
+  since: '2026-11-23'
+  supersedes: claim/mfr-robovac-structured@4
+  rationale: 'Robot vacuums, the manufacturer''s own labelled spec rows: ONE consolidated policy for all six US stores (Dreame, Roborock, Narwal, ECOVACS,
+    iRobot, MOVA), replacing the overlapping @2/@3/@4 (which stay in claim_policies only because tests/test_adversarial.py requires retired ids to be @1;
+    they match only the @1/@2 extractor versions, which no longer exist in code, so they accept nothing). Review 3 (reviews/2026-11-23-astra-review-3.md)
+    parser changes, every extractor version-bumped: (1) nav.type / nav.obstacle_sensors / mop.type are emitted only for explicit mechanism phrases (LDS/LiDAR,
+    dToF, vSLAM, gyro; structured light / line laser, RGB/RGBD, ToF; dual + rotating mops, roller, vibrating); generic laser/camera/visual, trademarks,
+    single rotating mops, several mechanisms in one cell and any negation become status-unknown claims (literal + reason, preview only). (2) claim_basis
+    needs an affirmative, figure-specific attribution: ''certified by <certifier>'' -> mfr_reported_certified, in-house lab -> mfr_in_house_lab; negated
+    or bare ''laboratory'' -> mfr_unstated. (3) Bundle members whose model name disagrees with the canonical page beyond pack words (Complete) are quarantined
+    to identity review (no SKU aliases); discovery grouping unions on equal names or SKU + equal pack_base only. (4) Robot dimensions/weight outside the
+    robot bounds and mixed robot+dock cells are kept as status-unknown claims with the literal and the reason instead of being dropped. Keys = @3/@4 per
+    source MINUS smart.matter: Matter is trusted only from claim/dcl-matter-certified (CSA exact match). Only listed keys, only normalised status-known
+    values.'
+  audit:
+    by: A3-impl r5 (review-3 fixes)
+    at: '2026-11-23'
+    evidence: Re-parsed every stored robovac bundle under the new parsers; diffed accepted claims against the previous release (team/reports/2026-11-23-a3-impl-r5.md);
+      adversarial fixtures in tests/test_review3.py cover every review-3 exit criterion.
+    parsers:
+      dreame_robovac@2: sha256:82418fe203d439831b23
+      roborock_robovac@2: sha256:15fcaedb2dbacaa8e938
+      narwal_robovac@2: sha256:2f212aa7076aff13a250
+      ecovacs_robovac@3: sha256:aadfd4932c14646a8025
+      irobot_robovac@3: sha256:9deb0671691dc5ef2498
+      mova_robovac@2: sha256:93a8080a92d643647cd7
+  approval: {state: approved, by: shrestha-pranav, at: '2026-11-23', note: approved by the repo owner via coordinator instruction 2026-11-23}
+  match:
+    extractors:
+    - dreame_robovac@2
+    - roborock_robovac@2
+    - narwal_robovac@2
+    - ecovacs_robovac@3
+    - irobot_robovac@3
+    - mova_robovac@2
+    source_ids:
+    - dreame-us-robovac
+    - roborock-us-robovac
+    - narwal-us-robovac
+    - ecovacs-us-robovac
+    - irobot-us-robovac
+    - mova-us-robovac
+    kinds:
+    - official
+    tiers:
+    - manufacturer
+    statuses:
+    - known
+    keys:
+      dreame-us-robovac:
+      - clean.suction_pa
+      - clean.dustbin_ml
+      - clean.main_brush_lifting
+      - clean.side_brush_extending
+      - clean.side_brush_lifting
+      - clean.dirt_detection
+      - mop.type
+      - mop.lifting
+      - mop.lift_height_mm
+      - mop.auto_removal
+      - mop.extending
+      - mop.robot_tank_ml
+      - mop.auto_refill_from_dock
+      - nav.type
+      - nav.obstacle_sensors
+      - nav.obstacle_crossing_mm
+      - bat.capacity_mah
+      - dock.self_empty
+      - dock.dust_bag_ml
+      - dock.mop_wash
+      - dock.hot_water_wash
+      - dock.wash_water_temp_c
+      - dock.hot_air_dry
+      - dock.mop_dry
+      - dock.washboard_self_clean
+      - dock.solution_dispense
+      - dock.clean_tank_ml
+      - dock.dirty_tank_ml
+      - phys.robot_height_mm
+      - phys.robot_dimensions
+      - phys.robot_weight_g
+      - phys.dock_dimensions
+      - phys.dock_weight_g
+      roborock-us-robovac:
+      - bat.capacity_mah
+      - phys.robot_height_mm
+      - phys.robot_dimensions
+      - phys.robot_weight_g
+      - phys.dock_dimensions
+      narwal-us-robovac:
+      - clean.suction_pa
+      - bat.capacity_mah
+      - mop.lifting
+      - mop.lift_height_mm
+      - mop.extending
+      - nav.type
+      - phys.robot_height_mm
+      - phys.robot_dimensions
+      - phys.robot_weight_g
+      - phys.dock_dimensions
+      - phys.dock_weight_g
+      ecovacs-us-robovac:
+      - bat.capacity_mah
+      - clean.dustbin_ml
+      - clean.suction_pa
+      - dock.clean_tank_ml
+      - dock.dirty_tank_ml
+      - dock.dust_bag_ml
+      - dock.hot_air_dry
+      - dock.hot_water_wash
+      - dock.mop_wash
+      - dock.plumbed_refill_drain
+      - dock.self_empty
+      - dock.solution_dispense
+      - dock.wash_water_temp_c
+      - mop.auto_refill_from_dock
+      - mop.lift_height_mm
+      - mop.lifting
+      - mop.robot_tank_ml
+      - mop.type
+      - nav.obstacle_crossing_mm
+      - nav.obstacle_sensors
+      - nav.type
+      - phys.dock_dimensions
+      - phys.dock_weight_g
+      - phys.robot_dimensions
+      - phys.robot_height_mm
+      - phys.robot_weight_g
+      irobot-us-robovac:
+      - bat.capacity_mah
+      - clean.dustbin_ml
+      - mop.robot_tank_ml
+      - phys.dock_dimensions
+      - phys.dock_weight_g
+      - phys.robot_dimensions
+      - phys.robot_height_mm
+      - phys.robot_weight_g
+      mova-us-robovac:
+      - bat.capacity_mah
+      - clean.dirt_detection
+      - clean.dustbin_ml
+      - clean.main_brush_lifting
+      - clean.side_brush_extending
+      - clean.side_brush_lifting
+      - clean.suction_pa
+      - dock.clean_tank_ml
+      - dock.dirty_tank_ml
+      - dock.dust_bag_ml
+      - dock.hot_air_dry
+      - dock.hot_water_wash
+      - dock.mop_dry
+      - dock.plumbed_refill_drain
+      - dock.solution_dispense
+      - dock.wash_water_temp_c
+      - dock.washboard_self_clean
+      - mop.auto_removal
+      - mop.extending
+      - mop.lift_height_mm
+      - mop.lifting
+      - mop.robot_tank_ml
+      - mop.type
+      - nav.obstacle_crossing_mm
+      - nav.obstacle_sensors
+      - nav.type
+      - phys.robot_height_mm
+    require_normalized: true
+  retired: {at: '2026-12-01', superseded_by: claim/mfr-robovac-structured@6, reason: 'parser pin only: ecovacs_robovac.discover skips a model group whose list items carry no alias (was IndexError); meaning frozen as locked'}
+- id: rel/source-stated-hierarchy@18
+  since: '2026-11-26'
+  supersedes: rel/source-stated-hierarchy@17
+  rationale: 'Same rules as rel/source-stated-hierarchy@17; one parser pin moves: surface@3 fingerprint 64272f1d131c238f62cb -> 0944b93214ad06c7130e (A3-rob r11 robots compliance: the Microsoft Store curl transport now goes through crawl.Net with per-hop policy / robots.txt / Crawl-delay checks). Parser output byte-identical; no claim or relation changes.'
+  audit:
+    by: A3-rob r11
+    at: '2026-11-26'
+    evidence: 'team/reports/2026-11-26-a3-rob-r11.md; surface.py transport only: curl -L replaced by crawl.Net.curl_get (per-hop policy + robots.txt + Crawl-delay), parse code unchanged; old (git HEAD) vs new surface.parse over every stored snapshot (15: 8 learn + 7 store): 15/15 byte-identical ParseResult'
+    parsers: {lenovo_psref@5: 'sha256:e5ba2db22c514b340e50', asus@4: 'sha256:d7207c7067ec94343149', dell@4: 'sha256:45e2304acec9f5149909', surface@3: 'sha256:0944b93214ad06c7130e',
+      razer@1: 'sha256:8752d0e2f07ae8b46ff2', samsung@1: 'sha256:d0e9cabff53a15285159', lenovo_monitors@7: 'sha256:bc0b113ba07be6e8e47d', samsung_ssd@4: 'sha256:b1bfbfe652623ee2630c',
+      sandisk_ssd@7: 'sha256:f436dae10cc11e468138', teamgroup_ssd@6: 'sha256:75bc6577801ceac73b22', kingston_ssd@4: 'sha256:c93ab26938d6300a1494', tplink_routers@3: 'sha256:19f0ca2101fbc63e219c',
+      crawlpy-strips@1: 'sha256:9ec7e1d3fba3aa046c97'}
+  approval: {state: approved, by: coordinator-delegated, at: "2026-11-26"}
+  rules:
+  - method: adapter:lenovo-psref
+    types: [member_of_family, configuration_of]
+    parsers: [lenovo_psref@5]
+  - method: adapter:asus-us
+    types: [member_of_family]
+    parsers: [asus@4]
+  - method: adapter:dell-us
+    types: [member_of_family]
+    parsers: [dell@4]
+  - method: adapter:microsoft-surface
+    types: [member_of_family, configuration_of]
+    parsers: [surface@3]
+  - method: adapter:razer-us
+    types: [member_of_family, configuration_of]
+    parsers: [razer@1]
+  - method: adapter:samsung-us
+    types: [member_of_family, configuration_of]
+    parsers: [samsung@1]
+  - method: adapter:lenovo-psref-monitors
+    types: [package_of]
+    parsers: [lenovo_monitors@7]
+  - method: adapter:samsung-us-ssd
+    types: [member_of_family, configuration_of]
+    parsers: [samsung_ssd@4]
+  - method: adapter:sandisk-us-ssd
+    types: [member_of_family, configuration_of]
+    parsers: [sandisk_ssd@7]
+  - method: adapter:teamgroup-us-ssd
+    types: [member_of_family, configuration_of]
+    parsers: [teamgroup_ssd@6]
+  - method: adapter:kingston-us-ssd
+    types: [member_of_family, configuration_of]
+    parsers: [kingston_ssd@4]
+  - method: adapter:tplink-us-routers
+    types: [variant_of]
+    parsers: [tplink_routers@3]
+  - method: page-variants:anker
+    types: [configuration_of]
+    parsers: [crawlpy-strips@1]
+  - method: page-variants:baseus
+    types: [configuration_of]
+    parsers: [crawlpy-strips@1]
+  - method: page-variants:belkin
+    types: [configuration_of]
+    parsers: [crawlpy-strips@1]
+  retired: {at: '2026-12-01', superseded_by: rel/source-stated-hierarchy@19, reason: 'parser pin only: asus.discover change (sales model carry-forward); meaning frozen as locked'}

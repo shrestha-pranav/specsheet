@@ -1,0 +1,51 @@
+# Recon r13 (A5, lane A5-recon, brief team/briefs/coord-2026-11-27-r13.md). PROPOSALS ONLY: A5 did not edit
+# data/source-policy.yaml. Against policy_version 2026-11-26.14.
+# Task: re-classify the r11 crawl:human_only flips made by A2-vac (.6), A2-bat (.7) and A2-chg (.9) with the basis
+# codes of team/queue/terms-audit-r11.yaml, and apply the coordinator ruling .10 (team/queue/apply-terms-audit.py):
+#   A / R / X => crawl human_only stands.
+#   B only (personal non-commercial licence, no automated-access clause) => crawl agent + to_clear LICENSING.
+# Method: desk review of the clauses already quoted in each entry's evidence.refs (read 2026-11-26 by the lane
+# agents with the crawler UA). No network requests were made in r13: every host in scope is human_only, and the two
+# B-only hosts' terms are on human_only hosts or their redirect twin (satechi.com, the old satechi.net name).
+# published_values = spec values whose sources[] cite the host in docs/api/v1/*/products/*.json, 2026-11-27.
+checked: 2026-11-27
+policy_version_base: "2026-11-26.14"
+proposals:
+  # ---------------- basis B only => crawl agent + to_clear LICENSING (ruling .10) ----------------
+  - {domain: satechi.net, crawl: agent, basis: [B], from_version: "2026-11-26.9", published_values: 17, records: 9,
+     evidence: {level: fetched, checked: 2026-11-26, note: "provisional r11, licensing review later", refs: ["https://satechi.net/robots.txt (allows /products)", "https://satechi.com/policies/terms-of-service (site intended 'solely for your personal, noncommercial use' (Permitted Use); 'You may not access, use, download, copy ... the contents of the Website ... for any other purpose whatsoever')"]},
+     to_clear: "LICENSING (deferred per owner 2026-11-26): site licence limits use to personal non-commercial (recon r13 basis B, satechi .9 was the original B standard); no automated-access clause, so crawl stays agent. Owner review.",
+     note: "The quote elides text at two '...'. A2-chg's report (2026-11-26-A2-chg-r11.md l.12) files satechi under 'allow personal use only', not 'bar automated collection', and quoted no robot clause, so B-only is the lane's own reading. Same shape as www.razer.com ('may not download ... mirror'), which .10 kept agent."}
+  - {domain: www.otterbox.com, crawl: agent, basis: [B], from_version: "2026-11-26.9", published_values: 0, records: 0,
+     evidence: {level: fetched, checked: 2026-11-26, note: "provisional r11, licensing review later", refs: ["https://www.otterbox.com/robots.txt (Shopify default)", "https://www.otterbox.com/pages/terms-of-use ('These Terms of Use permit you to use the Website for your personal, non-commercial use only')"]},
+     to_clear: "LICENSING (deferred per owner 2026-11-26): site licence limits use to personal non-commercial (recon r13 basis B); no automated-access clause, so crawl stays agent. Owner review. Before the first agent fetch: read https://www.otterbox.com/policies/terms-of-service (Shopify stores often serve the 'spider, crawl, or scrape' boilerplate there too); if it carries that clause the basis becomes A and the host returns to human_only.",
+     note: "Precondition, not optional: the store is Shopify and only /pages/terms-of-use was read in r11. No adapter exists, nothing is published, so flipping costs nothing until someone builds one."}
+# ---------------- human_only stands (A / R / X) -- no change ----------------
+# Every quoted clause below is an automated-access bar (A), a robots AI opt-out (R) or a block (X). Where the terms
+# ALSO carry a personal-use licence (B), A wins, as with asus/tp-link/tcl/levoit/byjasco in .10.
+confirmed_human_only:
+    - {lane: A2-vac, version: "2026-11-26.6", basis: A, domains: [us.eufy.com, www.yeedi.com, www.proscenic.com, www.ecovacs.com], clause: "'systematic or automated data collection activities (including ... scraping, data mining ...)'"}
+    - {lane: A2-vac, version: "2026-11-26.6", basis: A, domains: [us.switch-bot.com, www.lefant.com], clause: "Shopify ToS 'spider, crawl, or scrape'"}
+    - {lane: A2-vac, version: "2026-11-26.6", basis: A, domains: [www.wyze.com], clause: "'data mining, robots or similar data-gathering or extraction methods'"}
+    - {lane: A2-vac, version: "2026-11-26.6", basis: A, domains: [www.tapo.com], clause: "TP-Link 'Crawls, scrapes, or spiders' (same page as www.tp-link.com, A+B in .10)"}
+    - {lane: A2-vac, version: "2026-11-26.6", basis: A, domains: [us.narwal.com], clause: "'page-scrape, robot, spider or other automatic device'"}
+    - {lane: A2-vac, version: "2026-11-26.6", basis: R, domains: [www.bissell.com], clause: "robots.txt ClaudeBot Disallow: /"}
+    - {lane: A2-vac, version: "2026-11-26.6", basis: X, domains: [www.sharkclean.com], clause: "robots.txt 403 WAF"}
+    - {lane: A2-bat, version: "2026-11-26.7", basis: A, domains: [www.dji.com], clause: "6.9 'robot, spambot, spider, crawler, scraper or other automated means'"}
+    - {lane: A2-bat, version: "2026-11-26.7", basis: A, domains: [zendure.com], clause: "'spiders, bots ... or any data gathering, mining, or extraction method'"}
+    - {lane: A2-bat, version: "2026-11-26.7", basis: A, domains: [www.dabbsson.com, vtoman.com, www.fossibot.com, www.bluettipower.com, www.jackery.com, www.goalzero.com, sharge.com, iniushop.com], clause: "Shopify ToS 'spider, crawl, or scrape'"}
+    - {lane: A2-bat, version: "2026-11-26.7", basis: A, domains: [us.ecoflow.com], clause: "'robot, spider, or other automatic device ... to access the Website'"}
+    - {lane: A2-bat, version: "2026-11-26.7", basis: A, domains: [www.ankersolix.com, www.anker.com, www.cuktech.com], clause: "'systematic or automated data collection ... scraping, data mining'"}
+    - {lane: A2-bat, version: "2026-11-26.7", basis: A, domains: [us.ugreen.com], clause: "personal non-commercial licence AND 'may not ... scrape ... any part of the Site' (A+B; 186 published values / 44 records)"}
+    - {lane: A2-chg, version: "2026-11-26.9", basis: A, domains: [www.belkin.com, s3.belkin.com], clause: "'data mining or the use of bots or similar data gathering and extraction tools' (s3 inherits)"}
+    - {lane: A2-chg, version: "2026-11-26.9", basis: A, domains: [www.choetech.com, www.hypershop.com, www.aukey.com, plugable.com, www.nekteck.com, gonimble.com, www.lention.com], clause: "Shopify ToS 'spider, crawl, or scrape'"}
+    - {lane: A2-chg, version: "2026-11-26.9", basis: A, domains: [www.baseus.com], clause: "'systematic or automated data collection ... without our express written consent'"}
+    - {lane: A2-chg, version: "2026-11-26.9", basis: A, domains: [www.esrtech.com], clause: "'automated data collection (scraping, mining, harvesting)'"}
+    - {lane: A2-chg, version: "2026-11-26.9", basis: X, domains: [regulations.doe.gov], clause: "robots.txt 403"}
+consistency_review:   # outside .6/.7/.9, found while sweeping every human_only entry for personal-use wording; coordinator rules
+  - {domains: [www.se.com, www.apc.com], version: "2026-11-26.2", basis: B, published_values: 0,
+     note: "Coordinator flip on the personal non-commercial reproduction clause; evidence says 'no robot/scraping/automated-access clause'. That is basis B only, so ruling .10 points to agent + to_clear LICENSING. The extra 'no hypertext links to this website' clause is not an access bar but matters for publishing (we link every value). Recommend agent + LICENSING with the hyperlink clause in to_clear; no APC adapter exists either way."}
+  - {domains: [us.govee.com], version: "2026-11-26.14", basis: "B, or A?", published_values: 0,
+     note: "A2-bulb r12 quote: 'shall not make commercial use of Site content; shall not copy, publish, download ... any part of the Site in any manner'. No robot clause, but a flat download ban 'in any manner' is stronger than the mophie/furmanpower download-for-non-commercial-use clause kept agent in .9. A5 reads it as human_only standing (fetching = downloading), but it is a line call: the coordinator should rule it explicitly so the bulbs lane does not reopen it."}
+  - {domains: [satechi.com], note: "Not in source-policy, yet data/gan-chargers/satechi.json cites satechi.com/products/* as official_url (legacy pilot data). It is the twin of satechi.net; if the pilot is ever published it needs an entry matching satechi.net's disposition."}
+summary: {in_scope: 40, flip_to_agent: 2, stays_human_only: 38, values_unblocked: 17, consistency_items: 3}

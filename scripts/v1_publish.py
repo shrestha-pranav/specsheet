@@ -3,7 +3,7 @@
 Reads state/specsheet.sqlite (a projection of raw/ + data/decisions + data/_ids, written by scripts/import.py) and emits two
 clearly separated datasets per category:
 
-TRUSTED  <cat>/schema.json  <cat>/index.json|index-N.json  <cat>/facets.json  <cat>/products/<id>.json  (+ v0 compat products.json)
+TRUSTED  <cat>/schema.json  <cat>/index.json|index-N.json  <cat>/facets.json  <cat>/products/<id>.json  (detail/1 encoded, detail_codec.py)
          Only claims with review_state=accepted (a human ledger line or a versioned policy; review P0-1), only APPROVED relations,
          inheritance over the approved parent graph in topological order with field-level rules from the profile, and inherited
          provenance re-pointed at the ancestor's real source (review P1-4). Facets and identifier lookup cover trusted rows only.
@@ -20,6 +20,7 @@ import jsonschema
 import yaml
 
 import catmeta
+import detail_codec as DC
 import resolve as R
 import source_policy as SP
 
@@ -48,6 +49,15 @@ def lifecycle_of(lifecycle, extra_json):
         return {"state": lc}
     return {"state": "unknown" if lc == "current" else lc, "listing": "delisted", "delisted_at": lst["since"],
             **({"last_verified": lst["last_verified"]} if lst.get("last_verified") else {})}
+
+
+def encode_detail(d):
+    """On-disk form of a published detail (scripts/detail_codec.py, detail/1): documented defaults omitted. Fails the build unless the
+    reader's expansion gives back exactly the validated record."""
+    c = DC.compact(d)
+    if DC.expand(c) != d:
+        raise SystemExit(f"{d['id']}: detail encoding is not lossless")
+    return c
 
 
 def validate_details(cat, details):
@@ -519,13 +529,13 @@ def publish(api: Path, build_stats: dict, gate_out: dict | None = None):
         dump(folder / "schema.json", sch)
         (folder / "products").mkdir(parents=True, exist_ok=True)    # a category with zero trusted rows still has an (empty) products dir
         for eid, d in details.items():
-            dump(folder / "products" / f"{eid}.json", d, compact=True)
+            dump(folder / "products" / f"{eid}.json", encode_detail(d), compact=True)
         paths = write_shards(folder, out_rows)
         dump(folder / "facets.json", build_facets(fields, [r for r in out_rows if r["kind"] != "revision"]), compact=True)
         pfolder = api / "preview" / cat
         (pfolder / "products").mkdir(parents=True, exist_ok=True)
         for eid, d in pdetails.items():
-            dump(pfolder / "products" / f"{eid}.json", d, compact=True)
+            dump(pfolder / "products" / f"{eid}.json", encode_detail(d), compact=True)
         ppaths = write_shards(pfolder, prev_rows)
         cert_entry = None
         if subst is not None:
@@ -533,27 +543,15 @@ def publish(api: Path, build_stats: dict, gate_out: dict | None = None):
             cert_entry = {"index": [f"{cat}/{x}" for x in cpaths], "count": len(cert_rows), "certification_keys": sorted(fields.keys() - subst),
                           "rule": "trusted record whose values are all certification / regulatory metadata (profile index_rows): in lookup and "
                                   "products/, not a default index row"}
-        # v0 compat: slim products.json (columns only) + fields the UI can drive
-        compat_fields = [f for f in sch["fields"] if f["column"]]     # columns only (size budget: the UI reads index shards; this file is a v0 fallback)
+        # v0 field list kept in categories.json (the UI's column/label source). The slim v0 `products.json` is gone (A3-slim r13, a4-contract
+        # "products.json is then removed" once the UI reads index shards, which it does for every profile category): 21 MiB of duplicates.
+        compat_fields = [f for f in sch["fields"] if f["column"]]
         v0f = [{"key": f["key"], "label": f["label"], "group": f["group"], "type": V0_TYPE.get(f["type"], f["type"]) if f["type"] != "list" else "list", "unit": f["unit"],
                 "facet": bool(f["facet"]), "priority": f["priority"], "column": f["column"]} for f in compat_fields]
-        slim = []
-        for r in out_rows:
-            sp = {}
-            for f in v0f:
-                x = details[r["id"]]["specs"].get(f["key"])
-                sp[f["key"]] = ({"value": x["value"], "status": x["status"], "sources": x["sources"], "confidence": None, "source_scope": x["source_scope"]} if x
-                                else {"value": None, "status": "not_yet_extracted", "sources": [], "confidence": None, "source_scope": "none"})
-            d = details[r["id"]]
-            slim.append({"id": r["id"], "category": cat, "brand": r["brand"], "name": r["name"], "family": d["family"], "model": d["model"], "variant": d["variant"],
-                         "identifiers": [{"scheme": i["scheme"], "value": i["value"], "issuer": i["issuer"], "market": i["market"], "package_level": i["package_level"]}
-                                         for i in d["identifiers"] if i["role"] == "key"],
-                         "specs": sp, "confidence": d["confidence"], "demo": False})
-        dump(folder / "products.json", slim, compact=True)
         prev_entry = {"review_scope": "preview", "index": [f"preview/{cat}/{x}" for x in ppaths], "count": len(prev_rows),
                       "products": f"preview/{cat}/products/", "only_preview": sum(1 for r in prev_rows if not r["in_trusted"])}
         categories.append({"id": cat, "name": cfg["name"], "description": cfg["description"].strip(), "count": len(out_rows), "demo": False, "status": "accepted",
-                           "schema": f"{cat}/schema.json", "index": [f"{cat}/{x}" for x in paths], "facets": f"{cat}/facets.json", "products": f"{cat}/products.json",
+                           "schema": f"{cat}/schema.json", "index": [f"{cat}/{x}" for x in paths], "facets": f"{cat}/facets.json",
                            "fields": v0f, "preview": prev_entry, **({"certification_only": cert_entry} if cert_entry else {})})
         manifest_cats.append({"id": cat, "schema_version": sch["schema_version"], "count": len(out_rows), "index": [f"{cat}/{x}" for x in paths], "facets": f"{cat}/facets.json",
                               "demo": False, "preview": prev_entry, **({"certification_only": cert_entry} if cert_entry else {})})

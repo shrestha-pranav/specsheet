@@ -4,7 +4,7 @@
 Fixture: a throwaway root whose docs/ and api-worker/pack/ plant each kind of trace (URL, bare domain, credit label, a value only the
 free: false host supports as headline / alternative / index value / bulk row) -> every one is reported; a clean tree -> none. Live: the
 real docs/ + api-worker/pack/ against state/specsheet.sqlite carry no trace (skipped when the store is absent)."""
-import gzip, json, shutil, sqlite3, sys, tempfile, unittest
+import copy, gzip, json, shutil, sqlite3, sys, tempfile, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,6 +13,13 @@ import source_policy  # noqa: E402
 import zero_trace as Z  # noqa: E402
 
 POL = source_policy.load(ROOT / "data" / "source-policy.yaml")
+# The fixtures need a free: false maker host; www.aoc.com was one until the owner override 2026-12-01 (source-policy 2026-12-01.2 set it
+# free: true), so the fixture policy pins it back to free: false in memory. The live check below keeps the real POL.
+_doc = copy.deepcopy(POL.doc)
+for _s in _doc["sources"]:
+    if _s["domain"] == "www.aoc.com":
+        _s["free"] = False
+FIX = source_policy.Policy(_doc, b"zero-trace fixture policy", "fixture")
 AOC = "https://www.aoc.com/us/gaming/products/monitors/q27g3xmn"
 MAKER = "https://www.dell.com/en-us/shop/u2723qe"
 
@@ -45,7 +52,7 @@ class Fixture(unittest.TestCase):
         p.write_text(json.dumps(obj))
 
     def checks(self):
-        return sorted({(h["check"], h.get("where", "")) for h in Z.run(self.t, self.db, POL)["hits"]})
+        return sorted({(h["check"], h.get("where", "")) for h in Z.run(self.t, self.db, FIX)["hits"]})
 
     def test_clean_tree_passes(self):
         self.write("docs/api/v1/monitors/products/aoc-q27.json", rec("aoc-q27", {"panel.technology": {"value": "ips", "sources": ["s1"]},
@@ -62,7 +69,7 @@ class Fixture(unittest.TestCase):
         (self.t / "docs" / "llms.txt").write_text(f"see {AOC}\nmirror: www.aoc.com\n")
         (self.t / "docs" / "sources.json").write_text(json.dumps({"credit": "AOC official specification pages"}))
         self.assertEqual(self.checks(), [("label", ""), ("url", ""), ("value", "alternative"), ("value", "index"), ("value", "value")])
-        files = {Path(h["file"]).name for h in Z.run(self.t, self.db, POL)["hits"] if h["check"] == "value"}
+        files = {Path(h["file"]).name for h in Z.run(self.t, self.db, FIX)["hits"] if h["check"] == "value"}
         self.assertEqual(files, {"aoc-q27.json", "monitors.json", "monitors.jsonl.gz"})
 
     def test_path_prefix_and_document_hosts(self):

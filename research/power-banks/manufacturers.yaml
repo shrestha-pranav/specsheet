@@ -27,7 +27,7 @@ manufacturers:
     gives: [SKU item number, capacity 'mAh/3.6V/Wh' on the table template, per-port output, input, display, protocols, weight, dimensions]
     lacks: [the Amazon-attribute template gives only capacity + colour; label model number (PB205) not printed]
   baseus:
-    status: unstructured       # 2026-11-23 r2: products.json 200 (58 power-bank pages). Electrical specs are images; body_html 'Specs' = Amazon-attribute template ('Voltage: volts'); old lines print SKU PPAD050101 (colour-suffixed), new lines (EnerFill/PicoGo/EnerGeek) only a colour SKU E0028H03 with the model (FC41) in the title. Only 3/58 pages had a capacity row. Adapter not built.
+    status: adapter            # baseus_store.py BaseusPowerbanks, raw/baseus-us-powerbanks (59 pages, 2026-12-01 owner override, source-policy 2026-12-01.1). Pages carry no spec rows (body_html 'Specs' = Amazon template; gallery images are lifestyle art with a few headline phrases). Model = title token (FC41, AM71, AR11...; shared tokens suffixed by capacity/W) or SKU stem; 51 models, 8 absences (AM31/AM41 inseparable tokens, mixed-stem old lines). Download-center PDF manuals (14 matched) are scans: OCR fails the capacity/port gates, reads nothing.
   ecoflow:
     status: adapter            # shopify_powerbanks2.py EcoflowPowerbanks, raw/ecoflow-us-powerbanks (15 pages, all 200). pdp-specs blocks. 4 pages carry a SIBLING's spec block ('Specs - <other name>') -> absence; unnamed blocks accepted only when every mAh/W figure in the title matches. 8/15 with specs. Model = EF- SKU stem (EF-RAPID25K140W); no model number printed.
   sharge:

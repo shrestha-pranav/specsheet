@@ -148,7 +148,8 @@ specs:
   - 'ENERGY STAR measures the filing''s tested setting (light_appearance_kelvin), which for a tunable bulb is not necessarily its brightest setting.'
   - 'Equivalent watts (power.equiv_watts) is a marketing class, never a brightness value.'
   - 'A colour bulb at full saturated colour is far dimmer than in white: that figure is light.lumens_color_max, never this key.'
-  sources: [ENERGY STAR brightness_lumens, CEC MAEDBS (light output), 'maker spec table (Lumen output, Max lumen output)']
+  sources: [ENERGY STAR brightness_lumens, CEC MAEDBS (light output), 'maker spec table (Philips Hue Lumen output at 4000K / 2700K, WiZ Rated
+      luminous flux; one figure per page, crawler/adapters/signify_bulbs.py priority)']
   example: 1100
 - key: light.lumens_color_max
   label: Brightness at full colour (lumens)
@@ -164,7 +165,10 @@ specs:
   - 'Only some makers print it; often far lower than white output (a 1100 lm white bulb may give a few hundred lm in deep blue).'
   - 'Never merged with or derived from light.lumens. Never from ENERGY STAR (it tests in white).'
   - 'Which colour the figure is for is rarely stated; record the maker''s wording in raw.'
-  sources: [maker spec table]
+  - 'r13 (2026-11-27): no Philips Hue or WiZ US bulb page prints it (spec table rows, highlights and copy checked on all 51 single-bulb pages);
+    "White and color light" / "Full color" say the bulb CAN show colour, not how bright it is then. Hue "CCT max lumen output: 4,000" is a
+    colour temperature (K), not lumens.'
+  sources: [maker spec table (none of the reachable makers prints it, 2026-11-27)]
   example: 300
 - key: light.lumens_by_cct
   label: Lumens by colour temperature

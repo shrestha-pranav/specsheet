@@ -42,3 +42,19 @@ Still held (licensing-driven, not a data gap): claim/mfr-monitor-aoc@3 (www.aoc.
 | 2026-11-27 | claim/mfr-power-stations-pecron@2 | see report | r12 |
 | 2026-11-27 | claim/mfr-chargers-kuxiu@2 | see report | r12 |
 | 2026-11-27 | claim/usbif-certified-products@1 | see report | r12 |
+| 2026-11-27 | (no version) | A5-recon r13 (team/queue/recon-r13.yaml): no flips applied. satechi.net/otterbox stay human_only pending a full terms read; se.com/apc.com B-only but also bar hypertext links (0 values) — stay; us.govee.com 'shall not copy, publish, download' => human_only |
+| 2026-12-01 | claim/light-bulbs-signify@1 | see report | r13+r14 (2026-12-01) |
+| 2026-12-01 | claim/light-bulbs-makers@2 | see report | r13+r14 (2026-12-01) |
+| 2026-12-01 | claim/mfr-robovac-switchbot@1 | see report | r13+r14 (2026-12-01) |
+| 2026-12-01 | claim/asus-techspec-typed@6 | see report | r13+r14 (2026-12-01) |
+| 2026-12-01 | claim/mfr-routers-structured@6 | see report | r13+r14 (2026-12-01) |
+| 2026-12-01 | claim/mfr-routers-class@6 | see report | r13+r14 (2026-12-01) |
+| 2026-12-01 | claim/mfr-robovac-structured@6 | see report | r13+r14 (2026-12-01) |
+| 2026-12-01 | claim/mfr-monitor-aoc@3 | see report | r13+r14 (2026-12-01) |
+| 2026-12-01 | claim/mfr-chargers-r13@1 | see report | r13+r14 (2026-12-01) |
+| 2026-12-01 | claim/mfr-power-stations-r13@1 | see report | r13+r14 (2026-12-01) |
+| 2026-12-01 | claim/mfr-baseus-chargers@2 | see report | r13+r14 (2026-12-01) |
+| 2026-12-01 | claim/mfr-baseus-powerbanks@2 | see report | r13+r14 (2026-12-01) |
+| 2026-12-01 | claim/mfr-laptop-lg@1 | see report | r13+r14 (2026-12-01) |
+| 2026-12-01 | rel/appliances-siblings-es-pattern-coverage@1 | see report | r13+r14 (2026-12-01) |
+| 2026-12-01 | rel/source-stated-hierarchy@19 | see report | r13+r14 (2026-12-01) |
