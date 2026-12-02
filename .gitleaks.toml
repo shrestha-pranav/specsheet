@@ -1,0 +1,19 @@
+# gitleaks config: the default ruleset plus one narrow allowlist for our own identifiers.
+#
+# Why: `generic-api-key` fires on `key: <x>` / `key="<x>"` assignments, and this repo is full of them that are not
+# secrets: spec keys (capacity.drum_ft3), product/page slugs (lg-16z90r-k.aab7u1-gram-laptop, Carbon_Battery_6K_Kit)
+# and Zigbee model ids (diyruz_keypad20, qlwz.letv8key.10). Every release since r11 (60a6c7fd) failed CI on one of them;
+# per-fingerprint entries in .gitleaksignore cannot keep up (a new category or adapter brings new keys).
+#
+# The allowlist matches only the extracted SECRET, and only when it is 2+ short segments (<= 12 chars each) joined by
+# '-', '_' or '.'. Real tokens carry at least one long random run (Stripe sk_live_<24+>, GitHub ghp_<36>, AWS AKIA<16>,
+# JWTs, hex/base64 blobs), so they are still reported. Test locally:
+#   docker run --rm -v "$PWD":/repo zricethezav/gitleaks:latest git /repo --no-banner
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "specsheet identifiers: spec keys, product slugs, device model ids (short dotted/dashed/underscored segments)"
+targetRules = ["generic-api-key"]
+regexTarget = "secret"
+regexes = ['''^[A-Za-z0-9]{1,12}(?:[-_.][A-Za-z0-9]{1,12})+$''']
