@@ -1386,30 +1386,6 @@ claim_policies:
     statuses: [known]
     require_normalized: true
     keys: [pd.pps, pd.pps_max_voltage, pd.pps_max_current_a, pd.max_fixed_voltage, out.ports]
-- id: claim/hub-document-power-pdo@3
-  since: '2026-11-26'
-  supersedes: claim/hub-document-power-pdo@2
-  rationale: 'r10 re-pin (A2-pb, brief coord-2026-11-26-r10-pb-a2): crawler/adapters/_docparse.py (shared by docattach@2 / hubattach@1 / imgattach@1)
-    now skips an IEC/EN/UL 62368-1 power-source class sentence ("USB-C port (20V/5A, 21V/4.75A, 28V/5A) are classified as PS3 in IEC/EN/UL 62368-1":
-    regex PS1-3 or 62368) and closes any open row: it is family safety boilerplate, not the product PDO list (Belkin BPB029, a 45 W bank, prints the
-    28 V PS3 sentence of its 240 W sibling and docparse read pd.max_fixed_voltage 28). Stricter only; extractor name, keys, kinds, tiers and every
-    other rule unchanged from the superseded version. Superseded version: claim/hub-document-power-pdo@2 (see retired_policies for its full
-    rationale).'
-  audit:
-    by: A2-pb r10
-    at: '2026-11-26'
-    evidence: 'team/reports/2026-11-26-a2-r10-pb.md; old vs new _docparse.power_output over all 544 stored document texts: 3 documents change (Belkin INS_BPB029 / INS_BPB040 / INS_BPB039 regulatory leaflets), device rows from PS3 class sentences only, 0 port rows, 0 PPS-named lines; 0 of 281 spec-image OCR texts carry such a line. tests/test_r10_pb_docparse.py'
-    parsers:
-      hubattach@1: 'sha256:b1a723fdf8881634c3f0'
-  approval: {state: approved, by: coordinator-delegated, at: "2026-11-26"}
-  match:
-    extractors: [hubdoc@1]
-    source_ids: [documents]
-    kinds: [official]
-    tiers: [manufacturer]
-    statuses: [known]
-    require_normalized: true
-    keys: [pd.pps, pd.pps_max_voltage, pd.pps_max_current_a, pd.max_fixed_voltage, pd.epr, out.ports]
 - id: claim/document-spec-r2@2
   since: '2026-11-25'
   supersedes: claim/document-spec-r2@1
@@ -1795,6 +1771,25 @@ claim_policies:
     keys:
       dji-us-stations: [bat.chemistry, bat.cycle_life, cap.energy_wh, out.ac_continuous_w, out.ac_surge_w, phys.dimensions]
       vtoman-us-stations: [bat.chemistry, bat.cycle_life, cap.energy_wh, in.solar_w, out.ac_continuous_w, out.ac_surge_w, out.ac_waveform, phys.dimensions, phys.weight]
+- id: claim/hub-document-power-pdo@4
+  since: '2026-12-01'
+  supersedes: claim/hub-document-power-pdo@3
+  rationale: 'r15 A2-support (coordinator ruling 2026-12-01): same meaning, keys, kinds and tiers as claim/hub-document-power-pdo@3. Re-issued because hubattach@1 fingerprints data/document-hubs.yaml and 133 Anker support product pages (service.anker.com/product-description/<id>, brand anker, chargers + power-banks) were added as hubs. Each lists the product User Manual PDF on salesforce-knowledge-download.s3.us-west-2.amazonaws.com (policy 2026-12-01.6, robots 403 = unavailable = allow). Hub edges bind only through the PDF text (exact model quote, variant/region/shared-row rules unchanged); a fixed-PDO list never proves pd.pps false (affirmative only).'
+  audit:
+    by: A2-support r15
+    at: '2026-12-01'
+    evidence: 'team/reports/2026-12-01-A2-support-r15.md; 141 English Anker manuals fetched (all HTTP 200), bound by document quote'
+    parsers:
+      hubattach@1: 'sha256:d56a24aed91f40f4c9c2'
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-01"}
+  match:
+    extractors: [hubdoc@1]
+    source_ids: [documents]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    require_normalized: true
+    keys: [pd.pps, pd.pps_max_voltage, pd.pps_max_current_a, pd.max_fixed_voltage, pd.epr, out.ports]
 relation_policies:
 - id: rel/appliances-siblings-es-pattern-coverage@1
   since: '2026-11-27'
@@ -9766,3 +9761,28 @@ retired_policies:
     keys:
       baseus-us-powerbanks: [cap.cell_mah, cap.energy_wh, out.max_single_port_w, pd.pps, phys.weight]
   retired: {at: '2026-12-01', superseded_by: claim/mfr-baseus-powerbanks@3, reason: 'r14 A2-docs: manual reader rebuilt (panel OCR + two-read agreement, pd.max_fixed_voltage); parser pin moved; @2 meaning frozen as locked'}
+- id: claim/hub-document-power-pdo@3
+  since: '2026-11-26'
+  supersedes: claim/hub-document-power-pdo@2
+  rationale: 'r10 re-pin (A2-pb, brief coord-2026-11-26-r10-pb-a2): crawler/adapters/_docparse.py (shared by docattach@2 / hubattach@1 / imgattach@1)
+    now skips an IEC/EN/UL 62368-1 power-source class sentence ("USB-C port (20V/5A, 21V/4.75A, 28V/5A) are classified as PS3 in IEC/EN/UL 62368-1":
+    regex PS1-3 or 62368) and closes any open row: it is family safety boilerplate, not the product PDO list (Belkin BPB029, a 45 W bank, prints the
+    28 V PS3 sentence of its 240 W sibling and docparse read pd.max_fixed_voltage 28). Stricter only; extractor name, keys, kinds, tiers and every
+    other rule unchanged from the superseded version. Superseded version: claim/hub-document-power-pdo@2 (see retired_policies for its full
+    rationale).'
+  audit:
+    by: A2-pb r10
+    at: '2026-11-26'
+    evidence: 'team/reports/2026-11-26-a2-r10-pb.md; old vs new _docparse.power_output over all 544 stored document texts: 3 documents change (Belkin INS_BPB029 / INS_BPB040 / INS_BPB039 regulatory leaflets), device rows from PS3 class sentences only, 0 port rows, 0 PPS-named lines; 0 of 281 spec-image OCR texts carry such a line. tests/test_r10_pb_docparse.py'
+    parsers:
+      hubattach@1: 'sha256:b1a723fdf8881634c3f0'
+  approval: {state: approved, by: coordinator-delegated, at: "2026-11-26"}
+  match:
+    extractors: [hubdoc@1]
+    source_ids: [documents]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    require_normalized: true
+    keys: [pd.pps, pd.pps_max_voltage, pd.pps_max_current_a, pd.max_fixed_voltage, pd.epr, out.ports]
+  retired: {at: '2026-12-01', superseded_by: claim/hub-document-power-pdo@4, reason: 'hubattach@1 fingerprint covers data/document-hubs.yaml; r15 A2-support added 133 Anker support product pages as hubs (parser drift on @3); meaning unchanged, re-audit as @4'}

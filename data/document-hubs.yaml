@@ -9,3 +9,934 @@ hubs:
     brand: mophie
     categories: [chargers, power-banks]
     note: "footer 'Product guides' link on every mophie product page; the product pages link no PDF themselves"
+  - url: https://service.anker.com/product-description/a085g000004x2AtAAI
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (powercore-mini); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004x2AuAAI
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (powercore-iii-fusion-5k); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004x2AvAAI
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (powercore-5000); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004x2AwAAI
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (powercore-fusion-5000); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004x2AyAAI
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (powercore-slim-10000-pd); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004x2B0AAI
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-523-power-bank-powercore-fusion-10k); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004x2B1AAI
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (powercore-10000-pd-redux); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004x2B2AAI
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-523-power-bank-powercore-10k-pro); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004x2B3AAI
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (powercore-10000); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004x2B4AAI
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-313-power-bank-powercore-10k); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004x2B6AAI
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (powercore-ii-10000); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004x2B7AAI
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (powercore-13000); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004x2B8AAI
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-735-power-bank-powercore-19k-for-laptop); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004x2B9AAI
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-535-power-bank-powercore-19k-for-laptop); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004x2BAAAY
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (powercore-essential-20000-pd); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004x2BBAAY
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-525-power-bank-powercore-20k); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004x2BDAAY
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-325-power-bank-powercore-20k); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004x2BEAAY
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (powercore-20100); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004x2BFAAY
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-737-power-bank-powercore-26k-for-laptop); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004x2BGAAY
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (powercore-iii-elite-26k-87w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004x2BHAAY
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-537-power-bank-powercore-26k-for-laptop); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004x2BIAAY
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (powercore-26800); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004x2BJAAY
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-622-magnetic-battery-maggo); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004x2BKAAY
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-521-magnetic-battery-powercore-5k); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004x2BNAAY
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-511-charger-nano); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004x2BOAAY
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-511-charger-nano-pro); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004x2BPAAY
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-323-charger-32w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004x2BQAAY
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-312-charger-20w-ii); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004x2BRAAY
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-324-charger-40w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004x2BSAAY
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (powerport-ill-3port-65w-elite); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004x2BTAAY
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-715-charger-nano-ii-65w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004x2BUAAY
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-713-charger-nano-ii-45w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004x2BVAAY
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-735-charger-nano-ii-65w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004x2BWAAY
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-726-charger-nano-ii-65w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004x2BXAAY
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-725-charger-65w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004x2BYAAY
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (powerport-ill-2port-100w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004x2BZAAY
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-547-charger-120w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004x2BaAAI
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-521-charger-nano-pro); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004x2BbAAI
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-711-charger-nano-ii-30w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004x2BcAAI
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-nano-ii-30w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004xAsfAAE
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-523-power-bank-powercore-10k); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004xGWmAAM
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-737-power-bank-powercore-24k); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004xGpUAAU
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-735-charger-ganprime-65w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004xGpZAAU
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-737-charger-ganprime-120w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004xGpeAAE
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-747-charger-ganprime-150w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004xeYSAAY
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-733-power-bank-ganprime-powercore-65w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004xeYXAAY
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-633-magnetic-battery-maggo); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004xeYYAAY
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-321-power-bank-power-core-5k); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004xeYcAAI
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-335-power-bank-powercore-20k); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004zRHJAA2
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-621-magnetic-battery-maggo); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004zRHdAAM
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-511-charger-nano-3-30w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004zRHiAAM
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-717-charger-140w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004zVNEAA2
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-622-magnetic-battery-maggo-upgraded-version); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004zVNFAA2
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-535-power-bank-powercore-20k); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004zVNJAA2
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-521-power-bank-powercore-fusion); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004zVOvAAM
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-511-power-bank-powercore-fusion-5k); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004zZXHAA2
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-537-power-bank-powercore-24k-for-laptop); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004zZXMAA2
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-347-power-bank-powercore-40k); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004zeErAAI
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (736-charger-nano-ii-100w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004zeEwAAI
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-543-charger-65w-ii); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004zwBXAAY
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-312-charger-ace-25w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004zwC6AAI
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-313-charger-ace-45w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004zwCLAAY
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-323-charger-33w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g0000050Q1zAAE
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-prime-67w-charger); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g0000050Q24AAE
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-prime-100w-charger); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g0000050Q29AAE
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-prime-240w-charger); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g00000BdlzHAAR
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-prime-20000mah-power-bank-200w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g00000GinDvAAJ
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-20w-wall-charger-2-ports); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g00000GinGIAAZ
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-315-charger-67w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g00000GinHBAAZ
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-316-charger-67w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g00000GinHQAAZ
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-336-charger-67w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g00000Giu9GAAR
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-prime-12000mah-power-bank130w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g00000GiwbkAAB
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-335-charger); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g00000GixaFAAR
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-317-charger-100w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g00000GixaKAAR
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-312-charger-20w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g00000GixaUAAR
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (wall-charger-for-tablets-2140w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g00000GixaZAAR
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-nano-usbc-wall-charger-30w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g00000GiyKAAAZ
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-325-power-bank-powercore-20k-ii); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g00000GiyKFAAZ
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-323-power-bank-powercore-piq); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g00000GiyKGAAZ
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-621-power-bank-builtin-usbc-connector-225w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g00000GiyKZAAZ
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-nano-power-bank-225w-builtin-usbc-connector); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g00000Gj241AAB
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-334-maggo-battery-powercore-10k); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g00000Gj246AAB
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-321-maggo-battery-powercore-5k); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g00000Gj24LAAR
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-prime-27650mah-power-bank250w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g00000Gj24QAAR
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-533-power-bank-powercore-30w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g00000Gj24VAAR
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-533-power-bank-powercore-25w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g00000Gj24aAAB
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-548-power-bank-powercore-reserve-192wh); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g00000GjECrAAN
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-maggo-power-bank-10000mah-15w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g00000GjERkAAN
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-511-power-bank-powercore-fusion-30w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g00000GjLEbAAN
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (powercore-26800-pd-45w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g00000GjLFUAA3
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-power-bank-10k-225w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a08J1000000XkMcIAK
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-charger112w6portsgan); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a08J1000000Xkc2IAC
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-prime-charger-200w-6-port-gan); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a08J1000000XmldIAC
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-prime-charger-100w-3-ports-prime); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a08J1000000Xn2rIAC
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-prime-power-bank-96k-65w-fusion); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a08J1000000XtfGIAS
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-prime-charger-250w-6-ports-ganprime); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a08J1000000Y0A9IAK
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-charger-150w-4-ports); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a08J1000000Y0ATIA0
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-charger-240w-4-ports); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a08J1000000Y0bLIAS
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-charger-70w-3-ports); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a08J1000000Y0bVIAS
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-charger-50w-2-ports); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a08J1000000Y0buIAC
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-charger-30w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a08J1000000Y0yVIAS
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-nano-charger-100w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a08J1000000Y2EQIA0
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-maggo-power-bank-10k-slim); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a08J1000000Y9ZUIA0
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-maggo-power-bank-10k-35w-for-apple-watch); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a08J1000000YAMeIAO
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-zolo-power-bank-10k-30w-magnetic); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a08J1000000YMl1IAG
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-maggo-power-bank-5k-slim); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a08J1000000YNTwIAO
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-charger-140w-4port-pd-31); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a08J1000000YRRuIAO
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-powercore-iii-5k); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a08J1000000YRS4IAO
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-324-power-bank); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a08J1000000YRS9IAO
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-powercore-iii-10k); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a08J1000000YRSEIA4
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-powercore-iii-20k); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a08J1000000YRSJIA4
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-powercore-iii-sense-20k); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a08J1000000YZCHIA4
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-30-w-usb-c-charger-compact-gan-fast-charger); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a08J1000000YcH7IAK
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-power-bank-20000mah-15w-2port); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a08J1000000YcHbIAK
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-power-bank-20k-30w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a08J1000000YcHgIAK
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-power-bank-10000mah-225w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a08J1000000YcHqIAK
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-maggo-power-bank-66k); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a08J1000000YeTgIAK
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-zolo-charger-20wpd-30); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a08J1000000YgzhIAC
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-nano-charger-70w-3ports); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a08J1000000YkT7IAK
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-nano-charger-130w-6-ports); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a08J1000000Ym4IIAS
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-charger-100w-3-ports-smart-display); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a08J1000000YmEYIA0
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-nano-power-bank-5k-maggo-slim); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a08J1000000YpQ6IAK
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-prime-charger-160w-3-ports-smart-display); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a08J1000000YsC7IAK
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-prime-power-bank-26k-300w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a08J1000000YsCCIA0
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-prime-power-bank-20k-220w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a08J10000018MW1IAM
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-zolo-charger-50w-4-ports); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a08e2000008ZxQTAA0
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-prime-power-bank-20k-220w); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a08e20000097rQrAAI
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-nano-charger-45w-smart-display-180-foldable); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a08e200000Vl27oAAB
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-charger-100w-1-port-smart-display); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a08e200000WuVZrAAN
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-maggo-power-bank-2-pro); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a08e200000XNcEWAA1
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-nano-charger-neo); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a08e200000Yd9pSAAR
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-nano-universal-charger-4in1-100w-smart-display); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a08e200000av4dHAAQ
+    kind: hub
+    brand: anker
+    categories: [chargers, power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (anker-laptop-charger-pro-valorant-limited-edition); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
