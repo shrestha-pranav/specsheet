@@ -392,7 +392,7 @@ class Hygiene(unittest.TestCase):
         st, msgs = RM.evaluate(80 * M, 600 * M, b)
         self.assertEqual(st, "warn"); self.assertIn("migration trigger", msgs[0])
         live = json.loads((ROOT / "data" / "release-budget.json").read_text())
-        self.assertEqual(live["api_fail_mib"], 400)                       # raised 2026-11-27 by explicit reviewed edit
+        self.assertEqual(live["api_fail_mib"], 250)                       # 2026-11-27 explicit reviewed edit (raised 400, lowered 250 after detail/1)
         self.assertTrue(any(k.startswith("_raised_") for k in live), "a budget raise must carry its dated rationale")
 
 

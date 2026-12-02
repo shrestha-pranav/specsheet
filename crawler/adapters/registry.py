@@ -28,6 +28,7 @@ SOURCES = {
     "microsoft-surface": {"brand": "microsoft", "brand_name": "Microsoft Surface", "category": "laptops", "module": "surface", "importer": "generic"},
     "framework-us": {"brand": "framework", "brand_name": "Framework", "category": "laptops", "module": "framework", "importer": "generic"},
     "samsung-us": {"brand": "samsung", "brand_name": "Samsung", "category": "laptops", "module": "samsung", "importer": "generic"},
+    "lg-us-laptops": {"brand": "lg", "brand_name": "LG", "category": "laptops", "module": "lg_laptops", "importer": "generic"},   # 2026-12-01 A2-dev
     "razer-us": {"brand": "razer", "brand_name": "Razer", "category": "laptops", "module": "razer", "importer": "generic"},
     "energystar-monitors": {"brand": "energystar", "brand_name": "ENERGY STAR (cross-brand)", "category": "monitors", "module": "energystar_monitors", "importer": "model"},
     "lenovo-psref-monitors": {"brand": "lenovo", "brand_name": "Lenovo", "category": "monitors", "module": "lenovo_monitors", "importer": "model"},
@@ -59,6 +60,7 @@ SOURCES = {
     "sharge-us-powerbanks": {"brand": "sharge", "brand_name": "SHARGE", "category": "power-banks", "module": "shopify_powerbanks2", "importer": "model"},
     "kuxiu-us-powerbanks": {"brand": "kuxiu", "brand_name": "KUXIU", "category": "power-banks", "module": "shopify_powerbanks2", "importer": "model"},
     "mophie-us-powerbanks": {"brand": "mophie", "brand_name": "mophie", "category": "power-banks", "module": "shopify_powerbanks2", "importer": "model"},
+    "baseus-us-powerbanks": {"brand": "baseus", "brand_name": "Baseus", "category": "power-banks", "module": "baseus_store", "importer": "model"},   # 2026-12-01 A2-baseus (owner override)
     "nitecore-us-powerbanks": {"brand": "nitecore", "brand_name": "NITECORE", "category": "power-banks", "module": "nitecore_powerbanks", "importer": "model"},   # r11 A2-bat
     "anker-us-chargers": {"brand": "anker", "brand_name": "Anker", "category": "chargers", "module": "anker_chargers", "importer": "model"},
     "belkin-us-chargers": {"brand": "belkin", "brand_name": "Belkin", "category": "chargers", "module": "belkin_chargers", "importer": "model"},
@@ -74,6 +76,7 @@ SOURCES = {
     "plugable-us-chargers": {"brand": "plugable", "brand_name": "Plugable", "category": "chargers", "module": "shopify_chargers", "importer": "model"},
     "nekteck-us-chargers": {"brand": "nekteck", "brand_name": "Nekteck", "category": "chargers", "module": "shopify_chargers", "importer": "model"},
     "choetech-us-chargers": {"brand": "choetech", "brand_name": "CHOETECH", "category": "chargers", "module": "shopify_chargers", "importer": "model"},
+    "baseus-us-chargers": {"brand": "baseus", "brand_name": "Baseus", "category": "chargers", "module": "baseus_store", "importer": "model"},   # 2026-12-01 A2-baseus (owner override)
     "kuxiu-us-chargers": {"brand": "kuxiu", "brand_name": "KUXIU", "category": "chargers", "module": "kuxiu_chargers", "importer": "model"},   # r11 A2-chg
     "ecoflow-us-stations": {"brand": "ecoflow", "brand_name": "EcoFlow", "category": "power-stations", "module": "shopify_powerstations", "importer": "model"},
     "bluetti-us-stations": {"brand": "bluetti", "brand_name": "BLUETTI", "category": "power-stations", "module": "shopify_powerstations", "importer": "model"},
@@ -81,8 +84,14 @@ SOURCES = {
     "goalzero-us-stations": {"brand": "goal_zero", "brand_name": "Goal Zero", "category": "power-stations", "module": "shopify_powerstations", "importer": "model"},
     "ankersolix-us-stations": {"brand": "anker", "brand_name": "Anker", "category": "power-stations", "module": "ankersolix_stations", "importer": "model"},
     "pecron-us-stations": {"brand": "pecron", "brand_name": "PECRON", "category": "power-stations", "module": "pecron_stations", "importer": "model"},   # r11 A2-bat
+    "otterbox-us-chargers": {"brand": "otterbox", "brand_name": "OtterBox", "category": "chargers", "module": "shopify_pwr_r13", "importer": "model"},   # r13 A2-pwr
+    "nimble-us-chargers": {"brand": "nimble", "brand_name": "Nimble", "category": "chargers", "module": "shopify_pwr_r13", "importer": "model"},   # r13 A2-pwr
+    "lention-us-chargers": {"brand": "lention", "brand_name": "LENTION", "category": "chargers", "module": "shopify_pwr_r13", "importer": "model"},   # r13 A2-pwr
+    "dabbsson-us-stations": {"brand": "dabbsson", "brand_name": "Dabbsson", "category": "power-stations", "module": "shopify_pwr_r13", "importer": "model"},   # r13 A2-pwr
+    "fossibot-us-stations": {"brand": "fossibot", "brand_name": "FOSSiBOT", "category": "power-stations", "module": "shopify_pwr_r13", "importer": "model"},   # r13 A2-pwr
     "dreame-us-robovac": {"brand": "dreame", "brand_name": "Dreame", "category": "robot-vacuums", "module": "dreame_robovac", "importer": "model"},
     "roborock-us-robovac": {"brand": "roborock", "brand_name": "Roborock", "category": "robot-vacuums", "module": "roborock_robovac", "importer": "model"},
+    "switchbot-us-robovac": {"brand": "switchbot", "brand_name": "SwitchBot", "category": "robot-vacuums", "module": "switchbot_robovac", "importer": "model"},   # 2026-12-01 A2-home2
     "narwal-us-robovac": {"brand": "narwal", "brand_name": "Narwal", "category": "robot-vacuums", "module": "narwal_robovac", "importer": "model"},
     "ecovacs-us-robovac": {"brand": "ecovacs", "brand_name": "ECOVACS", "category": "robot-vacuums", "module": "ecovacs_robovac", "importer": "model"},
     "irobot-us-robovac": {"brand": "irobot", "brand_name": "iRobot", "category": "robot-vacuums", "module": "irobot_robovac", "importer": "model"},
@@ -104,6 +113,12 @@ SOURCES = {
     "energystar-clothes-dryers": {"brand": "energystar", "brand_name": "ENERGY STAR (cross-brand)", "category": "clothes-dryers", "module": "energystar_siblings", "importer": "model"},   # r12 A2-appl2
     "energystar-light-bulbs": {"brand": "energystar", "brand_name": "ENERGY STAR (cross-brand)", "category": "light-bulbs", "module": "energystar_bulbs", "importer": "model"},   # r12 A2-bulb
     "zigbee2mqtt-devices": {"brand": "zigbee2mqtt", "brand_name": "Zigbee2MQTT device definitions (cross-brand)", "category": "smart-home", "module": "zigbee2mqtt_devices", "importer": "model"},   # r12 A2-home
+    "philips-hue-us-bulbs": {"brand": "philips", "brand_name": "Philips Hue (Signify)", "category": "light-bulbs", "module": "signify_bulbs", "importer": "model"},   # r13 A2-hue
+    "wiz-us-bulbs": {"brand": "wiz", "brand_name": "WiZ (Signify)", "category": "light-bulbs", "module": "signify_bulbs", "importer": "model"},   # r13 A2-hue
+    "feit-us-bulbs": {"brand": "feit_electric", "brand_name": "Feit Electric", "category": "light-bulbs", "module": "feit_bulbs", "importer": "model"},   # 2026-12-01 A2-home2
+    "govee-us-bulbs": {"brand": "govee", "brand_name": "Govee", "category": "light-bulbs", "module": "maker_bulbs", "importer": "model"},   # 2026-12-01 A2-home2
+    "kasa-us-bulbs": {"brand": "kasa", "brand_name": "Kasa (TP-Link)", "category": "light-bulbs", "module": "maker_bulbs", "importer": "model"},   # 2026-12-01 A2-home2
+    "wyze-us-bulbs": {"brand": "wyze", "brand_name": "Wyze", "category": "light-bulbs", "module": "maker_bulbs", "importer": "model"},   # 2026-12-01 A2-home2
     # r12 A2-safe: CPSC recalls overlay, one source per category (crawler/adapters/cpsc_recalls.py; shared fetch store raw/cpsc-recalls)
     **{f"cpsc-recalls-{c}": {"brand": "cpsc", "brand_name": "U.S. CPSC recalls (cross-brand)", "category": c, "module": "cpsc_recalls", "importer": "model"}
        for c in ("air-purifiers", "chargers", "clothes-dryers", "clothes-washers", "dishwashers", "freezers", "monitors", "power-banks", "power-stations", "refrigerators", "robot-vacuums", "routers", "smart-home", "tvs")},

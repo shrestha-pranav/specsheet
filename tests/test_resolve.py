@@ -6,6 +6,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts")); sys.path.insert(0, str(ROOT / "crawler" / "adapters"))
 import normalize as N  # noqa: E402
 import resolve as R  # noqa: E402
+import detail_codec as DC  # noqa: E402
 import _cpu  # noqa: E402
 
 U = N.units({"specs": [{"key": "x", "unit": "nits"}]})
@@ -152,18 +153,18 @@ class PublishFixtureTest(unittest.TestCase):
         api = tmp / "api"
         idx = json.loads((api / "fx" / "index.json").read_text())
         self.assertEqual({r["id"] for r in idx}, {"acme-m1", "acme-m1-blk"})
-        m1 = json.loads((api / "fx" / "products" / "acme-m1.json").read_text())
+        m1 = DC.expand(json.loads((api / "fx" / "products" / "acme-m1.json").read_text()))
         self.assertNotIn("joules", m1["specs"], "candidate claim never in the trusted record")
         self.assertNotIn("joules", json.loads((api / "fx" / "facets.json").read_text())["joules"].get("counts", {}) or {})
         pps = m1["specs"]["pps.max_a"]
         self.assertEqual((pps["value"], pps["kind"], pps["alternatives"][0]["kind"], len(pps["conditional"])), (5, "official", "measured", 1))
-        blk = json.loads((api / "fx" / "products" / "acme-m1-blk.json").read_text())
+        blk = DC.expand(json.loads((api / "fx" / "products" / "acme-m1-blk.json").read_text()))
         out = blk["specs"]["outlets"]
         self.assertEqual(out["inherited_from"], "acme-m1")
         src = {s["id"]: s for s in blk["sources"]}
         self.assertEqual(src[out["sources"][0]]["url"], "https://acme.example/m1", "inherited provenance = the ancestor's real URL")
         self.assertEqual(blk["specs"]["color"]["sources"], ["s1"]); self.assertEqual(src["s1"]["url"], "https://acme.example/m1-blk")
-        prev = json.loads((api / "preview" / "fx" / "products" / "acme-m1.json").read_text())
+        prev = DC.expand(json.loads((api / "preview" / "fx" / "products" / "acme-m1.json").read_text()))
         self.assertEqual(set(prev["specs"]), {"joules"}, "preview detail is a delta over the trusted record")
         self.assertEqual(prev["review_scope"], "preview")
 

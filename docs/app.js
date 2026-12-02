@@ -150,12 +150,26 @@
     })().catch(error => { indexCache.delete(key); throw error; }));
     return indexCache.get(key);
   };
-  const normalizeRecord = record => record.record_format === 'specsheet.record/1' ? {
+  // Detail files are written in the detail/1 encoding (scripts/detail_codec.py, manifest.detail_defaults): spec fields equal to their default
+  // and a trusted record's standard notes / identity caveat are omitted on disk. Decode first so everything below sees full records.
+  const DETAIL_DEFAULTS = {'detail/1': {spec:{status:'known',kind:'official',unit:null,confidence:null,source_scope:'field'},
+    record:{notes:'Values are manufacturer-published claims accepted by a recorded decision (data/decisions: ledger or versioned policy).',
+      identity_caveat:'Identity from manufacturer identifiers; links shown are approved (source-stated or human-reviewed).'}}};
+  const expandDetail = record => {
+    if (!record || typeof record !== 'object' || !Object.hasOwn(record, 'defaults')) return record;
+    const table = DETAIL_DEFAULTS[record.defaults];
+    if (!table) throw new Error(`Unknown detail encoding ${record.defaults}`);
+    const {defaults, ...rest} = record;
+    const out = {...(rest.review_scope === 'trusted' ? table.record : {}), ...rest};
+    if (rest.specs && typeof rest.specs === 'object') out.specs = Object.fromEntries(Object.entries(rest.specs).map(([key, spec]) => [key, {...table.spec, ...spec}]));
+    return out;
+  };
+  const normalizeRecord = raw => { const record = expandDetail(raw); return record.record_format === 'specsheet.record/1' ? {
       ...record, brand:record.brand?.name || '', model:record.identifiers?.find(id => id.role === 'key')?.value || '',
       family:record.relations?.find(link => link.type === 'member_of_family' && link.status === 'approved')?.target || '',
       variant:record.variant_label, identity_caveat:'Identity follows the published manufacturer identifier and approved relationships.',
       marketing_terms:[], documents:record.documents || [], media:record.media || [], sources:record.sources || [],
-      notes:Array.isArray(record.notes) ? record.notes.join(' · ') : record.notes || ''} : record;
+      notes:Array.isArray(record.notes) ? record.notes.join(' · ') : record.notes || ''} : record; };
   const previewDetail = (category, productId) => {
     const key = `preview/${category.id}/${productId}`;
     if (!detailCache.has(key)) detailCache.set(key, category.preview?.products
@@ -656,6 +670,7 @@
       const minRaw = filters[facetKey(field, 'min')], maxRaw = filters[facetKey(field, 'max')];
       if (!minRaw && !maxRaw) return true;
       if (!isKnown(spec)) return false;
+      if (minRaw && spec.qualifier === 'up_to') return false;   // r14 ruling: "up to N" never satisfies a >= gate (maybe, via upToMin); mirrors presets.py _verdict1
       const low = field.type === 'range' ? Number(spec.value?.min) : Number(spec.value);
       const high = field.type === 'range' ? Number(spec.value?.max) : Number(spec.value);
       if (!Number.isFinite(low) || !Number.isFinite(high)) return false;
@@ -671,7 +686,8 @@
   };
   // A filter is "active" when it has a value; a row whose field is unknown is neither a match nor a mismatch for it (unknown is never no).
   const facetActive = (field, filters) => Object.keys(filters).some(key => key.startsWith(`f_${field.key}_`) && filters[key] && !['unknown','__unknown'].includes(filters[key]));
-  const unknownBlocks = (row, field, filters) => facetActive(field, filters) && !isKnown(specObject(row, field.key)) && !altsRuleOut(row, field, filters);
+  const upToMin = (row, field, filters) => { const spec = specObject(row, field.key); return isKnown(spec) && spec.qualifier === 'up_to' && ['number','integer','range'].includes(field.type) && field.facet?.kind !== 'enum' && !!filters[facetKey(field, 'min')]; };
+  const unknownBlocks = (row, field, filters) => facetActive(field, filters) && (!isKnown(specObject(row, field.key)) || upToMin(row, field, filters)) && !altsRuleOut(row, field, filters);
   const facetPass = (row, fields, filters, lenient) => fields.every(field => matchFacet(row, field, filters) || (lenient && (unknownBlocks(row, field, filters) || disagrees(row, field, filters))));
   const disagreeRow = (row, fields, filters) => fields.some(field => disagrees(row, field, filters));
   const coverage = row => { const parts = Object.values(row.completeness || {}); const total = parts.reduce((n, p) => n + p[1], 0); return total ? parts.reduce((n, p) => n + p[0], 0) / total : 0; };

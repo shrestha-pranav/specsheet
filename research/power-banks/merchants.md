@@ -18,7 +18,7 @@ Retail listings are aliases only (team rule). Nothing below was scraped.
 | sharge.com | adapter (sharge-us-powerbanks) | Shopify; accordion spec rows with 'Product Model'. |
 | kuxiu.com | adapter (kuxiu-us-powerbanks) | Shopify; metafield spec grid with 'Model'. |
 | www.mophie.com | adapter (mophie-us-powerbanks) | Shopify; thin Technical Specifications table; ~210 licensed/limited skin pages excluded at discovery. |
-| www.baseus.com | unstructured (no adapter) | specs as images + Amazon-attribute template; colour SKUs only on new lines. |
+| www.baseus.com | adapter baseus_store (owner override 2026-12-01.1) | no spec rows (images + Amazon template); identity from title model / SKU stem; headline phrases only. |
 
 ## r7 PPS sweep (A2-pb, 2026-11-26): where PPS is stated, per maker (stored snapshots, 0 new requests)
 | maker | PPS stated where | used |
@@ -32,7 +32,7 @@ Retail listings are aliases only (team rule). Nothing below was scraped.
 | KUXIU | only a customer review mentions PPS | 0 (reviews are not maker statements) |
 | Belkin | never on product pages; support articles (D9) gave BPB024 | 0 new |
 | mophie | never (pages and 37 hub manuals, A3 r6) | 0 |
-| Baseus | no adapter (specs are images; www.baseus.com listed crawl agent) | not built |
+| Baseus | baseus_store (title model; no spec rows) | 51 models, identity + preview headline capacity |
 | Samsung | www.samsung.com is crawl human_only (2026-11-25.6) | never fetched |
 
 ## r10 PPS sweep (A2-pb, 2026-11-26): 0 HTTP requests (stored pages + stored documents only)

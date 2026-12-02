@@ -88,6 +88,8 @@ def _verdict1(row, field, suffix, value):
         return "unknown"
     val = row["v"][key]
     if kind in NUMERIC and not enum_facet:
+        if suffix == "min" and ((row.get("x") or {}).get(key) or {}).get("qualifier") == "up_to":
+            return "unknown"    # r14 ruling: an "up to N" value is a ceiling, never proof of >= a gate (maybe, never match or no). Mirrors app.js upToMin.
         if kind == "range":
             lo, hi = (val or {}).get("min"), (val or {}).get("max")
         else:

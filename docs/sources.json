@@ -1,7 +1,7 @@
 {
  "generated_from": "data/source-policy.yaml",
- "policy_version": "2026-11-26.14",
- "policy_sha256": "8987cdf3abfa7095f6e9b2320a3716135abd6efd188b577d4a2a1a73841101ea",
+ "policy_version": "2026-12-01.4",
+ "policy_sha256": "a3f148a996550d2a25117ddb7236e5475c2432e33c106eadbacc54b39b0ca32b",
  "license_scope": "compilation + values whose sources[] include licence_grant:true; other values are facts with links, not licensed by us",
  "granted": [
   {
@@ -124,10 +124,10 @@
    "match": "exact",
    "kind": "maker",
    "credit": "LG official specification pages",
-   "crawl": "human_only",
    "categories": [
     "monitors",
-    "tvs"
+    "tvs",
+    "laptops"
    ],
    "to_clear": "LG permission. Existing stored values stay published as facts + link pending owner decision (same as Samsung/Apple, parked (a)); no new agent fetches."
   },
@@ -136,7 +136,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "ASUS official specification pages",
-   "crawl": "human_only",
    "categories": [
     "laptops",
     "monitors",
@@ -149,7 +148,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "Samsung official specification pages",
-   "crawl": "human_only",
    "categories": [
     "ssds",
     "tvs"
@@ -183,7 +181,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "TP-Link official specification pages",
-   "crawl": "human_only",
    "categories": [
     "routers"
    ],
@@ -194,7 +191,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "ASUS ROG official specification pages",
-   "crawl": "human_only",
    "categories": [
     "laptops",
     "monitors"
@@ -273,7 +269,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "TCL official specification pages",
-   "crawl": "human_only",
    "categories": [
     "tvs"
    ],
@@ -294,7 +289,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "ECOVACS official specification pages",
-   "crawl": "human_only",
    "categories": [
     "robot-vacuums"
    ],
@@ -315,10 +309,10 @@
    "match": "exact",
    "kind": "maker",
    "credit": "Anker official specification pages",
-   "crawl": "human_only",
    "categories": [
     "chargers",
-    "power-banks"
+    "power-banks",
+    "power-strips"
    ],
    "to_clear": "Anker written consent, or a coordinator/owner ruling on the values already stored (power banks 23 pages; chargers: A2-chg lane)."
   },
@@ -327,7 +321,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "NETGEAR official specification pages",
-   "crawl": "human_only",
    "categories": [
     "routers"
    ],
@@ -338,7 +331,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "Belkin official specification pages",
-   "crawl": "human_only",
    "categories": [
     "chargers",
     "power-banks",
@@ -351,7 +343,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "BLUETTI official specification pages",
-   "crawl": "human_only",
    "categories": [
     "power-stations"
    ],
@@ -373,10 +364,10 @@
    "match": "exact",
    "kind": "maker",
    "credit": "INIU official specification pages",
-   "crawl": "human_only",
    "categories": [
     "chargers",
-    "power-banks"
+    "power-banks",
+    "power-strips"
    ],
    "to_clear": "INIU permission, or a coordinator/owner ruling on the values already stored (power banks 41 pages; chargers: A2-chg lane)."
   },
@@ -385,7 +376,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "Goal Zero official specification pages",
-   "crawl": "human_only",
    "categories": [
     "power-stations"
    ],
@@ -406,7 +396,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "EcoFlow official specification pages",
-   "crawl": "human_only",
    "categories": [
     "power-banks",
     "power-stations"
@@ -418,7 +407,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "Anker SOLIX official specification pages",
-   "crawl": "human_only",
    "categories": [
     "power-stations"
    ],
@@ -429,10 +417,10 @@
    "match": "exact",
    "kind": "maker",
    "credit": "UGREEN official specification pages",
-   "crawl": "human_only",
    "categories": [
     "chargers",
-    "power-banks"
+    "power-banks",
+    "power-strips"
    ],
    "to_clear": "UGREEN permission, or a coordinator/owner ruling on the values already stored (power banks 29 pages; chargers: A2-chg lane)."
   },
@@ -441,7 +429,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "SHARGE official specification pages",
-   "crawl": "human_only",
    "categories": [
     "power-banks"
    ],
@@ -471,7 +458,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "Jackery official specification pages",
-   "crawl": "human_only",
    "categories": [
     "power-stations"
    ],
@@ -504,10 +490,10 @@
    "match": "exact",
    "kind": "maker",
    "credit": "CUKTECH official specification pages",
-   "crawl": "human_only",
    "categories": [
     "chargers",
-    "power-banks"
+    "power-banks",
+    "power-strips"
    ],
    "to_clear": "CUKTECH written consent, or a coordinator/owner ruling on the values already stored (power banks 14 pages; chargers: A2-chg lane)."
   },
@@ -516,7 +502,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "Levoit official specification pages",
-   "crawl": "human_only",
    "categories": [
     "air-purifiers"
    ],
@@ -527,7 +512,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "CHOETECH official specification pages",
-   "crawl": "human_only",
    "categories": [
     "chargers"
    ],
@@ -548,7 +532,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "Satechi official specification pages",
-   "crawl": "human_only",
    "categories": [
     "chargers"
    ],
@@ -559,7 +542,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "HyperJuice (Targus) official specification pages",
-   "crawl": "human_only",
    "categories": [
     "chargers"
    ],
@@ -570,7 +552,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "Narwal official specification pages",
-   "crawl": "human_only",
    "categories": [
     "robot-vacuums"
    ],
@@ -581,7 +562,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "AUKEY official specification pages",
-   "crawl": "human_only",
    "categories": [
     "chargers"
    ],
@@ -654,7 +634,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "Jasco (GE-licensed) official product pages",
-   "crawl": "human_only",
    "categories": [
     "power-strips"
    ],
@@ -695,7 +674,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "Apple official tech-specs pages",
-   "crawl": "human_only",
    "categories": [
     "laptops"
    ],
@@ -706,12 +684,12 @@
    "match": "exact",
    "kind": "maker",
    "credit": "Baseus official product pages",
-   "crawl": "human_only",
    "categories": [
     "chargers",
-    "power-banks"
+    "power-banks",
+    "power-strips"
    ],
-   "to_clear": "Baseus written consent. Stored crawl.py v0 pages (power strips) and any power-bank pages: coordinator/owner ruling."
+   "to_clear": "OWNER OVERRIDE 2026-12-01.1: crawled despite the ToS automated-collection clause (no Baseus consent). Baseus written consent would clear it; on any objection flip to human_only and take down."
   },
   {
    "domain": "furmanpower.com",
@@ -727,7 +705,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "Austere official product pages",
-   "crawl": "human_only",
    "categories": [
     "power-strips"
    ],
@@ -738,7 +715,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "Plugable official product pages",
-   "crawl": "human_only",
    "categories": [
     "chargers"
    ],
@@ -749,7 +725,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "Nekteck official product pages",
-   "crawl": "human_only",
    "categories": [
     "chargers"
    ],
@@ -788,7 +763,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "NETGEAR datasheets",
-   "crawl": "human_only",
    "categories": [
     "routers"
    ],
@@ -799,7 +773,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "NETGEAR documents",
-   "crawl": "human_only",
    "categories": [
     "routers"
    ],
@@ -866,7 +839,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "Samsung spec sheets",
-   "crawl": "human_only",
    "categories": [
     "ssds",
     "tvs"
@@ -878,7 +850,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "Apple documents",
-   "crawl": "human_only",
    "categories": [
     "laptops"
    ],
@@ -889,7 +860,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "Apple documents",
-   "crawl": "human_only",
    "categories": [
     "laptops"
    ]
@@ -899,10 +869,10 @@
    "match": "exact",
    "kind": "maker",
    "credit": "Belkin document host",
-   "crawl": "human_only",
    "categories": [
     "chargers",
-    "power-banks"
+    "power-banks",
+    "power-strips"
    ],
    "to_clear": "Belkin permission. Stored leaflets unchanged pending a coordinator/owner ruling."
   },
@@ -911,7 +881,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "APC by Schneider Electric official specification pages",
-   "crawl": "human_only",
    "categories": [
     "power-strips"
    ],
@@ -922,7 +891,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "APC by Schneider Electric official specification pages",
-   "crawl": "human_only",
    "categories": [
     "power-strips"
    ],
@@ -933,7 +901,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "eufy (Anker) official product pages",
-   "crawl": "human_only",
    "categories": [
     "robot-vacuums"
    ],
@@ -944,7 +911,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "SwitchBot official product pages",
-   "crawl": "human_only",
    "categories": [
     "robot-vacuums"
    ],
@@ -955,7 +921,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "Lefant official product pages",
-   "crawl": "human_only",
    "categories": [
     "robot-vacuums"
    ],
@@ -966,7 +931,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "yeedi official product pages",
-   "crawl": "human_only",
    "categories": [
     "robot-vacuums"
    ],
@@ -977,7 +941,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "Proscenic official product pages",
-   "crawl": "human_only",
    "categories": [
     "robot-vacuums"
    ],
@@ -988,9 +951,9 @@
    "match": "exact",
    "kind": "maker",
    "credit": "Wyze official product pages",
-   "crawl": "human_only",
    "categories": [
-    "robot-vacuums"
+    "robot-vacuums",
+    "light-bulbs"
    ],
    "to_clear": "Wyze permission."
   },
@@ -999,7 +962,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "TP-Link Tapo official product pages",
-   "crawl": "human_only",
    "categories": [
     "robot-vacuums"
    ],
@@ -1052,7 +1014,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "DJI official product pages",
-   "crawl": "human_only",
    "categories": [
     "power-stations"
    ],
@@ -1063,7 +1024,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "Zendure official product pages",
-   "crawl": "human_only",
    "categories": [
     "power-stations"
    ],
@@ -1074,7 +1034,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "Dabbsson official product pages",
-   "crawl": "human_only",
    "categories": [
     "power-stations"
    ],
@@ -1085,7 +1044,6 @@
    "match": "subdomains",
    "kind": "maker",
    "credit": "VTOMAN official product pages",
-   "crawl": "human_only",
    "categories": [
     "power-stations"
    ],
@@ -1096,18 +1054,26 @@
    "match": "exact",
    "kind": "maker",
    "credit": "FOSSiBOT official product pages",
-   "crawl": "human_only",
    "categories": [
     "power-stations"
    ],
    "to_clear": "FOSSiBOT permission (5 station models, US SKUs prefixed US)."
   },
   {
+   "domain": "www.aoc.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "AOC official specification pages",
+   "categories": [
+    "monitors"
+   ],
+   "to_clear": "Legal disclosure bars permanent storage/reproduction of the pages. We store only the spec excerpt (title, JSON-LD, spec accordion) and publish facts with a source link; coordinator/owner to confirm this reading."
+  },
+  {
    "domain": "www.hp.com",
    "match": "exact",
    "kind": "maker",
    "credit": "HP official specification pages",
-   "crawl": "human_only",
    "categories": [
     "laptops",
     "monitors"
@@ -1161,7 +1127,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "OtterBox official product pages",
-   "crawl": "human_only",
    "categories": [
     "chargers"
    ],
@@ -1172,7 +1137,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "ESR official product pages",
-   "crawl": "human_only",
    "categories": [
     "chargers"
    ],
@@ -1183,7 +1147,6 @@
    "match": "subdomains",
    "kind": "maker",
    "credit": "Nimble official product pages",
-   "crawl": "human_only",
    "categories": [
     "chargers"
    ],
@@ -1194,7 +1157,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "LENTION official product pages",
-   "crawl": "human_only",
    "categories": [
     "chargers"
    ],
@@ -1266,7 +1228,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "Cree Lighting official product pages",
-   "crawl": "human_only",
    "categories": [
     "light-bulbs"
    ],
@@ -1277,7 +1238,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "GE Lighting, a Savant company (Cync) official product pages",
-   "crawl": "human_only",
    "categories": [
     "light-bulbs"
    ],
@@ -1309,7 +1269,6 @@
    "match": "subdomains",
    "kind": "maker",
    "credit": "LEDVANCE US (redirects to www.ledvance.com)",
-   "crawl": "human_only",
    "categories": [
     "light-bulbs"
    ]
@@ -1330,7 +1289,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "Govee official product pages",
-   "crawl": "human_only",
    "categories": [
     "light-bulbs"
    ],
@@ -1341,7 +1299,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "Nanoleaf official product pages",
-   "crawl": "human_only",
    "categories": [
     "light-bulbs"
    ],
@@ -1352,7 +1309,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "Feit Electric official product pages",
-   "crawl": "human_only",
    "categories": [
     "light-bulbs"
    ],
@@ -1374,7 +1330,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "Sengled official product pages",
-   "crawl": "human_only",
    "categories": [
     "light-bulbs"
    ]
@@ -1394,7 +1349,6 @@
    "match": "exact",
    "kind": "maker",
    "credit": "TP-Link Kasa official product pages",
-   "crawl": "human_only",
    "categories": [
     "light-bulbs"
    ]

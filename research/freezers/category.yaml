@@ -5,10 +5,10 @@ description: "US stand-alone freezers (upright, chest, compact) by maker model n
   limit and % below it, refrigerant, ice maker, connected. ENERGY STAR publishes no dimensions for freezers. Source: ENERGY STAR Certified
   Residential Freezers (U.S. EPA). Absent from ENERGY STAR = unknown, never 'not certified'."
 columns: [config.es_type, capacity.total_ft3, energy.annual_kwh, config.defrost, cert.energy_star]
-# r12 A2-appl2: same pattern-entity rules as refrigerators (scripts/escover.py). Coverage edges stay proposals (no relation policy names
-# energystar_siblings@1: the dataset documents '*' = a letter, A1's matcher uses [A-Z0-9]; ruling requested).
+# r12 A2-appl2: same pattern-entity rules as refrigerators. r13 A2-cov: coverage edges via scripts/escover_strict.py (coordinator ruling: link
+# only if the model matches with '*' = letter, '#' = digit AND exactly one pattern of the brand matches with '*' = any letter or digit).
 features: [es_pattern_entities]
-es_patterns: {source: energystar-freezers}
+es_patterns: {source: energystar-freezers, wildcard: strict_letter}   # r13 A2-cov: scripts/escover_strict.py (strict match + loose-unique)
 brand_aliases: {ge_profile: ge, cafe: ge, monogram: ge, ge_adora: ge, frigidaire_gallery: frigidaire, frigidaire_professional: frigidaire,
   lg_signature: lg, jenn_air: jennair, kitchen_aid: kitchenaid, viking_range_llc: viking, sks: signature_kitchen_suite,
   signature_kitchen_suite_sks: signature_kitchen_suite, thorkitchen: thor_kitchen, westbend: west_bend, danby_designer: danby, danby_diplomat: danby,

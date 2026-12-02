@@ -50,6 +50,7 @@ import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import catmeta  # noqa: E402
+import detail_codec as DC  # noqa: E402
 import normalize as N  # noqa: E402
 import source_policy as SP  # noqa: E402
 
@@ -789,7 +790,7 @@ def current_value(cat, eid, key, api=None):
     p = api / str(cat) / "products" / f"{eid}.json"
     if not p.exists():
         return "not published", None
-    sp = (json.loads(p.read_text()).get("specs") or {}).get(key)
+    sp = (DC.expand(json.loads(p.read_text())).get("specs") or {}).get(key)     # detail/1: an omitted status means known
     if not sp:
         return "unknown", None
     return sp.get("status"), sp.get("value")

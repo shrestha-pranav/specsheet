@@ -27,3 +27,9 @@ entity with several refs (Jackery Explorer 5000 Plus has 4 pages, BLUETTI Elite 
 5. Retail listings (Amazon titles, 'Solar Generator 1000 v2') are aliases only. Market: US storefronts with global model numbers
    (`identity_scope.cross_market_brands: "*"`).
 6. Data issue to review: BLUETTI prints GTIN 00193022003033 on both PR100V2 and PR200V2 (identity_conflicts row; GTIN is alias-only).
+7. **Recall-only records merge only by a maker-stated identity** (A2-cov r13). CPSC 26-010 names EcoFlow model `EFD310` ("EcoFlow DELTA Max
+   (2000)" on the nameplate, per the notice); the recall-only record `ecoflow-efd310` keys mfr_model EFD310. No store-derived entity
+   carries EFD310 or any DELTA Max (2000/1600) string: the original DELTA Max is not in the us.ecoflow.com catalog we crawled (registry and
+   raw/ecoflow-us-stations checked 2026-11-27). The nearest name, `ecoflow-efdelta2max` (EFDELTA2MAX, DELTA 2 Max), is a different model:
+   a different maker model number for a later generation, and is NOT the recalled unit: no merge, no recall transfer. If a maker page
+   ever lists EFD310 as an SKU/alias of an entity, the exact-model rule merges it; a name match ("Delta Max") alone never does.

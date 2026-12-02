@@ -150,8 +150,7 @@ class Fixture(unittest.TestCase):
         self.assertNotIn("gen.color", self.rows(self.api)["widgetco-w-100"]["v"])
         facets = json.loads((self.api / "widgets" / "facets.json").read_text())
         self.assertEqual(facets["gen.color"]["counts"], {})
-        slim = {r["id"]: r for r in json.loads((self.api / "widgets" / "products.json").read_text())}
-        self.assertIsNone(slim["widgetco-w-100"]["specs"]["gen.color"]["value"])
+        self.assertFalse((self.api / "widgets" / "products.json").exists(), "slim v0 products.json retired for profile categories (A3-slim r13)")
         self.assertNotIn("gen.color", json.loads((self.pack / "index" / "widgets.json").read_text())[0]["v"])
         self.assertNotIn("gen.color", self.bulk(self.paid).get("widgetco-w-100", {}).get("specs", {}).get("gen.color", {}).get("value") or {})
         text = tree_text(self.api, self.api2, self.pack, self.paid)

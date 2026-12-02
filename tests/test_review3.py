@@ -234,9 +234,11 @@ class Fix3Conditions(unittest.TestCase):
 
 
 class Policies(unittest.TestCase):
+    # r14 (A3-fix): robovac @5 -> @6 (ecovacs discover fix, fingerprint pin)
     # r6: power banks re-issued as @5 (parser bump for the repeated-port-row fix); @4 joins the inert superseded set
-    NEW = {"claim/mfr-robovac-structured@5", "claim/mfr-power-banks-structured@10", "claim/dcl-matter-certified@2",
-           "claim/belkin-support-articles@1", "claim/mfr-power-banks-nitecore@2"}   # r7: power banks @5 -> @6; A2 preset fill: @6 -> @7; 2026-11-25: + Belkin support articles; 2026-11-26 r7 PPS: @7 -> @8; review-9: @8 -> @9; review-10: @9 -> @10; r11: + NITECORE (own policy); review-11: NITECORE @1 -> @2
+    NEW = {"claim/mfr-robovac-structured@6", "claim/mfr-power-banks-structured@10", "claim/dcl-matter-certified@2",
+           "claim/belkin-support-articles@1", "claim/mfr-power-banks-nitecore@2",
+           "claim/mfr-robovac-switchbot@1", "claim/mfr-baseus-powerbanks@2"}   # r7: power banks @5 -> @6; A2 preset fill: @6 -> @7; 2026-11-25: + Belkin support articles; 2026-11-26 r7 PPS: @7 -> @8; review-9: @8 -> @9; review-10: @9 -> @10; r11: + NITECORE (own policy); 2026-12-01: + Baseus (own policy, baseus_powerbanks power-bank extractor); review-11: NITECORE @1 -> @2
     OLD = {"claim/mfr-robovac-structured@2", "claim/mfr-robovac-structured@3", "claim/mfr-robovac-structured@4",
            "claim/mfr-power-banks-structured@2", "claim/mfr-power-banks-structured@3", "claim/mfr-power-banks-structured@4", "claim/mfr-power-banks-structured@5", "claim/mfr-power-banks-structured@6", "claim/mfr-power-banks-structured@7", "claim/mfr-power-banks-structured@8", "claim/mfr-power-banks-structured@9", "claim/dcl-matter-certified@1"}
 
@@ -250,7 +252,7 @@ class Policies(unittest.TestCase):
                and not s.startswith("cpsc-recalls-")}       # r12: the cross-category CPSC overlay is under claim/cpsc-recalls@1
         covered = {x for i in self.NEW for x in pol[i]["match"]["extractors"]}
         self.assertEqual(cur, covered, "every current robovac/power-bank extractor is under exactly the new policies")
-        self.assertNotIn("smart.matter", pol["claim/mfr-robovac-structured@5"]["match"]["keys"]["dreame-us-robovac"])
+        self.assertNotIn("smart.matter", pol["claim/mfr-robovac-structured@6"]["match"]["keys"]["dreame-us-robovac"])
 
     def test_superseded_active_policies_accept_nothing_now(self):
         dec = D.Decisions(ROOT / "data")

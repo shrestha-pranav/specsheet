@@ -27,6 +27,7 @@ import argparse, glob, gzip, hashlib, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import source_policy  # noqa: E402  (the one policy reader)
+import detail_codec  # noqa: E402  (docs detail encoding, A3-slim r13)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAX_CHANGE_ROWS = 5000  # per category per release; the Worker truncates further
@@ -89,7 +90,7 @@ def withheld_keys(rec, pol):
 def build_category(cat, docs, pol, tier, out, shard_hex=2):
     prods, cov = {}, {"free": [0, 0], "granted": [0, 0], "paid": [0, 0]}
     for f in sorted(glob.glob(os.path.join(docs, cat["id"], "products", "*.json"))):
-        raw = jload(f)
+        raw = detail_codec.expand(jload(f))     # docs details are detail/1-encoded; the pack and bulk keep the full record
         rec = pol.gate(raw, tier)
         if rec is not None:
             prods[rec["id"]] = rec

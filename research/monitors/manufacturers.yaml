@@ -28,6 +28,7 @@ manufacturers:
   apple:    {status: viable, how: "2 products (Studio Display, Pro Display XDR): https://www.apple.com/studio-display/specs/ 200 SSR (170 KB). Hand-sized, reuse apple.py pattern."}
   philips:  {status: unprobed_partial, how: "MMD/Philips monitors sold in US by Philips-licensed MMD (philips.com/c-m-pc/monitors 404; US shop path not found). Energy Star lists 185 PHILIPS models: seed from there."}
   hp:       {status: human_only, how: "A2-mon r8 2026-11-26: robots.txt 200 (allows ClaudeBot et al.), but terms-of-use limit Permitted Uses to personal/business purchasing and bar copying Materials, and the Acceptable Use Policy bars high-volume robots/spiders/scripts for data gathering: www.hp.com crawl human_only (Samsung/Apple/APC standard). Product pages not fetched."}
+  # 2026-12-01 A2-dev: hp flipped to crawl agent by source-policy 2026-12-01.2; robots.txt 200, but www.hp.com shop pages/sitemap do not answer our UA (timeout, tarpit): not built, no workaround.
   acer:     {status: blocked, how: "r2: connection timeouts. A2-mon r8 2026-11-26: robots.txt -> curl (92) HTTP/2 stream INTERNAL_ERROR, no response. www.acer.com crawl human_only, evidence blocked. Not retried, no workaround."}
   msi:      {status: blocked, how: "403 Access Denied (Akamai) on robots.txt and /Monitor. Stopped."}
   gigabyte: {status: blocked, how: "403 Access Denied (Akamai) on robots.txt and /Monitor (r2); robots.txt 403 again 2026-11-26 (A2-mon r8). www.gigabyte.com crawl human_only, evidence blocked."}

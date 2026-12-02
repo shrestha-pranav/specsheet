@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://specsheet.invalid/schemas/public-detail/1",
   "title": "Published detail record (docs/api/v1/<cat>/products/<id>.json and preview/<cat>/products/<id>.json)",
-  "description": "Public projection of an accepted record (record.schema.json): no claims[], no snapshots/locators; specs are resolved values. review_scope=trusted holds accepted claims + approved relations only; review_scope=preview is a delta (specs that differ from the trusted record) incl. candidates and proposed relations.",
+  "description": "Public projection of an accepted record (record.schema.json): no claims[], no snapshots/locators; specs are resolved values. review_scope=trusted holds accepted claims + approved relations only; review_scope=preview is a delta (specs that differ from the trusted record) incl. candidates and proposed relations. This schema describes the DECODED record. Published files carry `defaults` (see that property): fields equal to their documented default are omitted on disk and restored by the reader (scripts/detail_codec.py, docs/app.js expandDetail).",
   "type": "object",
   "required": [
     "record_format",
@@ -20,6 +20,10 @@
   "properties": {
     "record_format": {
       "const": "specsheet.record/1"
+    },
+    "defaults": {
+      "const": "detail/1",
+      "description": "On-disk encoding (2026-11-27, size budget). detail/1: every specs[key] missing status/kind/unit/confidence/source_scope has status=known, kind=official, unit=null, confidence=null, source_scope=field; a trusted record missing notes/identity_caveat has the standard text. Only the top-level specs map is encoded. The table is published in manifest.json detail_defaults; decoders drop this key. Absent = already decoded."
     },
     "review_scope": {
       "enum": [

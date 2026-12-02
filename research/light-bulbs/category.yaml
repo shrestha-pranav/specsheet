@@ -16,6 +16,11 @@ brand_names: {philips: Philips / Philips Hue (Signify), wiz: WiZ (Signify), ge: 
   earthbulb: EarthBulb, halo: HALO, liteline: Liteline, spex_lighting: Spex Lighting, trenz_lighting: Trenz Lighting, cleanlife: CLEANLIFE,
   delos: Delos, euri: Euri Lighting, hengte: HENGTE, noma: NOMA, peace_by_hampton: Peace by Hampton}
 # importer 'model': key = (brand, normalised model number), market not in the key. Every ES row kept states the United States market.
+# r13 A2-hue: Signify 12NC stem, PROPOSALS only (import.py stem_links -> possible_match, no policy approves it). A Hue / WiZ page keys on its
+# 12-digit material number (929002383306 = model 9290023833 + pack suffix 06); ENERGY STAR files the 10-digit number + an optional letter
+# (9290023833A/B/C). Same stem = same 10-digit number: shown as a possible match, never merged (one stem covers several ES filings).
+stem: {cut_at: [], strip_market_suffix: false, strip_regex: '(?<=^9290\d{6})(\d{2}|[A-Z])$'}
+features: [stem_links]
 identity_scope:
   cross_market_brands: "*"
   market_scoped_brands: []

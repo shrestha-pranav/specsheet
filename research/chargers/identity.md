@@ -18,6 +18,7 @@ per maker page; the 'model' importer keys it on (brand, normalised mfr_model). R
 | mophie | mophie-us-chargers | the page's single 9-digit part number (no model printed) | |
 | Plugable / Nekteck | plugable-/nekteck-us-chargers | the SKU (Plugable keeps the colour letter: PS-30C1B / PS-30C1W are separate maker models); Nekteck minus -SPNK | |
 | SHARGE | sharge-us-chargers | no Product Model row on charger pages -> nothing minted | |
+| Baseus | baseus-us-chargers | the model printed in the title (two letters + two digits: AH22, FE22, CJ11, NH21; exactly one distinct token); no title model (older GaN2/GaN3/GaN5 pages): the variant SKUs' stem when they differ only in a final 2-character colour suffix (CCGP180201/-02 -> CCGP1802) or the single variant SKU. One token on several products (pages that share no variant SKU: NH21 160 W vs 245 W, CJ11 45/67/100 W) = `<TOKEN>-<rated W>W` (capacity for power banks); a token the title cannot separate, 'N Pack', bundles, wireless/MagSafe/Qi, car chargers and several-stem pages mint nothing | colour/edition SKUs (E0125901/E0125902; the page shows the same model for 'Dark Cherry Edition' pages that share a SKU) |
 
 ## Rules
 1. Colour/region SKUs of one model are aliases; a different wattage or port layout is a different model even if the name barely changes
@@ -31,3 +32,7 @@ per maker page; the 'model' importer keys it on (brand, normalised mfr_model). R
    the v0 record's model list and the v0 id has the same model-number shape (5 pre-bound in data/_ids/registry.jsonl: anker-a2692, -a121a,
    -a121b, -a120f, -a2697). Otherwise data/_ids/tombstones.jsonl redirects it (19, incl. 3 split into channel twins) or retires it with a reason
    (81: Baseus, Spigen, EcoFlow not built; models gone from the US stores). `category:gan-chargers` -> `chargers` redirects the category route.
+
+6. Baseus (owner override 2026-12-01, source-policy 2026-12-01.1): the store prints no model row and the electrical specs are marketing images, so the
+   model is the title token / SKU stem above. v0 Baseus ids are tombstoned (data/_ids/tombstones.jsonl): a freshly minted model whose slug equals a
+   tombstoned id (baseus-ccgp150513) gets the identity.py collision suffix (-2); the retired id is never resurrected.

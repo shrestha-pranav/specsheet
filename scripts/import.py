@@ -41,6 +41,7 @@ import _lcell  # noqa: E402
 import bundles as B  # noqa: E402
 import tvcert as TC  # noqa: E402
 import escover as EC  # noqa: E402
+import escover_strict as ECS  # noqa: E402
 import xwalk as XW  # noqa: E402
 import docattach as DA  # noqa: E402
 import docspec_attach as DS  # noqa: E402
@@ -1064,6 +1065,7 @@ def main():
     current_fp = {v["parser"]: v["fingerprint"] for v in parsers.values() if v["parser"]}
     current_fp.update({B.TRANSFORM: B.fingerprint(), TC.TRANSFORM: TC.fingerprint(), XW.TRANSFORM: XW.fingerprint(), DA.TRANSFORM: DA.fingerprint(), DS.TRANSFORM: DS.fingerprint(), DS3.TRANSFORM: DS3.fingerprint(), DS7.TRANSFORM: DS7.fingerprint(), IA.TRANSFORM: IA.fingerprint(), HA.TRANSFORM: HA.fingerprint()})     # r7: shared transforms are pinned like parsers
     current_fp[EC.TRANSFORM] = EC.fingerprint()            # r11 A2-appl: ES pattern coverage transform, pinned like a parser
+    current_fp[ECS.TRANSFORM] = ECS.fingerprint()          # r13 A2-cov: strict-letter ES coverage (freezers / washers / dryers)
     current_fp[UI.TRANSFORM] = UI.fingerprint()            # r12 A2-usbif: USB-IF certified-product overlay, pinned like a parser
     current_fp.update(registry.supplement_parsers())       # r7: legacy-store supplement extractors (crawlpy_strips_belkin) pinned like parsers
     current_fp[PSPLIT] = "sha256:" + hashlib.sha256(Path(_lcell.__file__).read_bytes()).hexdigest()[:20]       # psref-split cell parser, pinned like a parser
@@ -1131,7 +1133,8 @@ def main():
             TC.apply(w, cat_stats[cat], {"link": link, "parser": PARSER, "crosswalks": data / "decisions" / "tv-crosswalks.yaml"})
         XW.apply(w, cat_stats[cat], {"link": link, "parser": PARSER, "decisions": data / "decisions"})     # r8: crosswalks + same_hardware_as
         if "es_pattern_entities" in metas[cat]["features"]:      # r11 A2-appl: concrete model -> ES pattern entity coverage edges (scripts/escover.py)
-            EC.apply(w, cat_stats[cat], parsers[metas[cat]["es_patterns"]["source"]]["parser"])
+            esp = metas[cat]["es_patterns"]      # r13 A2-cov: wildcard strict_letter -> scripts/escover_strict.py (escover@1 unchanged)
+            (ECS if esp.get("wildcard") == "strict_letter" else EC).apply(w, cat_stats[cat], parsers[esp["source"]]["parser"])
     doc_stats = DA.apply(worlds, events, {})        # document pipeline: linked manuals/datasheets -> claims on the linking page's entity (scripts/docattach.py)
     DS.apply(worlds, events, doc_stats)            # r2: SSD datasheet rows (scripts/docspec_attach.py, separate transform: docattach@1 stays pinned)
     DS3.apply(worlds, events, doc_stats)           # r3: TV / router / laptop spec-sheet rows (scripts/docspec_r3.py; docspec-attach@2 stays pinned)

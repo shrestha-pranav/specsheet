@@ -55,7 +55,7 @@ def llms_txt(site):
              f"- [Manifest]({base}/api/v1/manifest.json): categories, schema versions, index shards, release id",
              f"- [Categories]({base}/api/v1/categories.json): category list with counts",
              f"- [Identifier lookup]({base}/api/v1/lookup/identifiers.json): GTIN / model number to product id",
-             f"- Per category: `{base}/api/v1/<category>/index-N.json` (rows), `facets.json`, `schema.json`, `products/<id>.json` (full record with per-value sources)",
+             f"- Per category: `{base}/api/v1/<category>/index-N.json` (rows), `facets.json`, `schema.json`, `products/<id>.json` (full record with per-value sources; `\"defaults\": \"detail/1\"` = spec fields equal to manifest.json `detail_defaults` are omitted)",
              f"- [Data contract]({base}/api/v1/README.md)",
              f"- [Killer-query presets]({base}/api/v1/presets.json): ready-made questions (filters and columns as data), each with its measured fill and a pass/fail gate; a failing preset is a data gap, not an empty answer", ""]
     cats = categories()

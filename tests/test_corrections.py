@@ -135,7 +135,7 @@ def run_build(t):
 
 def detail(t, eid, preview=False):
     p = t / "api" / ("preview/widgets" if preview else "widgets") / "products" / f"{eid}.json"
-    return json.loads(p.read_text()) if p.exists() else None
+    return CR.DC.expand(json.loads(p.read_text())) if p.exists() else None     # detail/1 on disk (scripts/detail_codec.py)
 
 
 class Flow(unittest.TestCase):

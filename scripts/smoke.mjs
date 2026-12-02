@@ -30,6 +30,24 @@ assert.equal(manifest.record_format, 'specsheet.record/1');
 const lookup = await parse(join(root, 'lookup', 'identifiers.json'));
 await parse(join(root, 'redirects.json'));
 const allPublished = new Set();
+// detail/1 (scripts/detail_codec.py): profile-category detail files omit spec fields equal to the defaults published in
+// manifest.detail_defaults (and a trusted record's standard notes / caveat). Decode with the PUBLISHED table, as an outside client would.
+assert(manifest.detail_defaults?.['detail/1']?.spec && manifest.detail_defaults['detail/1'].record, 'manifest.detail_defaults missing');
+let encodedDetails = 0;
+const parseDetail = async path => {
+  const d = await parse(path);
+  assert.equal(d.defaults, 'detail/1', `${path}: profile-category detail must be detail/1 encoded`);
+  encodedDetails++;
+  const t = manifest.detail_defaults[d.defaults];
+  for (const [k, v] of Object.entries(t.record)) if (d.review_scope === 'trusted' && Object.hasOwn(d, k)) assert.notDeepEqual(d[k], v, `${path}: ${k} equals its default but was written`);
+  const {defaults, ...rest} = d;
+  const out = {...(rest.review_scope === 'trusted' ? t.record : {}), ...rest};
+  out.specs = Object.fromEntries(Object.entries(rest.specs || {}).map(([k, sp]) => {
+    for (const [f, v] of Object.entries(t.spec)) if (Object.hasOwn(sp, f)) assert.notDeepEqual(sp[f], v, `${path}/${k}: ${f} equals its default but was written`);
+    return [k, {...t.spec, ...sp}];
+  }));
+  return out;
+};
 
 // v1 (profile-driven) category: contract in team/briefs/a4-contract.md
 async function checkV1(category) {
@@ -64,7 +82,7 @@ async function checkV1(category) {
     assert(Array.isArray(row.ids) && Array.isArray(row.search) && row.v && row.s && Array.isArray(row.completeness.core), `${row.id}: row shape`);
     for (const k of Object.keys(row.v)) assert(fields.has(k), `${row.id}: v key ${k} not in schema`);
     for (const [k, st] of Object.entries(row.s)) { assert(fields.has(k), `${row.id}: s key ${k}`); assert(v1Statuses.has(st) && st !== 'known', `${row.id}/${k}: s status ${st}`); assert(!(k in row.v), `${row.id}/${k}: in both v and s`); }
-    const d = await parse(join(productDir, `${row.id}.json`));
+    const d = await parseDetail(join(productDir, `${row.id}.json`));
     assert.equal(d.id, row.id); assert.equal(d.category, category.id); assert.equal(d.record_format, 'specsheet.record/1');
     assert(d.brand?.id && d.brand?.name && Array.isArray(d.identifiers) && Array.isArray(d.aliases) && Array.isArray(d.relations) && Array.isArray(d.sources) && d.demo === false, `${row.id}: detail shape`);
     const sids = new Set(d.sources.map(s => s.id));
@@ -103,7 +121,7 @@ async function checkV1(category) {
       assert.equal(r.scope, 'certification_only', `${r.id}: certonly row scope`);
       assert(r.brand && r.name && Array.isArray(r.ids) && Array.isArray(r.search) && r.v, `${r.id}: certonly row shape`);
       for (const k of Object.keys(r.v)) assert(certKeys.has(k), `${r.id}: certonly row carries non-certification key ${k}`);
-      const d = await parse(join(productDir, `${r.id}.json`));
+      const d = await parseDetail(join(productDir, `${r.id}.json`));
       assert.equal(d.index_scope, 'certification_only', `${r.id}: detail index_scope`);
       for (const [k, sp] of Object.entries(d.specs)) if (sp.status === 'known' || sp.status === 'conflicted') assert(certKeys.has(k), `${r.id}: substantive ${k} on a certonly entity`);
       allPublished.add(r.id);
@@ -123,13 +141,13 @@ async function checkV1(category) {
     assert.equal(r.in_trusted, ids.has(r.id) || certIds.has(r.id), `${r.id}: in_trusted flag wrong`);
     assert.equal(!!r.certonly, certIds.has(r.id), `${r.id}: preview certonly flag wrong`);
     if (!r.in_trusted) assert(!lookupIds.has(r.id), `${r.id}: preview-only entity leaked into lookup`);
-    const pd = await parse(join(root, category.preview.products, `${r.id}.json`));
+    const pd = await parseDetail(join(root, category.preview.products, `${r.id}.json`));
     assert.equal(pd.review_scope, 'preview'); assert.equal(pd.trusted, r.in_trusted);
     const psids = new Set(pd.sources.map(s => s.id));
     for (const [k, sp] of Object.entries(pd.specs)) { assert(fields.has(k), `${r.id}: preview spec ${k}`); assert(sp.sources.every(x => psids.has(x)), `${r.id}/${k}: preview dangling source`); }
   }
   for (const id of files) {
-    const d = await parse(join(productDir, `${id}.json`));
+    const d = await parseDetail(join(productDir, `${id}.json`));
     assert.equal(d.review_scope, 'trusted', `${id}: trusted detail must say review_scope=trusted`);
     for (const r of d.relations) assert.equal(r.status, 'approved', `${id}: non-approved relation in trusted record`);
     for (const r of d.relations) assert(files.has(r.target), `${id}: relation target ${r.target} not published`);
@@ -137,7 +155,7 @@ async function checkV1(category) {
     if (d.kind === 'revision') {
       const par = d.relations.find(r => r.type === 'variant_of');
       assert(par, `${id}: revision without variant_of relation`);
-      const pd = await parse(join(productDir, `${par.target}.json`));
+      const pd = await parseDetail(join(productDir, `${par.target}.json`));
       assert((pd.revisions || []).some(r => r.id === id), `${id}: not listed in ${par.target}.revisions`);
       assert(!rowKinds.has(id) || rowKinds.get(id) === 'revision', `${id}: revision row kind`);
     }
@@ -147,7 +165,7 @@ async function checkV1(category) {
       for (const rv of d.revisions) {
         assert(!seen.has(rv.id) && files.has(rv.id), `${id}: revision ${rv.id} dup or unpublished`); seen.add(rv.id);
         assert(rv.label && rv.name && Array.isArray(rv.differs) && Array.isArray(rv.sources), `${id}/${rv.id}: revision entry shape`);
-        const rd = await parse(join(productDir, `${rv.id}.json`));
+        const rd = await parseDetail(join(productDir, `${rv.id}.json`));
         assert.equal(rd.kind, 'revision', `${rv.id}: kind`);
         assert(d.children.includes(rv.id), `${id}: revision ${rv.id} not in children`);
         assert(rd.relations.some(r => r.type === 'variant_of' && r.target === id), `${rv.id}: no variant_of ${id}`);
@@ -274,4 +292,4 @@ assert.equal(total, categories.reduce((sum, category) => sum + category.count, 0
     if (!p.gate.passes) assert(p.gate.label && p.gate.known <= p.gate.total, `preset ${p.id}: failing preset names its missing field`);
   }
 }
-console.log(`Static dataset smoke passed: ${total} products across ${categories.length} categories; ${parsedJsonFiles} JSON files parsed`);
+console.log(`Static dataset smoke passed: ${total} products across ${categories.length} categories; ${parsedJsonFiles} JSON files parsed; ${encodedDetails} detail/1 details decoded`);
