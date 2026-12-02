@@ -256,6 +256,30 @@ claim_policies:
     require_normalized: true
     keys:
       switchbot-us-robovac: [bat.capacity_mah, clean.suction_pa, nav.type, phys.dock_weight_g, phys.robot_dimensions, phys.robot_height_mm, phys.robot_weight_g]
+- id: claim/mfr-robovac-vac2@1
+  since: '2026-12-01'
+  rationale: 'A2-vac2 r16 (owner ruling 2026-12-01: client-rendered robot-vacuum makers; www.tapo.com and www.proscenic.com crawl agent since source-policy
+    2026-12-01.2, robots.txt read through crawl.Net first). New sources tapo-us-robovac (adapter tapo_robovac@1: the spec table ships in the page''s own
+    Next.js server payload, plain crawl.Net GET, 12 RV models) and proscenic-us-robovac (adapter proscenic_robovac@1: comparison table read from the
+    headless-rendered page, crawler/browser.py; 3 models). Same value rules as claim/mfr-robovac-structured@5 (shared _robovac parsers: robot bounds,
+    Unresolved kept as preview, nav.type only from explicit mechanism phrases; Tapo "LiDAR + Gyroscope" stays unknown). Tapo dock dimensions come from
+    the labelled dock half of the Product Dimensions cell; Tapo dock suction, noise, power draw and water tanks are not read.'
+  audit:
+    by: A2-vac2
+    at: '2026-12-01'
+    evidence: 'team/reports/2026-12-01-A2-vac2-r16.md; raw/tapo-us-robovac (12 pages, all 200), raw/proscenic-us-robovac (3 rendered pages); tests/test_a2_vac2_r16.py'
+    parsers: {'tapo_robovac@1': 'sha256:c2824ae76d035d7048ff', 'proscenic_robovac@1': 'sha256:3790e7dd00a3dd017c81'}
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-02"}
+  match:
+    extractors: [tapo_robovac@1, proscenic_robovac@1]
+    source_ids: [tapo-us-robovac, proscenic-us-robovac]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    require_normalized: true
+    keys:
+      tapo-us-robovac: [bat.capacity_mah, clean.dustbin_ml, clean.suction_pa, nav.type, phys.dock_dimensions, phys.robot_dimensions, phys.robot_height_mm]
+      proscenic-us-robovac: [bat.capacity_mah, clean.suction_pa, nav.type]
 - id: claim/appliances-siblings-energystar@1
   since: '2026-11-26'
   rationale: 'A2-appl2 r12 (brief coord-2026-11-26-r12, lane A2-appl2; A1 rulings team/reports/2026-11-26-a1-r11-appliances.md applied to the
@@ -1605,6 +1629,35 @@ claim_policies:
     keys:
       aoc-us-monitors: [ergo.vesa, flk.pwm, gen.size_class, gen.viewable_diag, panel.technology, pwr.max, res.height_px, res.native, res.refresh_max, res.refresh_native,
         res.width_px, usb.kvm, usb.usbc_alt_dp, usb.usbc_inputs, usb.usbc_pd_w, vin.dp_count, vin.hdmi_count, vin.hdmi_version]
+- id: claim/mfr-monitor-samsung@1
+  since: '2026-12-01'
+  rationale: 'A2-sam r16 (brief coord-2026-12-01-r16-A2-sam; owner 2026-12-01 "I allow samsung monitors"). New source samsung-us-monitors
+    (crawler/adapters/samsung_monitors.py): www.samsung.com /us/monitors/<line>/<slug>-sku-<code>/ product pages discovered from /us/vd-sitemap.xml (150 URLs),
+    spec table from the same /us/gapi bridge-data Specs API the page itself calls (robots: only /us/api/ disallowed for the generic agent; same path as
+    samsung_tvs). One ref = one model code (mfr_model = full US code incl. XZA/XAA tail); pages without Display > Resolution and Panel Type rows
+    (rolling stand accessory) write nothing. Rules: res.native / width / height from the Resolution row; res.refresh_max only when the Frame Rate / Refresh
+    Rate rows agree on one Hz figure (none states OC); panel.technology from Panel Type IPS / VA / TN, Mini-LED IPS / VA only when the Mini LED Local Dimming
+    row is Yes, bare OLED writes nothing (the page names no QD-OLED/WOLED subtype); hdr.vesa_tier only from a VESA DisplayHDR [True Black] N string, other
+    HDR strings (not Yes) go to hdr.marketed_label; flk.pwm none only from a Flicker Free row reading Yes (same rule as AOC); res.vrr_types from positive
+    FreeSync / G-Sync Compatible rows only; usb.usbc_pd_w from the USB-C Charging Power / USB-C Power Delivery / Thunderbolt Port 1 charging rows when they
+    agree on one W figure (a second Thunderbolt port withholds it); gen.size_class = the Screen Size (Class) row as printed; gen.viewable_diag only from the
+    Screen Size (Inch) row; vin counts only from Interface-group rows; ergo.vesa from Wall Mount; pwr.max from Power Consumption (Max).'
+  audit:
+    by: A2-sam r16
+    at: '2026-12-01'
+    evidence: 'team/reports/2026-12-01-A2-sam-r16.md; 150 refs 200, 148 models with claims; tests/test_a2_r16_samsung_monitors.py'
+    parsers: {samsung_monitors@1: 'sha256:a68f3237b628ca7d400f'}
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-02"}
+  match:
+    extractors: [samsung_monitors@1]
+    source_ids: [samsung-us-monitors]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    require_normalized: true
+    keys:
+      samsung-us-monitors: [ergo.vesa, flk.pwm, gen.size_class, gen.viewable_diag, hdr.marketed_label, hdr.vesa_tier, panel.technology, pwr.max, res.height_px,
+        res.native, res.refresh_max, res.vrr_types, res.width_px, usb.usbc_pd_w, vin.dp_count, vin.hdmi_count, vin.hdmi_version]
 - id: claim/usbif-certified-products@1
   since: '2026-11-26'
   rationale: 'A2-usbif r12 (brief coord-2026-11-26-r12). USB-IF Certified Product List overlay: transform usbif-attach@1 (scripts/usbif.py) over
