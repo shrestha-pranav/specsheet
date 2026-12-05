@@ -42,19 +42,43 @@ _POLICY = []
 
 
 def crawl_mode(url):
-    """agent | human_only | none from data/source-policy.yaml (scripts/source_policy.py, the one policy reader)."""
+    """agent | human_only | none | unlisted, from data/source-policy.yaml (scripts/source_policy.py, the one policy reader).
+    DEFAULT-DENY (r17): a host with no source-policy entry (a redirect target, a CDN, a link on a maker page) is "unlisted" and, like
+    human_only / none, is never fetched by an agent: callers refuse anything that is not exactly "agent"."""
     if not _POLICY:
         sys.path.insert(0, str(ROOT / "scripts"))
         import source_policy
         _POLICY.append(source_policy.load())
+    if _POLICY[0].entry_for(url) is None:
+        return "unlisted"
     return _POLICY[0].crawl(url)
+
+
+def refusal_text(url, mode=None):
+    """Human-readable reason a policy refusal happened (logged once per host by Net, carried in Refused.args)."""
+    mode = mode or crawl_mode(url)
+    host = urllib.parse.urlsplit(url).netloc.lower()
+    if mode == "unlisted":
+        return (f"refused: {host} has no entry in data/source-policy.yaml and crawling is default-deny; read its robots.txt and terms, "
+                f"then add an entry (kind maker/document_host, evidence = observed use) before any agent fetches it")
+    return f"refused: {host} is crawl: {mode} in data/source-policy.yaml; agents never fetch it"
+
+
+_REFUSED_LOGGED = set()
+
+
+def log_refusal(url, mode=None):
+    h = urllib.parse.urlsplit(url).netloc.lower()
+    if h not in _REFUSED_LOGGED:
+        _REFUSED_LOGGED.add(h)
+        print(refusal_text(url, mode), file=sys.stderr)
 
 
 class Refused(requests.RequestException):
     """A request the crawl policy or robots.txt refuses (first URL or redirect hop): raised before it is sent. A RequestException, so
     adapter code that catches network errors treats it as one; Net.get returns its reason ("policy" | "robots") instead."""
     def __init__(self, why, url):
-        super().__init__(f"{why}: {url}")
+        super().__init__(f"{why}: {url}" + (f" ({refusal_text(url)})" if why == "policy" else ""))
         self.why, self.url = why, url
 
 
@@ -126,7 +150,9 @@ class Net:
         return max(delay or 0, self.robots_for(url).crawl_delay or 0)
 
     def _refusal(self, url):
-        if crawl_mode(url) != "agent":      # policy applies to robots.txt too: a human_only / none host is not contacted at all
+        m = crawl_mode(url)
+        if m != "agent":      # policy applies to robots.txt too: a human_only / none / unlisted host is not contacted at all
+            log_refusal(url, m)
             return "policy"
         if getattr(self._tl, "robots", False) or urllib.parse.urlsplit(url).path == "/robots.txt":
             return None
@@ -180,7 +206,9 @@ class Net:
             lock = self.locks.setdefault(h, threading.Lock())
         if self.fails.get(h, 0) >= 15:
             return None
-        if crawl_mode(url) != "agent":       # D9: a crawl: human_only / none host is never fetched by an agent (data/source-policy.yaml)
+        m = crawl_mode(url)
+        if m != "agent":       # D9 + r17 default-deny: a human_only / none / unlisted host is never fetched by an agent (data/source-policy.yaml)
+            log_refusal(url, m)
             return "policy"
         if not self.allowed(url):
             return "robots"

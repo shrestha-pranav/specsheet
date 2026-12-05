@@ -224,3 +224,5 @@
 {"at": "2026-12-02T05:19:37Z", "id": "claim/hub-document-power-pdo@4", "sha256": "sha256:91bf15a5de4f9259624519dfeb2a3239745a8d88d395d9d44728a81d12f56cde"}
 {"at": "2026-12-02T06:33:24Z", "id": "claim/mfr-monitor-samsung@1", "sha256": "sha256:f099eec39b184ba6f4e1c05da3e02560cdd42f2b746a105a8aa80dfc4abfc58d"}
 {"at": "2026-12-02T06:48:37Z", "id": "claim/mfr-robovac-vac2@1", "sha256": "sha256:08d0f3c0f502ee4ba81348cbc6b246303b4270b303e2b5406fc0892e30857809"}
+{"at": "2026-12-05T05:06:54Z", "id": "claim/mfr-gan-marketing@1", "sha256": "sha256:cc2a595d5818a21c8701f01bf166105baf2a582e42b95b9ca5b04a348094bade"}
+{"at": "2026-12-05T05:06:54Z", "id": "claim/mfr-robovac-eufy@1", "sha256": "sha256:10cfa7fb8aa98ef8907af2a2069803899b75984b71817d5aebf6002a41dc3478"}

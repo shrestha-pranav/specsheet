@@ -30089,3 +30089,6 @@
 {"anchors": ["v2|robot-vacuums|model|mfr_model|tp_link|RV20 MOP PLUS|"], "at": "2026-12-02T06:47:12Z", "category": "robot-vacuums", "id": "tp-link-rv20-mop-plus", "kind": "model"}
 {"anchors": ["v2|robot-vacuums|model|mfr_model|tp_link|RV30 MAX PLUS|"], "at": "2026-12-02T06:47:12Z", "category": "robot-vacuums", "id": "tp-link-rv30-max-plus", "kind": "model"}
 {"anchors": ["v2|robot-vacuums|model|mfr_model|tp_link|RV50 PRO OMNI|"], "at": "2026-12-02T06:47:12Z", "category": "robot-vacuums", "id": "tp-link-rv50-pro-omni", "kind": "model"}
+{"anchors": ["v2|robot-vacuums|model|mfr_model|anker|OMNIC28|"], "at": "2026-12-05T05:20:23Z", "category": "robot-vacuums", "id": "anker-omni-c28", "kind": "model"}
+{"anchors": ["v2|robot-vacuums|model|mfr_model|anker|OMNIE35|"], "at": "2026-12-05T05:20:23Z", "category": "robot-vacuums", "id": "anker-omni-e35", "kind": "model"}
+{"anchors": ["v2|robot-vacuums|model|mfr_model|anker|OMNIS2PRO|"], "at": "2026-12-05T05:20:23Z", "category": "robot-vacuums", "id": "anker-omni-s2-pro", "kind": "model"}

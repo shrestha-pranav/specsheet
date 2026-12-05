@@ -96,6 +96,7 @@ SOURCES = {
     "switchbot-us-robovac": {"brand": "switchbot", "brand_name": "SwitchBot", "category": "robot-vacuums", "module": "switchbot_robovac", "importer": "model"},   # 2026-12-01 A2-home2
     "tapo-us-robovac": {"brand": "tapo", "brand_name": "Tapo", "category": "robot-vacuums", "module": "tapo_robovac", "importer": "model"},   # 2026-12-01 A2-vac2 r16
     "proscenic-us-robovac": {"brand": "proscenic", "brand_name": "Proscenic", "category": "robot-vacuums", "module": "proscenic_robovac", "importer": "model"},   # 2026-12-01 A2-vac2 r16 (browser fetch)
+    "eufy-us-robovac": {"brand": "eufy", "brand_name": "eufy", "category": "robot-vacuums", "module": "eufy_robovac", "importer": "model"},   # 2026-12-04 A2-browser r17 (browser fetch)
     "narwal-us-robovac": {"brand": "narwal", "brand_name": "Narwal", "category": "robot-vacuums", "module": "narwal_robovac", "importer": "model"},
     "ecovacs-us-robovac": {"brand": "ecovacs", "brand_name": "ECOVACS", "category": "robot-vacuums", "module": "ecovacs_robovac", "importer": "model"},
     "irobot-us-robovac": {"brand": "irobot", "brand_name": "iRobot", "category": "robot-vacuums", "module": "irobot_robovac", "importer": "model"},
@@ -141,7 +142,8 @@ SOURCES["belkin"]["supplement"] = "crawlpy_strips_belkin"
 
 def supplement_parsers():
     """-> {"id@ver": fingerprint} for every legacy supplement module (import.py adds these to the drift check)."""
-    out = {}
+    import gan_marketing
+    out = {f"{gan_marketing.ADAPTER}": parser_fingerprint("gan_marketing")}      # r17 A2-reg: GaN-from-maker-title overlay
     for meta in SOURCES.values():
         if meta.get("supplement"):
             mod = importlib.import_module(meta["supplement"])
@@ -293,7 +295,7 @@ def apply_pins(latest, snapshots, hints_by_key):
             latest[key] = rec
 
 
-def iter_observations(source_id, reparse=False, stats=None):
+def _iter_observations(source_id, reparse=False, stats=None):
     """stats (optional dict) receives cache_hits / cache_misses / reparsed counters."""
     meta = SOURCES[source_id]
     stats = stats if stats is not None else {}
@@ -349,3 +351,13 @@ def iter_observations(source_id, reparse=False, stats=None):
         cache_write(p, parser, fp, rec["snapshot"], res)
         stats["cache_misses"] = stats.get("cache_misses", 0) + 1
         yield rec, res, {}
+
+
+def iter_observations(source_id, reparse=False, stats=None):
+    """_iter_observations + the r17 GaN-from-maker-title overlay (gan_marketing) for charger and power-bank sources."""
+    import gan_marketing
+    gan = gan_marketing.applies(source_id, SOURCES[source_id])
+    for rec, res, extra in _iter_observations(source_id, reparse=reparse, stats=stats):
+        if gan and isinstance(res, dict):
+            res = gan_marketing.apply(res, source_id)
+        yield rec, res, extra
