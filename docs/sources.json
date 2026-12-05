@@ -1,7 +1,7 @@
 {
  "generated_from": "data/source-policy.yaml",
- "policy_version": "2026-12-01.9",
- "policy_sha256": "ca9fdcd489842e65815e36270c559a0fcc1859b810864aa3270193767cb1001f",
+ "policy_version": "2026-12-04.4",
+ "policy_sha256": "bd547c286e21664a54d9c7e69d3cdf3962bad27c09d1f505ad9833363f71d216",
  "license_scope": "compilation + values whose sources[] include licence_grant:true; other values are facts with links, not licensed by us",
  "granted": [
   {
@@ -991,6 +991,16 @@
    "to_clear": "Anker written consent. Pages are prose only (no labelled spec table), 4 robot models on the US store."
   },
   {
+   "domain": "www.eufy.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "eufy (Anker) official product pages",
+   "categories": [
+    "robot-vacuums"
+   ],
+   "to_clear": "Anker written consent (same as us.eufy.com)."
+  },
+  {
    "domain": "us.switch-bot.com",
    "match": "exact",
    "kind": "maker",
@@ -1201,6 +1211,7 @@
    "match": "exact",
    "kind": "maker",
    "credit": "HP Support product specifications",
+   "crawl": "human_only",
    "categories": [
     "laptops",
     "monitors"
@@ -1331,6 +1342,15 @@
     "chargers"
    ],
    "to_clear": "Licensing review later. No adapter: only 2 car chargers (EV1133, EV603BT) and their specs are '*Label* - value' prose bullets, not labelled rows."
+  },
+  {
+   "domain": "catalog.data.gov",
+   "match": "exact",
+   "kind": "government",
+   "credit": "U.S. GSA Data.gov catalog (dataset records of other federal agencies)",
+   "categories": [
+    "chargers"
+   ]
   },
   {
    "domain": "regulations.doe.gov",
@@ -1511,6 +1531,99 @@
    "credit": "TP-Link Kasa official product pages",
    "categories": [
     "light-bulbs"
+   ]
+  },
+  {
+   "domain": "choetech.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "CHOETECH official specification pages",
+   "categories": [
+    "chargers"
+   ]
+  },
+  {
+   "domain": "cuktech.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "CUKTECH official specification pages",
+   "categories": [
+    "chargers",
+    "power-banks",
+    "power-strips"
+   ]
+  },
+  {
+   "domain": "goalzero.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "Goal Zero official specification pages",
+   "categories": [
+    "power-stations"
+   ]
+  },
+  {
+   "domain": "nekteck.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "Nekteck official product pages",
+   "categories": [
+    "chargers"
+   ]
+  },
+  {
+   "domain": "satechi.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "Satechi official specification pages",
+   "categories": [
+    "chargers"
+   ]
+  },
+  {
+   "domain": "www.byjasco.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "Jasco (GE-licensed) official product pages",
+   "categories": [
+    "power-strips"
+   ]
+  },
+  {
+   "domain": "www.furmanpower.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "Furman official product pages",
+   "categories": [
+    "power-strips"
+   ]
+  },
+  {
+   "domain": "tripplite.eaton.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "Eaton (Tripp Lite) official specification pages",
+   "categories": [
+    "power-strips"
+   ]
+  },
+  {
+   "domain": "frame.work",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "Framework official specification pages",
+   "categories": [
+    "laptops"
+   ]
+  },
+  {
+   "domain": "odinapi.asus.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "ASUS official product list API (used by the asus.com finder)",
+   "categories": [
+    "laptops",
+    "monitors"
    ]
   }
  ]

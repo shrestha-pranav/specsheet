@@ -160,10 +160,10 @@ specs:
   facet:
     kind: enum
   traps:
-  - 'Affirmative only: never false. A title saying GaN is the maker''s claim but title-derived (preview); a labelled ''Technology: GaN'' row is trusted'
+  - 'Affirmative only: never false. The maker''s own store title naming GaN outright (GaN, GaN II, GaN III, GaNPrime) is accepted by gan_marketing@1 with the literal phrase as value_raw (marketing term, single-model pages only); a labelled ''Technology: GaN'' row is trusted'
   - Silicon chargers rarely say they are silicon, so absence is unknown, not false
   sources:
-  - Labelled Technology row; maker title (preview)
+  - Labelled Technology row; maker store product title (gan_marketing@1)
   example: true
 - key: out.max_total_w
   label: Maximum total output

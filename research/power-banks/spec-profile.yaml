@@ -159,6 +159,22 @@ specs:
   sources:
   - Manufacturer store page title
   example: Anker Prime
+- key: gen.gan
+  label: GaN
+  group: general
+  type: bool
+  unit: null
+  tier: detail
+  why: 'Gallium-nitride power stage in the pack or its charging circuit: a marketing term, not a measured property'
+  level: model
+  facet:
+    kind: enum
+    column: false
+  traps:
+  - 'Affirmative only: never false. Accepted only when the maker''s own product title on its own store names GaN outright (GaN, GaN II, GaN III, GaNPrime); value_raw is that literal phrase. Absence is unknown, not false'
+  sources:
+  - Manufacturer store product title (gan_marketing@1)
+  example: true
 - key: gen.form_factor
   label: Form factor
   group: general

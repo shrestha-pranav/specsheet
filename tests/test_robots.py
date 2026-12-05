@@ -217,5 +217,46 @@ class NetWiring(unittest.TestCase):
         self.assertNotIn("https://other.example/new", self.fake.seen)
 
 
+class DefaultDeny(unittest.TestCase):
+    """r17: crawl_mode() is default-deny. A host with no source-policy entry (redirect target, CDN, link) is never contacted;
+    a listed crawl: agent host passes. Uses the REAL crawl_mode and the live data/source-policy.yaml."""
+    def setUp(self):
+        self.net = crawl.Net()
+        self.fake = Fake({
+            "https://us.eufy.com/robots.txt": (200, EUFY, {}),
+            "https://us.eufy.com/products/t2351": (200, "<html>ok</html>", {}),
+            "https://us.eufy.com/old": (301, "", {"Location": "https://unlisted.invalid/new"}),
+            "https://unlisted.invalid/robots.txt": (200, "User-agent: *\nAllow: /\n", {}),
+            "https://unlisted.invalid/new": (200, "<html>no</html>", {}),
+        })
+        self.net.s.mount("https://", self.fake)
+
+    def test_mode(self):
+        self.assertEqual(crawl.crawl_mode("https://unlisted.invalid/x"), "unlisted")
+        self.assertEqual(crawl.crawl_mode("https://us.eufy.com/products/t2351"), "agent")
+        self.assertIn("default-deny", crawl.refusal_text("https://unlisted.invalid/x"))
+        self.assertIn("source-policy", crawl.refusal_text("https://unlisted.invalid/x"))
+
+    def test_listed_passes_unlisted_refused(self):
+        r = self.net.get("https://us.eufy.com/products/t2351", 0)
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(self.net.get("https://unlisted.invalid/new", 0), "policy")
+        with self.assertRaises(crawl.Refused) as cm:
+            self.net.s.get("https://unlisted.invalid/new")
+        self.assertEqual(cm.exception.why, "policy")
+        self.assertIn("no entry in data/source-policy.yaml", str(cm.exception))
+        self.assertFalse([u for u in self.fake.seen if "unlisted.invalid" in u], "an unlisted host is not contacted, not even robots.txt")
+
+    def test_unlisted_redirect_refused(self):
+        self.assertEqual(self.net.get("https://us.eufy.com/old", 0), "policy")
+        self.assertNotIn("https://unlisted.invalid/new", self.fake.seen)
+
+    def test_policy_hosts_added_in_r17_pass(self):
+        for u in ("https://choetech.com/products/x", "https://tripplite.eaton.com/x~1", "https://media.warrantylife.com/terms/a.pdf"):
+            self.assertEqual(crawl.crawl_mode(u), "agent", u)
+        for u in ("https://support.vizio.com/s/article/x", "https://www.irs.gov/pub/irs-pdf/f1040.pdf"):
+            self.assertNotEqual(crawl.crawl_mode(u), "agent", u)
+
+
 if __name__ == "__main__":
     unittest.main()

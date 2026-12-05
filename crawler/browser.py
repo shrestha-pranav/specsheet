@@ -29,7 +29,9 @@ class Browser:
 
     def render(self, url, wait_ms=4000, settle_selector=None):
         """-> (status, final_url, html) or (0/'refused:...', url, '')."""
-        if crawl.crawl_mode(url) != "agent":
+        m = crawl.crawl_mode(url)
+        if m != "agent":      # human_only / none / unlisted (default-deny, r17)
+            crawl.log_refusal(url, m)
             return "refused:policy", url, ""
         if not self.net.allowed(url):
             return "refused:robots", url, ""
@@ -53,6 +55,8 @@ class Browser:
             page.wait_for_timeout(wait_ms)
             fin = page.url
             if fin != url and (crawl.crawl_mode(fin) != "agent" or not self.net.allowed(fin)):
+                if crawl.crawl_mode(fin) != "agent":
+                    crawl.log_refusal(fin)
                 return "refused:redirect", fin, ""
             html = page.content()
             return resp.status if resp else 0, fin, html

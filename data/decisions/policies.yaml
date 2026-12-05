@@ -8,6 +8,59 @@
 # (preview dataset only) until a human ledger line (ledger.jsonl) accepts or rejects it.
 format: specsheet.policies/2
 claim_policies:
+- id: claim/mfr-gan-marketing@1
+  since: '2026-12-04'
+  rationale: 'r17 A2-reg (brief coord-2026-12-04-r17-A2-reg item 3). gen.gan (chargers and power banks) from the maker''s OWN product title on its own store when
+    the title names GaN outright: GaN, GaN II, GaN III or GaNPrime. Affirmative only (True, never False; non-GaN / no GaN / GaN-free emit nothing); value_raw is the
+    literal phrase; single-model pages only (exactly one key identifier); tokens that are not one of the four phrases (GaN5, GaNFast, GaN Pro) are not read. A marketing
+    term, not a measured property. New extractor gan_marketing@1 (crawler/adapters/gan_marketing.py), applied by registry.iter_observations to the maker-store sources
+    of the chargers and power-banks categories (support-article and CPSC recall sources excluded); no existing parser or policy changes, so every audited fingerprint
+    keeps holding. The title-derived gen.gan preview claim that _charger.read_rows writes stays preview-only (not allowlisted anywhere).'
+  audit:
+    by: A2-reg r17
+    at: '2026-12-04'
+    evidence: 'team/reports/2026-12-04-A2-reg-r17.md; overlay run over every stored charger / power-bank parse (76 pages carry the claim: 75 GaN, 1 GaNPrime; 0 power-bank pages); tests/test_a2_reg_r17.py'
+    parsers:
+      gan_marketing@1: 'sha256:ac6e6f9cf519d61c0788'
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-04"}
+  match:
+    extractors: [gan_marketing@1]
+    source_ids: [anker-us-powerbanks, belkin-us-powerbanks, iniu-us-powerbanks, cuktech-us-powerbanks, ugreen-us-powerbanks, ecoflow-us-powerbanks, sharge-us-powerbanks, kuxiu-us-powerbanks, mophie-us-powerbanks, baseus-us-powerbanks, nitecore-us-powerbanks, anker-us-chargers, belkin-us-chargers, ugreen-us-chargers, iniu-us-chargers, cuktech-us-chargers, satechi-us-chargers, sharge-us-chargers, mophie-us-chargers, aukey-us-chargers, hyper-us-chargers, nativeunion-us-chargers, plugable-us-chargers, nekteck-us-chargers, choetech-us-chargers, baseus-us-chargers, kuxiu-us-chargers, otterbox-us-chargers, nimble-us-chargers, lention-us-chargers]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    require_normalized: true
+    keys:
+      anker-us-powerbanks: [gen.gan]
+      belkin-us-powerbanks: [gen.gan]
+      iniu-us-powerbanks: [gen.gan]
+      cuktech-us-powerbanks: [gen.gan]
+      ugreen-us-powerbanks: [gen.gan]
+      ecoflow-us-powerbanks: [gen.gan]
+      sharge-us-powerbanks: [gen.gan]
+      kuxiu-us-powerbanks: [gen.gan]
+      mophie-us-powerbanks: [gen.gan]
+      baseus-us-powerbanks: [gen.gan]
+      nitecore-us-powerbanks: [gen.gan]
+      anker-us-chargers: [gen.gan]
+      belkin-us-chargers: [gen.gan]
+      ugreen-us-chargers: [gen.gan]
+      iniu-us-chargers: [gen.gan]
+      cuktech-us-chargers: [gen.gan]
+      satechi-us-chargers: [gen.gan]
+      sharge-us-chargers: [gen.gan]
+      mophie-us-chargers: [gen.gan]
+      aukey-us-chargers: [gen.gan]
+      hyper-us-chargers: [gen.gan]
+      nativeunion-us-chargers: [gen.gan]
+      plugable-us-chargers: [gen.gan]
+      nekteck-us-chargers: [gen.gan]
+      choetech-us-chargers: [gen.gan]
+      baseus-us-chargers: [gen.gan]
+      kuxiu-us-chargers: [gen.gan]
+      otterbox-us-chargers: [gen.gan]
+      nimble-us-chargers: [gen.gan]
+      lention-us-chargers: [gen.gan]
 - id: claim/smart-home-zigbee2mqtt@2
   since: '2026-11-26'
   supersedes: claim/smart-home-zigbee2mqtt@1
@@ -280,6 +333,31 @@ claim_policies:
     keys:
       tapo-us-robovac: [bat.capacity_mah, clean.dustbin_ml, clean.suction_pa, nav.type, phys.dock_dimensions, phys.robot_dimensions, phys.robot_height_mm]
       proscenic-us-robovac: [bat.capacity_mah, clean.suction_pa, nav.type]
+- id: claim/mfr-robovac-eufy@1
+  since: '2026-12-04'
+  rationale: 'A2-browser r17 (brief coord-2026-12-04-r17-A2-browser item 2). New source eufy-us-robovac (adapter eufy_robovac@1): us.eufy.com
+    robot-vacuum product pages rendered in the project-local headless browser (crawler/browser.py; robots Disallow /*.json honoured: no .json
+    endpoint is requested). The per-page comparison table is read only for the column whose header names exactly one model AND that model is the
+    page''s own; the compared sibling column is never read; a merged (single-cell) row is skipped; when the page''s own prose states suction
+    figures and none equals the table cell, the key is dropped. Same value rules as claim/mfr-robovac-vac2@1 (shared _robovac parsers: robot
+    bounds, Unresolved stays preview, nav / mop only from explicit mechanism phrases). Dock dimensions from the labelled Station half of the
+    Robot/Station row. Pages without a table (Omni C28) contribute identity only.'
+  audit:
+    by: A2-browser
+    at: '2026-12-04'
+    evidence: 'team/reports/2026-12-04-A2-browser-r17.md; raw/eufy-us-robovac (3 rendered pages, all 200); tests/test_a2_browser_r17.py'
+    parsers:
+      eufy_robovac@1: 'sha256:47e5f22ca90ac98f853f'
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-04"}
+  match:
+    extractors: [eufy_robovac@1]
+    source_ids: [eufy-us-robovac]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    require_normalized: true
+    keys:
+      eufy-us-robovac: [clean.suction_pa, mop.type, nav.obstacle_sensors, phys.dock_dimensions, phys.robot_dimensions, phys.robot_height_mm]
 - id: claim/appliances-siblings-energystar@1
   since: '2026-11-26'
   rationale: 'A2-appl2 r12 (brief coord-2026-11-26-r12, lane A2-appl2; A1 rulings team/reports/2026-11-26-a1-r11-appliances.md applied to the
