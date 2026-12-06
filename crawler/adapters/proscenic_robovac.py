@@ -10,7 +10,7 @@ fetch    : bundle = {page_url, html (RENDERED page), products: [/products/<handl
 parse    : pure. Comparison table = N columns (product-comparison-list-<n>), each with a <select> whose selected option names the model and its URL,
            and list-item-<k> cells aligned to the label column. The column whose option URL is this model's own page is read: Navigation Type,
            Battery Capacity, Suction Power. Noise / runtime / brush / dock rows are not read.
-Identity : mfr_model = 'Q20 Plus' (the title's model name; Proscenic prints no regulatory code on the page), variant SKUs (88014711402-1) are aliases.
+Identity : one consistent model across column label, column URL (unique) and the title (r18 review 12: otherwise abstain). mfr_model = 'Q20 Plus' (the title's model name; Proscenic prints no regulatory code on the page), variant SKUs (88014711402-1) are aliases.
 """
 import gzip, json, re, sys, time
 from pathlib import Path
@@ -19,7 +19,7 @@ import _contract as C
 import _robovac as RV
 import _run
 
-ID, VERSION, SOURCE = "proscenic_robovac", 1, "proscenic-us-robovac"
+ID, VERSION, SOURCE = "proscenic_robovac", 2, "proscenic-us-robovac"
 CATEGORIES = {"robot-vacuums"}
 ADAPTER = f"{ID}@{VERSION}"
 HOST = "www.proscenic.com"
@@ -76,6 +76,10 @@ class ProscenicRobovac:
         return parse_bundle(snap, RV.read_bundle(blobs, snap))
 
 
+def _norm(x):
+    return re.sub(r"[^a-z0-9]", "", (x or "").lower().replace("+", "plus"))
+
+
 def comparison(h):
     """-> (labels [..], columns [{model, url, cells [..]}]) from the rendered comparison table; ([], []) when absent."""
     h = h or ""
@@ -107,12 +111,19 @@ def parse_bundle(snap, b):
     RV.variant_idents(pr, prods, "proscenic", RV.plus(name))
     labels, cols = comparison(b.get("html"))
     own = {"/products/" + p.get("handle", "") for p in prods}
-    col = next((c for c in cols if c["url"].split("?")[0] in own), None)
-    rows = {}
-    if col and len(col["cells"]) == len(labels):
+    # One consistent model across column label, column URL and the product title's model name: the column must be the ONLY one whose URL is
+    # this product's page, and its label (the selected option's name) must name the same model; otherwise abstain (r18 review 12 P1-3).
+    mine = [c for c in cols if c["url"].split("?")[0] in own]
+    col = mine[0] if len(mine) == 1 else None
+    rows, why = {}, "no comparison-table column for this product on the rendered page"
+    if col and _norm(col["model"]) != _norm(name):
+        why, col = f"comparison column label {col['model']!r} names another model than the product title {name!r} (URL {col['url']})", None
+    elif len(mine) > 1:
+        why = f"{len(mine)} comparison columns point at this product's URL"
+    if col and len(col["cells"]) == len(labels) and sum(_norm(c["model"]) == _norm(col["model"]) for c in cols) == 1:
         rows = dict(zip(labels, col["cells"]))
     else:
-        pr.absences.append({"key": "*", "reason": "no comparison-table column for this product on the rendered page", "source": "s1"})
+        pr.absences.append({"key": "*", "reason": why, "source": "s1"})
 
     def add(k, v, raw, label, cond=None):
         RV.add(pr, ADAPTER, snap, name, k, v, raw, label, cond)

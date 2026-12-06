@@ -3,4 +3,14 @@ description: US-market laptop configurations by manufacturer part number (Lenovo
 columns: [cpu.model, mem.size, stor.size, disp.size, gpu.model, pwr.battery_wh, phys.weight]
 market_filter: {markets: [US], identifier_suffix: {mtm: US}}
 variant_label: {specs: [cpu.model, mem.size, stor.size, gen.color], trim: {cpu.model: 40}}   # trim: cut at first comma, max N chars
-features: [cpu_split, psref_split]
+features: [cpu_split, psref_split, es_pattern_entities]
+# r19 A2-escomp: ENERGY STAR Certified Computers (data.energystar.gov rxdj-2c88) as a cross-brand model seed ('model' importer). model_number is
+# the maker's CERTIFIED model string (ASUS platform code, Dell regulatory model, Lenovo machine type / family name, Apple A-number), so only an
+# exact normalised mfr_model match unifies with a maker entity; '*' / '#' rows are their own pattern entities (A1 r11 rule) linked by a
+# covered_by_certification edge, energy facts only.
+es_patterns: {source: energystar-computers, wildcard: strict_letter}
+brand_names: {asus: ASUS, lenovo: Lenovo, dell: Dell, hp: HP, apple: Apple, microsoft: Microsoft Surface, lg: LG, samsung: Samsung, msi: MSI,
+  acer: Acer, framework: Framework, razer: Razer, dynabook: Dynabook, vaio: VAIO, getac: Getac, panasonic: Panasonic}
+identity_scope:
+  cross_market_brands: "*"
+  market_scoped_brands: []

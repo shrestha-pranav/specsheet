@@ -1,4 +1,4 @@
-"""r17 A2-reg (team/reports/2026-12-04-A2-reg-r17.md): gen.gan from the maker's own product title (gan_marketing@1, policy claim/mfr-gan-marketing@1),
+"""r17 A2-reg (team/reports/2026-12-04-A2-reg-r17.md): gen.gan from the maker's own product title (gan_marketing@2, policy claim/mfr-gan-marketing@1),
 source-policy entries for catalog.data.gov and baseus-cn.com. Synthetic fixtures only.
 
   python3 -m unittest tests.test_a2_reg_r17
@@ -42,7 +42,7 @@ class Overlay(unittest.TestCase):
         self.assertEqual(len(c), 1)
         self.assertIs(c[0]["value"], True)
         self.assertEqual(c[0]["raw"], "GaN II")
-        self.assertEqual(c[0]["method"]["extractor"], "gan_marketing@1")
+        self.assertEqual(c[0]["method"]["extractor"], "gan_marketing@2")
         self.assertEqual(c[0]["locator"]["model_code"], "M0")
 
     def test_multi_or_no_model_mints_nothing(self):
@@ -71,14 +71,14 @@ class Overlay(unittest.TestCase):
 class Policies(unittest.TestCase):
     def test_claim_policy(self):
         d = yaml.safe_load((ROOT / "data" / "decisions" / "policies.yaml").read_text())
-        p = next(x for x in d["claim_policies"] if x["id"] == "claim/mfr-gan-marketing@1")
+        p = next(x for x in d["claim_policies"] if x["id"] == "claim/mfr-gan-marketing@2")
         ap = p["approval"]
         self.assertTrue(ap["state"] == "pending" or (ap["state"] == "approved" and ap.get("by") and ap.get("at")))
-        self.assertEqual(p["audit"]["parsers"], {"gan_marketing@1": R.parser_fingerprint("gan_marketing")})
-        self.assertEqual(p["match"]["extractors"], ["gan_marketing@1"])
+        self.assertEqual(p["audit"]["parsers"], {"gan_marketing@2": R.parser_fingerprint("gan_marketing")})
+        self.assertEqual(p["match"]["extractors"], ["gan_marketing@2"])
         self.assertEqual({k for ks in p["match"]["keys"].values() for k in ks}, {"gen.gan"})
         self.assertEqual(set(p["match"]["source_ids"]), {s for s, m in R.SOURCES.items() if G.applies(s, m)})
-        self.assertIn("gan_marketing@1", R.supplement_parsers())
+        self.assertIn("gan_marketing@2", R.supplement_parsers())
 
     def test_source_policy_entries(self):
         d = yaml.safe_load((ROOT / "data" / "source-policy.yaml").read_text())

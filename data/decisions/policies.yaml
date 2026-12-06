@@ -8,23 +8,24 @@
 # (preview dataset only) until a human ledger line (ledger.jsonl) accepts or rejects it.
 format: specsheet.policies/2
 claim_policies:
-- id: claim/mfr-gan-marketing@1
-  since: '2026-12-04'
-  rationale: 'r17 A2-reg (brief coord-2026-12-04-r17-A2-reg item 3). gen.gan (chargers and power banks) from the maker''s OWN product title on its own store when
+- id: claim/mfr-gan-marketing@2
+  since: '2026-12-05'
+  supersedes: claim/mfr-gan-marketing@1
+  rationale: 'r18 A3-fix (reviews/2026-12-05-astra-review-12.md; review 12 gap: a negation anywhere in the same clause shortly before the GaN phrase (no support for GaN, does not use GaN, lacks GaN) now blocks it, not only an adjacent no/non/without). Previous text follows. r17 A2-reg (brief coord-2026-12-04-r17-A2-reg item 3). gen.gan (chargers and power banks) from the maker''s OWN product title on its own store when
     the title names GaN outright: GaN, GaN II, GaN III or GaNPrime. Affirmative only (True, never False; non-GaN / no GaN / GaN-free emit nothing); value_raw is the
     literal phrase; single-model pages only (exactly one key identifier); tokens that are not one of the four phrases (GaN5, GaNFast, GaN Pro) are not read. A marketing
-    term, not a measured property. New extractor gan_marketing@1 (crawler/adapters/gan_marketing.py), applied by registry.iter_observations to the maker-store sources
+    term, not a measured property. New extractor gan_marketing@2 (crawler/adapters/gan_marketing.py), applied by registry.iter_observations to the maker-store sources
     of the chargers and power-banks categories (support-article and CPSC recall sources excluded); no existing parser or policy changes, so every audited fingerprint
     keeps holding. The title-derived gen.gan preview claim that _charger.read_rows writes stays preview-only (not allowlisted anywhere).'
   audit:
-    by: A2-reg r17
-    at: '2026-12-04'
-    evidence: 'team/reports/2026-12-04-A2-reg-r17.md; overlay run over every stored charger / power-bank parse (76 pages carry the claim: 75 GaN, 1 GaNPrime; 0 power-bank pages); tests/test_a2_reg_r17.py'
+    by: A3-fix r18
+    at: '2026-12-05'
+    evidence: 'team/reports/2026-12-05-A3-review12.md; tests/test_a3_review12_r18.py, tests/test_a3_browser_r18.py; old vs new parse of every stored snapshot of the source identical'
     parsers:
-      gan_marketing@1: 'sha256:ac6e6f9cf519d61c0788'
-  approval: {state: approved, by: coordinator-delegated, at: "2026-12-04"}
+      gan_marketing@2: 'sha256:23f135368f1216aeff9a'
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-05"}
   match:
-    extractors: [gan_marketing@1]
+    extractors: [gan_marketing@2]
     source_ids: [anker-us-powerbanks, belkin-us-powerbanks, iniu-us-powerbanks, cuktech-us-powerbanks, ugreen-us-powerbanks, ecoflow-us-powerbanks, sharge-us-powerbanks, kuxiu-us-powerbanks, mophie-us-powerbanks, baseus-us-powerbanks, nitecore-us-powerbanks, anker-us-chargers, belkin-us-chargers, ugreen-us-chargers, iniu-us-chargers, cuktech-us-chargers, satechi-us-chargers, sharge-us-chargers, mophie-us-chargers, aukey-us-chargers, hyper-us-chargers, nativeunion-us-chargers, plugable-us-chargers, nekteck-us-chargers, choetech-us-chargers, baseus-us-chargers, kuxiu-us-chargers, otterbox-us-chargers, nimble-us-chargers, lention-us-chargers]
     kinds: [official]
     tiers: [manufacturer]
@@ -309,22 +310,23 @@ claim_policies:
     require_normalized: true
     keys:
       switchbot-us-robovac: [bat.capacity_mah, clean.suction_pa, nav.type, phys.dock_weight_g, phys.robot_dimensions, phys.robot_height_mm, phys.robot_weight_g]
-- id: claim/mfr-robovac-vac2@1
-  since: '2026-12-01'
-  rationale: 'A2-vac2 r16 (owner ruling 2026-12-01: client-rendered robot-vacuum makers; www.tapo.com and www.proscenic.com crawl agent since source-policy
+- id: claim/mfr-robovac-vac2@2
+  since: '2026-12-05'
+  supersedes: claim/mfr-robovac-vac2@1
+  rationale: 'r18 A3-fix (reviews/2026-12-05-astra-review-12.md; review 12 P1-3: the Proscenic comparison column must be the only one pointing at this product URL and its label must name the same model as the title, else abstain (Tapo extractor unchanged)). Previous text follows. A2-vac2 r16 (owner ruling 2026-12-01: client-rendered robot-vacuum makers; www.tapo.com and www.proscenic.com crawl agent since source-policy
     2026-12-01.2, robots.txt read through crawl.Net first). New sources tapo-us-robovac (adapter tapo_robovac@1: the spec table ships in the page''s own
-    Next.js server payload, plain crawl.Net GET, 12 RV models) and proscenic-us-robovac (adapter proscenic_robovac@1: comparison table read from the
+    Next.js server payload, plain crawl.Net GET, 12 RV models) and proscenic-us-robovac (adapter proscenic_robovac@2: comparison table read from the
     headless-rendered page, crawler/browser.py; 3 models). Same value rules as claim/mfr-robovac-structured@5 (shared _robovac parsers: robot bounds,
     Unresolved kept as preview, nav.type only from explicit mechanism phrases; Tapo "LiDAR + Gyroscope" stays unknown). Tapo dock dimensions come from
     the labelled dock half of the Product Dimensions cell; Tapo dock suction, noise, power draw and water tanks are not read.'
   audit:
-    by: A2-vac2
-    at: '2026-12-01'
-    evidence: 'team/reports/2026-12-01-A2-vac2-r16.md; raw/tapo-us-robovac (12 pages, all 200), raw/proscenic-us-robovac (3 rendered pages); tests/test_a2_vac2_r16.py'
-    parsers: {'tapo_robovac@1': 'sha256:c2824ae76d035d7048ff', 'proscenic_robovac@1': 'sha256:3790e7dd00a3dd017c81'}
-  approval: {state: approved, by: coordinator-delegated, at: "2026-12-02"}
+    by: A3-fix r18
+    at: '2026-12-05'
+    evidence: 'team/reports/2026-12-05-A3-review12.md; tests/test_a3_review12_r18.py, tests/test_a3_browser_r18.py; old vs new parse of every stored snapshot of the source identical'
+    parsers: {'tapo_robovac@1': 'sha256:c2824ae76d035d7048ff', 'proscenic_robovac@2': 'sha256:b871a892e7e2a16dcc55'}
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-05"}
   match:
-    extractors: [tapo_robovac@1, proscenic_robovac@1]
+    extractors: [tapo_robovac@1, proscenic_robovac@2]
     source_ids: [tapo-us-robovac, proscenic-us-robovac]
     kinds: [official]
     tiers: [manufacturer]
@@ -416,6 +418,56 @@ claim_policies:
       energystar-freezers: [capacity.adjusted_ft3, capacity.total_ft3, cert.energy_star, cert.es_date, cert.es_most_efficient, config.built_in, config.compact, config.defrost, config.es_product_class, config.es_type, energy.annual_kwh, energy.federal_standard_kwh, energy.pct_below_federal, gen.is_pattern, refrigerant.type]
       energystar-clothes-washers: [capacity.doe_ft3, cert.energy_star, cert.es_date, cert.es_most_efficient, config.load, config.special_type, energy.annual_kwh, energy.federal_standard_imef, energy.imef, gen.is_pattern, water.annual_gal, water.federal_standard_iwf, water.iwf]
       energystar-clothes-dryers: [capacity.drum_ft3, cert.energy_star, cert.es_date, cert.es_most_efficient, config.es_product_type, config.fuel, config.heat_pump, config.ventless, energy.annual_kwh, energy.cef, energy.cef_max_dry, energy.test_cycle_min, gen.is_pattern, refrigerant.type]
+- id: claim/laptops-energystar@1
+  since: '2026-12-05'
+  rationale: 'A2-escomp r19 (brief coord-2026-12-05-r19-A2-escomp; A5 gap route 1). New cross-brand source energystar-computers (data.energystar.gov
+    rxdj-2c88, ENERGY STAR Certified Computers V9.0, 1,849 rows, verified field list in crawler/adapters/energystar_computers.py), adapter =
+    the energystar_appliances@1 code rebound to the energystar_computers ids (paged SoQL, crawl.Net, robots + Crawl-delay obeyed, raw pages
+    stored). Notebook-class rows only (Notebook, Two-In-One, Ruggedized, Mobile Workstation), US-market rows only, disagreeing re-filings of
+    one model string unresolved, cert.energy_star only true. CONCRETE model rows only (pattern rows: claim/laptops-es-pattern@1). model_number
+    is the maker certified model string (family / platform / regulatory), so the entity keys on it and unifies only on an exact normalised
+    match. Accepted keys: gpu.type (POSITIVE evidence only: discrete = frame-buffer bandwidth or width > 0, switchable graphics Yes or a
+    MUX; integrated only for a reported 0-bit frame buffer with none of those; silence = no claim), gpu.mux, the energy facts (TEC, ETEC
+    max, short / long idle, sleep, off watts; test_method energy_star_computers_v9), cert.energy_star, cert.es_date, gen.is_pattern. NOT
+    mapped (raw only, they describe the one tested configuration of a family): CPU, memory, display size, battery, PSU rating, NPU, touch,
+    storage.'
+  audit:
+    by: A2-escomp r19
+    at: '2026-12-05'
+    evidence: 'team/reports/2026-12-05-A2-escomp-r19.md; raw/energystar-computers (1,849 rows, 2 pages, 1,157 notebook-class models); tests/test_a2_escomp_r19.py'
+    parsers: {'energystar_computers@1': 'sha256:5d817f0bb733fe4ec952'}
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-05"}
+  match:
+    extractors: [energystar_computers@1]
+    source_ids: [energystar-computers]
+    kinds: [official]
+    tiers: [regulatory]
+    statuses: [known]
+    require_normalized: true
+    keys:
+      energystar-computers: [cert.energy_star, cert.es_date, energy.etec_max_kwh, energy.tec_kwh, gen.is_pattern, gpu.mux, gpu.type, pwr.idle_long_w, pwr.idle_short_w, pwr.off_w, pwr.sleep_w]
+- id: claim/laptops-es-pattern@1
+  since: '2026-12-05'
+  rationale: 'A2-escomp r19, A1 r11 wildcard ruling applied to laptops. An ENERGY STAR pattern row (model_number with * or #, e.g. LG
+    14U40V**, Lenovo LOQ 15IPH11E********) is its own entity keyed x_energystar_model_pattern, flagged gen.is_pattern, never merged with or
+    expanded into a model. It may assert ONLY the energy facts of the certified basic model (TEC, ETEC max, idle / sleep / off watts) and
+    cert.energy_star / cert.es_date / gen.is_pattern. NOT accepted for a pattern (emitted, preview only): gpu.type, gpu.mux. Same value rules as
+    claim/laptops-energystar@1.'
+  audit:
+    by: A2-escomp r19
+    at: '2026-12-05'
+    evidence: 'team/reports/2026-12-05-A2-escomp-r19.md; tests/test_a2_escomp_r19.py (allowlist == adapter PATTERN_KEYS; no gpu.* key)'
+    parsers: {'energystar_computers@1': 'sha256:5d817f0bb733fe4ec952'}
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-05"}
+  match:
+    extractors: [energystar_computers_pattern@1]
+    source_ids: [energystar-computers]
+    kinds: [official]
+    tiers: [regulatory]
+    statuses: [known]
+    require_normalized: true
+    keys:
+      energystar-computers: [cert.energy_star, cert.es_date, energy.etec_max_kwh, energy.tec_kwh, gen.is_pattern, pwr.idle_long_w, pwr.idle_short_w, pwr.off_w, pwr.sleep_w]
 - id: claim/mfr-power-banks-nitecore@2
   since: '2026-11-26'
   supersedes: claim/mfr-power-banks-nitecore@1
@@ -1736,6 +1788,34 @@ claim_policies:
     keys:
       samsung-us-monitors: [ergo.vesa, flk.pwm, gen.size_class, gen.viewable_diag, hdr.marketed_label, hdr.vesa_tier, panel.technology, pwr.max, res.height_px,
         res.native, res.refresh_max, res.vrr_types, res.width_px, usb.usbc_pd_w, vin.dp_count, vin.hdmi_count, vin.hdmi_version]
+- id: claim/mfr-monitor-philips@1
+  since: '2026-12-05'
+  rationale: 'A2-mon3 r19 (brief coord-2026-12-05-r19-A2-mon3; A5 gap route #4). New source philips-us-monitors (crawler/adapters/philips_monitors.py):
+    www.usa.philips.com /c-p/<CODE>_<NN>/<slug> monitor pages (slug names monitor / display) discovered from the B2C product sitemaps
+    (robots 200, no Crawl-delay; terms of use read, no scraping clause; source-policy 2026-12-05.12). One ref per model code; the spec table is the
+    page''s own server-rendered csItem payload. Retired models redirect to the home page and write nothing. Rules: res.refresh_max / res.refresh_native
+    from the Maximum resolution row only: ''(OC N Hz)'' gives native = the figure before it and max = N; any other OC / Overclock mention gives max
+    only; a plain row with one Hz figure gives native = max = it unless a Scanning Frequency range reaches higher (rows disagree: nothing); several
+    per-input figures give max = the largest, no native. usb.usbc_pd_w only from rows that state upstream power to the host (USB-C max. power
+    delivery / Max power delivery / Power delivery ''USB-C: ... up to N W'' / a lone USB-C in Signal Input ''PD up to N W''), all present rows agreeing on
+    one figure; the portable monitors'' USB-C (input) / (output) rows are never read. gen.viewable_diag only from the printed ''N inch / M cm'' pair whose
+    cm agrees with the inch; panel.technology from the LCD panel type row when it names exactly one of IPS / VA / TN. Brand id philips on monitors is
+    Philips (MMD), not Philips Hue (Signify): display name comes from research/monitors/category.yaml.'
+  audit:
+    by: A2-mon3 r19
+    at: '2026-12-05'
+    evidence: 'team/reports/2026-12-05-A2-mon3-r19.md; 577 product refs fetched (all 200, 304 retired-model redirects, 33 non-monitor tables), 252 monitor pages with claims; tests/test_a2_mon3_r19.py'
+    parsers: {philips_monitors@1: 'sha256:304176e021dbc6012c8b'}
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-05"}
+  match:
+    extractors: [philips_monitors@1]
+    source_ids: [philips-us-monitors]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    require_normalized: true
+    keys:
+      philips-us-monitors: [gen.viewable_diag, panel.technology, res.refresh_max, res.refresh_native, usb.usbc_pd_w]
 - id: claim/usbif-certified-products@1
   since: '2026-11-26'
   rationale: 'A2-usbif r12 (brief coord-2026-11-26-r12). USB-IF Certified Product List overlay: transform usbif-attach@1 (scripts/usbif.py) over
@@ -1760,21 +1840,22 @@ claim_policies:
     statuses: [known]
     require_normalized: true
     keys: [cert.usb_if, cert.usb_if_tid, cert.usb_if_date, cert.usb_if_product_type]
-- id: claim/mfr-chargers-r13@1
-  since: '2026-12-01'
-  rationale: 'r13 A2-pwr (brief coord-2026-12-01-A2-pwr; owner 2026-12-01 "Specs should be public data", source-policy 2026-12-01.2 flipped these hosts to crawl agent). New module shopify_pwr_r13
+- id: claim/mfr-chargers-r13@2
+  since: '2026-12-05'
+  supersedes: claim/mfr-chargers-r13@1
+  rationale: 'r18 A3-fix (reviews/2026-12-05-astra-review-12.md; review 12 P1-3: shopify_pwr_r13 module edited (Dabbsson identity); the OtterBox / Nimble extractors are unchanged, re-audited against the new module fingerprint). Previous text follows. r13 A2-pwr (brief coord-2026-12-01-A2-pwr; owner 2026-12-01 "Specs should be public data", source-policy 2026-12-01.2 flipped these hosts to crawl agent). New module shopify_pwr_r13
     (shopify_chargers unchanged, so approved claim/mfr-chargers-structured@4 keeps holding). Sources: OtterBox (www.otterbox.com; identity = maker part number 77-xxxxxx, a page with two part numbers and no printed model name mints nothing),
     Nimble (gonimble.com; identity = maker SKU NB-..-#####, no printed model). Nimble port keys are NOT read by the shared row reader (it mis-reads ''USB-C PD & QC USB-C Output'' labels: the Duo 32W lost its USB-C port):
     out.max_single_port_w = largest watt figure of a single-port ''... Output'' spec row, pd.pps = True only when the spec feature list names ''Programmable Power Supply (PPS)'' (affirmative only). Not allowlisted: out.ports, pd.max_fixed_voltage,
     gen.gan, gen.form_factor, id.msrp_us. LENTION (one page, no spec rows) writes identity only. ESR / VTOMAN / Zendure / DJI not built (see report).'
   audit:
-    by: A2-pwr r13
-    at: '2026-12-01'
-    evidence: 'team/reports/2026-12-01-A2-pwr.md; stored snapshots of the 3 stores parsed (OtterBox 5 pages -> 3 models, Nimble 11 -> 8, LENTION 1 -> 1); tests/test_a2_pwr_r13.py'
+    by: A3-fix r18
+    at: '2026-12-05'
+    evidence: 'team/reports/2026-12-05-A3-review12.md; tests/test_a3_review12_r18.py, tests/test_a3_browser_r18.py; old vs new parse of every stored snapshot of the source identical'
     parsers:
-      otterbox_chargers@1: 'sha256:efac75ee0bcf21b1ae75'
-      nimble_chargers@1: 'sha256:efac75ee0bcf21b1ae75'
-  approval: {state: approved, by: coordinator-delegated, at: "2026-12-01"}
+      otterbox_chargers@1: 'sha256:ed0903ffb06f82f73282'
+      nimble_chargers@1: 'sha256:ed0903ffb06f82f73282'
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-05"}
   match:
     extractors: [otterbox_chargers@1, nimble_chargers@1]
     source_ids: [otterbox-us-chargers, nimble-us-chargers]
@@ -1785,22 +1866,23 @@ claim_policies:
     keys:
       otterbox-us-chargers: [in.rating, in.type, in.voltage_range, out.port_count, out.rated_w, phys.dimensions]
       nimble-us-chargers: [in.rating, in.type, in.voltage_range, out.max_single_port_w, pd.pps, phys.weight]
-- id: claim/mfr-power-stations-r13@1
-  since: '2026-12-01'
-  rationale: 'r13 A2-pwr (brief coord-2026-12-01-A2-pwr; source-policy 2026-12-01.2). New module shopify_pwr_r13 (shopify_powerstations unchanged, so approved claim/mfr-power-stations-structured@10 keeps holding).
+- id: claim/mfr-power-stations-r13@2
+  since: '2026-12-05'
+  supersedes: claim/mfr-power-stations-r13@1
+  rationale: 'r18 A3-fix (reviews/2026-12-05-astra-review-12.md; review 12 P1-3: Dabbsson printed Model row must match the SKU stem (DBS1000 PRO vs USOWDBS2000PRO abstains); FOSSiBOT extractor unchanged, re-audited). Previous text follows. r13 A2-pwr (brief coord-2026-12-01-A2-pwr; source-policy 2026-12-01.2). New module shopify_pwr_r13 (shopify_powerstations unchanged, so approved claim/mfr-power-stations-structured@10 keeps holding).
     Dabbsson (www.dabbsson.com): printed Model row identity; labelled spec-cell rows under h3 sections; ''AC + Solar Input'' rows skipped (would write in.ac_w twice). FOSSiBOT (www.fossibot.com): US-version unit SKU identity
     (USF1800 -> F1800); a spec cell that names both an EU and a US model is dropped (one page serves both markets); EU-only listings mint nothing. Keys = the reviewed subset of @10 that these two parsers produce cleanly;
     out.ports / out.usb_c_max_w (not parsed from these pages) and recharge-time keys are not allowlisted. DJI, VTOMAN, Zendure not built (see report).'
   audit:
-    by: A2-pwr r13
-    at: '2026-12-01'
-    evidence: 'team/reports/2026-12-01-A2-pwr.md; stored snapshots: Dabbsson 13 pages -> 13 models, FOSSiBOT 4 -> 4; tests/test_a2_pwr_r13.py'
+    by: A3-fix r18
+    at: '2026-12-05'
+    evidence: 'team/reports/2026-12-05-A3-review12.md; tests/test_a3_review12_r18.py, tests/test_a3_browser_r18.py; old vs new parse of every stored snapshot of the source identical'
     parsers:
-      dabbsson_stations@1: 'sha256:efac75ee0bcf21b1ae75'
-      fossibot_stations@1: 'sha256:efac75ee0bcf21b1ae75'
-  approval: {state: approved, by: coordinator-delegated, at: "2026-12-01"}
+      dabbsson_stations@2: 'sha256:ed0903ffb06f82f73282'
+      fossibot_stations@1: 'sha256:ed0903ffb06f82f73282'
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-05"}
   match:
-    extractors: [dabbsson_stations@1, fossibot_stations@1]
+    extractors: [dabbsson_stations@2, fossibot_stations@1]
     source_ids: [dabbsson-us-stations, fossibot-us-stations]
     kinds: [official]
     tiers: [manufacturer]
@@ -1809,38 +1891,38 @@ claim_policies:
     keys:
       dabbsson-us-stations: [bat.chemistry, bat.cycle_life, cap.energy_wh, gen.warranty_years, in.ac_w, in.solar_voltage, in.solar_w, out.ac_continuous_w, out.ac_surge_w, out.ac_voltage, out.ac_waveform, out.car_w, out.usb_a_count, out.usb_c_count, phys.dimensions, phys.weight, ups.switchover_ms]
       fossibot-us-stations: [bat.chemistry, bat.cycle_life, cap.energy_wh, gen.warranty_years, in.ac_w, in.solar_voltage, in.solar_w, out.ac_continuous_w, out.ac_surge_w, out.ac_voltage, out.ac_waveform, out.car_w, out.usb_a_count, out.usb_c_count, phys.dimensions, phys.weight, ups.switchover_ms]
-- id: claim/mfr-baseus-chargers@3
-  since: '2026-12-01'
-  supersedes: claim/mfr-baseus-chargers@2
-  rationale: 'r14 A2-docs (brief coord-2026-12-01-r14-A2-docs): the Baseus PDF user-manual reader is rebuilt (baseus_store@2). The manuals are one big sheet each (4-6 panels, text outlined, no text layer): crawler/manualocr.py renders the page at ~500 dpi, cuts it into panels (XY-cut at blank gaps, frame lines blank), thresholds, and reads every panel twice (tesseract psm 6 and psm 4). A value is accepted only when >= 2 independent reads (layout pass x repeated language copy) agree and none disagrees; a conflicting or single read is unresolved and emits nothing. Identity gates (the file-name SKU is only a pointer): power banks need a Capacity line carrying the title mAh whose Wh is a cell-level figure (3.4-4.0 Wh per Ah; the Adaman2 print 10000mAh/7.4V/74Wh rejects the manual); chargers need exactly one W figure in the title, every output port row resolved, the best port equal to that W and a title port count (N Ports, Dual Port, NC+MU) equal to the ports the manual names. Per output port row (separators the OCR reads as = - ~ accepted, combination / power-tier / input / total rows skipped): out.max_single_port_w = largest port V x A, only when it equals the title headline W; NEW key pd.max_fixed_voltage = highest fixed voltage over the resolved Type-C rows (same gates, best port is a Type-C row); pd.pps true only for a printed 3.3-xV range or a protocol list naming PPS in both layout passes (never false: a fixed PDO list omits APDOs, the Belkin leaflet rule); phys.weight = agreeing ''Product Weight'' reads, never a ''(240W)'' variant weight; cap.energy_wh as above. Stricter than @2 on capacity identity, wider only by pd.max_fixed_voltage. Everything else (gallery phrases, title headline figures out.max_total_w / cap.cell_mah) is unchanged from the superseded @2.'
+- id: claim/mfr-baseus-chargers@4
+  since: '2026-12-05'
+  supersedes: claim/mfr-baseus-chargers@3
+  rationale: 'r18 A3-fix (reviews/2026-12-05-astra-review-12.md; review 12 P1-2: pd.pps needs every OCR read to show it; a title naming several models abstains instead of falling back to the SKU; mAh/W figures are whole tokens counted per occurrence (a repeated headline figure is not one figure)). Previous text follows. r14 A2-docs (brief coord-2026-12-01-r14-A2-docs): the Baseus PDF user-manual reader is rebuilt (baseus_store@2). The manuals are one big sheet each (4-6 panels, text outlined, no text layer): crawler/manualocr.py renders the page at ~500 dpi, cuts it into panels (XY-cut at blank gaps, frame lines blank), thresholds, and reads every panel twice (tesseract psm 6 and psm 4). A value is accepted only when >= 2 independent reads (layout pass x repeated language copy) agree and none disagrees; a conflicting or single read is unresolved and emits nothing. Identity gates (the file-name SKU is only a pointer): power banks need a Capacity line carrying the title mAh whose Wh is a cell-level figure (3.4-4.0 Wh per Ah; the Adaman2 print 10000mAh/7.4V/74Wh rejects the manual); chargers need exactly one W figure in the title, every output port row resolved, the best port equal to that W and a title port count (N Ports, Dual Port, NC+MU) equal to the ports the manual names. Per output port row (separators the OCR reads as = - ~ accepted, combination / power-tier / input / total rows skipped): out.max_single_port_w = largest port V x A, only when it equals the title headline W; NEW key pd.max_fixed_voltage = highest fixed voltage over the resolved Type-C rows (same gates, best port is a Type-C row); pd.pps true only for a printed 3.3-xV range or a protocol list naming PPS in both layout passes (never false: a fixed PDO list omits APDOs, the Belkin leaflet rule); phys.weight = agreeing ''Product Weight'' reads, never a ''(240W)'' variant weight; cap.energy_wh as above. Stricter than @2 on capacity identity, wider only by pd.max_fixed_voltage. Everything else (gallery phrases, title headline figures out.max_total_w / cap.cell_mah) is unchanged from the superseded @2.'
   audit:
-    by: A2-docs r14
-    at: '2026-12-01'
-    evidence: 'team/reports/2026-12-01-A2-docs-r14.md; 14 stored Baseus manuals (raw/_documents) re-read with crawler/manualocr.py; tests/test_a2_baseus.py, tests/test_a2_docs_r14.py'
+    by: A3-fix r18
+    at: '2026-12-05'
+    evidence: 'team/reports/2026-12-05-A3-review12.md; tests/test_a3_review12_r18.py, tests/test_a3_browser_r18.py; old vs new parse of every stored snapshot of the source identical'
     parsers:
-      baseus_chargers@2: 'sha256:2e1d4a9159784c2f0b2b'
-  approval: {state: approved, by: coordinator-delegated, at: "2026-12-01"}
+      baseus_chargers@3: 'sha256:8f6ec995da3d843d2bce'
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-05"}
   match:
-    extractors: [baseus_chargers@2]
+    extractors: [baseus_chargers@3]
     source_ids: [baseus-us-chargers]
     kinds: [official]
     tiers: [manufacturer]
     statuses: [known]
     keys:
       baseus-us-chargers: [out.max_single_port_w, out.max_total_w, pd.max_fixed_voltage, pd.pps, phys.weight]
-- id: claim/mfr-baseus-powerbanks@3
-  since: '2026-12-01'
-  supersedes: claim/mfr-baseus-powerbanks@2
-  rationale: 'r14 A2-docs (brief coord-2026-12-01-r14-A2-docs): the Baseus PDF user-manual reader is rebuilt (baseus_store@2). The manuals are one big sheet each (4-6 panels, text outlined, no text layer): crawler/manualocr.py renders the page at ~500 dpi, cuts it into panels (XY-cut at blank gaps, frame lines blank), thresholds, and reads every panel twice (tesseract psm 6 and psm 4). A value is accepted only when >= 2 independent reads (layout pass x repeated language copy) agree and none disagrees; a conflicting or single read is unresolved and emits nothing. Identity gates (the file-name SKU is only a pointer): power banks need a Capacity line carrying the title mAh whose Wh is a cell-level figure (3.4-4.0 Wh per Ah; the Adaman2 print 10000mAh/7.4V/74Wh rejects the manual); chargers need exactly one W figure in the title, every output port row resolved, the best port equal to that W and a title port count (N Ports, Dual Port, NC+MU) equal to the ports the manual names. Per output port row (separators the OCR reads as = - ~ accepted, combination / power-tier / input / total rows skipped): out.max_single_port_w = largest port V x A, only when it equals the title headline W; NEW key pd.max_fixed_voltage = highest fixed voltage over the resolved Type-C rows (same gates, best port is a Type-C row); pd.pps true only for a printed 3.3-xV range or a protocol list naming PPS in both layout passes (never false: a fixed PDO list omits APDOs, the Belkin leaflet rule); phys.weight = agreeing ''Product Weight'' reads, never a ''(240W)'' variant weight; cap.energy_wh as above. Stricter than @2 on capacity identity, wider only by pd.max_fixed_voltage. Everything else (gallery phrases, title headline figures out.max_total_w / cap.cell_mah) is unchanged from the superseded @2.'
+- id: claim/mfr-baseus-powerbanks@4
+  since: '2026-12-05'
+  supersedes: claim/mfr-baseus-powerbanks@3
+  rationale: 'r18 A3-fix (reviews/2026-12-05-astra-review-12.md; review 12 P1-2: pd.pps needs every OCR read to show it; a title naming several models abstains instead of falling back to the SKU; mAh/W figures are whole tokens counted per occurrence (a repeated headline figure is not one figure)). Previous text follows. r14 A2-docs (brief coord-2026-12-01-r14-A2-docs): the Baseus PDF user-manual reader is rebuilt (baseus_store@2). The manuals are one big sheet each (4-6 panels, text outlined, no text layer): crawler/manualocr.py renders the page at ~500 dpi, cuts it into panels (XY-cut at blank gaps, frame lines blank), thresholds, and reads every panel twice (tesseract psm 6 and psm 4). A value is accepted only when >= 2 independent reads (layout pass x repeated language copy) agree and none disagrees; a conflicting or single read is unresolved and emits nothing. Identity gates (the file-name SKU is only a pointer): power banks need a Capacity line carrying the title mAh whose Wh is a cell-level figure (3.4-4.0 Wh per Ah; the Adaman2 print 10000mAh/7.4V/74Wh rejects the manual); chargers need exactly one W figure in the title, every output port row resolved, the best port equal to that W and a title port count (N Ports, Dual Port, NC+MU) equal to the ports the manual names. Per output port row (separators the OCR reads as = - ~ accepted, combination / power-tier / input / total rows skipped): out.max_single_port_w = largest port V x A, only when it equals the title headline W; NEW key pd.max_fixed_voltage = highest fixed voltage over the resolved Type-C rows (same gates, best port is a Type-C row); pd.pps true only for a printed 3.3-xV range or a protocol list naming PPS in both layout passes (never false: a fixed PDO list omits APDOs, the Belkin leaflet rule); phys.weight = agreeing ''Product Weight'' reads, never a ''(240W)'' variant weight; cap.energy_wh as above. Stricter than @2 on capacity identity, wider only by pd.max_fixed_voltage. Everything else (gallery phrases, title headline figures out.max_total_w / cap.cell_mah) is unchanged from the superseded @2.'
   audit:
-    by: A2-docs r14
-    at: '2026-12-01'
-    evidence: 'team/reports/2026-12-01-A2-docs-r14.md; 14 stored Baseus manuals (raw/_documents) re-read with crawler/manualocr.py; tests/test_a2_baseus.py, tests/test_a2_docs_r14.py'
+    by: A3-fix r18
+    at: '2026-12-05'
+    evidence: 'team/reports/2026-12-05-A3-review12.md; tests/test_a3_review12_r18.py, tests/test_a3_browser_r18.py; old vs new parse of every stored snapshot of the source identical'
     parsers:
-      baseus_powerbanks@2: 'sha256:2e1d4a9159784c2f0b2b'
-  approval: {state: approved, by: coordinator-delegated, at: "2026-12-01"}
+      baseus_powerbanks@3: 'sha256:8f6ec995da3d843d2bce'
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-05"}
   match:
-    extractors: [baseus_powerbanks@2]
+    extractors: [baseus_powerbanks@3]
     source_ids: [baseus-us-powerbanks]
     kinds: [official]
     tiers: [manufacturer]
@@ -1874,9 +1956,10 @@ claim_policies:
       lg-us-laptops: [cpu.model, disp.gamut, disp.panel_type, disp.resolution, disp.size, disp.touch, gen.color, gen.release_year, gpu.model, in.fingerprint,
         in.kb_backlit, in.speakers, in.webcam, mem.size, phys.material, phys.weight, pwr.battery_wh, pwr.charger_w, stor.size, sw.os, sw.warranty, wl.bluetooth,
         wl.wifi]
-- id: claim/mfr-power-stations-r14@1
-  since: '2026-12-01'
-  rationale: 'r14 A2-dji (brief coord-2026-12-01-r14-A2-dji; source-policy 2026-12-01.2 flipped www.dji.com and vtoman.com to crawl agent). New modules dji_stations and vtoman_stations
+- id: claim/mfr-power-stations-r14@2
+  since: '2026-12-05'
+  supersedes: claim/mfr-power-stations-r14@1
+  rationale: 'r18 A3-fix (reviews/2026-12-05-astra-review-12.md; review 12 P1-3: VTOMAN SKU stem, printed Product Name and title must name one whole-token model (JUMP600 vs Jump 600X abstains); DJI extractor unchanged, re-audited). Previous text follows. r14 A2-dji (brief coord-2026-12-01-r14-A2-dji; source-policy 2026-12-01.2 flipped www.dji.com and vtoman.com to crawl agent). New modules dji_stations and vtoman_stations
     (shopify_powerstations, shopify_pwr_r13 unchanged). DJI (www.dji.com/power-500|1000|2000/specs, server-rendered, robots-open): one page serves the US DYM<n>L (120 V) and the 220 V
     DYM<n>H variants, so a per-variant cell splitter keeps only the cleanly separable US value (cells naming no model are kept as printed; mixed cells need exactly one tagged US and one
     tagged 220 V line and no untagged line, else unresolved; footnotes dropped; approximate values never emitted); identity = the US model number DYM<n>L, the 220 V number is an alias.
@@ -1885,15 +1968,15 @@ claim_policies:
     column disagree, or whose two table copies disagree, is dropped. Other-market (ONLY MEX / CANADA) and panel / kit pages are not discovered. Keys = a narrow reviewed subset
     (out.ports / usb counts / voltage / in.ac_w / cert.marks and every unreviewed row are not allowlisted).'
   audit:
-    by: A2-dji r14
-    at: '2026-12-01'
-    evidence: 'team/reports/2026-12-01-A2-dji-r14.md; stored snapshots: DJI 3 pages -> 3 models, VTOMAN 5 unit pages -> 5 models; tests/test_a2_dji_r14.py'
+    by: A3-fix r18
+    at: '2026-12-05'
+    evidence: 'team/reports/2026-12-05-A3-review12.md; tests/test_a3_review12_r18.py, tests/test_a3_browser_r18.py; old vs new parse of every stored snapshot of the source identical'
     parsers:
       dji_stations@1: 'sha256:565e39fa858a3e9d8662'
-      vtoman_stations@1: 'sha256:ba58cbb352e710aa9923'
-  approval: {state: approved, by: coordinator-delegated, at: "2026-12-01"}
+      vtoman_stations@2: 'sha256:3d558673c9fd77d7a3b0'
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-05"}
   match:
-    extractors: [dji_stations@1, vtoman_stations@1]
+    extractors: [dji_stations@1, vtoman_stations@2]
     source_ids: [dji-us-stations, vtoman-us-stations]
     kinds: [official]
     tiers: [manufacturer]
@@ -1948,6 +2031,30 @@ relation_policies:
   - method: es-pattern:strict-unique
     types: [covered_by_certification]
     parsers: [energystar_siblings@1+escover_strict@1]
+- id: rel/laptops-es-pattern-coverage@1
+  since: '2026-12-05'
+  rationale: 'A2-escomp r19. Directed covered_by_certification edges from a concrete laptop model entity to an ENERGY STAR pattern entity of the
+    same brand (energystar_computers@1 source energystar-computers), built by scripts/escover_strict.py (reused unchanged; laptops
+    category.yaml es_patterns.wildcard strict_letter; same rule as rel/appliances-siblings-es-pattern-coverage@1). Coverage, not identity: no
+    merge, no inheritance, no synthetic SKU, no claim transfer. Approvable only for es-pattern:listed (the pattern row lists the concrete string
+    verbatim in additional_model_information) and es-pattern:strict-unique (whole string matches with * = one [A-Z], # = one digit, other
+    characters literal, AND exactly one pattern of the brand matches with * = one [A-Z0-9]). ambiguous / loose-only / undocumented-token stay
+    proposals.'
+  audit:
+    by: A2-escomp r19
+    at: '2026-12-05'
+    evidence: scripts/escover_strict.py; tests/test_a2_escomp_r19.py; team/reports/2026-12-05-A2-escomp-r19.md.
+    parsers:
+      energystar_computers@1: 'sha256:5d817f0bb733fe4ec952'
+      escover_strict@1: 'sha256:4f322d77063e78a33d06'
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-05"}
+  rules:
+  - method: es-pattern:listed
+    types: [covered_by_certification]
+    parsers: [energystar_computers@1+escover_strict@1]
+  - method: es-pattern:strict-unique
+    types: [covered_by_certification]
+    parsers: [energystar_computers@1+escover_strict@1]
 - id: rel/appliances-es-pattern-coverage@2
   since: '2026-11-26'
   supersedes: rel/appliances-es-pattern-coverage@1
@@ -2139,6 +2246,45 @@ relation_policies:
   - method: page-variants:belkin
     types: [configuration_of]
     parsers: [crawlpy-strips@1]
+- id: claim/mfr-ssd-corsair@1
+  since: '2026-12-05'
+  rationale: 'New source corsair-us-ssd (crawler/adapters/corsair_ssd.py, A2-ssd2 r19, brief coord-2026-12-05-r19-A2-ssd2): Corsair''s own support article
+    "Which CORSAIR SSDs Have a DRAM Cache?" (www.corsair.com, maker, crawl agent, data/source-policy.yaml 2026-12-05.11). ONE key: hw.dram_type, from the
+    article table (Family | Product Name | DRAM Cache?) only. A tick = dram (type and size unstated, never guessed); a cross = dramless (HMB statement is
+    general prose in the article, not per model: hw.hmb_support stays unknown, never dramless_hmb). SKUs (orderable part numbers) come from the
+    /us-sitemap-products-1.xml slug and attach to a table row by slug prefix, longest family+product name wins; a slug that names no row writes nothing.
+    The article states the capacity does not change the answer. Never inferred from a controller or a review.'
+  audit:
+    by: A2-ssd2 r19
+    at: '2026-12-05'
+    evidence: 'team/reports/2026-12-05-A2-ssd2-r19.md; 14 table rows, 71 part numbers tied (39 dram, 32 dramless), 9 part numbers on unlisted lines skipped; fixtures tests/test_corsair_ssd.py.'
+    parsers:
+      corsair_ssd@1: 'sha256:3902560d285a514a75b9'
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-05"}
+  match:
+    extractors: [corsair_ssd@1]
+    source_ids: [corsair-us-ssd]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    require_normalized: true
+    keys: [hw.dram_type]
+- id: rel/ssd-corsair-hierarchy@1
+  since: '2026-12-05'
+  rationale: 'New source corsair-us-ssd (corsair_ssd@1): the article names the model (family + product name, e.g. MP600 PRO NH) and the sitemap names each orderable
+    part number of that model; the adapter emits mfr_model (carries series) and mfr_sku (carries parent). Same member_of_family / configuration_of rules as the other SSD
+    makers in rel/source-stated-hierarchy, as a separate policy so a parallel lane''s edit of that block cannot collide.'
+  audit:
+    by: A2-ssd2 r19
+    at: '2026-12-05'
+    evidence: 'team/reports/2026-12-05-A2-ssd2-r19.md; model/part-number pairs come straight from the slug family match covered by tests/test_corsair_ssd.py.'
+    parsers:
+      corsair_ssd@1: 'sha256:3902560d285a514a75b9'
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-05"}
+  rules:
+  - method: adapter:corsair-us-ssd
+    types: [member_of_family, configuration_of]
+    parsers: [corsair_ssd@1]
 retired_policies:
 - id: claim/smart-home-zigbee2mqtt@1
   since: '2026-11-26'
@@ -9917,3 +10063,202 @@ retired_policies:
     require_normalized: true
     keys: [pd.pps, pd.pps_max_voltage, pd.pps_max_current_a, pd.max_fixed_voltage, pd.epr, out.ports]
   retired: {at: '2026-12-01', superseded_by: claim/hub-document-power-pdo@4, reason: 'hubattach@1 fingerprint covers data/document-hubs.yaml; r15 A2-support added 133 Anker support product pages as hubs (parser drift on @3); meaning unchanged, re-audit as @4'}
+- id: claim/mfr-gan-marketing@1
+  since: '2026-12-04'
+  rationale: 'r17 A2-reg (brief coord-2026-12-04-r17-A2-reg item 3). gen.gan (chargers and power banks) from the maker''s OWN product title on its own store when
+    the title names GaN outright: GaN, GaN II, GaN III or GaNPrime. Affirmative only (True, never False; non-GaN / no GaN / GaN-free emit nothing); value_raw is the
+    literal phrase; single-model pages only (exactly one key identifier); tokens that are not one of the four phrases (GaN5, GaNFast, GaN Pro) are not read. A marketing
+    term, not a measured property. New extractor gan_marketing@1 (crawler/adapters/gan_marketing.py), applied by registry.iter_observations to the maker-store sources
+    of the chargers and power-banks categories (support-article and CPSC recall sources excluded); no existing parser or policy changes, so every audited fingerprint
+    keeps holding. The title-derived gen.gan preview claim that _charger.read_rows writes stays preview-only (not allowlisted anywhere).'
+  audit:
+    by: A2-reg r17
+    at: '2026-12-04'
+    evidence: 'team/reports/2026-12-04-A2-reg-r17.md; overlay run over every stored charger / power-bank parse (76 pages carry the claim: 75 GaN, 1 GaNPrime; 0 power-bank pages); tests/test_a2_reg_r17.py'
+    parsers:
+      gan_marketing@1: 'sha256:ac6e6f9cf519d61c0788'
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-04"}
+  match:
+    extractors: [gan_marketing@1]
+    source_ids: [anker-us-powerbanks, belkin-us-powerbanks, iniu-us-powerbanks, cuktech-us-powerbanks, ugreen-us-powerbanks, ecoflow-us-powerbanks, sharge-us-powerbanks, kuxiu-us-powerbanks, mophie-us-powerbanks, baseus-us-powerbanks, nitecore-us-powerbanks, anker-us-chargers, belkin-us-chargers, ugreen-us-chargers, iniu-us-chargers, cuktech-us-chargers, satechi-us-chargers, sharge-us-chargers, mophie-us-chargers, aukey-us-chargers, hyper-us-chargers, nativeunion-us-chargers, plugable-us-chargers, nekteck-us-chargers, choetech-us-chargers, baseus-us-chargers, kuxiu-us-chargers, otterbox-us-chargers, nimble-us-chargers, lention-us-chargers]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    require_normalized: true
+    keys:
+      anker-us-powerbanks: [gen.gan]
+      belkin-us-powerbanks: [gen.gan]
+      iniu-us-powerbanks: [gen.gan]
+      cuktech-us-powerbanks: [gen.gan]
+      ugreen-us-powerbanks: [gen.gan]
+      ecoflow-us-powerbanks: [gen.gan]
+      sharge-us-powerbanks: [gen.gan]
+      kuxiu-us-powerbanks: [gen.gan]
+      mophie-us-powerbanks: [gen.gan]
+      baseus-us-powerbanks: [gen.gan]
+      nitecore-us-powerbanks: [gen.gan]
+      anker-us-chargers: [gen.gan]
+      belkin-us-chargers: [gen.gan]
+      ugreen-us-chargers: [gen.gan]
+      iniu-us-chargers: [gen.gan]
+      cuktech-us-chargers: [gen.gan]
+      satechi-us-chargers: [gen.gan]
+      sharge-us-chargers: [gen.gan]
+      mophie-us-chargers: [gen.gan]
+      aukey-us-chargers: [gen.gan]
+      hyper-us-chargers: [gen.gan]
+      nativeunion-us-chargers: [gen.gan]
+      plugable-us-chargers: [gen.gan]
+      nekteck-us-chargers: [gen.gan]
+      choetech-us-chargers: [gen.gan]
+      baseus-us-chargers: [gen.gan]
+      kuxiu-us-chargers: [gen.gan]
+      otterbox-us-chargers: [gen.gan]
+      nimble-us-chargers: [gen.gan]
+      lention-us-chargers: [gen.gan]
+  retired: {at: '2026-12-05', superseded_by: claim/mfr-gan-marketing@2, reason: 'r18 A3-fix (review 12): review 12 gap: a negation anywhere in the same clause shortly before the GaN phrase (no support for GaN, does not use GaN, lacks GaN) now blocks it, not only an adjacent no/non/without; parser pin / extractor version moved, old meaning frozen as locked'}
+- id: claim/mfr-robovac-vac2@1
+  since: '2026-12-01'
+  rationale: 'A2-vac2 r16 (owner ruling 2026-12-01: client-rendered robot-vacuum makers; www.tapo.com and www.proscenic.com crawl agent since source-policy
+    2026-12-01.2, robots.txt read through crawl.Net first). New sources tapo-us-robovac (adapter tapo_robovac@1: the spec table ships in the page''s own
+    Next.js server payload, plain crawl.Net GET, 12 RV models) and proscenic-us-robovac (adapter proscenic_robovac@1: comparison table read from the
+    headless-rendered page, crawler/browser.py; 3 models). Same value rules as claim/mfr-robovac-structured@5 (shared _robovac parsers: robot bounds,
+    Unresolved kept as preview, nav.type only from explicit mechanism phrases; Tapo "LiDAR + Gyroscope" stays unknown). Tapo dock dimensions come from
+    the labelled dock half of the Product Dimensions cell; Tapo dock suction, noise, power draw and water tanks are not read.'
+  audit:
+    by: A2-vac2
+    at: '2026-12-01'
+    evidence: 'team/reports/2026-12-01-A2-vac2-r16.md; raw/tapo-us-robovac (12 pages, all 200), raw/proscenic-us-robovac (3 rendered pages); tests/test_a2_vac2_r16.py'
+    parsers: {'tapo_robovac@1': 'sha256:c2824ae76d035d7048ff', 'proscenic_robovac@1': 'sha256:3790e7dd00a3dd017c81'}
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-02"}
+  match:
+    extractors: [tapo_robovac@1, proscenic_robovac@1]
+    source_ids: [tapo-us-robovac, proscenic-us-robovac]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    require_normalized: true
+    keys:
+      tapo-us-robovac: [bat.capacity_mah, clean.dustbin_ml, clean.suction_pa, nav.type, phys.dock_dimensions, phys.robot_dimensions, phys.robot_height_mm]
+      proscenic-us-robovac: [bat.capacity_mah, clean.suction_pa, nav.type]
+  retired: {at: '2026-12-05', superseded_by: claim/mfr-robovac-vac2@2, reason: 'r18 A3-fix (review 12): review 12 P1-3: the Proscenic comparison column must be the only one pointing at this product URL and its label must name the same model as the title, else abstain (Tapo extractor unchanged); parser pin / extractor version moved, old meaning frozen as locked'}
+- id: claim/mfr-chargers-r13@1
+  since: '2026-12-01'
+  rationale: 'r13 A2-pwr (brief coord-2026-12-01-A2-pwr; owner 2026-12-01 "Specs should be public data", source-policy 2026-12-01.2 flipped these hosts to crawl agent). New module shopify_pwr_r13
+    (shopify_chargers unchanged, so approved claim/mfr-chargers-structured@4 keeps holding). Sources: OtterBox (www.otterbox.com; identity = maker part number 77-xxxxxx, a page with two part numbers and no printed model name mints nothing),
+    Nimble (gonimble.com; identity = maker SKU NB-..-#####, no printed model). Nimble port keys are NOT read by the shared row reader (it mis-reads ''USB-C PD & QC USB-C Output'' labels: the Duo 32W lost its USB-C port):
+    out.max_single_port_w = largest watt figure of a single-port ''... Output'' spec row, pd.pps = True only when the spec feature list names ''Programmable Power Supply (PPS)'' (affirmative only). Not allowlisted: out.ports, pd.max_fixed_voltage,
+    gen.gan, gen.form_factor, id.msrp_us. LENTION (one page, no spec rows) writes identity only. ESR / VTOMAN / Zendure / DJI not built (see report).'
+  audit:
+    by: A2-pwr r13
+    at: '2026-12-01'
+    evidence: 'team/reports/2026-12-01-A2-pwr.md; stored snapshots of the 3 stores parsed (OtterBox 5 pages -> 3 models, Nimble 11 -> 8, LENTION 1 -> 1); tests/test_a2_pwr_r13.py'
+    parsers:
+      otterbox_chargers@1: 'sha256:efac75ee0bcf21b1ae75'
+      nimble_chargers@1: 'sha256:efac75ee0bcf21b1ae75'
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-01"}
+  match:
+    extractors: [otterbox_chargers@1, nimble_chargers@1]
+    source_ids: [otterbox-us-chargers, nimble-us-chargers]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    require_normalized: true
+    keys:
+      otterbox-us-chargers: [in.rating, in.type, in.voltage_range, out.port_count, out.rated_w, phys.dimensions]
+      nimble-us-chargers: [in.rating, in.type, in.voltage_range, out.max_single_port_w, pd.pps, phys.weight]
+  retired: {at: '2026-12-05', superseded_by: claim/mfr-chargers-r13@2, reason: 'r18 A3-fix (review 12): review 12 P1-3: shopify_pwr_r13 module edited (Dabbsson identity); the OtterBox / Nimble extractors are unchanged, re-audited against the new module fingerprint; parser pin / extractor version moved, old meaning frozen as locked'}
+- id: claim/mfr-power-stations-r13@1
+  since: '2026-12-01'
+  rationale: 'r13 A2-pwr (brief coord-2026-12-01-A2-pwr; source-policy 2026-12-01.2). New module shopify_pwr_r13 (shopify_powerstations unchanged, so approved claim/mfr-power-stations-structured@10 keeps holding).
+    Dabbsson (www.dabbsson.com): printed Model row identity; labelled spec-cell rows under h3 sections; ''AC + Solar Input'' rows skipped (would write in.ac_w twice). FOSSiBOT (www.fossibot.com): US-version unit SKU identity
+    (USF1800 -> F1800); a spec cell that names both an EU and a US model is dropped (one page serves both markets); EU-only listings mint nothing. Keys = the reviewed subset of @10 that these two parsers produce cleanly;
+    out.ports / out.usb_c_max_w (not parsed from these pages) and recharge-time keys are not allowlisted. DJI, VTOMAN, Zendure not built (see report).'
+  audit:
+    by: A2-pwr r13
+    at: '2026-12-01'
+    evidence: 'team/reports/2026-12-01-A2-pwr.md; stored snapshots: Dabbsson 13 pages -> 13 models, FOSSiBOT 4 -> 4; tests/test_a2_pwr_r13.py'
+    parsers:
+      dabbsson_stations@1: 'sha256:efac75ee0bcf21b1ae75'
+      fossibot_stations@1: 'sha256:efac75ee0bcf21b1ae75'
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-01"}
+  match:
+    extractors: [dabbsson_stations@1, fossibot_stations@1]
+    source_ids: [dabbsson-us-stations, fossibot-us-stations]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    require_normalized: true
+    keys:
+      dabbsson-us-stations: [bat.chemistry, bat.cycle_life, cap.energy_wh, gen.warranty_years, in.ac_w, in.solar_voltage, in.solar_w, out.ac_continuous_w, out.ac_surge_w, out.ac_voltage, out.ac_waveform, out.car_w, out.usb_a_count, out.usb_c_count, phys.dimensions, phys.weight, ups.switchover_ms]
+      fossibot-us-stations: [bat.chemistry, bat.cycle_life, cap.energy_wh, gen.warranty_years, in.ac_w, in.solar_voltage, in.solar_w, out.ac_continuous_w, out.ac_surge_w, out.ac_voltage, out.ac_waveform, out.car_w, out.usb_a_count, out.usb_c_count, phys.dimensions, phys.weight, ups.switchover_ms]
+  retired: {at: '2026-12-05', superseded_by: claim/mfr-power-stations-r13@2, reason: 'r18 A3-fix (review 12): review 12 P1-3: Dabbsson printed Model row must match the SKU stem (DBS1000 PRO vs USOWDBS2000PRO abstains); FOSSiBOT extractor unchanged, re-audited; parser pin / extractor version moved, old meaning frozen as locked'}
+- id: claim/mfr-baseus-chargers@3
+  since: '2026-12-01'
+  supersedes: claim/mfr-baseus-chargers@2
+  rationale: 'r14 A2-docs (brief coord-2026-12-01-r14-A2-docs): the Baseus PDF user-manual reader is rebuilt (baseus_store@2). The manuals are one big sheet each (4-6 panels, text outlined, no text layer): crawler/manualocr.py renders the page at ~500 dpi, cuts it into panels (XY-cut at blank gaps, frame lines blank), thresholds, and reads every panel twice (tesseract psm 6 and psm 4). A value is accepted only when >= 2 independent reads (layout pass x repeated language copy) agree and none disagrees; a conflicting or single read is unresolved and emits nothing. Identity gates (the file-name SKU is only a pointer): power banks need a Capacity line carrying the title mAh whose Wh is a cell-level figure (3.4-4.0 Wh per Ah; the Adaman2 print 10000mAh/7.4V/74Wh rejects the manual); chargers need exactly one W figure in the title, every output port row resolved, the best port equal to that W and a title port count (N Ports, Dual Port, NC+MU) equal to the ports the manual names. Per output port row (separators the OCR reads as = - ~ accepted, combination / power-tier / input / total rows skipped): out.max_single_port_w = largest port V x A, only when it equals the title headline W; NEW key pd.max_fixed_voltage = highest fixed voltage over the resolved Type-C rows (same gates, best port is a Type-C row); pd.pps true only for a printed 3.3-xV range or a protocol list naming PPS in both layout passes (never false: a fixed PDO list omits APDOs, the Belkin leaflet rule); phys.weight = agreeing ''Product Weight'' reads, never a ''(240W)'' variant weight; cap.energy_wh as above. Stricter than @2 on capacity identity, wider only by pd.max_fixed_voltage. Everything else (gallery phrases, title headline figures out.max_total_w / cap.cell_mah) is unchanged from the superseded @2.'
+  audit:
+    by: A2-docs r14
+    at: '2026-12-01'
+    evidence: 'team/reports/2026-12-01-A2-docs-r14.md; 14 stored Baseus manuals (raw/_documents) re-read with crawler/manualocr.py; tests/test_a2_baseus.py, tests/test_a2_docs_r14.py'
+    parsers:
+      baseus_chargers@2: 'sha256:2e1d4a9159784c2f0b2b'
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-01"}
+  match:
+    extractors: [baseus_chargers@2]
+    source_ids: [baseus-us-chargers]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    keys:
+      baseus-us-chargers: [out.max_single_port_w, out.max_total_w, pd.max_fixed_voltage, pd.pps, phys.weight]
+  retired: {at: '2026-12-05', superseded_by: claim/mfr-baseus-chargers@4, reason: 'r18 A3-fix (review 12): review 12 P1-2: pd.pps needs every OCR read to show it; a title naming several models abstains instead of falling back to the SKU; mAh/W figures are whole tokens counted per occurrence (a repeated headline figure is not one figure); parser pin / extractor version moved, old meaning frozen as locked'}
+- id: claim/mfr-baseus-powerbanks@3
+  since: '2026-12-01'
+  supersedes: claim/mfr-baseus-powerbanks@2
+  rationale: 'r14 A2-docs (brief coord-2026-12-01-r14-A2-docs): the Baseus PDF user-manual reader is rebuilt (baseus_store@2). The manuals are one big sheet each (4-6 panels, text outlined, no text layer): crawler/manualocr.py renders the page at ~500 dpi, cuts it into panels (XY-cut at blank gaps, frame lines blank), thresholds, and reads every panel twice (tesseract psm 6 and psm 4). A value is accepted only when >= 2 independent reads (layout pass x repeated language copy) agree and none disagrees; a conflicting or single read is unresolved and emits nothing. Identity gates (the file-name SKU is only a pointer): power banks need a Capacity line carrying the title mAh whose Wh is a cell-level figure (3.4-4.0 Wh per Ah; the Adaman2 print 10000mAh/7.4V/74Wh rejects the manual); chargers need exactly one W figure in the title, every output port row resolved, the best port equal to that W and a title port count (N Ports, Dual Port, NC+MU) equal to the ports the manual names. Per output port row (separators the OCR reads as = - ~ accepted, combination / power-tier / input / total rows skipped): out.max_single_port_w = largest port V x A, only when it equals the title headline W; NEW key pd.max_fixed_voltage = highest fixed voltage over the resolved Type-C rows (same gates, best port is a Type-C row); pd.pps true only for a printed 3.3-xV range or a protocol list naming PPS in both layout passes (never false: a fixed PDO list omits APDOs, the Belkin leaflet rule); phys.weight = agreeing ''Product Weight'' reads, never a ''(240W)'' variant weight; cap.energy_wh as above. Stricter than @2 on capacity identity, wider only by pd.max_fixed_voltage. Everything else (gallery phrases, title headline figures out.max_total_w / cap.cell_mah) is unchanged from the superseded @2.'
+  audit:
+    by: A2-docs r14
+    at: '2026-12-01'
+    evidence: 'team/reports/2026-12-01-A2-docs-r14.md; 14 stored Baseus manuals (raw/_documents) re-read with crawler/manualocr.py; tests/test_a2_baseus.py, tests/test_a2_docs_r14.py'
+    parsers:
+      baseus_powerbanks@2: 'sha256:2e1d4a9159784c2f0b2b'
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-01"}
+  match:
+    extractors: [baseus_powerbanks@2]
+    source_ids: [baseus-us-powerbanks]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    keys:
+      baseus-us-powerbanks: [cap.cell_mah, cap.energy_wh, out.max_single_port_w, pd.max_fixed_voltage, pd.pps, phys.weight]
+  retired: {at: '2026-12-05', superseded_by: claim/mfr-baseus-powerbanks@4, reason: 'r18 A3-fix (review 12): review 12 P1-2: pd.pps needs every OCR read to show it; a title naming several models abstains instead of falling back to the SKU; mAh/W figures are whole tokens counted per occurrence (a repeated headline figure is not one figure); parser pin / extractor version moved, old meaning frozen as locked'}
+- id: claim/mfr-power-stations-r14@1
+  since: '2026-12-01'
+  rationale: 'r14 A2-dji (brief coord-2026-12-01-r14-A2-dji; source-policy 2026-12-01.2 flipped www.dji.com and vtoman.com to crawl agent). New modules dji_stations and vtoman_stations
+    (shopify_powerstations, shopify_pwr_r13 unchanged). DJI (www.dji.com/power-500|1000|2000/specs, server-rendered, robots-open): one page serves the US DYM<n>L (120 V) and the 220 V
+    DYM<n>H variants, so a per-variant cell splitter keeps only the cleanly separable US value (cells naming no model are kept as printed; mixed cells need exactly one tagged US and one
+    tagged 220 V line and no untagged line, else unresolved; footnotes dropped; approximate values never emitted); identity = the US model number DYM<n>L, the 220 V number is an alias.
+    VTOMAN (vtoman.com Shopify, PageFly pages): per-product spec table whose Product Name row names the unit SKU stem (JUMP600X, FlashSpeed 2400), plus the page''s own column of a multi-model
+    comparison table only when its header names exactly one distinct VTOMAN model per column and exactly one column is the page''s own model; a key where the table and the comparison
+    column disagree, or whose two table copies disagree, is dropped. Other-market (ONLY MEX / CANADA) and panel / kit pages are not discovered. Keys = a narrow reviewed subset
+    (out.ports / usb counts / voltage / in.ac_w / cert.marks and every unreviewed row are not allowlisted).'
+  audit:
+    by: A2-dji r14
+    at: '2026-12-01'
+    evidence: 'team/reports/2026-12-01-A2-dji-r14.md; stored snapshots: DJI 3 pages -> 3 models, VTOMAN 5 unit pages -> 5 models; tests/test_a2_dji_r14.py'
+    parsers:
+      dji_stations@1: 'sha256:565e39fa858a3e9d8662'
+      vtoman_stations@1: 'sha256:ba58cbb352e710aa9923'
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-01"}
+  match:
+    extractors: [dji_stations@1, vtoman_stations@1]
+    source_ids: [dji-us-stations, vtoman-us-stations]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    require_normalized: true
+    keys:
+      dji-us-stations: [bat.chemistry, bat.cycle_life, cap.energy_wh, out.ac_continuous_w, out.ac_surge_w, phys.dimensions]
+      vtoman-us-stations: [bat.chemistry, bat.cycle_life, cap.energy_wh, in.solar_w, out.ac_continuous_w, out.ac_surge_w, out.ac_waveform, phys.dimensions, phys.weight]
+  retired: {at: '2026-12-05', superseded_by: claim/mfr-power-stations-r14@2, reason: 'r18 A3-fix (review 12): review 12 P1-3: VTOMAN SKU stem, printed Product Name and title must name one whole-token model (JUMP600 vs Jump 600X abstains); DJI extractor unchanged, re-audited; parser pin / extractor version moved, old meaning frozen as locked'}

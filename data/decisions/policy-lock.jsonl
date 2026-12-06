@@ -226,3 +226,16 @@
 {"at": "2026-12-02T06:48:37Z", "id": "claim/mfr-robovac-vac2@1", "sha256": "sha256:08d0f3c0f502ee4ba81348cbc6b246303b4270b303e2b5406fc0892e30857809"}
 {"at": "2026-12-05T05:06:54Z", "id": "claim/mfr-gan-marketing@1", "sha256": "sha256:cc2a595d5818a21c8701f01bf166105baf2a582e42b95b9ca5b04a348094bade"}
 {"at": "2026-12-05T05:06:54Z", "id": "claim/mfr-robovac-eufy@1", "sha256": "sha256:10cfa7fb8aa98ef8907af2a2069803899b75984b71817d5aebf6002a41dc3478"}
+{"at": "2026-12-06T06:06:34Z", "id": "claim/mfr-gan-marketing@2", "sha256": "sha256:5855193ba41f81efac12780c68da6b7b6df65b48d04f35a8500990ae30706229"}
+{"at": "2026-12-06T06:06:34Z", "id": "claim/mfr-robovac-vac2@2", "sha256": "sha256:378c3019a5aee674ab966682a81af2813259932fdd1f253beaa2abc815ba7f65"}
+{"at": "2026-12-06T06:06:34Z", "id": "claim/laptops-energystar@1", "sha256": "sha256:c3e7b10427c8dab8b5168f81189499a35c226e17dc9da1a1af4ef33e57f827ac"}
+{"at": "2026-12-06T06:06:34Z", "id": "claim/laptops-es-pattern@1", "sha256": "sha256:ee2772275d8bfb85d13670927b4e910668373536e779e0bb69f6c405305878b5"}
+{"at": "2026-12-06T06:06:34Z", "id": "claim/mfr-chargers-r13@2", "sha256": "sha256:35bec690be901d16b24de0337697ca0c0b448de65291502a1e1375c4170c0833"}
+{"at": "2026-12-06T06:06:34Z", "id": "claim/mfr-power-stations-r13@2", "sha256": "sha256:4693e4b1c2ac6fc14a616b6e6b3d81dcea05dddc1f22245e9eb8d87e36347401"}
+{"at": "2026-12-06T06:06:34Z", "id": "claim/mfr-baseus-chargers@4", "sha256": "sha256:4d44567ef25b1755c2ff858b4e25f51d77fb43c8685d0516ad90c6d2fe60d238"}
+{"at": "2026-12-06T06:06:34Z", "id": "claim/mfr-baseus-powerbanks@4", "sha256": "sha256:3513e2bbaf219e93e2e125d94accb06a238fb4c587f3d09ac0614d6dd8a963dc"}
+{"at": "2026-12-06T06:06:34Z", "id": "claim/mfr-power-stations-r14@2", "sha256": "sha256:27806df84177872b069c2e2556bd4c6b15e4167384317f9ad9beb4cdaf4f9f8f"}
+{"at": "2026-12-06T06:06:34Z", "id": "rel/laptops-es-pattern-coverage@1", "sha256": "sha256:b45cf78d8358de8c20f9fa9d331760785f604cdf08f2323df35323232bd37edf"}
+{"at": "2026-12-06T06:06:34Z", "id": "claim/mfr-ssd-corsair@1", "sha256": "sha256:48a50cb0cdbf9e3d36521e7cb7fca490dea94fc1febeb0a696f04e1f7f48c713"}
+{"at": "2026-12-06T06:06:34Z", "id": "rel/ssd-corsair-hierarchy@1", "sha256": "sha256:238abf690c09b508b4952537e62a57609e66c3c547411e4d7b37950222917934"}
+{"at": "2026-12-06T06:21:41Z", "id": "claim/mfr-monitor-philips@1", "sha256": "sha256:e219b9953401b6b5a70b6b37a43609a07d5b98ce7a5f09f1d8e619488413f512"}

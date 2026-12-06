@@ -106,7 +106,7 @@ class Wiring(unittest.TestCase):
     def test_policy_invariant(self):
         d = yaml.safe_load((ROOT / "data" / "decisions" / "policies.yaml").read_text())
         for p in d["claim_policies"]:
-            if p["id"] in ("claim/mfr-chargers-r13@1", "claim/mfr-power-stations-r13@1"):
+            if p["id"] in ("claim/mfr-chargers-r13@2", "claim/mfr-power-stations-r13@2"):
                 ap = p["approval"]
                 self.assertTrue(ap["state"] == "pending" or (ap["state"] == "approved" and ap.get("by") and ap.get("at")))
                 fp = p["audit"]["parsers"]

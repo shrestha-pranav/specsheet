@@ -1303,6 +1303,9 @@ def main():
     out_counts = collections.defaultdict(collections.Counter)
     review_counts = collections.defaultdict(collections.Counter)
     digest = hashlib.sha256()
+    # Display name precedence (r19: the registry's last-listed "Philips Hue (Signify)" had leaked onto Philips monitors / TVs, brand id philips in all):
+    # a source of THIS category (registry), then the category's own brand_names (research/<cat>/category.yaml), then the global registry map.
+    cat_names = {(m["category"], m["brand"]): m["brand_name"] for m in registry.SOURCES.values()}
     brand_names = {m["brand"]: m["brand_name"] for m in registry.SOURCES.values()}
     for w in worlds.values():
         for b, n in w.brand_names.items():
@@ -1314,7 +1317,7 @@ def main():
         single = psref[cat][0]
         for e in sorted(w.ents, key=lambda x: x.id):
             market = "US" if any(v["market"] == "US" for v in e.idents.values()) else None
-            con.execute("INSERT INTO entities VALUES (?,?,?,?,?,?,?,?,?,?,?)", (e.id, cat, e.kind, e.brand, brand_names.get(e.brand, e.brand), e.name,
+            con.execute("INSERT INTO entities VALUES (?,?,?,?,?,?,?,?,?,?,?)", (e.id, cat, e.kind, e.brand, cat_names.get((cat, e.brand)) or metas[cat]["brand_names"].get(e.brand) or brand_names.get(e.brand, e.brand), e.name,
                         e.parent.id if e.parent else None, famid(e), e.lifecycle, market, json.dumps(e.extra, sort_keys=True)))
             out_counts[cat][e.kind] += 1
             digest.update(canon(["e", e.id, e.kind, e.parent.id if e.parent else None]).encode())

@@ -5,7 +5,7 @@ features: [stem_links]
 # Model-string stem for CROSS-SOURCE PROPOSALS (research/monitors/identity.md): never an automatic merge.
 stem: {cut_at: ["/", "#"], strip_market_suffix: true}
 brand_aliases: {lge: lg, "lg electronics": lg}
-brand_names: {lg: LG, asus: ASUS, lenovo: Lenovo, dell: Dell, hp: HP, aoc: AOC, msi: MSI, benq: BenQ, acer: Acer, philips: Philips,
+brand_names: {lg: LG, asus: ASUS, lenovo: Lenovo, dell: Dell, hp: HP, aoc: AOC, msi: MSI, benq: BenQ, acer: Acer, philips: "Philips (MMD)",
   viewsonic: ViewSonic, samsung: Samsung, eizo: EIZO, gigabyte: Gigabyte, hkc: HKC, sony: Sony, iiyama: iiyama, alienware: Alienware}
 # DisplayHDR's table also lists notebooks / all-in-ones; the listing text decides category membership.
 skip_alias_pattern: 'notebook|laptop|\byoga\b|zenbook|vivobook|thinkpad|thinkbook|spectre|\benvy\b|macbook|\bsurface\b|\bxps\b|inspiron|predator (helios|triton)|nitro v |\baspire\b|tablet|all-in-one|\baio\b'

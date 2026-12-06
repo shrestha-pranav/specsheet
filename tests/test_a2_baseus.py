@@ -130,8 +130,8 @@ class Policy(unittest.TestCase):
         d = yaml.safe_load((ROOT / "data" / "decisions" / "policies.yaml").read_text())
         act = {x["id"]: x for x in d["claim_policies"]}
         self.assertNotIn("claim/mfr-baseus@1", act, "split into one policy per extractor; @1 is retired")
-        for pid, src, ext in (("claim/mfr-baseus-chargers@3", "baseus-us-chargers", "baseus_chargers@2"),
-                              ("claim/mfr-baseus-powerbanks@3", "baseus-us-powerbanks", "baseus_powerbanks@2")):
+        for pid, src, ext in (("claim/mfr-baseus-chargers@4", "baseus-us-chargers", "baseus_chargers@3"),
+                              ("claim/mfr-baseus-powerbanks@4", "baseus-us-powerbanks", "baseus_powerbanks@3")):
             p = act[pid]
             ap = p["approval"]
             self.assertTrue(ap["state"] == "pending" or (ap.get("by") and ap.get("at")), "pending, or approved with by + at")

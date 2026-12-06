@@ -94,7 +94,7 @@ class Vtoman(unittest.TestCase):
 
 class Policy(unittest.TestCase):
     def test_policy_pending_or_approved_and_pinned(self):
-        pol = {p["id"]: p for p in yaml.safe_load((ROOT / "data/decisions/policies.yaml").read_text())["claim_policies"]}["claim/mfr-power-stations-r14@1"]
+        pol = {p["id"]: p for p in yaml.safe_load((ROOT / "data/decisions/policies.yaml").read_text())["claim_policies"]}["claim/mfr-power-stations-r14@2"]
         a = pol["approval"]
         self.assertTrue(a["state"] == "pending" or (a.get("by") and a.get("at")))
         import registry as R

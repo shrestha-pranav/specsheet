@@ -686,7 +686,9 @@
   };
   // A filter is "active" when it has a value; a row whose field is unknown is neither a match nor a mismatch for it (unknown is never no).
   const facetActive = (field, filters) => Object.keys(filters).some(key => key.startsWith(`f_${field.key}_`) && filters[key] && !['unknown','__unknown'].includes(filters[key]));
-  const upToMin = (row, field, filters) => { const spec = specObject(row, field.key); return isKnown(spec) && spec.qualifier === 'up_to' && ['number','integer','range'].includes(field.type) && field.facet?.kind !== 'enum' && !!filters[facetKey(field, 'min')]; };
+  // "up to N" under a min gate is a maybe, but only while the max gate (when active) is not already failed by N: presets.py judges the two bounds
+  // separately and a 'no' on either excludes the row (r18 review 12: min+max both active used to let the lenient view include a failing maximum).
+  const upToMin = (row, field, filters) => { const spec = specObject(row, field.key); if (!(isKnown(spec) && spec.qualifier === 'up_to' && ['number','integer','range'].includes(field.type) && field.facet?.kind !== 'enum' && !!filters[facetKey(field, 'min')])) return false; const maxRaw = filters[facetKey(field, 'max')]; const high = field.type === 'range' ? Number(spec.value?.max) : Number(spec.value); return !maxRaw || (Number.isFinite(high) && high <= Number(maxRaw)); };
   const unknownBlocks = (row, field, filters) => facetActive(field, filters) && (!isKnown(specObject(row, field.key)) || upToMin(row, field, filters)) && !altsRuleOut(row, field, filters);
   const facetPass = (row, fields, filters, lenient) => fields.every(field => matchFacet(row, field, filters) || (lenient && (unknownBlocks(row, field, filters) || disagrees(row, field, filters))));
   const disagreeRow = (row, fields, filters) => fields.some(field => disagrees(row, field, filters));

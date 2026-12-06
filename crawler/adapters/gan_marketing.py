@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GaN from the maker's own product title (r17 A2-reg). Extractor `gan_marketing@1`.
+"""GaN from the maker's own product title (r17 A2-reg). Extractor `gan_marketing@2 (r18: negation window, see _negated_before)`.
 
 An overlay on the charger and power-bank maker stores (registry.iter_observations applies it to every parsed page of a source whose category
 is chargers or power-banks). The charger row reader already previews a title-derived gen.gan; this extractor is the pinned, separately
@@ -18,12 +18,21 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _contract as C  # noqa: E402
 
-ID, VERSION = "gan_marketing", 1
+ID, VERSION = "gan_marketing", 2
 ADAPTER = f"{ID}@{VERSION}"
 CATEGORIES = ("chargers", "power-banks")
 
 PHRASE = re.compile(r"(?<![A-Za-z0-9])(GaNPrime|GaN\s?III|GaN\s?II|GaN)(?![A-Za-z0-9])")
-NEG = re.compile(r"(?i)(?:\bnon[-\s]?|\bno\s+|\bnot\s+|\bwithout\s+|\bnever\s+)$")
+# A negation anywhere in the same clause shortly before the phrase ('no support for GaN', 'does not use GaN', 'lacks GaN') blocks it, not only
+# an adjacent 'no GaN' (r18 review 12): clause = text since the last , ; : . | ( ) / or dash separator; window = the last 6 words of it.
+NEG_WORD = re.compile(r"(?i)(?:^|[\s(])(?:non[-\s]?|no|not|without|never|none|nor|lacks?|lacking|excludes?|excluding|minus|n't)(?=$|[\s-])|n't\b|\bnon-?$")
+CLAUSE_SPLIT = re.compile(r"[,;:.|()/\u2013\u2014]|\s-\s")
+
+
+def _negated_before(before):
+    clause = CLAUSE_SPLIT.split(before)[-1]
+    tail = " ".join(clause.split()[-6:])
+    return bool(NEG_WORD.search(" " + tail))
 NEG_AFTER = re.compile(r"(?i)^[-\s]?free\b")
 
 
@@ -35,7 +44,7 @@ def applies(source_id, meta):
 def gan_phrase(title):
     """-> the literal affirmative GaN phrase in `title`, or None."""
     for m in PHRASE.finditer(title or ""):
-        if NEG.search(title[:m.start()]) or NEG_AFTER.match(title[m.end():]):
+        if _negated_before(title[:m.start()]) or NEG_AFTER.match(title[m.end():]):
             continue
         return m.group(1)
     return None

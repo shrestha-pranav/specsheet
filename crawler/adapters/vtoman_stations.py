@@ -27,7 +27,7 @@ import _run
 import shopify_powerstations as SP
 from pecron_stations import APPROX
 
-VERSION = 1
+VERSION = 2
 MODEL_NAME = re.compile(r"^(?:vtoman\s+)?(jump|flashspeed)\s*(pro)?\s*(\d{3,4}x?)$", re.I)
 OTHER_MARKET = re.compile(r"only\s*mex|canada only|\bmexico\b|\bmex\b", re.I)
 NOT_UNIT = re.compile(r"cable for|solar generator|\bpanel\b|battery|jump starter|\bkit\b|bundle|\+|\bcharger\b|adapter|\bbag\b|case\b|deposit|refurb", re.I)
@@ -97,6 +97,14 @@ def comparison_rows(tbs, own):
     return out, used
 
 
+MODEL_TOK = re.compile(r"(?<![A-Za-z0-9])(jump|flashspeed)[\s-]*(pro)?[\s-]*(\d{3,4})(x?)(?![A-Za-z0-9])", re.I)
+
+
+def model_tuples(text):
+    """Whole-token model names in `text` -> {(line, 'pro'|'', digits, 'x'|'')}; 'JUMP600' and 'Jump 600X' are different models."""
+    return {(m[1].lower(), (m[2] or "").lower(), m[3], m[4].lower()) for m in MODEL_TOK.finditer(text or "")}
+
+
 class VtomanStations(SP._Station):
     id, source_id, base, brand, version = "vtoman_stations", "vtoman-us-stations", "https://vtoman.com", "vtoman", VERSION
 
@@ -120,8 +128,13 @@ class VtomanStations(SP._Station):
         if len(stems) != 1:
             return None, f"{len(stems)} unit SKU stems {sorted(stems)}", unit, pkg
         stem = stems.pop()
-        if len(names) != 1 or SP.norm(stem) not in SP.norm(next(iter(names))):
-            return None, f"Product Name {sorted(names)} does not contain SKU stem {stem}", unit, pkg
+        # one consistent model across SKU stem, printed Product Name and the product title (r18 review 12 P1-3: stem JUMP600 is not 'Jump 600X')
+        st = model_tuples(stem)
+        if len(names) != 1 or not st or model_tuples(next(iter(names))) != st:
+            return None, f"Product Name {sorted(names)} does not name the same model as SKU stem {stem}", unit, pkg
+        tt = model_tuples((prod.get("title") or ""))
+        if tt and tt != st:
+            return None, f"product title models {sorted(tt)} differ from SKU stem {stem}", unit, pkg
         return stem, None, unit, pkg
 
     def blocks(self, page, prod, title):

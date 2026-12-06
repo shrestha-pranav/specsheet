@@ -12,7 +12,9 @@ log=$(mktemp /tmp/specsheet-tests.XXXXXX); trap 'rm -f "$log"' EXIT
 pass=0; fail=0; skipped=0; failed=(); t0=$(date +%s)
 for t in "${files[@]}"; do
   s=$EPOCHREALTIME
-  "$py" -I "$t" > "$log" 2>&1; rc=$?
+  tpy=$py                                    # browser tests need playwright: use the project-local browser venv when present (else they skip)
+  case "$t" in *browser*) [ -x .venv-browser/bin/python ] && tpy=.venv-browser/bin/python;; esac
+  "$tpy" -I "$t" > "$log" 2>&1; rc=$?
   dt=$(awk -v a="$s" -v b="$EPOCHREALTIME" 'BEGIN{printf "%.1f", b-a}')
   sk=$(grep -oE 'skipped=[0-9]+' "$log" | tail -1 | cut -d= -f2); sk=${sk:-0}; skipped=$((skipped + sk))
   note=""; [ "$sk" != 0 ] && note=" (skipped $sk)"

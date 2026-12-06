@@ -370,8 +370,11 @@ specs:
   tier: core
   facet: true
   why: Integrated or discrete
+  traps:
+  - 'ENERGY STAR Certified Computers has no GPU-type column. data.energystar.gov rxdj-2c88 is used as POSITIVE evidence only: discrete = a discrete frame-buffer bandwidth / width above 0, switchable graphics = Yes, or a MUX; integrated only when the frame-buffer width is reported as 0 with none of those. Silence is unknown: the columns are under-reported (many gaming laptops carry none).'
   sources:
   - spec page
+  - ENERGY STAR Certified Computers (positive evidence only)
   example: integrated
   level: model
 - key: gpu.tgp
@@ -1482,6 +1485,123 @@ specs:
   sources:
   - USB-IF Certified Product List (PD marketing category / device category)
   example: power_brick
+- key: cert.energy_star
+  label: ENERGY STAR certified
+  group: power
+  type: bool
+  unit: null
+  tier: important
+  why: Rebates, procurement lists and an independent idle / sleep / annual-energy test
+  level: model
+  facet:
+    kind: bool
+  traps:
+  - 'True only from an ENERGY STAR Certified Computers row (data.energystar.gov rxdj-2c88, V9.0 spec) for the maker certified model string. Absent = unknown, never false: the dataset lists only certified models and only the V9 generation.'
+  - 'model_number is a family / platform / regulatory string (ASUS platform code, Dell P-model, Lenovo machine type or family name, Apple A-number), not an orderable SKU; a "*" or "#" row is a pattern entity (gen.is_pattern), linked by covered_by_certification, never merged.'
+  sources:
+  - ENERGY STAR Certified Computers row
+  example: true
+- key: cert.es_date
+  label: ENERGY STAR certified on
+  group: power
+  type: date
+  unit: null
+  tier: detail
+  why: Dates the certification and the spec version it was judged under
+  level: model
+  facet: false
+  sources:
+  - ENERGY STAR date_certified
+  example: '2026-05-20'
+- key: gen.is_pattern
+  label: Certified pattern (covers several models)
+  group: general
+  type: bool
+  unit: null
+  tier: detail
+  why: This row is one ENERGY STAR certified pattern (model_number with * or #) covering several marketing variants; the buyer matches their model to it
+  level: model
+  facet: false
+  traps:
+  - Derived from the certified model string only (contains * or #); an ordinary model string is false.
+  sources:
+  - ENERGY STAR model_number
+  example: false
+- key: energy.tec_kwh
+  label: Typical energy consumption (ENERGY STAR TEC)
+  group: power
+  type: number
+  unit: kWh/yr
+  tier: detail
+  why: ENERGY STAR measured annual energy of the tested configuration, comparable only within the V9 test method
+  level: model
+  facet: false
+  traps:
+  - Tested configuration of the family (the certified model covers other CPU / RAM / display options); compare against energy.etec_max_kwh, the limit for that configuration.
+  - Not battery life and not a charger rating.
+  sources:
+  - ENERGY STAR Certified Computers tec_of_model_kwh
+  example: 13.9
+- key: energy.etec_max_kwh
+  label: ENERGY STAR TEC limit
+  group: power
+  type: number
+  unit: kWh/yr
+  tier: detail
+  why: The most energy the tested configuration may use and still certify (base allowance plus functional adders)
+  level: model
+  facet: false
+  sources:
+  - ENERGY STAR Certified Computers maximum_tec_requirements_etec_max_kwh
+  example: 19.6
+- key: pwr.idle_short_w
+  label: Short idle power
+  group: power
+  type: number
+  unit: W
+  tier: detail
+  why: Power with the screen on and nothing running, measured by the ENERGY STAR test (tested configuration)
+  level: model
+  facet: false
+  sources:
+  - ENERGY STAR short_idle_watts
+  example: 4.2
+- key: pwr.idle_long_w
+  label: Long idle power
+  group: power
+  type: number
+  unit: W
+  tier: detail
+  why: Power with the screen off (display sleep), measured by the ENERGY STAR test (tested configuration)
+  level: model
+  facet: false
+  sources:
+  - ENERGY STAR long_idle_watts
+  example: 1.0
+- key: pwr.sleep_w
+  label: Sleep power
+  group: power
+  type: number
+  unit: W
+  tier: detail
+  why: Power in sleep mode, measured by the ENERGY STAR test (tested configuration)
+  level: model
+  facet: false
+  sources:
+  - ENERGY STAR sleep_mode_watts
+  example: 1.0
+- key: pwr.off_w
+  label: Off-mode power
+  group: power
+  type: number
+  unit: W
+  tier: detail
+  why: Power drawn while switched off but plugged in, measured by the ENERGY STAR test (tested configuration)
+  level: model
+  facet: false
+  sources:
+  - ENERGY STAR off_mode_watts
+  example: 0.2
 profile_format: specsheet.category-profile/1
 market: US
 status: pilot

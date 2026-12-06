@@ -15,7 +15,7 @@ es_cert: {source: energystar-tvs}
 stem: {cut_at: [], strip_market_suffix: false, strip_regex: 'XZA$|(?<=^OLED\d\d[A-Z]\d)[A-Z]U[A-Z]$', same_source: true}
 brand_aliases: {lge: lg, "lg electronics": lg, "sansui, amzfast": sansui, "loewe": loewe, "clear tunes": clear_tunes}
 brand_names: {lg: LG, samsung: Samsung, tcl: TCL, sony: Sony, hisense: Hisense, vizio: VIZIO, roku: Roku, insignia: Insignia, sansui: Sansui,
-  philips: Philips, rca: RCA, sceptre: Sceptre, emerson: Emerson, loewe: Loewe, xitrix: XITRIX, clear_tunes: Clear Tunes}
+  philips: "Philips (TP Vision)", rca: RCA, sceptre: Sceptre, emerson: Emerson, loewe: Loewe, xitrix: XITRIX, clear_tunes: Clear Tunes}
 # importer 'model' identity scope (review 2 risk 4): key = (brand, normalised model), market not in the key. ENERGY STAR (US programme) and the
 # three US maker sources all state market US; Samsung/LG codes carry their own market tail, so different markets cannot collide silently, and two
 # different STATED markets are quarantined.
