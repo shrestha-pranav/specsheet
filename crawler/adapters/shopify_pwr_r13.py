@@ -133,7 +133,7 @@ class LentionChargers(_ChgR13):
 # ---------------------------------------------------------------------------------------------------------------------------------------
 class DabbssonStations(SP._Station):
     id, source_id, base, brand = "dabbsson_stations", "dabbsson-us-stations", "https://www.dabbsson.com", "dabbsson"
-    version = VERSION
+    version = 2          # r18 review 12: printed Model must match the SKU stem (the other classes of this module stay @1)
 
     def keep(self, p):
         t = p.get("title") or ""
@@ -166,6 +166,15 @@ class DabbssonStations(SP._Station):
         model = printed.pop().upper()
         if not unit:
             return None, "no unit-only US variant SKU", unit, pkg
+        # one consistent model across the printed Model row and the parsed SKU stem (r18 review 12 P1-3: printed DBS1000 PRO vs SKU USOWDBS2000PRO)
+        heads = {re.match(r"USOW([A-Z0-9]+)(?:-|$)", v["sku"].strip().upper())[1] for v in unit}
+        if len(heads) != 1:
+            return None, f"unit SKU stems {sorted(heads)} are not one model", unit, pkg
+        head = re.sub(r"^DBS", "", heads.pop())
+        pm = re.sub(r"^DBS", "", re.sub(r"[^A-Z0-9]", "", model))
+        plus = pm == head + "PLUS" and any(re.search(r"-BPL-US\d{3}$", v["sku"].strip().upper()) for v in unit)     # DBS2300 Plus = SKU ...-BPL-US001
+        if pm != head and not plus:
+            return None, f"printed Model {model!r} does not match the SKU stem {head!r}", unit, pkg
         return model, None, unit, pkg
 
 

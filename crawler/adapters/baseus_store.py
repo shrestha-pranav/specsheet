@@ -26,7 +26,7 @@ import _powerbank as P
 import _lt as L
 import _run
 
-VERSION = 2          # r14: manual reader = panel-aware OCR + two-read agreement (manual_claims), pd.max_fixed_voltage
+VERSION = 3          # r18 review 12: PPS needs every read to show it, ambiguous multi-model title abstains, whole-token mAh counted per occurrence (r14: panel OCR + two-read agreement)
 OCR_ID = "baseus-gallery-ocr@1"       # tesseract --psm 3 TSV on the downloaded gallery image, native resolution
 DELAY = 1.0
 BASE = "https://www.baseus.com"
@@ -37,9 +37,22 @@ PB_NOT = re.compile(r"power station|wireless charger|charging station", re.I)
 LABEL_SKU = re.compile(r"^(.*[A-Z0-9])[- ]?(\d{2}|[A-Z]\d)$")
 
 
+MAH = re.compile(r"(?<![\d.,])(\d{1,3}(?:[, ]\d{3})+|\d+)\s*mAh", re.I)       # whole numeric token: 120000mAh is 120000, never 20000
+
+
+def mah_figures(text):
+    """Every mAh figure printed in `text`, one entry per OCCURRENCE (a repeated headline figure counts twice); whole tokens only."""
+    return [v for v in (int(re.sub(r"\D", "", x)) for x in MAH.findall(text or "")) if v >= 1000]
+
+
+def title_models(title):
+    """Distinct model tokens named in the title: 0 = absent, 1 = identity, >1 = ambiguous (never resolved by the SKU fallback)."""
+    return {m for m in TITLE_MODEL.findall(title or "")}
+
+
 def title_model(title):
-    t = {m for m in TITLE_MODEL.findall(title or "")}
-    return t.pop() if len(t) == 1 else None
+    t = title_models(title)
+    return next(iter(t)) if len(t) == 1 else None
 
 
 def sku_model(skus):
@@ -102,8 +115,8 @@ def model_suffixes(pages):
 
 
 def capacity(title):
-    m = re.search(r"(\d{1,2}[, ]?\d{3})\s*mAh", title or "", re.I)
-    return int(re.sub(r"\D", "", m[1])) if m else None
+    f = mah_figures(title)
+    return f[0] if len(f) == 1 else None
 
 
 def _ocr(path):
@@ -231,7 +244,7 @@ def _capline(text):
     for m in re.finditer(r"(?im)^\W*(?:Battery\s+)?Capacity\s*[:：]\s*(.+)$", text):
         ln = m[1]
         wh = re.findall(r"(\d+(?:\.\d+)?)\s*Wh\b", ln, re.I)
-        mah = [int(re.sub(r"\D", "", x)) for x in re.findall(r"(\d{1,2}[, ]?\d{3})\s*mAh", ln, re.I)]
+        mah = mah_figures(ln)
         if len(wh) == 1:
             out.append((tuple(mah), float(wh[0]), ln.strip()))
     return out
@@ -272,9 +285,9 @@ def manual_claims(pr, adapter, snap, model, title, man, category):
     if not man or not (man.get("text") or man.get("text4")):
         return
     texts = [t for t in (man.get("text"), man.get("text4")) if t]
-    ms = {int(re.sub(r"\D", "", x)) for x in re.findall(r"(\d{1,2}[, ]?\d{3})\s*mAh", title, re.I)}
+    ms = mah_figures(title)
     src = f"user manual {man['url'].rsplit('/', 1)[-1]} OCR"
-    hl = {float(x) for x in re.findall(r"(?<![\d.])(\d+(?:\.\d+)?)\s*W\b", title)}
+    hl = [float(x) for x in re.findall(r"(?<![\d.])(\d+(?:\.\d+)?)\s*W\b", title)]      # one entry per occurrence: a repeated headline figure is not "one figure"
 
     def add(k, v, raw):
         P.emit(pr, adapter, snap, k, v, raw, "user manual", model, quote=f"{src}: {raw}"[:290])
@@ -295,9 +308,9 @@ def manual_claims(pr, adapter, snap, model, title, man, category):
     complete = bool(resolved) and not bad
     if category == "power-banks":
         if len(ms) != 1:
-            pr.fingerprints["manual"] = "rejected: the title has no single mAh figure"
+            pr.fingerprints["manual"] = "rejected: the title has no single mAh figure (one occurrence required)"
             return
-        mah = next(iter(ms))
+        mah = ms[0]
         caps = [(wh, ln) for mahs, wh, ln in _capline(man.get("text") or "") if mah in mahs and 3.4 * mah / 1000 <= wh <= 4.0 * mah / 1000]
         caps4 = [(wh, ln) for mahs, wh, ln in _capline(man.get("text4") or "") if mah in mahs and 3.4 * mah / 1000 <= wh <= 4.0 * mah / 1000]
         wh = _agree([c[0] for c in caps + caps4])
@@ -309,11 +322,11 @@ def manual_claims(pr, adapter, snap, model, title, man, category):
     else:
         np_ = title_ports(title)
         names = sum(_port_count(n) for n in resolved)
-        gate = len(hl) == 1 and not re.search(r"\b\d+\s*W\b.*\b\d+\s*W\b", title) and complete and best == next(iter(hl)) and (np_ is None or np_ == names)
+        gate = len(hl) == 1 and not re.search(r"\b\d+\s*W\b.*\b\d+\s*W\b", title) and complete and best == hl[0] and (np_ is None or np_ == names)
         if not gate:
             pr.fingerprints["manual"] = f"rejected: charger gate (title W {sorted(hl)}, best port {best}, ports {names} vs title {np_}, unresolved {bad})"
             return
-    if complete and len(hl) == 1 and best == next(iter(hl)):
+    if complete and len(hl) == 1 and best == hl[0]:
         raw = " ; ".join(r[1] for r in resolved.values())
         add("out.max_single_port_w", best, raw)
         tc = {n: v for n, v in resolved.items() if n.startswith(("typec", "usbc"))}
@@ -322,10 +335,15 @@ def manual_claims(pr, adapter, snap, model, title, man, category):
             add("pd.max_fixed_voltage", vmax, " ; ".join(v[1] for v in tc.values()))
     else:
         pr.fingerprints["manual_single_port"] = f"not emitted: ports {wmax} unresolved {bad} vs title W {sorted(hl)}"
-    pps_rows = [r for r in rows if r[1] == "ok" and any(lo != hi for lo, hi, a in r[2])]
-    reads = [bool(PPS_PROTO.search(t)) for t in texts]
-    if pps_rows or (len(reads) == 2 and all(reads)):
-        add("pd.pps", True, (pps_rows[0][3] if pps_rows else PPS_PROTO.search(texts[0])[0]))
+    # PPS needs agreeing evidence: EVERY read (>= 2 layout passes) must show it, as a 3.3-xV range row or a protocol-list mention
+    ev = []
+    for t in texts:
+        rr = [r for r in parse_ports(t) if r[1] == "ok" and any(lo != hi for lo, hi, a in r[2])]
+        ev.append(rr[0][3] if rr else (PPS_PROTO.search(t) or [None])[0])
+    if len(ev) >= 2 and all(ev):
+        add("pd.pps", True, ev[0])
+    elif any(ev):
+        pr.fingerprints["manual_pps"] = "not emitted: PPS shown in only one of the OCR reads"
     w = _agree([x[0] for t in texts for x in _weight(t)])
     if w is not None:
         add("phys.weight", w, next(x[1] for t in texts for x in _weight(t)))
@@ -452,7 +470,10 @@ class _Baseus:
         return out
 
     def model_of(self, title, skus, suffix):
-        m = title_model(title)
+        ts = title_models(title)
+        if len(ts) > 1:
+            return None, f"title names several models {sorted(ts)}: ambiguous, the SKU fallback is not used"
+        m = next(iter(ts), None)
         if m:
             if suffix is None:
                 return None, f"title model {m} is shared by several products that the title cannot separate"
@@ -500,10 +521,10 @@ class _Baseus:
         """Headline figures in the maker's own title: accepted only for out.max_total_w (chargers) and cap.cell_mah (power banks) under claim/mfr-baseus-*@2 (coordinator ruling 2026-12-01): single-model page, exactly one figure of the unit; port counts stay preview."""
         ws = set(re.findall(r"(?<![\d.])(\d+(?:\.\d+)?)\s*W\b", title))
         if self.category == "power-banks":
-            ms = {int(re.sub(r"\D", "", x)) for x in re.findall(r"(\d{1,2}[, ]?\d{3})\s*mAh", title, re.I)}
+            ms = mah_figures(title)
             if len(ms) == 1:
-                lit = re.search(r"\d{1,2}[, ]?\d{3}\s*mAh", title, re.I)[0]
-                P.emit(pr, self.adapter, snap, "cap.cell_mah", ms.pop(), lit, "title", model, quote=f"the one mAh figure in the maker's product title: {title}")
+                lit = MAH.search(title)[0]
+                P.emit(pr, self.adapter, snap, "cap.cell_mah", ms[0], lit, "title", model, quote=f"the one mAh figure in the maker's product title: {title}")
         elif len(ws) == 1 and not re.search(r"\b\d+\s*W\b.*\b\d+\s*W\b", title):
             lit = re.search(r"(?<![\d.])\d+(?:\.\d+)?\s*W\b", title)[0]
             P.emit(pr, self.adapter, snap, "out.max_total_w", P.fnum(next(iter(ws))), lit, "title", model, quote=f"the one W figure in the maker's product title: {title}")

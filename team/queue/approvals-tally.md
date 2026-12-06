@@ -66,3 +66,16 @@ Still held (licensing-driven, not a data gap): claim/mfr-monitor-aoc@3 (www.aoc.
 | 2026-12-02 | claim/mfr-monitor-samsung@1 | see report | r16 (2026-12-02) |
 | 2026-12-04 | claim/mfr-gan-marketing@1 | see report | r17 (2026-12-04) |
 | 2026-12-04 | claim/mfr-robovac-eufy@1 | see report | r17 (2026-12-04) |
+| 2026-12-05 | claim/mfr-gan-marketing@2 | see report | r19 (2026-12-05) |
+| 2026-12-05 | claim/mfr-robovac-vac2@2 | see report | r19 (2026-12-05) |
+| 2026-12-05 | claim/laptops-energystar@1 | see report | r19 (2026-12-05) |
+| 2026-12-05 | claim/laptops-es-pattern@1 | see report | r19 (2026-12-05) |
+| 2026-12-05 | claim/mfr-monitor-philips@1 | see report | r19 (2026-12-05) |
+| 2026-12-05 | claim/mfr-chargers-r13@2 | see report | r19 (2026-12-05) |
+| 2026-12-05 | claim/mfr-power-stations-r13@2 | see report | r19 (2026-12-05) |
+| 2026-12-05 | claim/mfr-baseus-chargers@4 | see report | r19 (2026-12-05) |
+| 2026-12-05 | claim/mfr-baseus-powerbanks@4 | see report | r19 (2026-12-05) |
+| 2026-12-05 | claim/mfr-power-stations-r14@2 | see report | r19 (2026-12-05) |
+| 2026-12-05 | rel/laptops-es-pattern-coverage@1 | see report | r19 (2026-12-05) |
+| 2026-12-05 | claim/mfr-ssd-corsair@1 | see report | r19 (2026-12-05) |
+| 2026-12-05 | rel/ssd-corsair-hierarchy@1 | see report | r19 (2026-12-05) |

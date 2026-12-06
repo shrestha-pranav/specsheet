@@ -102,6 +102,27 @@ class UpToGate(unittest.TestCase):
         self.assertIn("spec.qualifier === 'up_to'", src)
         self.assertIn("upToMin(row, field, filters)", src)
 
+    def test_up_to_with_both_bounds_failing_max_is_excluded(self):
+        """r18 review 12: min+max both active, up_to value 30 under max 25: presets.py says no on the max bound; app.js upToMin must not make it a lenient maybe."""
+        r = dict(row("X", {"a": 30, "b": True}), x={"a": {"qualifier": "up_to"}})
+        self.assertEqual(P._verdict(r, self.F, "max", "25"), "no")
+        pre = {"filters": {"f_a_min": "10", "f_a_max": "25", "f_b_value": "yes"}}
+        c = P.measure({"id": "p", **pre}, CAT, SCHEMA, [r, row("X", {"a": 20, "b": True})], 0.8, default_min_brands=1)[1]
+        self.assertEqual((c["matches"], c["maybe"]), (1, 0))
+
+    def test_app_up_to_min_respects_max_bound(self):
+        import json, shutil, subprocess, re
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node not installed")
+        src = (Path(__file__).resolve().parent.parent / "docs" / "app.js").read_text()
+        line = re.search(r"^  const upToMin = .*$", src, re.M)[0]
+        js = ("const specObject=(row,k)=>row.s, isKnown=s=>true, facetKey=(f,sfx)=>'f_'+f.key+'_'+sfx;\n" + line +
+              "\nconst field={key:'a',type:'number'};const r=v=>({s:{value:v,qualifier:'up_to'}});"
+              "console.log(JSON.stringify([upToMin(r(30),field,{f_a_min:'10'}),upToMin(r(30),field,{f_a_min:'10',f_a_max:'25'}),upToMin(r(20),field,{f_a_min:'10',f_a_max:'25'})]));")
+        out = subprocess.run([node, "-e", js], capture_output=True, text=True, check=True).stdout
+        self.assertEqual(json.loads(out), [True, False, True])
+
 
 if __name__ == "__main__":
     unittest.main()

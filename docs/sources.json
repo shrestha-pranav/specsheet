@@ -1,7 +1,7 @@
 {
  "generated_from": "data/source-policy.yaml",
- "policy_version": "2026-12-04.4",
- "policy_sha256": "bd547c286e21664a54d9c7e69d3cdf3962bad27c09d1f505ad9833363f71d216",
+ "policy_version": "2026-12-05.12",
+ "policy_sha256": "b0db16d10d6b94e8803d79d1810ccb0219dd75447e4eae46e8180e5e0d2e4a18",
  "license_scope": "compilation + values whose sources[] include licence_grant:true; other values are facts with links, not licensed by us",
  "granted": [
   {
@@ -34,6 +34,35 @@
   }
  ],
  "facts_only": [
+  {
+   "domain": "www.seagate.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "Seagate SSD data sheets",
+   "categories": [
+    "ssds"
+   ]
+  },
+  {
+   "domain": "www.corsair.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "Corsair SSD support articles",
+   "categories": [
+    "ssds"
+   ],
+   "to_clear": "TERMS: Corsair terms bar crawlers and scraping; kept agent under the 2026-12-01 owner ruling (terms-only barriers do not block, robots does). Owner review."
+  },
+  {
+   "domain": "www.micron.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "Micron SSD product briefs",
+   "categories": [
+    "ssds"
+   ],
+   "to_clear": "TERMS: Micron terms limit automated access to human request rates; fetched only at human pace (<= 1 request / 10 s). Owner review."
+  },
   {
    "domain": "ww2.arb.ca.gov",
    "match": "exact",
@@ -154,6 +183,48 @@
     "monitors"
    ],
    "to_clear": "Samsung permission. Existing stored values stay published as facts + link pending owner decision; no new agent fetches."
+  },
+  {
+   "domain": "www.philips.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "Philips monitors (MMD) official product pages",
+   "categories": [
+    "monitors"
+   ],
+   "to_clear": "provisional r19 A2-mon3: Philips monitors (MMD, brand id philips on monitors) res.refresh_max / usb.usbc_pd_w from /c-p/<model> spec tables; licensing review later."
+  },
+  {
+   "domain": "www.usa.philips.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "Philips monitors (MMD) official product pages (US)",
+   "categories": [
+    "monitors"
+   ],
+   "to_clear": "provisional r19 A2-mon3: www.philips.com redirects here (US store); same adapter."
+  },
+  {
+   "domain": "us.msi.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "MSI official product pages",
+   "crawl": "human_only",
+   "categories": [
+    "monitors"
+   ],
+   "to_clear": "r19 A2-mon3: blocked this round; retry when the host stops refusing the honest UA."
+  },
+  {
+   "domain": "www.msi.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "MSI official product pages",
+   "crawl": "human_only",
+   "categories": [
+    "monitors"
+   ],
+   "to_clear": "r19 A2-mon3: blocked this round; retry when the host stops refusing the honest UA."
   },
   {
    "domain": "www.cyberpowersystems.com",

@@ -39,10 +39,12 @@ SOURCES = {
     "asus-us-monitors": {"brand": "asus", "brand_name": "ASUS", "category": "monitors", "module": "asus_monitors", "importer": "model"},
     "dell-us-monitors": {"brand": "dell", "brand_name": "Dell", "category": "monitors", "module": "dell_monitors", "importer": "model"},
     "aoc-us-monitors": {"brand": "aoc", "brand_name": "AOC", "category": "monitors", "module": "aoc_monitors", "importer": "model"},
+    "philips-us-monitors": {"brand": "philips", "brand_name": "Philips (MMD)", "category": "monitors", "module": "philips_monitors", "importer": "model"},   # r19 A2-mon3
     "samsung-us-ssd": {"brand": "samsung", "brand_name": "Samsung", "category": "ssds", "module": "samsung_ssd", "importer": "generic"},
     "sandisk-us-ssd": {"brand": "western digital", "brand_name": "WD / SanDisk", "category": "ssds", "module": "sandisk_ssd", "importer": "generic"},
     "teamgroup-us-ssd": {"brand": "team", "brand_name": "TEAMGROUP", "category": "ssds", "module": "teamgroup_ssd", "importer": "generic"},
     "kingston-us-ssd": {"brand": "kingston", "brand_name": "Kingston", "category": "ssds", "module": "kingston_ssd", "importer": "generic"},
+    "corsair-us-ssd": {"brand": "corsair", "brand_name": "Corsair", "category": "ssds", "module": "corsair_ssd", "importer": "generic"},
     "sandisk-us-ssd-datasheets": {"brand": "western digital", "brand_name": "WD / SanDisk", "category": "ssds", "module": "sandisk_datasheets", "importer": "generic"},
     "samsung-ssd-datasheets": {"brand": "samsung", "brand_name": "Samsung", "category": "ssds", "module": "samsung_datasheets", "importer": "generic"},
     "tplink-us-routers": {"brand": "tp_link", "brand_name": "TP-Link", "category": "routers", "module": "tplink_routers", "importer": "model"},
@@ -117,6 +119,7 @@ SOURCES = {
     "energystar-freezers": {"brand": "energystar", "brand_name": "ENERGY STAR (cross-brand)", "category": "freezers", "module": "energystar_siblings", "importer": "model"},   # r12 A2-appl2
     "energystar-clothes-washers": {"brand": "energystar", "brand_name": "ENERGY STAR (cross-brand)", "category": "clothes-washers", "module": "energystar_siblings", "importer": "model"},   # r12 A2-appl2
     "energystar-clothes-dryers": {"brand": "energystar", "brand_name": "ENERGY STAR (cross-brand)", "category": "clothes-dryers", "module": "energystar_siblings", "importer": "model"},   # r12 A2-appl2
+    "energystar-computers": {"brand": "energystar", "brand_name": "ENERGY STAR (cross-brand)", "category": "laptops", "module": "energystar_computers", "importer": "model"},   # r19 A2-escomp
     "energystar-light-bulbs": {"brand": "energystar", "brand_name": "ENERGY STAR (cross-brand)", "category": "light-bulbs", "module": "energystar_bulbs", "importer": "model"},   # r12 A2-bulb
     "zigbee2mqtt-devices": {"brand": "zigbee2mqtt", "brand_name": "Zigbee2MQTT device definitions (cross-brand)", "category": "smart-home", "module": "zigbee2mqtt_devices", "importer": "model"},   # r12 A2-home
     "philips-hue-us-bulbs": {"brand": "philips", "brand_name": "Philips Hue (Signify)", "category": "light-bulbs", "module": "signify_bulbs", "importer": "model"},   # r13 A2-hue

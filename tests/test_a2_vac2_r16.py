@@ -122,7 +122,7 @@ class Proscenic(unittest.TestCase):
 
 class Policy(unittest.TestCase):
     def test_new_policy_pending_or_approved_with_by_and_at(self):
-        pol = {p["id"]: p for p in yaml.safe_load((CODE / "data/decisions/policies.yaml").read_text())["claim_policies"]}["claim/mfr-robovac-vac2@1"]
+        pol = {p["id"]: p for p in yaml.safe_load((CODE / "data/decisions/policies.yaml").read_text())["claim_policies"]}["claim/mfr-robovac-vac2@2"]
         a = pol["approval"]
         self.assertTrue(a["state"] == "pending" or (a["state"] == "approved" and a.get("by") and a.get("at")))
         self.assertEqual(set(pol["match"]["keys"]), set(pol["match"]["source_ids"]))

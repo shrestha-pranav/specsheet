@@ -94,3 +94,13 @@ label date code, NAND part). Official sources rarely carry these; reviewers/tear
   only in its product name and meta description; the body prose never states it.
 - Still silent anywhere we may fetch: TEAMGROUP G50 / G70 / MP33 / MP44 / GE PRO / NV5000 / NV10000 etc., Kingston NV1/NV2/NV3 ("3D"),
   WD SN700 / SN350 / SN810 / SN850P, SanDisk SSD Plus NVMe, Samsung 990 (MZ-V9V, no datasheet), portables.
+
+## r19 SSD DRAM from new maker hosts (A2-ssd2, 2026-12-05; brief coord-2026-12-05-r19-A2-ssd2)
+- Corsair (www.corsair.com, policy 2026-12-05.11, pending): the support article "Which CORSAIR SSDs Have a DRAM Cache?" is a maker table (tick/cross per
+  MP600/MP700 product name, capacity-independent). corsair_ssd@1 -> hw.dram_type for 71 part numbers (dram 39, dramless 32); cross = `dramless`, never `dramless_hmb`
+  (the article's HMB text is general). Product pages were NOT fetched (spec table is not in the first HTML); identity = sitemap slug part numbers. 9 part numbers on
+  unlisted lines (MP600 GS, Force MP600/MP510/MP700 base) write nothing. Policies claim/mfr-ssd-corsair@1 + rel/ssd-corsair-hierarchy@1 pending.
+- Seagate (www.seagate.com, robots Crawl-delay 20, policy entry added): FireCuda 530 / 540 datasheets and the 540 product manual read. They print NAND (3D TLC), TBW and
+  warranty per capacity but NO DRAM statement (the manual's NVMe feature table says HMB "Not Supported", which is not a DRAM statement: not taken). No adapter built.
+- Crucial: crucial.com stays BLOCKED (F5, r2). micron.com robots allow but its terms cap automated access to human pace; Micron's retail briefs live on crucial.com, the
+  micron.com client lines are OEM: no fetch. Solidigm robots disallow /products/client; its terms URL 404ed: no fetch. Lexar/PNY/Sabrent not reached (time); PNY robots read only.
