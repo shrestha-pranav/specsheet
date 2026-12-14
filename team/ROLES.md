@@ -1,7 +1,7 @@
 # specsheet agent team
 
 Coordinator (Claude, main session): plans rounds, writes briefs, reads short reports, schedules
-around usage limits (`~/projects/usage-limits/usage`), surveys categories. Agents hand off via files.
+around usage limits (`~/projects/tripwire/usage`), surveys categories. Agents hand off via files.
 
 | Role | Owns | Typical model |
 |---|---|---|
