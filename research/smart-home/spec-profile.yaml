@@ -146,6 +146,28 @@ specs:
   traps: ['One model has a certificate per certified software version; the row shows the earliest certified one and lists the others in raw.']
   sources: [CSA DCL compliance-info cDCertificateId]
   example: CSA23B12MAT40123-24
+- key: matter.cert_date
+  label: Matter certified on
+  group: matter
+  type: text
+  unit: null
+  tier: detail
+  why: Newer certificates can carry newer Matter features and firmware.
+  traps: ['Date of the earliest listed certificate on the CSA certified-products page (ISO yyyy-mm-dd); a later firmware may have been certified separately.']
+  sources: [CSA certified products list]
+  example: '2024-06-12'
+- key: matter.transport
+  label: Matter transport
+  group: matter
+  type: list
+  enum: [thread, wifi, ethernet, bluetooth]
+  unit: null
+  tier: important
+  facet: {kind: multi}
+  why: Thread devices need a Thread border router; Wi-Fi devices work without one.
+  traps: ['Bluetooth on a certificate is commissioning only; the runtime link is the other transport listed.']
+  sources: [CSA certified products list Transport Interface]
+  example: [thread]
 - key: matter.spec_version
   label: Matter version
   group: matter
