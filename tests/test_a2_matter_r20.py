@@ -38,7 +38,7 @@ class T(unittest.TestCase):
 
     def test_parse_match(self):
         f = M.page_fields(PAGE)
-        pr = M.parse_bundle(snap(), {"fields": f, "brand": "acme", "matches": ["AC100"]})
+        pr = M.parse_bundle(snap(), {"fields": f, "brand": "acme", "categories": ["matter"], "matches": ["AC100"]})
         self.assertEqual({c["key"] for c in pr.claims}, {"smart.matter", "matter.cert_id", "matter.cert_date", "matter.spec_version", "matter.transport"})
         v = {c["key"]: c["value"] for c in pr.claims}
         self.assertEqual((v["smart.matter"], v["matter.cert_date"], v["matter.spec_version"], v["matter.transport"]),
@@ -46,20 +46,20 @@ class T(unittest.TestCase):
         self.assertEqual(pr.identifiers[0]["value"], "AC100")
 
     def test_multiple_matches_skipped(self):   # review r20 P2
-        pr = M.parse_bundle(snap(), {"fields": M.page_fields(PAGE), "brand": "acme", "matches": ["AC-100", "AC-100B"]})
+        pr = M.parse_bundle(snap(), {"fields": M.page_fields(PAGE), "brand": "acme", "categories": ["matter"], "matches": ["AC-100", "AC-100B"]})
         self.assertEqual(pr.claims, [])
         self.assertTrue(pr.absences)
 
     def test_no_stale_match(self):
         """A stored match that is not a SKU token of the stored page is ignored (re-checked at parse)."""
-        pr = M.parse_bundle(snap(), {"fields": M.page_fields(PAGE), "brand": "acme", "matches": ["ZZ9"]})
+        pr = M.parse_bundle(snap(), {"fields": M.page_fields(PAGE), "brand": "acme", "categories": ["matter"], "matches": ["ZZ9"]})
         self.assertFalse(pr.claims)
         self.assertTrue(pr.absences)
 
     def test_no_certificate_is_absence_not_false(self):
         f = M.page_fields(PAGE)
         f["Certificate ID"] = ""
-        pr = M.parse_bundle(snap(), {"fields": f, "brand": "acme", "matches": ["AC100"]})
+        pr = M.parse_bundle(snap(), {"fields": f, "brand": "acme", "categories": ["matter"], "matches": ["AC100"]})
         self.assertFalse([c for c in pr.claims if c["key"] == "smart.matter"])
 
     def test_policy_and_registry(self):
