@@ -1,7 +1,7 @@
 {
  "generated_from": "data/source-policy.yaml",
- "policy_version": "2026-12-05.12",
- "policy_sha256": "b0db16d10d6b94e8803d79d1810ccb0219dd75447e4eae46e8180e5e0d2e4a18",
+ "policy_version": "2026-12-05.14",
+ "policy_sha256": "ff4df52cdc0328ccfe22dcc6ee86cc98468fb34844976d288beb30e1be9bc593",
  "license_scope": "compilation + values whose sources[] include licence_grant:true; other values are facts with links, not licensed by us",
  "granted": [
   {
@@ -84,6 +84,16 @@
    "credit": "Zigbee2MQTT device definitions (Koenkk/zigbee-herdsman-converters, MIT)",
    "path": "/Koenkk/zigbee-herdsman-converters/",
    "to_clear": "LICENSING (provisional r12): MIT permits redistribution with the notice; decide licence_grant/paid in the licensing pass"
+  },
+  {
+   "domain": "csa-iot.org",
+   "match": "exact",
+   "kind": "certification",
+   "credit": "Connectivity Standards Alliance certified products (csa-iot.org)",
+   "categories": [
+    "smart-home"
+   ],
+   "to_clear": "Ask CSA whether the certified-products list is open data (same question as on.dcl.csa-iot.org)"
   },
   {
    "domain": "on.dcl.csa-iot.org",
@@ -1695,6 +1705,51 @@
    "categories": [
     "laptops",
     "monitors"
+   ]
+  },
+  {
+   "domain": "leviton.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "Leviton official specification pages",
+   "categories": [
+    "power-strips"
+   ]
+  },
+  {
+   "domain": "www.leviton.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "Leviton official specification pages (301 to leviton.com)",
+   "categories": [
+    "power-strips"
+   ]
+  },
+  {
+   "domain": "www.legrand.us",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "Legrand / Wiremold official specification pages",
+   "categories": [
+    "power-strips"
+   ]
+  },
+  {
+   "domain": "www.fellowes.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "Fellowes official specification pages",
+   "categories": [
+    "power-strips"
+   ]
+  },
+  {
+   "domain": "www.kensington.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "Kensington official specification pages",
+   "categories": [
+    "power-strips"
    ]
   }
  ]
