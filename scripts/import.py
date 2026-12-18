@@ -752,7 +752,7 @@ def do_strip(world, meta, sid, rec, pr, extra, stats):
     page = e.srcs.get(rec["snapshot"], {}).get("url") or rec["url"]      # review 6 fix 3: an adapter's document links carry their own page edge
     e.documents += [dict(d, linked_from=d.get("linked_from") or page) for d in pr.get("documents", [])]
     e.absences += [(a, ob) for a in pr["absences"]]
-    if (extra or {}).get("discontinued"):
+    if (extra or {}).get("discontinued") or str((pr.get("fingerprints") or {}).get("status", "")).upper() == "DISCONTINUED":    # r20 A2-strip: maker badge (leviton_strips)
         e.lifecycle = "discontinued"
     target = e
     for sku, gts in cfgs:

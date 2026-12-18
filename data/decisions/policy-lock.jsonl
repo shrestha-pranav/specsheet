@@ -239,3 +239,4 @@
 {"at": "2026-12-06T06:06:34Z", "id": "claim/mfr-ssd-corsair@1", "sha256": "sha256:48a50cb0cdbf9e3d36521e7cb7fca490dea94fc1febeb0a696f04e1f7f48c713"}
 {"at": "2026-12-06T06:06:34Z", "id": "rel/ssd-corsair-hierarchy@1", "sha256": "sha256:238abf690c09b508b4952537e62a57609e66c3c547411e4d7b37950222917934"}
 {"at": "2026-12-06T06:21:41Z", "id": "claim/mfr-monitor-philips@1", "sha256": "sha256:e219b9953401b6b5a70b6b37a43609a07d5b98ce7a5f09f1d8e619488413f512"}
+{"at": "2026-12-06T08:23:59Z", "id": "claim/mfr-strips-leviton@1", "sha256": "sha256:9b52c9a152900855e44a8312212736b84ae459070015826852f9342bcc3c19a6"}
