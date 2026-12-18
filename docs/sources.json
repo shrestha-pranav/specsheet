@@ -1,7 +1,7 @@
 {
  "generated_from": "data/source-policy.yaml",
- "policy_version": "2026-12-05.14",
- "policy_sha256": "ff4df52cdc0328ccfe22dcc6ee86cc98468fb34844976d288beb30e1be9bc593",
+ "policy_version": "2026-12-18.1",
+ "policy_sha256": "ff79fd446673dc2df9da2fdec658c8b7e8af5701e8d07d21d798976090e8e2c3",
  "license_scope": "compilation + values whose sources[] include licence_grant:true; other values are facts with links, not licensed by us",
  "granted": [
   {
