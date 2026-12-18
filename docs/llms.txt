@@ -24,7 +24,7 @@
 - monitors: Monitors (4795 products)
 - power-banks: Power banks (242 products)
 - power-stations: Portable power stations (110 products)
-- power-strips: Power strips & surge protectors (591 products)
+- power-strips: Power strips & surge protectors (622 products)
 - refrigerators: Refrigerators (4411 products)
 - robot-vacuums: Robot vacuums & mops (166 products)
 - routers: Wi-Fi routers & mesh (415 products)
