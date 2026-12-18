@@ -243,3 +243,4 @@
 {"at": "2026-12-18T12:25:54Z", "id": "claim/light-bulbs-makers@3", "sha256": "sha256:ea1ac3acb0b9f967c8f3bcbdb38a1dae15ac9001419ab1e139b2d317a25565e2"}
 {"at": "2026-12-18T17:56:28Z", "id": "claim/smart-home-csa-matter@1", "sha256": "sha256:f33f90f5a8d0f8ecb0dfad53746667b59770b50845983f60dbbbf662b3105b72"}
 {"at": "2026-12-18T18:21:34Z", "id": "claim/hub-document-power-pdo@5", "sha256": "sha256:8f50dd7941f26da1e10438ed9c092f76d4c787d55e8db453d558b40a1489bf71"}
+{"at": "2026-12-18T23:08:03Z", "id": "claim/router-eol@1", "sha256": "sha256:f8168b2697fb17272101438a0c3cabff2ed13337a96c50d5f3ea7942aae60251"}

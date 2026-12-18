@@ -2055,6 +2055,31 @@ claim_policies:
     statuses: [known]
     require_normalized: true
     keys: [pd.pps, pd.pps_max_voltage, pd.pps_max_current_a, pd.max_fixed_voltage, pd.epr, out.ports, cap.energy_wh, cap.under_100wh]
+- id: claim/router-eol@2
+  since: '2026-12-18'
+  rationale: 'A2-router r22 (brief coord-2026-12-18-r22-A2-router; report team/reports/2026-12-18-A2-router-r22.md). sup.eol_policy and sup.security_updates_until
+    for routers, only where the maker states it for that model. GL.iNet: www.gl-inet.com/en-us/pages/firmware-versions status table (Active / Maintenance / Ended, EOL
+    Date, Supported Until); security_updates_until = the printed Supported Until date only (the PSTI page''s "June 11, 2027 or later" is a floor and is not mapped);
+    eol_policy = the printed status line. NETGEAR: the EOS product list CSV linked from www.netgear.com/about/eos (assets.contentstack.io): a model is matched only when
+    one of its stored SKUs equals an item_number exactly and the row prints an EOS date (explicit eos_date column, MM-DD-YYYY, cross-checked against the DD-MON-YYYY in
+    the row comment); EVERY matched SKU (dated or not) must share the same validated EOS date, else nothing is written; the CSV source carries linked_from (netgear.com/about/eos) and eol_policy text is URL-free. security_updates_until = that EOS date (NETGEAR EOS Policy PDF: no firmware or security updates after EOS; EOS is 3
+    years after the last sale date, here taken from the explicit eos_date column, not derived). Silence, ACT / OPL rows with no EOS date, and a status of Ended with no
+    date stay unknown. TP-Link and ASUS lists are not in this policy (TP-Link EOS = end of SALES, not of security updates; ASUS list has no dates).'
+  audit:
+    by: A2-router r22
+    at: '2026-12-18'
+    evidence: 'team/reports/2026-12-18-A2-router-r22.md; tests/test_a2_router_r22.py; raw/router-eol (41 refs: 32 GL.iNet, 9 NETGEAR)'
+    parsers: {'router_eol@1': 'sha256:c1afc1109947ed9ea013'}
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-18"}
+  match:
+    extractors: [router_eol@1]
+    source_ids: [router-eol]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    require_normalized: true
+    keys:
+      router-eol: [sup.eol_policy, sup.security_updates_until]
 relation_policies:
 - id: rel/appliances-siblings-es-pattern-coverage@1
   since: '2026-11-27'
@@ -10365,3 +10390,29 @@ retired_policies:
       dji-us-stations: [bat.chemistry, bat.cycle_life, cap.energy_wh, out.ac_continuous_w, out.ac_surge_w, phys.dimensions]
       vtoman-us-stations: [bat.chemistry, bat.cycle_life, cap.energy_wh, in.solar_w, out.ac_continuous_w, out.ac_surge_w, out.ac_waveform, phys.dimensions, phys.weight]
   retired: {at: '2026-12-05', superseded_by: claim/mfr-power-stations-r14@2, reason: 'r18 A3-fix (review 12): review 12 P1-3: VTOMAN SKU stem, printed Product Name and title must name one whole-token model (JUMP600 vs Jump 600X abstains); DJI extractor unchanged, re-audited; parser pin / extractor version moved, old meaning frozen as locked'}
+- id: claim/router-eol@1
+  since: '2026-12-18'
+  rationale: 'A2-router r22 (brief coord-2026-12-18-r22-A2-router; report team/reports/2026-12-18-A2-router-r22.md). sup.eol_policy and sup.security_updates_until
+    for routers, only where the maker states it for that model. GL.iNet: www.gl-inet.com/en-us/pages/firmware-versions status table (Active / Maintenance / Ended, EOL
+    Date, Supported Until); security_updates_until = the printed Supported Until date only (the PSTI page''s "June 11, 2027 or later" is a floor and is not mapped);
+    eol_policy = the printed status line. NETGEAR: the EOS product list CSV linked from www.netgear.com/about/eos (assets.contentstack.io): a model is matched only when
+    one of its stored SKUs equals an item_number exactly and the row prints an EOS date (explicit eos_date column, MM-DD-YYYY, cross-checked against the DD-MON-YYYY in
+    the row comment); several matched SKUs must agree. security_updates_until = that EOS date (NETGEAR EOS Policy PDF: no firmware or security updates after EOS; EOS is 3
+    years after the last sale date, here taken from the explicit eos_date column, not derived). Silence, ACT / OPL rows with no EOS date, and a status of Ended with no
+    date stay unknown. TP-Link and ASUS lists are not in this policy (TP-Link EOS = end of SALES, not of security updates; ASUS list has no dates).'
+  audit:
+    by: A2-router r22
+    at: '2026-12-18'
+    evidence: 'team/reports/2026-12-18-A2-router-r22.md; tests/test_a2_router_r22.py; raw/router-eol (41 refs: 32 GL.iNet, 9 NETGEAR)'
+    parsers: {'router_eol@1': 'sha256:69a8f46bfd200ce2e060'}
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-18"}
+  match:
+    extractors: [router_eol@1]
+    source_ids: [router-eol]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    require_normalized: true
+    keys:
+      router-eol: [sup.eol_policy, sup.security_updates_until]
+  retired: {at: '2026-12-18', superseded_by: claim/router-eol@2, reason: 'Codex r22 review: NETGEAR source now carries linked_from, eol_policy text is URL-free, and a NETGEAR model needs EVERY matched SKU to share one validated EOS date; parser fingerprint changed'}
