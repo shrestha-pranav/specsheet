@@ -133,6 +133,7 @@ SOURCES = {
        for c in ("air-purifiers", "chargers", "clothes-dryers", "clothes-washers", "dishwashers", "freezers", "monitors", "power-banks", "power-stations", "refrigerators", "robot-vacuums", "routers", "smart-home", "tvs")},
     "tripplite": {"brand": "tripplite", "brand_name": "Tripp Lite", "category": "power-strips", "module": "tripplite", "importer": "strip"},
     "cyberpower": {"brand": "cyberpower", "brand_name": "CyberPower", "category": "power-strips", "module": "cyberpower", "importer": "strip"},
+    "leviton": {"brand": "leviton", "brand_name": "Leviton", "category": "power-strips", "module": "leviton_strips", "importer": "strip"},   # r20 A2-strip
     # crawl.py v0 stores (raw/<slug>/products/<key>/{extract,feed}.json, no snapshot log): read through crawlpy_strips, never written
     **{slug: {"brand": slug, "brand_name": name, "category": "power-strips", "module": "crawlpy_strips", "legacy": True, "importer": "strip"}
        for slug, name in (("anker", "Anker"), ("belkin", "Belkin"), ("ugreen", "UGREEN"), ("baseus", "Baseus"),

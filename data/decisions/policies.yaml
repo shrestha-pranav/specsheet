@@ -1043,6 +1043,32 @@ claim_policies:
     require_normalized: true
     keys:
       belkin: [type.ul1449_listed, surge.joules, surge.clamping_v, outlets.count]
+- id: claim/mfr-strips-leviton@1
+  since: '2026-12-06'
+  rationale: 'New source leviton (crawler/adapters/leviton_strips.py, A2-strip r20, brief coord-2026-12-05-r20-A2-strip): leviton.com product pages of the
+    power-strip families (5100-/5300-/5304M-/5306M-/S1000-/S2000- SKUs; a page whose breadcrumb is not under /power-strips writes nothing).
+    The Technical Information list (Label : value rows) is the claim source: UL 1449 VPR per mode (surge.vpr_ln / vpr_lg / vpr_ng by the label
+    order ''L-N, L-G, N-G''; surge.vpr_max = highest stated mode, derived), joules, MCOV, peak surge current (kA -> A; the medical ''Per Mode (L-N)''
+    figure stays unmapped), noise-filter dB (-> surge.emi_rfi), amps, volts, cord length/gauge/jacket, outlets, plug, UL 1449 / UL 1363 standards
+    rows (+ edition), warranty text, Surge Protection yes/no (-> type.kind). The hero description fills ONLY joules, outlet count, cord length,
+    gauge/jacket and a printed clamping voltage (surge.clamping_v, never a VPR) when the table gave none (discontinued stubs). outlets.switch is
+    never written (5300-PS: title ''No Switch'', description ''w/Switch''). DISCONTINUED badge -> lifecycle discontinued.'
+  audit:
+    by: A2-strip r20
+    at: '2026-12-06'
+    evidence: 'team/reports/2026-12-05-A2-strip-r20.md; 32 candidate pages fetched 2026-12-06, 32 strip pages parsed; fixtures tests/test_leviton_strips.py.'
+    parsers:
+      leviton_strips@1: 'sha256:2e5a6701d46cf24d88d1'
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-18"}
+  match:
+    extractors: [leviton_strips@1]
+    source_ids: [leviton]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    require_normalized: true
+    keys:
+      leviton: [cert.warranty_years, cord.gauge_awg, cord.jacket, cord.length_ft, cord.plug_type, load.max_amps, load.voltage, outlets.count, safety.led_details, surge.clamping_v, surge.emi_rfi, surge.joules, surge.max_surge_current, surge.mcov, surge.vpr_lg, surge.vpr_ln, surge.vpr_max, surge.vpr_ng, type.kind, type.ul1363_listed, type.ul1449_edition, type.ul1449_listed]
 - id: claim/mfr-power-stations-structured@10
   since: '2026-11-26'
   supersedes: claim/mfr-power-stations-structured@9
