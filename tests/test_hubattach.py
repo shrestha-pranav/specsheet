@@ -90,10 +90,43 @@ class Hub(_Store, unittest.TestCase):
         self.assertEqual(st["attached"], 0)
 
 
+class Energy(unittest.TestCase):
+    """r21 A2-pb: cap.energy_wh / cap.under_100wh only from a PRINTED mAh+Wh manual line, one figure, no sibling model."""
+    IDN = {"siblings": [], "hits": [(1, 0, "text", "A1637")], "mine": ["A1637"], "skus": ["A1637"], "variants": [], "region": [], "shared": []}
+
+    def res(self, lines, method="text_layer"):
+        txt = "\n".join(lines)
+        return {"page_texts": [(1, txt, method)], "id_pages": [{"n": 1, "blocks": [txt]}]}
+
+    def test_printed_wh(self):
+        cs = HA.energy_claims(self.res(["Model: A1637", "Battery Capacity   10,000 mAh / 38 Wh"]), self.IDN, "manual", "u")
+        self.assertEqual([(c["key"], c["value"]) for c in cs], [("cap.energy_wh", 38), ("cap.under_100wh", True)])
+        self.assertIn("38 Wh", cs[0]["raw"])
+
+    def test_100wh_and_over_is_false(self):
+        cs = HA.energy_claims(self.res(["Model: A1637", "26,250mAh 3.85V / 101Wh"]), self.IDN, "manual", "u")
+        self.assertEqual([c["value"] for c in cs], [101, False])
+
+    def test_no_wh_is_silent(self):
+        self.assertEqual(HA.energy_claims(self.res(["Model: A1637", "Capacity 10,000 mAh"]), self.IDN, "manual", "u"), [])      # never mAh x V
+
+    def test_two_figures_sibling_or_ocr_give_nothing(self):
+        self.assertEqual(HA.energy_claims(self.res(["Model: A1637", "5,000 mAh / 19 Wh", "10,000 mAh / 38 Wh"]), self.IDN, "manual", "u"), [])
+        self.assertEqual(HA.energy_claims(self.res(["Model: A1637", "10,000 mAh / 38 Wh"]), dict(self.IDN, siblings=["A1638"]), "manual", "u"), [])
+        self.assertEqual(HA.energy_claims(self.res(["Model: A1637", "10,000 mAh / 38 Wh"], "ocr"), self.IDN, "manual", "u"), [])
+
+    def test_codex_r21_line_formats(self):
+        # every Wh figure on a line counts (two distinct => nothing); a numeric suffix / decimal comma never yields a figure
+        self.assertEqual(HA.energy_claims(self.res(["Model: A1637", "10,000 mAh / 38 Wh; 30 Wh"]), self.IDN, "manual", "u"), [])
+        self.assertEqual(HA.energy_claims(self.res(["Model: A1637", "30,000 mAh / 115,5Wh"]), self.IDN, "manual", "u"), [])
+        cs = HA.energy_claims(self.res(["Model: A1637", "5,000 mAh 3.85Vdc/19.25Wh"]), self.IDN, "manual", "u")
+        self.assertEqual([c["value"] for c in cs], [19.25, True])
+
+
 class Policy(unittest.TestCase):
     def test_pending_policy(self):
         pol = yaml.safe_load((CODE / "data" / "decisions" / "policies.yaml").read_text())
-        p = next(x for x in pol["claim_policies"] if x["id"] == "claim/hub-document-power-pdo@4")   # r15 re-pin (hubs yaml is fingerprinted)
+        p = next(x for x in pol["claim_policies"] if x["id"] == "claim/hub-document-power-pdo@5")   # r21 re-pin (hubs yaml is fingerprinted)
         a = p["approval"]; self.assertIn(a["state"], ("pending", "approved")); self.assertTrue(a["state"] == "pending" or (a.get("by") and a.get("at")))
         self.assertEqual(p["match"]["extractors"], [HA.EXTRACTOR])
         self.assertEqual(p["audit"]["parsers"][HA.TRANSFORM], HA.fingerprint())
