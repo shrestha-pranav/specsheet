@@ -17,7 +17,7 @@ Provenance: locator {linked_from: hub URL, link_role: hub, identity_basis: docum
 (www.mophie.com/cdn/shop, listed there as kind maker), so it carries mophie.com's disposition directly. Extractor hubdoc@1 only for
 text-layer rows with text-layer identity; anything OCR-dependent is hubdoc-review@1.
 """
-import hashlib, json, sys
+import hashlib, json, re, sys
 from collections import Counter
 from pathlib import Path
 
@@ -55,7 +55,39 @@ def parse(d, sha):
     sp = d / "ocr" / f"{h}.json"
     doc = DA.with_tokens(json.loads(tp.read_text()), json.loads(sp.read_text()) if sp.exists() else None)
     return {"power": X.power_output(doc), "text": X.full_text(doc), "id_pages": DA._id_pages(doc), "pages": len(doc["pages"]),
+            "page_texts": [(p["n"], p.get("text", ""), p.get("method")) for p in doc["pages"]],
             "ocr_pages": sum(1 for p in doc["pages"] if p["method"] == "ocr")}
+
+
+WH_LINE = re.compile(r"(?<![\d.,])(\d+(?:\.\d+)?)\s*Wh\b")   # whole number only: "115,5Wh" / "1.5.5Wh" give no match (Codex r21 P2)
+
+
+def energy_claims(res, idn, dkind, url):
+    """r21 A2-pb: power banks only. cap.energy_wh (+ cap.under_100wh, the ruling: from a PRINTED Wh figure only, never mAh x V) from a text-layer
+    manual line that prints mAh and Wh together ('10,000 mAh / 38 Wh', '5,000 mAh 3.85Vdc/19.25Wh'). Conservative: a document naming a sibling model,
+    two different Wh figures, or a line outside this model's identity scope gives nothing."""
+    if idn["siblings"]:
+        return []
+    found = {}
+    for n, txt, method in res.get("page_texts") or []:
+        if method == "ocr":
+            continue
+        for line in txt.splitlines():
+            if "mAh" not in line:
+                continue
+            vals = {float(x) for x in WH_LINE.findall(line)}
+            if re.search(r"\d,\d{1,2}\s*Wh\b", line):   # decimal-comma Wh figure: unsupported format, reject the line
+                continue
+            sc = DA.scope_of(idn, res, n, "") if vals else None
+            if vals and sc is not None:
+                for v in vals:   # every Wh figure on the line counts: two distinct figures => ambiguous => nothing (Codex r21 P2)
+                    found.setdefault(v, (n, line.strip(), sc))
+    if len(found) != 1:
+        return []
+    v, (n, line, sc) = next(iter(found.items()))
+    val = int(v) if v == int(v) else v
+    return [DA._claim("cap.energy_wh", val, line, "the manual prints the battery capacity in Wh", n, None, None, dkind, url, sc),
+            DA._claim("cap.under_100wh", v < 100, line, "derived from the printed Wh figure (<100 true, >=100 false); no mAh x V", n, None, None, dkind, url, sc)]
 
 
 def apply(worlds, events, stats, root=None, hubs_path=None):
@@ -103,6 +135,8 @@ def apply(worlds, events, stats, root=None, hubs_path=None):
                 pp, disagree = DA.page_ports(e, None)
                 cs, unattr = DA.claims_for(cat, res, doc["kind"], doc["url"], pp, allowed, disagree)
                 st["hub_port_rows_unattributable"] += unattr
+                if cat == "power-banks":
+                    cs += energy_claims(res, idn, doc["kind"], doc["url"])
                 if not cs:
                     st["hub_bound_no_rows"] += 1
                     continue

@@ -1,0 +1,5 @@
+- **P2 — [csa_matter_products.py:160](/home/pranavsh/projects/specsheet/crawler/adapters/csa_matter_products.py:160):** Sibling suppression depends on other snapshots, but registry caches use only this page’s snapshot and parser fingerprint. Fetching a second certificate leaves the first page’s cached `cert_id`/`cert_date` live. **Fix:** include the sibling-set digest in cache validation or invalidate every affected model’s cached parses.
+
+- **P2 — [hubattach.py:78](/home/pranavsh/projects/specsheet/scripts/hubattach.py:78):** `search()` checks only the first Wh figure per line. A line containing `10,000 mAh / 38 Wh; … 30 Wh` emits 38 instead of rejecting ambiguity. **Fix:** collect all Wh matches before enforcing one distinct value.
+
+- **P2 — [hubattach.py:62](/home/pranavsh/projects/specsheet/scripts/hubattach.py:62):** The regex accepts numeric suffixes: `30,000 mAh / 115,5Wh` emits **5 Wh** and `under_100wh=true`. **Fix:** enforce complete numeric boundaries; explicitly support decimal commas or reject unsupported formats.

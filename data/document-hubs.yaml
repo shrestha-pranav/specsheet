@@ -940,3 +940,150 @@ hubs:
     link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
     sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
     note: "Anker support product page (anker-laptop-charger-pro-valorant-limited-edition); lists the product's User Manual PDF on the S3 host (r15 A2-support)"
+  - url: https://service.anker.com/product-description/a085g000004x2B5AAI
+    kind: hub
+    brand: anker
+    categories: [power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (PowerCore Solar 10000); lists the product's User Manual / Guide PDF on the S3 host (r21 A2-pb)"
+  - url: https://service.anker.com/product-description/a085g000004x2BCAAY
+    kind: hub
+    brand: anker
+    categories: [power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (PowerCore Solar 20000); lists the product's User Manual / Guide PDF on the S3 host (r21 A2-pb)"
+  - url: https://service.anker.com/product-description/a085g000004x2BLAAY
+    kind: hub
+    brand: anker
+    categories: [power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (PowerCore 10K Wireless); lists the product's User Manual / Guide PDF on the S3 host (r21 A2-pb)"
+  - url: https://service.anker.com/product-description/a085g000004x2BMAAY
+    kind: hub
+    brand: anker
+    categories: [power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (PowerCore III 10K Wireless); lists the product's User Manual / Guide PDF on the S3 host (r21 A2-pb)"
+  - url: https://service.anker.com/product-description/a085g000004zVN9AAM
+    kind: hub
+    brand: anker
+    categories: [power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (Anker 622 Magnetic Battery (MagGo with PopSockets Grip)); lists the product's User Manual / Guide PDF on the S3 host (r21 A2-pb)"
+  - url: https://service.anker.com/product-description/a085g00000BdaRRAAZ
+    kind: hub
+    brand: anker
+    categories: [power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (Anker MagGo Power Bank (5,000mAh, 7.5W, Stand)); lists the product's User Manual / Guide PDF on the S3 host (r21 A2-pb)"
+  - url: https://service.anker.com/product-description/a085g00000BdmIiAAJ
+    kind: hub
+    brand: anker
+    categories: [power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (Anker Power Bank (30W, Fusion, Built-In USB-C Cable)); lists the product's User Manual / Guide PDF on the S3 host (r21 A2-pb)"
+  - url: https://service.anker.com/product-description/a085g00000GiZgpAAF
+    kind: hub
+    brand: anker
+    categories: [power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (Anker Nano Power Bank (30W, Built-In USB-C Cable)); lists the product's User Manual / Guide PDF on the S3 host (r21 A2-pb)"
+  - url: https://service.anker.com/product-description/a085g00000GiyKPAAZ
+    kind: hub
+    brand: anker
+    categories: [power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (Anker Power Bank (20,000mAh, 22.5W, Built-In USB-C Cable)); lists the product's User Manual / Guide PDF on the S3 host (r21 A2-pb)"
+  - url: https://service.anker.com/product-description/a085g00000GiyLmAAJ
+    kind: hub
+    brand: anker
+    categories: [power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (Anker 621 Power Bank (Built-In Lightning Connector, 12W)); lists the product's User Manual / Guide PDF on the S3 host (r21 A2-pb)"
+  - url: https://service.anker.com/product-description/a085g00000GjEw8AAF
+    kind: hub
+    brand: anker
+    categories: [power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (Anker Power Bank (20K, 87W, Built-In USB-C Cable)(A1383)); lists the product's User Manual / Guide PDF on the S3 host (r21 A2-pb)"
+  - url: https://service.anker.com/product-description/a085g00000GjHOaAAN
+    kind: hub
+    brand: anker
+    categories: [power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (Anker Power Bank (10K, Fusion, Built-In USB-C Cable)); lists the product's User Manual / Guide PDF on the S3 host (r21 A2-pb)"
+  - url: https://service.anker.com/product-description/a085g00000GjJCwAAN
+    kind: hub
+    brand: anker
+    categories: [power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (Anker Zolo Power Bank (20K, 30W, Built-In USB-C and Lightning Cable)); lists the product's User Manual / Guide PDF on the S3 host (r21 A2-pb)"
+  - url: https://service.anker.com/product-description/a085g00000GjJD6AAN
+    kind: hub
+    brand: anker
+    categories: [power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (Anker Zolo Power Bank (10K, 30W, Built-In USB-C and Lightning Cable)); lists the product's User Manual / Guide PDF on the S3 host (r21 A2-pb)"
+  - url: https://service.anker.com/product-description/a085g00000GjLDnAAN
+    kind: hub
+    brand: anker
+    categories: [power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (Anker MagGo Power Bank (10,000mAh, 7.5W, Stand)); lists the product's User Manual / Guide PDF on the S3 host (r21 A2-pb)"
+  - url: https://service.anker.com/product-description/a08J1000000XpdWIAS
+    kind: hub
+    brand: anker
+    categories: [power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (Anker Zolo Power Bank (10K, 30W, Built-In USB-C Cable)); lists the product's User Manual / Guide PDF on the S3 host (r21 A2-pb)"
+  - url: https://service.anker.com/product-description/a08J1000000XzfPIAS
+    kind: hub
+    brand: anker
+    categories: [power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (Anker Zolo Power Bank (20K, 30W, Built-In USB-C Cable)); lists the product's User Manual / Guide PDF on the S3 host (r21 A2-pb)"
+  - url: https://service.anker.com/product-description/a08J1000000YNYrIAO
+    kind: hub
+    brand: anker
+    categories: [power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (Anker Zolo Power Bank (10K, Magnetic, Built-In USB-C Cable)); lists the product's User Manual / Guide PDF on the S3 host (r21 A2-pb)"
+  - url: https://service.anker.com/product-description/a08J1000000YR5QIAW
+    kind: hub
+    brand: anker
+    categories: [power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (Anker Power Bank (25K, 165W, Built-in and Retractable Cables)); lists the product's User Manual / Guide PDF on the S3 host (r21 A2-pb)"
+  - url: https://service.anker.com/product-description/a08J1000000YaQ9IAK
+    kind: hub
+    brand: anker
+    categories: [power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (Anker Nano Power Bank (10K, 45W, Built-In Retractable USB-C Cable)); lists the product's User Manual / Guide PDF on the S3 host (r21 A2-pb)"
+  - url: https://service.anker.com/product-description/a08J1000000YcGZIA0
+    kind: hub
+    brand: anker
+    categories: [power-banks]
+    link_hosts: [salesforce-knowledge-download.s3.us-west-2.amazonaws.com]
+    sf_downloads_rx: '^(?!.*(?:DoC|Declaration)).*\b(?:User Manual|User Guide|Quick Start)\b(?!.*[^\x00-\x7f])'
+    note: "Anker support product page (Anker Nano Power Bank (20K, 30W, Built-In USB-C Cable)); lists the product's User Manual / Guide PDF on the S3 host (r21 A2-pb)"
