@@ -5,9 +5,9 @@ Source   : https://csa-iot.org (data/source-policy.yaml: kind certification, cra
            robots.txt: /wp-admin/ and some spec PDFs disallowed only; no Crawl-delay; terms bar republishing, so we keep facts, never
            descriptions or images). Listing = the site's own WordPress REST (/wp-json/wp/v2/product, product_company / product_category
            terms); detail = the server-rendered /csa_product/<slug>/ certificate page. Every GET goes through crawl.Net, DELAY 1.1 s.
-discover : term maps + the Matter-category listing (per_page 100). A product becomes a ref ONLY when its company maps to a brand that already
-           has smart-home records (brand ids from raw/zigbee2mqtt-devices/discovery.json; COMPANY_ALIAS covers maker names that differ,
-           Signify -> philips). The other ~21k products are counted in the checkpoint, never fetched.
+discover : r21: the sitemap.xml (one request; the REST listing ignores page/filters, see discover()). A csa_product slug becomes a ref ONLY
+           when it starts with a brand that already has smart-home records (brand ids from raw/zigbee2mqtt-devices/discovery.json;
+           COMPANY_ALIAS covers maker names that differ, Signify -> philips). Others are counted in the checkpoint, never fetched.
 fetch    : per ref one detail page; the page text fields are cut out and stored with the bundle together with the (brand, model) pairs of
            the existing records whose normalised model equals a maker-stated Family SKU / Family Variant SKU token of that page.
 parse    : pure. A bundle with no exact SKU match gives an absence only (no record is minted: CSA titles are generic, e.g. 'Wi-Fi Switch').
@@ -79,20 +79,6 @@ def company_brand(name, brands):
     return best
 
 
-def terms(net, tax):
-    out, p = {}, 1
-    while True:
-        r = net.get(f"{REST}{tax}?per_page=100&page={p}&_fields=id,name,slug", DELAY)
-        if not hasattr(r, "status_code") or r.status_code != 200:
-            raise RuntimeError(f"{tax}: {getattr(r, 'status_code', r)}")
-        for t in r.json():
-            out[t["id"]] = t["name"]
-        print(f"[csa] {tax} page {p}", file=sys.stderr, flush=True)
-        if p >= int(r.headers.get("X-WP-TotalPages", 1)):
-            return out
-        p += 1
-
-
 def page_fields(htm):
     """Label/value pairs of the 'Product Details' block, from the page text."""
     t = re.sub(r"(?s)<(script|style).*?</\1>", "", htm)
@@ -116,6 +102,24 @@ def sku_tokens(fields):
     return toks
 
 
+def sitemap_refs(xml, brands):
+    """(refs, stats) from a sitemap.xml text: csa_product URLs whose slug starts with a known brand id (or alias). Pure."""
+    refs, seen, stats = [], set(), {"sitemap_products": 0, "candidate_brands": {}, "other_brand": 0}
+    for url in re.findall(r"<loc>\s*(https://csa-iot\.org/csa_product/[^<\s]+)\s*</loc>", xml):
+        slug = url.rstrip("/").rsplit("/", 1)[1]
+        if slug in seen:
+            continue
+        seen.add(slug)
+        stats["sitemap_products"] += 1
+        br = company_brand(slug.replace("-", "_"), brands)
+        if not br:
+            stats["other_brand"] += 1
+            continue
+        stats["candidate_brands"][br] = stats["candidate_brands"].get(br, 0) + 1
+        refs.append(C.Ref(SOURCE, slug, url, {"brand": br, "slug": slug}))
+    return refs, stats
+
+
 class CsaMatter:
     id, version, source_id, categories = ID, VERSION, SOURCE, CATEGORIES
 
@@ -123,36 +127,15 @@ class CsaMatter:
         self.store = C.BlobStore(SOURCE)
 
     def discover(self, checkpoint, net):
+        """r21: the REST listing cannot be walked (every ?query URL 301-redirects to the bare path, so per_page/page/product_category/
+        product_company are all stripped and page N returns page 1 again; r20's walk looped on that). Discovery = the site's own sitemap
+        (robots.txt Sitemap: line): one request, csa_product slugs (the recent ~3k of the 21.5k products). A slug becomes a ref when it begins with
+        a known brand id / COMPANY_ALIAS key; the page's own category class (product_category-matter) is checked at fetch time."""
         brands = known_models()
-        try:
-            cats = terms(net, "product_category")
-            comps = terms(net, "product_company")
-            mid = next((i for i, n in cats.items() if n.strip().lower() == "matter"), None)
-            if mid is None:
-                return C.Discovery([], False, "no Matter category term", {})
-            refs, seen, stats, p = [], set(), {"matter_products": 0, "candidate_brands": {}, "other_brand": 0}, 1
-            while True:
-                r = net.get(f"{REST}product?product_category={mid}&per_page=100&page={p}&_fields=id,slug,link,title,product_company", DELAY)
-                if not hasattr(r, "status_code") or r.status_code != 200:
-                    raise RuntimeError(f"product listing page {p}: {getattr(r, 'status_code', r)}")
-                print(f"[csa] listing page {p}", file=sys.stderr, flush=True)
-                for pr in r.json():
-                    stats["matter_products"] += 1
-                    cn = next((comps[c] for c in pr.get("product_company") or [] if c in comps), "")
-                    br = company_brand(cn, brands)
-                    if not br:
-                        stats["other_brand"] += 1
-                        continue
-                    if pr["id"] in seen:
-                        continue
-                    seen.add(pr["id"])
-                    stats["candidate_brands"][br] = stats["candidate_brands"].get(br, 0) + 1
-                    refs.append(C.Ref(SOURCE, str(pr["id"]), pr["link"], {"brand": br, "company": cn, "slug": pr["slug"]}))
-                if p >= int(r.headers.get("X-WP-TotalPages", 1)):
-                    break
-                p += 1
-        except RuntimeError as e:
-            return C.Discovery([], False, str(e), {})
+        r = net.get(BASE + "/sitemap.xml", DELAY)
+        if not hasattr(r, "status_code") or r.status_code != 200:
+            return C.Discovery([], False, f"sitemap: {getattr(r, 'status_code', r)}", {})
+        refs, stats = sitemap_refs(r.text, brands)
         return C.Discovery(refs, True, None, stats)
 
     def fetch(self, ref, prior, net):
@@ -165,14 +148,34 @@ class CsaMatter:
         f = page_fields(r.text)
         known = known_models().get(ref.hints.get("brand"), {})
         matches = sorted({known[norm(t)] for t in sku_tokens(f) if norm(t) in known})
-        body = {"fields": f, "brand": ref.hints.get("brand"), "company": ref.hints.get("company"), "matches": matches}
+        cats = sorted(set(re.findall(r"product_category-([a-z0-9-]+)", r.text)))
+        body = {"fields": f, "categories": cats, "brand": ref.hints.get("brand"), "company": ref.hints.get("company"), "matches": matches}
         blob = gzip.compress(json.dumps(body, sort_keys=True).encode(), 6, mtime=0)
         s = C.Snapshot(self.store.put(blob, ".json.gz"), ref, 200, now, r.url, {"etag": None, "last_modified": None})
         self.store.append(s, ADAPTER, ".json.gz")
         return s
 
     def parse(self, snap, blobs, profile):
-        return parse_bundle(snap, json.loads(gzip.decompress(blobs.read(snap.snapshot, ".json.gz"))))
+        b = json.loads(gzip.decompress(blobs.read(snap.snapshot, ".json.gz")))
+        return parse_bundle(snap, b, self._siblings(blobs, b))
+
+    def _siblings(self, blobs, b):
+        """Every stored Matter bundle (status 200, latest per ref) with the same single matched model: r21 ruling, a model with several
+        certificates must not get conflicting cert_id / cert_date claims."""
+        ms = b.get("matches") or []
+        out, p = [], self.store.dir / "snapshots.jsonl"
+        if len(ms) != 1 or not p.exists():
+            return out
+        last = {}
+        for ln in p.read_text().splitlines():
+            r = json.loads(ln)
+            if r.get("status") == 200:
+                last[r["ref"]] = r["snapshot"]
+        for sh in last.values():
+            o = json.loads(gzip.decompress(blobs.read(sh, ".json.gz")))
+            if o.get("matches") == ms and o.get("brand") == b.get("brand") and "matter" in (o.get("categories") or []):
+                out.append(o)
+        return out
 
 
 def spec_version(v):
@@ -183,7 +186,7 @@ def spec_version(v):
 TRANSPORT = {"wi-fi": "wifi", "wifi": "wifi", "thread": "thread", "bluetooth": "bluetooth", "ethernet": "ethernet"}
 
 
-def parse_bundle(snap, b):
+def parse_bundle(snap, b, siblings=None):
     pr = C.ParseResult()
     f = b.get("fields") or {}
     pr.sources = [{"id": "s1", "url": snap.ref.url, "snapshot": snap.snapshot, "tier": "certifier", "source_id": SOURCE,
@@ -192,6 +195,10 @@ def parse_bundle(snap, b):
     toks = {norm(t) for t in sku_tokens(f)}
     ok = [m for m in b.get("matches") or [] if norm(m) in toks]       # exact SKU match re-checked on the stored page
     cert, date = clean(f.get("Certificate ID")), clean(f.get("Certified Date"))
+    if "matter" not in (b.get("categories") or []):
+        pr.absences.append({"key": "*", "reason": "certificate page is not in the CSA Matter category", "source": "s1"})
+        pr.fingerprints = {"raw": snap.snapshot, "matched": False, "categories": b.get("categories")}
+        return pr
     if not brand or not ok:
         pr.absences.append({"key": "*", "reason": "no existing record's model equals a maker-stated Family SKU on this certificate", "source": "s1"})
         pr.fingerprints = {"raw": snap.snapshot, "matched": False}
@@ -206,6 +213,13 @@ def parse_bundle(snap, b):
         iso = f"{m.group(3)}-{m.group(1)}-{m.group(2)}"
     tr = [TRANSPORT[x] for x in (clean(t).lower() for t in re.split(r",", f.get("Transport Interface") or "")) if x in TRANSPORT]
     sv = spec_version(f.get("Specification Version"))
+    sibs = siblings or [b]
+    multi = len({clean((o.get("fields") or {}).get("Certificate ID")) for o in sibs} - {""}) > 1
+    if multi:     # r21 ruling: smart.matter always; spec_version / transport only when identical across the certificates; no cert id / date
+        sv_all = {spec_version((o.get("fields") or {}).get("Specification Version")) for o in sibs}
+        tr_all = {tuple(TRANSPORT[x] for x in (clean(t).lower() for t in re.split(",", (o.get("fields") or {}).get("Transport Interface") or "")) if x in TRANSPORT) for o in sibs}
+        sv = next(iter(sv_all)) if len(sv_all) == 1 else None
+        tr = list(next(iter(tr_all))) if len(tr_all) == 1 else []
     for model in ok:
         pr.identifiers.append({"scheme": "mfr_model", "value": model, "value_raw": model, "issuer": brand, "market": None,
                                "package_level": "model", "role": "key", "sources": ["s1"]})
@@ -214,8 +228,9 @@ def parse_bundle(snap, b):
             q = f"CSA certificate {cert} certified {iso}; Family SKU {clean(f.get('Family SKU'))}; Matter {f.get('Specification Version') or '?'}"
             pr.claims.append(C.claim(model, "smart.matter", True, None, f"CSA certified products list: certificate {cert}", "s1", ADAPTER, "adapter",
                                      snap.fetched_at, locator=loc, quote=q))
-            pr.claims.append(C.claim(model, "matter.cert_id", cert, None, cert, "s1", ADAPTER, "adapter", snap.fetched_at, locator=loc, quote=q))
-            pr.claims.append(C.claim(model, "matter.cert_date", iso, None, date, "s1", ADAPTER, "adapter", snap.fetched_at, locator=loc, quote=q))
+            if not multi:
+                pr.claims.append(C.claim(model, "matter.cert_id", cert, None, cert, "s1", ADAPTER, "adapter", snap.fetched_at, locator=loc, quote=q))
+                pr.claims.append(C.claim(model, "matter.cert_date", iso, None, date, "s1", ADAPTER, "adapter", snap.fetched_at, locator=loc, quote=q))
             if sv:
                 pr.claims.append(C.claim(model, "matter.spec_version", sv, None, f.get("Specification Version"), "s1", ADAPTER, "adapter",
                                          snap.fetched_at, locator=loc, quote=q))
