@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Feit Electric US light-bulb adapter v1 (contract ARCHITECTURE 15.5), category light-bulbs. A2-home2 2026-12-01.
+"""Feit Electric US light-bulb adapter v2 (contract ARCHITECTURE 15.5), category light-bulbs. A2-home2 2026-12-01.
 
 Host     : www.feit.com (Shopify; data/source-policy.yaml kind maker, crawl agent since 2026-12-01.2; robots.txt allows /products*, ClaudeBot /
            Claude-Web groups only Disallow cart/admin/checkout/account/policies paths). Every GET goes through crawl.Net (robots + Crawl-delay per hop).
@@ -25,7 +25,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import _contract as C
 import _run
 
-ID, VERSION, SOURCE = "feit_bulbs", 1, "feit-us-bulbs"
+ID, VERSION, SOURCE = "feit_bulbs", 2, "feit-us-bulbs"
 CATEGORIES = {"light-bulbs"}
 ADAPTER = f"{ID}@{VERSION}"
 BASE = "https://www.feit.com"
@@ -80,7 +80,19 @@ def ccts(v):
 
 def is_smart(p, tm):
     pt = (p.get("product_type") or "").upper()
-    return bool(re.search(r"SMART|WI-FI|INTELLIBULB", pt)) or "Smart" in (p.get("_tags") or [])
+    # v2 (r20): 'LED INTELLIBULB' is Feit's switch / timer / motion / selectable-white line, NOT a connected bulb (no radio, no app); v1 mislabelled 60 of them smart.
+    tags = p.get("_tags") or []
+    # review r20: a Connectivity tag counts only when it names a radio (empty / 'None' / 'No' must not make a bulb smart)
+    return bool(re.search(r"SMART|WI-FI", pt)) or "Smart" in tags or "Smart:Yes" in tags or bool(radios(tm.get("Connectivity")))
+
+
+RADIOS = (("wifi", r"wi-?fi"), ("bluetooth", r"bluetooth"), ("zigbee", "zigbee"), ("thread", r"\bthread\b"), ("matter", r"\bmatter\b"))
+
+
+def radios(conn):
+    """Sorted protocol names a Connectivity value states; [] for empty / None / No."""
+    c = (conn or "").lower()
+    return sorted({n for n, rx in RADIOS if re.search(rx, c)})
 
 
 class FeitBulbs:
@@ -199,10 +211,11 @@ def parse_bundle(snap, b):
     emit("gen.technology", tech, None, f"Technology:{tm.get('Technology') or p.get('product_type')}", None, "Technology")
     if is_smart(p, tm):
         emit("smart.connected", True, None, f"product type: {p.get('product_type')}", None, "Product Family")
-        conn = (tm.get("Connectivity") or "").lower()
-        prot = sorted({n for n, rx in (("wifi", r"wi-?fi"), ("bluetooth", r"bluetooth"), ("zigbee", "zigbee"), ("thread", r"\bthread\b"), ("matter", r"\bmatter\b")) if re.search(rx, conn)})
+        prot = radios(tm.get("Connectivity"))
         if prot:
             emit("smart.protocols", prot, None, "Connectivity:" + tm["Connectivity"], None, "Connectivity")
+        elif re.search(r"WI-FI", (p.get("product_type") or "").upper()):
+            emit("smart.protocols", ["wifi"], None, f"product type: {p.get('product_type')}", None, "Product Family")  # v2: the maker's own family name
         t = (p.get("title") or "").lower()
         if re.search(r"colou?r[- ]changing|\brgb|multi-?colou?r|color-chasing", t):
             emit("smart.color", "full_color", None, "title: " + p["title"], None)
