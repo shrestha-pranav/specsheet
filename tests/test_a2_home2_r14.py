@@ -176,7 +176,7 @@ class Policies(unittest.TestCase):
     def test_new_policies(self):
         d = yaml.safe_load((CODE / "data" / "decisions" / "policies.yaml").read_text())
         ps = {p["id"]: p for p in d["claim_policies"]}
-        for pid in ("claim/light-bulbs-makers@2", "claim/mfr-robovac-switchbot@1"):
+        for pid in ("claim/light-bulbs-makers@3", "claim/mfr-robovac-switchbot@1"):
             p = ps[pid]
             a = p["approval"]
             self.assertTrue(a["state"] == "pending" or (a["state"] == "approved" and a.get("by") and a.get("at")), pid)

@@ -257,12 +257,12 @@ claim_policies:
       wiz-us-bulbs: [ctl.dimmable, form.base, form.shape, life.rated_h, life.warranty_years, light.cct_k, light.cct_max_k, light.cct_min_k, light.cri,
         light.efficacy_lm_w, light.lumens, light.lumens_by_cct, power.equiv_watts, power.power_factor, power.standby_w, power.watts, smart.color,
         smart.connected, smart.protocols]
-- id: claim/light-bulbs-makers@2
-  since: '2026-12-01'
-  supersedes: claim/light-bulbs-makers@1
-  rationale: 'A2-home2 (brief coord-2026-12-01-A2-home2, owner ruling 2026-12-01 "Specs should be public data"). Four new maker sources, all crawl agent
+- id: claim/light-bulbs-makers@3
+  since: '2026-12-05'
+  supersedes: claim/light-bulbs-makers@2
+  rationale: 'A2-bulb r20 (re-parse of the stored Feit products.json snapshots, no new request): feit_bulbs@2 stops labelling Feit LED INTELLIBULB products (timer / motion / switch / selectable-white bulbs with no radio) as connected colour bulbs, and writes smart.protocols wifi for the maker''s own LED WI-FI SMART BULBS family when no Connectivity tag exists. Otherwise identical to @2: A2-home2 (brief coord-2026-12-01-A2-home2, owner ruling 2026-12-01 "Specs should be public data"). Four new maker sources, all crawl agent
     since source-policy 2026-12-01.2 (Wyze: light-bulbs added to its categories), robots.txt read through crawl.Net first: feit-us-bulbs (www.feit.com
-    products.json, adapter feit_bulbs@1: the maker''s own structured tags Brightness (Lumens), Energy Used (Wattage), Color Accuracy (CRI), Bulb Shape,
+    products.json, adapter feit_bulbs@2: the maker''s own structured tags Brightness (Lumens), Energy Used (Wattage), Color Accuracy (CRI), Bulb Shape,
     Bulb Base Type, Life Hours, Color Temperature; identity = the variant SKU, which is the string ENERGY STAR files, so the two merge by key; a pack
     whose 1-pack SKU is also listed is not a separate entity, a pack with no listed single stays with gen.pack_count), govee-us-bulbs (Specs rows, model
     H6006), kasa-us-bulbs (KL110 / KL125 / KL130 spec items), wyze-us-bulbs (Tech specs tab; identity = SKU stem WLPA19C / WLPBR30C), all in maker_bulbs@1.
@@ -271,13 +271,13 @@ claim_policies:
     candidate for review). @2 = @1 with the claim stage corrected (feed; @1 wrote a stage outside the schema enum and every Feit claim was invalid, nothing was ever released under @1). A single printed Color Temperature on a colour bulb is not a CCT and is not written; CRI only a plain number (90+ / >=90
     are bounds, no value). Nanoleaf (3 bulb pages, several models per page) and GE / Cree / Sengled / Ledvance are not built (see the report).'
   audit:
-    by: A2-home2
-    at: '2026-12-01'
-    evidence: 'team/reports/2026-12-01-A2-home2.md; raw/feit-us-bulbs (1733 refs from products.json), raw/govee-us-bulbs (11), raw/kasa-us-bulbs (4), raw/wyze-us-bulbs (2); tests/test_a2_home2_r14.py'
-    parsers: {'feit_bulbs@1': 'sha256:4b3ead0b04690bbedec4', 'govee_bulbs@1': 'sha256:2565d6321c8d4098f922', 'kasa_bulbs@1': 'sha256:2565d6321c8d4098f922', 'wyze_bulbs@1': 'sha256:2565d6321c8d4098f922'}
-  approval: {state: approved, by: coordinator-delegated, at: "2026-12-01"}
+    by: A2-bulb
+    at: '2026-12-05'
+    evidence: 'team/reports/2026-12-01-A2-home2.md; raw/feit-us-bulbs (1733 refs from products.json), raw/govee-us-bulbs (11), raw/kasa-us-bulbs (4), raw/wyze-us-bulbs (2); tests/test_a2_home2_r14.py, tests/test_a2_bulb_r20.py'
+    parsers: {'feit_bulbs@2': 'sha256:14169a3d628d03cf65ce', 'govee_bulbs@1': 'sha256:2565d6321c8d4098f922', 'kasa_bulbs@1': 'sha256:2565d6321c8d4098f922', 'wyze_bulbs@1': 'sha256:2565d6321c8d4098f922'}
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-18"}
   match:
-    extractors: [feit_bulbs@1, govee_bulbs@1, kasa_bulbs@1, wyze_bulbs@1]
+    extractors: [feit_bulbs@2, govee_bulbs@1, kasa_bulbs@1, wyze_bulbs@1]
     source_ids: [feit-us-bulbs, govee-us-bulbs, kasa-us-bulbs, wyze-us-bulbs]
     kinds: [official]
     tiers: [manufacturer]
@@ -9600,6 +9600,38 @@ retired_policies:
       kasa-us-bulbs: [form.base, form.shape, life.rated_h, light.beam_angle_deg, light.cct_k, light.cct_max_k, light.cct_min_k, light.cri, light.lumens, power.equiv_watts, power.watts, smart.color, smart.connected, smart.protocols]
       wyze-us-bulbs: [form.base, form.shape, life.rated_h, light.beam_angle_deg, light.cct_k, light.cct_max_k, light.cct_min_k, light.cri, light.lumens, power.equiv_watts, power.watts, smart.color, smart.connected, smart.protocols]
   retired: {at: '2026-12-01', superseded_by: claim/light-bulbs-makers@2, reason: 'feit_bulbs@1 claims carried method.stage structured_tags, which is not in the record schema enum; re-issued with stage feed (A2-home2). Never approved, never released.'}
+- id: claim/light-bulbs-makers@2
+  since: '2026-12-01'
+  supersedes: claim/light-bulbs-makers@1
+  rationale: 'A2-home2 (brief coord-2026-12-01-A2-home2, owner ruling 2026-12-01 "Specs should be public data"). Four new maker sources, all crawl agent
+    since source-policy 2026-12-01.2 (Wyze: light-bulbs added to its categories), robots.txt read through crawl.Net first: feit-us-bulbs (www.feit.com
+    products.json, adapter feit_bulbs@1: the maker''s own structured tags Brightness (Lumens), Energy Used (Wattage), Color Accuracy (CRI), Bulb Shape,
+    Bulb Base Type, Life Hours, Color Temperature; identity = the variant SKU, which is the string ENERGY STAR files, so the two merge by key; a pack
+    whose 1-pack SKU is also listed is not a separate entity, a pack with no listed single stays with gen.pack_count), govee-us-bulbs (Specs rows, model
+    H6006), kasa-us-bulbs (KL110 / KL125 / KL130 spec items), wyze-us-bulbs (Tech specs tab; identity = SKU stem WLPA19C / WLPBR30C), all in maker_bulbs@1.
+    ONE light.lumens per page with lumens_basis (maker_rated; Wyze lumen RANGE 30-1100 -> its top as maker_max); for colour bulbs the printed figure is
+    the white / typical output, NEVER light.lumens_color_max, which is NOT in any allowlist (no page prints a colour-mode figure; a first one stays a
+    candidate for review). @2 = @1 with the claim stage corrected (feed; @1 wrote a stage outside the schema enum and every Feit claim was invalid, nothing was ever released under @1). A single printed Color Temperature on a colour bulb is not a CCT and is not written; CRI only a plain number (90+ / >=90
+    are bounds, no value). Nanoleaf (3 bulb pages, several models per page) and GE / Cree / Sengled / Ledvance are not built (see the report).'
+  audit:
+    by: A2-home2
+    at: '2026-12-01'
+    evidence: 'team/reports/2026-12-01-A2-home2.md; raw/feit-us-bulbs (1733 refs from products.json), raw/govee-us-bulbs (11), raw/kasa-us-bulbs (4), raw/wyze-us-bulbs (2); tests/test_a2_home2_r14.py'
+    parsers: {'feit_bulbs@1': 'sha256:4b3ead0b04690bbedec4', 'govee_bulbs@1': 'sha256:2565d6321c8d4098f922', 'kasa_bulbs@1': 'sha256:2565d6321c8d4098f922', 'wyze_bulbs@1': 'sha256:2565d6321c8d4098f922'}
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-01"}
+  match:
+    extractors: [feit_bulbs@1, govee_bulbs@1, kasa_bulbs@1, wyze_bulbs@1]
+    source_ids: [feit-us-bulbs, govee-us-bulbs, kasa-us-bulbs, wyze-us-bulbs]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    require_normalized: true
+    keys:
+      feit-us-bulbs: [ctl.dimmable, form.base, form.shape, gen.pack_count, gen.technology, life.rated_h, light.beam_angle_deg, light.cct_k, light.cct_max_k, light.cct_min_k, light.cri, light.lumens, power.equiv_watts, power.watts, smart.color, smart.connected, smart.protocols]
+      govee-us-bulbs: [form.base, form.shape, life.rated_h, light.beam_angle_deg, light.cct_k, light.cct_max_k, light.cct_min_k, light.cri, light.lumens, power.equiv_watts, power.watts, smart.color, smart.connected, smart.protocols]
+      kasa-us-bulbs: [form.base, form.shape, life.rated_h, light.beam_angle_deg, light.cct_k, light.cct_max_k, light.cct_min_k, light.cri, light.lumens, power.equiv_watts, power.watts, smart.color, smart.connected, smart.protocols]
+      wyze-us-bulbs: [form.base, form.shape, life.rated_h, light.beam_angle_deg, light.cct_k, light.cct_max_k, light.cct_min_k, light.cri, light.lumens, power.equiv_watts, power.watts, smart.color, smart.connected, smart.protocols]
+  retired: {at: '2026-12-05', superseded_by: claim/light-bulbs-makers@3, reason: 'feit_bulbs@1 labelled Feit LED INTELLIBULB (switch / timer / motion / selectable-white bulbs, no radio) smart.connected and, from titles, full_color; @3 = feit_bulbs@2 (IntelliBulb is not connected; the Wi-Fi product family states wifi). A2-bulb r20.'}
 - id: claim/mfr-baseus@1
   since: '2026-12-01'
   rationale: 'A2-baseus (brief coord-2026-12-01-baseus). OWNER OVERRIDE 2026-12-01 (source-policy 2026-12-01.1: www.baseus.com crawl human_only -> agent despite
