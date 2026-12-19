@@ -2080,6 +2080,26 @@ claim_policies:
     require_normalized: true
     keys:
       router-eol: [sup.eol_policy, sup.security_updates_until]
+  retired: {at: '2026-12-19', superseded_by: claim/router-eol@3, reason: 'A2-router2 r24: router_eol@2 adds TP-Link (end-of-sales eol_policy per hardware-version revision) and ASUS (end-of-life list eol_policy); GL.iNet and NETGEAR rules unchanged; parser fingerprint changed'}
+- id: claim/router-eol@3
+  since: '2026-12-19'
+  supersedes: claim/router-eol@2
+  rationale: 'A2-router2 r24 (brief coord-2026-12-19-r24-A2-router2; report team/reports/2026-12-19-A2-router2-r24.md). Every GL.iNet and NETGEAR rule of claim/router-eol@2 is unchanged (security_updates_until only for those two makers). Adds TP-Link and ASUS, sup.eol_policy ONLY, never sup.security_updates_until. TP-Link: the US "EOS List for Home Network" PDF (static.tp-link.com, linked from tp-link.com/us/support/faq/3562, source carries linked_from). The listed date is End of SALES (TP-Link End-of-Life policy: EOS = no new orders; End of Maintenance is usually 3 years after EOS, not stated per model), so eol_policy text states the EOS date, the hardware version and that policy wording, with no computed end date and no URL. One claim per stored hardware-version (revision) entity: model name exact (separator-insensitive); version numerically equal (list 1.6 = stored V1.60, 2.0 = V2) with exactly one stored revision of that number; the list row region exactly US; every list row for that model+version (any region) carries the same date; a row needs exactly one EOS-date cell, "Before 2018" dates dropped. Ambiguous or unmatched: skipped. ASUS: www.asus.com/event/network/eol-product/ lists bare model names without dates: eol_policy "Listed by ASUS as end-of-life" only, exact separator-insensitive match to a stored model; names carrying a parenthesised regional/variant note (only EU, Annex A/B) are skipped.'
+  audit:
+    by: A2-router2 r24
+    at: '2026-12-19'
+    evidence: 'team/reports/2026-12-19-A2-router2-r24.md; tests/test_a2_router_r24.py + tests/test_a2_router_r22.py; raw/router-eol (111 refs: GL.iNet 32, NETGEAR 9, ASUS 22, TP-Link 48 models / 117 revisions)'
+    parsers: {'router_eol@2': 'sha256:f1e144ef1c4985f33994'}
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-19"}
+  match:
+    extractors: [router_eol@2]
+    source_ids: [router-eol]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    require_normalized: true
+    keys:
+      router-eol: [sup.eol_policy, sup.security_updates_until]
 relation_policies:
 - id: rel/appliances-siblings-es-pattern-coverage@1
   since: '2026-11-27'
