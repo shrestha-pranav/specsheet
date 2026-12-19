@@ -74,3 +74,41 @@ class T(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SiblingCache(unittest.TestCase):
+    """r24: parse cache must not keep a first page's cert_id/cert_date live once a sibling certificate is fetched."""
+    def test_sibling_arrival_invalidates_cache(self):
+        import gzip, json, tempfile
+        sys.path.insert(0, str(CODE / "crawler"))
+        import registry as R
+        with tempfile.TemporaryDirectory() as td:
+            old, C.ROOT = C.ROOT, Path(td)
+            try:
+                st = C.BlobStore(M.SOURCE)
+                refs = []
+
+                def add(key, cert):
+                    page = PAGE.replace("CSA2661SMAT57248-24", cert)
+                    b = {"fields": M.page_fields(page), "brand": "acme", "categories": ["matter"], "matches": ["AC100"]}
+                    sh = st.put(gzip.compress(json.dumps(b).encode()), ".json.gz")
+                    r = C.Ref(M.SOURCE, key, f"https://csa-iot.org/csa_product/{key}/", {})
+                    st.append(C.Snapshot(sh, r, 200, "2026-12-05T00:00:00Z", r.url, {}), M.ADAPTER, ".json.gz")
+                    refs.append({"key": key, "url": r.url})
+                    (st.dir / "discovery.json").write_text(json.dumps({"refs": refs}))
+
+                def certs():
+                    out = {}
+                    for rec, res, _ in R._iter_observations(M.SOURCE):
+                        out[rec["ref"]] = {c["key"] for c in res["claims"]}
+                    return out
+                add("a", "CSA-A")
+                self.assertIn("matter.cert_id", certs()["a"])
+                self.assertTrue((st.dir / "parsed" / "a.json").exists())   # cached
+                add("b", "CSA-B")                                          # sibling arrives; page A's snapshot unchanged
+                c = certs()
+                for k in "ab":
+                    self.assertFalse(c[k] & {"matter.cert_id", "matter.cert_date"}, k)   # both suppressed, A not served stale from cache
+                    self.assertIn("smart.matter", c[k])
+            finally:
+                C.ROOT = old
