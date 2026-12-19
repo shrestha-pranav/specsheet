@@ -64,6 +64,18 @@ class T(unittest.TestCase):
             self.assertNotIn("http", str(c.get("value")) + c["raw"])
         self.assertNotIn("linked_from", R.parse_bundle(snap(), {"maker": "glinet", "brand": "gl_inet", "model": "GL-AR750", "rows": [list(R.gl_rows(GL)[1])]}).sources[0])
 
+    def test_add_src_keeps_linked_from(self):      # r23 root cause: import.add_src dropped sources[].linked_from -> no source_links row -> withheld
+        import importlib.util
+        sp = importlib.util.spec_from_file_location("imp_r23", CODE / "scripts" / "import.py")
+        m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m)
+        class E: srcs = {}
+        rec = {"snapshot": "sha256:ab", "url": "https://x/doc", "fetched_at": "t"}
+        pr = {"sources": [{"id": "s1", "url": "https://x/doc", "tier": "manufacturer", "linked_from": R.NG_PAGE}]}
+        e = E(); e.srcs = {}; m.add_src(e, pr, rec)
+        self.assertEqual(e.srcs["sha256:ab"]["linked_from"], R.NG_PAGE)
+        e2 = E(); e2.srcs = {}; m.add_src(e2, {"sources": [{"id": "s1", "url": "https://x/doc"}]}, rec)
+        self.assertNotIn("linked_from", e2.srcs["sha256:ab"])
+
 
 if __name__ == "__main__":
     unittest.main()
