@@ -81,3 +81,4 @@ Still held (licensing-driven, not a data gap): claim/mfr-monitor-aoc@3 (www.aoc.
 | 2026-12-05 | rel/ssd-corsair-hierarchy@1 | see report | r19 (2026-12-05) |
 | 2026-12-18 | claim/light-bulbs-makers@3 | see report | r20 |
 | 2026-12-18 | claim/mfr-strips-leviton@1 | see report | r20 |
+| 2026-12-19 | claim/mfr-router-eero@1 | see report | r25 |
