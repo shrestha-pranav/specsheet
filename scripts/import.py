@@ -178,7 +178,8 @@ def add_ident(e, i, role=None, level=None):
 def add_src(e, pr, rec, sid="s1"):
     s = next((x for x in pr["sources"] if x["id"] == sid), None) or {"id": sid, "url": rec["url"], "tier": "manufacturer"}
     e.srcs.setdefault(rec["snapshot"], {"url": s["url"], "tier": s.get("tier", "manufacturer"), "label": s.get("label") or s.get("title"),
-                                       "snapshot": rec["snapshot"], "retrieved_at": rec.get("fetched_at")})
+                                       "snapshot": rec["snapshot"], "retrieved_at": rec.get("fetched_at"),
+                                       **({"linked_from": s["linked_from"]} if s.get("linked_from") else {})})   # r23: document_host edge -> source_links
 
 
 def mark_delisted(worlds, listing, seen=None):
