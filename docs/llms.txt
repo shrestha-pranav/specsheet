@@ -27,7 +27,7 @@
 - power-strips: Power strips & surge protectors (622 products)
 - refrigerators: Refrigerators (4411 products)
 - robot-vacuums: Robot vacuums & mops (166 products)
-- routers: Wi-Fi routers & mesh (415 products)
+- routers: Wi-Fi routers & mesh (425 products)
 - smart-home: Smart-home devices (4188 products)
 - ssds: SSDs (586 products)
 - tvs: Televisions (1371 products)
