@@ -1,7 +1,7 @@
 {
  "generated_from": "data/source-policy.yaml",
- "policy_version": "2026-12-18.1",
- "policy_sha256": "ff79fd446673dc2df9da2fdec658c8b7e8af5701e8d07d21d798976090e8e2c3",
+ "policy_version": "2026-12-19.1",
+ "policy_sha256": "e5de333d7288ac62ed47feffd1f0db32cfe9c640a664d9dc9a50a27a0c076e0f",
  "license_scope": "compilation + values whose sources[] include licence_grant:true; other values are facts with links, not licensed by us",
  "granted": [
   {
@@ -325,6 +325,26 @@
     "routers"
    ],
    "to_clear": "LICENSING (deferred per owner 2026-11-26): site licence limits use to personal non-commercial (audit r11 basis B); no automated-access clause, so crawl stays agent. Owner review."
+  },
+  {
+   "domain": "eero.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "eero official specification pages",
+   "categories": [
+    "routers"
+   ],
+   "to_clear": "ToS-only scraping clause (owner override 2026-12-01: terms alone do not block); robots allows /shop/. Content-Signal ai-train=no recorded: we publish facts + source link, not training data; coordinator to confirm. Licensing deferred as for the other makers."
+  },
+  {
+   "domain": "www.linksys.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "Linksys official product pages",
+   "categories": [
+    "routers"
+   ],
+   "to_clear": "No adapter: the store shows 0 products to us (products.json empty, no products sitemap), spec accordion is client-side. Terms not read (ToS-only barriers do not block per owner override 2026-12-01)."
   },
   {
    "domain": "www.benq.com",

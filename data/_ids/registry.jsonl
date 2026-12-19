@@ -31505,3 +31505,13 @@
 {"anchors": ["v2|power-strips|model|mfr_model|leviton|S1000-S15|"], "at": "2026-12-18T12:13:35Z", "category": "power-strips", "id": "leviton-s1000-s15", "kind": "model"}
 {"anchors": ["v2|power-strips|model|mfr_model|leviton|S2000-PTC|"], "at": "2026-12-18T12:13:35Z", "category": "power-strips", "id": "leviton-s2000-ptc", "kind": "model"}
 {"anchors": ["v2|power-strips|model|mfr_model|leviton|S2000-S15|"], "at": "2026-12-18T12:13:35Z", "category": "power-strips", "id": "leviton-s2000-s15", "kind": "model"}
+{"anchors": ["v2|routers|model|mfr_model|eero|EERO 6|"], "at": "2026-12-19T15:32:02Z", "category": "routers", "id": "eero-eero-6", "kind": "model"}
+{"anchors": ["v2|routers|model|mfr_model|eero|EERO 7|"], "at": "2026-12-19T15:32:02Z", "category": "routers", "id": "eero-eero-7", "kind": "model"}
+{"anchors": ["v2|routers|model|mfr_model|eero|EERO MAX 7|"], "at": "2026-12-19T15:32:02Z", "category": "routers", "id": "eero-eero-max-7", "kind": "model"}
+{"anchors": ["v2|routers|model|mfr_model|eero|EERO POE 6|"], "at": "2026-12-19T15:32:02Z", "category": "routers", "id": "eero-eero-poe-6", "kind": "model"}
+{"anchors": ["v2|routers|model|mfr_model|eero|EERO POE 7|"], "at": "2026-12-19T15:32:02Z", "category": "routers", "id": "eero-eero-poe-7", "kind": "model"}
+{"anchors": ["v2|routers|model|mfr_model|eero|EERO PRO 6|"], "at": "2026-12-19T15:32:02Z", "category": "routers", "id": "eero-eero-pro-6", "kind": "model"}
+{"anchors": ["v2|routers|model|mfr_model|eero|EERO PRO 7|"], "at": "2026-12-19T15:32:02Z", "category": "routers", "id": "eero-eero-pro-7", "kind": "model"}
+{"anchors": ["v2|routers|model|mfr_model|eero|EERO PRO 6E|"], "at": "2026-12-19T15:32:02Z", "category": "routers", "id": "eero-eero-pro-6e", "kind": "model"}
+{"anchors": ["v2|routers|model|mfr_model|eero|EERO OUTDOOR 7|"], "at": "2026-12-19T15:32:02Z", "category": "routers", "id": "eero-eero-outdoor-7", "kind": "model"}
+{"anchors": ["v2|routers|model|mfr_model|eero|EERO POE GATEWAY|"], "at": "2026-12-19T15:32:02Z", "category": "routers", "id": "eero-eero-poe-gateway", "kind": "model"}
