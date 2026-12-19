@@ -33,7 +33,7 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get install -y --no-install-recommends poppler-utils
-          python -m pip install --no-cache-dir pyyaml==6.0.1 requests==2.31.0 jsonschema==4.10.3
+          python -m pip install --no-cache-dir pyyaml==6.0.1 requests==2.31.0 jsonschema==4.10.3 pillow==10.2.0
       - name: Python tests
         run: scripts/run-tests.sh
       - name: Build without the store (demo category; checks the build pipeline + JS syntax of docs/)
