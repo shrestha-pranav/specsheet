@@ -52,6 +52,7 @@ SOURCES = {
     "asus-us-routers": {"brand": "asus", "brand_name": "ASUS", "category": "routers", "module": "asus_routers", "importer": "model"},
     "ubiquiti-us-routers": {"brand": "ubiquiti", "brand_name": "Ubiquiti", "category": "routers", "module": "ubiquiti_routers", "importer": "model"},
     "glinet-us-routers": {"brand": "gl_inet", "brand_name": "GL.iNet", "category": "routers", "module": "glinet_routers", "importer": "model"},
+    "eero-us-routers": {"brand": "eero", "brand_name": "eero", "category": "routers", "module": "eero_routers", "importer": "model"},   # r25 A2-linksys
     "anker-us-powerbanks": {"brand": "anker", "brand_name": "Anker", "category": "power-banks", "module": "anker_powerbanks", "importer": "model"},
     "belkin-us-powerbanks": {"brand": "belkin", "brand_name": "Belkin", "category": "power-banks", "module": "belkin_powerbanks", "importer": "model"},
     "belkin-us-support": {"brand": "belkin", "brand_name": "Belkin", "category": "power-banks", "module": "belkin_support", "importer": "model"},

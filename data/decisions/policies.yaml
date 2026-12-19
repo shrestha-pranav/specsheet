@@ -2100,6 +2100,26 @@ claim_policies:
     require_normalized: true
     keys:
       router-eol: [sup.eol_policy, sup.security_updates_until]
+- id: claim/mfr-router-eero@1
+  since: '2026-12-19'
+  rationale: 'A2-linksys r25 (brief coord-2026-12-19-r25-A2-linksys; report team/reports/2026-12-19-A2-linksys-r25.md). New source eero-us-routers (crawler/adapters/eero_routers.py v1): eero.com/shop/<slug> product pages (sitemap discovery, 1 req/s, robots + ToS-only clause per source-policy 2026-12-19.1). Identity: mfr_model = marketing name from the slug (eero prints no J0xxxxx code on the page), no pack SKU on the page so no configuration identifier; specs are per node. Two layouts. Wi-Fi 7 pages (eero 7, Pro 7, Max 7, PoE 7, Outdoor 7 [maker CMS: "Outdoor 7 PoE mesh wifi router", Codex r25 P2]): only the CMS technicalSpecs record, mapped to wifi.generation and mesh.coverage_sqft (identical across pack sizes); wifiSpeed is a combined class figure and stays unmapped. Legacy pages (eero 6, Pro 6, Pro 6E, PoE 6, PoE Gateway): the SSR Tech Specs accordion; wifi.generation (Wi-Fi 6/6E label or highest 802.11 letter), wifi.band_count (Dual/Tri-band word), wifi.has_6ghz True when 6 GHz is named and False only from a complete band enumeration (basis complete_enumeration), PoE 6 per-band peak rate and stream count and AX class, port.wan_speed_mbps = the fastest port in a "... for WAN and/or LAN" sentence (every port named is WAN-capable: eero 6 gigabit = 1000, Pro 6E 2.5 GbE + Gigabit = 2500; Codex r25 P2), port.wan_lan_configurable from "WAN and/or LAN", port.multigig_count from counted >= 2.5 GbE ports, CPU cores/GHz, RAM and flash, mm dimensions (not when the page prints with/without-feet variants), weight from the printed (g|kg), gen.device_type access_point only from the page text "Mountable ... access point" (PoE 6, PoE 7). PoE Gateway: Wifi connectivity and Wifi features both print "Not applicable": the six Wi-Fi keys = not_applicable with basis complete_enumeration. Dropped pages: plain eero (no unambiguous model name), Beacon (extender), Signal (LTE backup), Ring Alarm Pro.'
+  audit:
+    by: A2-linksys r25
+    at: '2026-12-19'
+    evidence: 'team/reports/2026-12-19-A2-linksys-r25.md; tests/test_a2_router_r25.py (fixtures cut from the 13 fetched pages); no import run (brief)'
+    parsers: {'eero_routers@1': 'sha256:9bd4546a8653ab3ab32a'}
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-19"}
+  match:
+    extractors: [eero_routers@1]
+    source_ids: [eero-us-routers]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known, not_applicable]
+    require_normalized: true
+    keys:
+      eero-us-routers: [gen.device_type, hw.cpu_cores, hw.cpu_ghz, hw.flash_mb, hw.ram_mb, mesh.coverage_sqft, phys.dimensions, phys.weight,
+        port.multigig_count, port.wan_lan_configurable, port.wan_speed_mbps, wifi.band_count, wifi.generation, wifi.has_6ghz, wifi.marketing_class,
+        wifi.rate_24_mbps, wifi.rate_5_mbps, wifi.rate_6_mbps, wifi.streams_24, wifi.streams_5]
 relation_policies:
 - id: rel/appliances-siblings-es-pattern-coverage@1
   since: '2026-11-27'
