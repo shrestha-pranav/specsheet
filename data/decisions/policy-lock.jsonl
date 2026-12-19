@@ -245,3 +245,4 @@
 {"at": "2026-12-18T18:21:34Z", "id": "claim/hub-document-power-pdo@5", "sha256": "sha256:8f50dd7941f26da1e10438ed9c092f76d4c787d55e8db453d558b40a1489bf71"}
 {"at": "2026-12-18T23:08:03Z", "id": "claim/router-eol@1", "sha256": "sha256:f8168b2697fb17272101438a0c3cabff2ed13337a96c50d5f3ea7942aae60251"}
 {"at": "2026-12-18T23:26:21Z", "id": "claim/router-eol@2", "sha256": "sha256:8b7be3d751a14532fdb5a59a19e6044e493708fa1d8bac0417566988238c7e85"}
+{"at": "2026-12-19T10:10:54Z", "id": "claim/router-eol@3", "sha256": "sha256:aebfac1c98410113d038bb8302e0972c3c51bf9d45951f1cc8d0b1a7274b42d5"}
