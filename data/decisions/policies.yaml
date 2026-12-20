@@ -2120,6 +2120,33 @@ claim_policies:
       eero-us-routers: [gen.device_type, hw.cpu_cores, hw.cpu_ghz, hw.flash_mb, hw.ram_mb, mesh.coverage_sqft, phys.dimensions, phys.weight,
         port.multigig_count, port.wan_lan_configurable, port.wan_speed_mbps, wifi.band_count, wifi.generation, wifi.has_6ghz, wifi.marketing_class,
         wifi.rate_24_mbps, wifi.rate_5_mbps, wifi.rate_6_mbps, wifi.streams_24, wifi.streams_5]
+- id: claim/mfr-ssd-lexar@1
+  since: '2026-12-19'
+  rationale: 'A2-ssd r27 (brief coord-2026-12-19-r27-A2-ssd; report team/reports/2026-12-19-A2-ssd-r27.md). New source lexar-us-ssd (crawler/adapters/lexar_ssd.py v1):
+    www.lexar.com/global/products/<slug> Nuxt product pages (sitemap discovery, 1 req/s; robots.txt answers the SPA 404, no rules; source-policy 2026-12-19.3). The page
+    is an empty shell: the data is the payload.js the page names, converted to JSON by parameter substitution (no JS evaluation). Identity: configuration = the maker
+    part number printed per capacity and region in numberData (LNM790X004T-RNNNU North America, ...G Global: separate SKUs), model = the stem before the capacity token.
+    Values come from the maker spec rows (argsData): per-capacity blocks of Speed / Performance / TBW are matched to the SKU by capacity label, a single figure applies to
+    every capacity, a range statement ("128 GB - 512 GB ...") or a multi-interface (Type-C / Type-A) block yields nothing. Rated sequential speeds are "up to" figures.
+    IOPS carry no queue depth and are not mapped. hw.dram_type dram and hw.dram_size ONLY from the maker "Dram Capacity" row for that capacity (NM1090 PRO). Silence about
+    DRAM/HMB is never read as dramless. hw.nand_type from the selling-point title or the "NAND flash" row naming TLC/QLC. USB generation only when the Interface row
+    names a single generation.'
+  audit:
+    by: A2-ssd r27
+    at: '2026-12-19'
+    evidence: 'team/reports/2026-12-19-A2-ssd-r27.md; tests/test_lexar_ssd.py; raw/lexar-us-ssd (44 product payloads, 179 part numbers); no import run (brief)'
+    parsers: {'lexar_ssd@1': 'sha256:ae163e0a126434ffbdd7'}
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-19"}
+  match:
+    extractors: [lexar_ssd@1]
+    source_ids: [lexar-us-ssd]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    require_normalized: true
+    keys:
+      lexar-us-ssd: [end.mtbf, end.tbw, end.warranty_years, gen.capacity, gen.device_class, gen.form_factor, hw.dram_size, hw.dram_type, hw.nand_type, if.pcie_gen,
+        if.pcie_lanes, if.protocol, if.usb_standard, perf.seq_read, perf.seq_write, therm.temp_operating]
 relation_policies:
 - id: rel/appliances-siblings-es-pattern-coverage@1
   since: '2026-11-27'
