@@ -29,7 +29,7 @@
 - robot-vacuums: Robot vacuums & mops (166 products)
 - routers: Wi-Fi routers & mesh (425 products)
 - smart-home: Smart-home devices (4188 products)
-- ssds: SSDs (765 products)
+- ssds: SSDs (793 products)
 - tvs: Televisions (1371 products)
 
 ## API and MCP (preview)
