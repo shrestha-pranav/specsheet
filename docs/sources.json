@@ -1,7 +1,7 @@
 {
  "generated_from": "data/source-policy.yaml",
- "policy_version": "2026-12-19.1",
- "policy_sha256": "e5de333d7288ac62ed47feffd1f0db32cfe9c640a664d9dc9a50a27a0c076e0f",
+ "policy_version": "2026-12-19.3",
+ "policy_sha256": "c4b4b8b5a25be512fa4099c52776b6b6b7eaa79e951339ea914cbe5141089c85",
  "license_scope": "compilation + values whose sources[] include licence_grant:true; other values are facts with links, not licensed by us",
  "granted": [
   {
@@ -345,6 +345,26 @@
     "routers"
    ],
    "to_clear": "No adapter: the store shows 0 products to us (products.json empty, no products sitemap), spec accordion is client-side. Terms not read (ToS-only barriers do not block per owner override 2026-12-01)."
+  },
+  {
+   "domain": "support.linksys.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "Linksys Support",
+   "categories": [
+    "routers"
+   ],
+   "to_clear": "No adapter: KB/download pages carry firmware, release notes and how-tos, no spec tables. Terms not read (owner override 2026-12-01)."
+  },
+  {
+   "domain": "www.lexar.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "Lexar official product pages",
+   "categories": [
+    "ssds"
+   ],
+   "to_clear": "Terms not read (owner override 2026-12-01: terms clauses alone do not block)."
   },
   {
    "domain": "www.benq.com",

@@ -247,3 +247,4 @@
 {"at": "2026-12-18T23:26:21Z", "id": "claim/router-eol@2", "sha256": "sha256:8b7be3d751a14532fdb5a59a19e6044e493708fa1d8bac0417566988238c7e85"}
 {"at": "2026-12-19T10:10:54Z", "id": "claim/router-eol@3", "sha256": "sha256:aebfac1c98410113d038bb8302e0972c3c51bf9d45951f1cc8d0b1a7274b42d5"}
 {"at": "2026-12-19T15:19:25Z", "id": "claim/mfr-router-eero@1", "sha256": "sha256:d80568ad5012c7aaa4ca01330427d513ae57d193b2d83b24881e6cf7f797a67d"}
+{"at": "2026-12-20T06:57:10Z", "id": "claim/mfr-ssd-lexar@1", "sha256": "sha256:e67be4adca9834a57a018c5f32ca65faaf448add07118c8181220f8e5645d63f"}
