@@ -1,0 +1,76 @@
+                                                                                                                                                                                                                CS2342
+                                                                                                                                                                    M.2 2230 Gen4 Solid State Drive
+
+
+
+
+                                   Extreme Performance                                                           Secure Your Data                                                           Compatibility
+                          NVMe Gen4 transfer speed, faster than a traditional SSD                Supports TCG Pyrite, the security software designed                              Compatible with handheld gaming devices
+                                                                                                           for personal client computing                               like the ASUS ROG Ally and Steam Deck, Desktops, and Laptops
+
+
+
+CS2342 SOLID STATE DRIVES                                                                                                                         PRODUCT SPECIFICATIONS
+                                                                                                                                                      NAND Components                        3D Flash Memory
+The CS2342 M.2 2230 NVMe Gen4 x4 Solid State Drive is the ideal
+                                                                                                                                                      Interface                              PCIe Gen4 x4
+solution PC enthusiasts, gamers, and content creators need for their 2230
+                                                                                                                                                      Form Factor                            M.2 2230
+compatible devices. The NVMe Gen4 x4 interface delivers exceptional
+                                                                                                                                                  PE RFORMANCE
+speeds of up to 7,300MB/s seq. read and 6,000MB/s seq. write speeds.
+                                                                                                                                                      Max Sequential Read Speed              7,300 MB/s¹
+Specifically designed to fit easily into portable gaming devices, ultra-thin
+                                                                                                                                                      Max Sequential Write Speed             6,000 MB/s¹
+laptops, and other compact devices without sacrificing performance or
+                                                                                                                                                  POWE R
+capacity.¹
+                                                                                                                                                                                             PS0/PS1/PS2/PS3/
+                                                                                                                                                      PCIe Power Management                  PS4,APST, ASPM, L1.2
+Do more in less time with NVMe Gen4 x4; boot up, power down, and load                                                                             E NVIRONME NTAL
+applications faster than ever before. Designed to deliver the performance                                                                             Operating Temperature                  0°C ~ 70°C
+you demand, and with no moving parts, the PNY CS2342 is highly durable,                                                                               Storage Temperature                    -40°C ~ 85°C
+less likely to fail, and supports a 5-year limited warranty or TBW.*
+                                                                                                                                                  RE LIABILIT Y/SECURIT Y
+
+                                                                                                                                                      Certifications                         BSMI, CE, FCC, KCC,
+The PNY CS2342 is engineered with the same level of quality and durabi-                                                                                                                      REACH, RoHS, VCCI
+lity that our customers have enjoyed for over 40 years. We've taken the                                                                               Mean Time Between
+                                                                                                                                                                                             1,500,000 Hours
+                                                                                                                                                      Failures (MTBF)
+world's most advanced NAND flash and refined the CS2342 for optimized
+                                                                                                                                                                                             LDPC (Low Density Parity
+                                                                                                                                                      Error Correction Code
+performance and reliability. PNY's extensive testing and rigorous                                                                                                                            Check) ECC Algorithm
+validation process ensures compatibility across various platforms and                                                                                 Product Health Monitoring              Self-Monitoring, Analysis and
+                                                                                                                                                                                             Reporting Technology (S.M.A.R.T)
+multiple operating systems.
+                                                                                                                                                      NVMe                                   1,4
+
+                                                                                                                                                      Performance Optimization               Host Memory Buffer (HMB)
+ FEATURES AND BENEFITS                                                                                                                            TCG Pyrite                                 Enabled
+ • Level-up with sequential read/write speeds of up to 7,300/6,000MB/s¹                                                                               Service & Support                      5-Year Limited Warranty or TBW*
+ • The ultimate upgrade for any M.2 2230 Gen4 x4 compatible device
+ • Expand your gaming library, hold more files, and increase your total                                                                           PRODUCT INFORMATION
+ capacity                                                                                                                                             PNY Part Number                        1TB: M230CS2342-1TB-TB
+                                                                                                                                                                                             2TB: M230CS2342-2TB-TB
+ • Reliable storage                                                                                                                                                                          1TB: 751492795942
+                                                                                                                                                      UPC
+ • Backed by a 5 year limited warranty or TBW & live US tech support*                                                                                                                        2TB: 751492795959
+                                                                                                                                                                                             1TB: 4718006457969
+                                                                                                                                                      EAN
+                                                                                                                                                                                             2TB: 4718006457976
+                                                                                                                                                      Product Dimensions                     22 x 30 x 4 mm
+                                                                                                                                                      Box Dimensions                         4.78 x 3.35 x 0.50"
+                                                                                                                                                ¹For Flash Media Devices, 1 megabyte = 1 million bytes; 1 gigabyte = 1 billion bytes.
+                                                                                                                                                Actual useable capacity may be less than total listed (some capacity is used for
+                                                                                                                                                formatting and other functions, and thus is not available for data storage).
+                                                                                                                                                *For full details visit www.pny.com
+
+
+
+
+PNY Technologies, Inc. 100 Jefferson Road, Parsippany, NJ 07054 | Tel 973-515-9700 | Fax 973-560-5590 | www.PNY.com
+
+© 2025 PNY Technologies, Inc. All rights reserved. All trademarks are properties of their respective owners (ASUS, Microsoft, TCG, Valve Software).                                                                        ver. 05-03-25
+

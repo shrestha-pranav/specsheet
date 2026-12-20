@@ -1,0 +1,63 @@
+                                                                                                                                                                                                       EliteX-PRO
+                                                                                                                                                                     USB 3.2 Gen 2x2 Portable SSD
+
+
+
+
+                                High Speed File Transfer                                                 Ultra-Compact Form Factor                                               USB 3.2 Gen 2x2
+                                Read speeds up to 1,600 MB/s* and                                      Durable, ultra-compact aluminum housing                   USB 3.2 Gen 2x2 connectivity backward compatible with
+                                  write speeds up to 1,500 MB/s*                                                                                                   USB 3.2 Gen 2x1, USB 3.2 Gen 1, USB 2.0 and USB 1.1
+
+
+
+EliteX-PRO PORTABLE SSD                                                                                                                          PRODUCT SPECIFICATIONS
+                                                                                                                                                                                            USB 3.2 Gen 2x2; Backwards
+The EliteX-PRO USB 3.2 Gen 2x2 Type-C Portable SSD is the next                                                                                   Interface                                  compatible with USB 3.2 Gen 2x1,
+                                                                                                                                                                                            USB 3.2 Gen 1, USB 2.0 and USB 1.1
+generation in mobile storage, boasting not only increased storage capacity,
+                                                                                                                                                 Form Factor                                Portable
+but also exceptional performance, with a USB 3.2 Gen 2x2 interface and
+                                                                                                                                                 PE RFORMANCE (MA X SEQUE NTIAL RE AD/WRITE)
+read and write speeds up to 1,600 MB/s and 1,500 MB/s respectively*. It’s
+                                                                                                                                                 500GB                                      1,500 MB/s (Read) 900 MB/s (Write)
+designed to be a mobile storage solution superior to previous generations                                                                        1TB                                        1,500 MB/s (Read) 1,400 MB/s (Write)
+of portable SSD’s, as well as traditional USB 3.0 flash drives, allowing for                                                                     2TB                                        1,600 MB/s (Read) 1,500 MB/s (Write)
+even faster transfer and storage of files on the go.                                                                                             4TB                                        1,600 MB/s (Read) 1,500 MB/s (Write)
+                                                                                                                                                 E NVIRONME NTAL
+The EliteX-PRO USB 3.2 Gen 2x2 Type-C Portable SSD allows for expanded
+                                                                                                                                                 Operating Temperature                      0°C ~ 70°C
+connectivity. Access your data anytime, anywhere, from a vast array of
+                                                                                                                                                 Storage Temperature                        -40°C ~ 85°C
+host devices, both USB-A and USB-C enabled. It comes with both a USB                                                                             Certifications                             CE, FCC, EMC, ROHS, REACH, UKCA
+Type-C to C cable and a USB Type-C to A cable, right in the box. What’s                                                                          COMPATIBILIT Y
+more, the included Acronis True Image Data Protection Software easily                                                                                                                       Windows 11, Windows 10, Windows 8,
+                                                                                                                                                 Operating Systems                          Windows 7, Windows Vista™, Windows
+backs up data.                                                                                                                                                                              XP™, Mac OS X, Linux kernel 2.4.10
+
+The EliteX-PRO USB 3.2 Gen 2x2 Type-C Portable SSD features a sleek,                                                                             ADDITIONAL FE ATURES
+                                                                                                                                                 Service & Support                          3-Year Limited Warranty or TBW**
+aluminum design that fits comfortably in the palm of your hand, making it
+                                                                                                                                                 PRODUCT INFORMATION
+the perfect solution for life on the go.
+                                                                                                                                                 Usable Capacities (IDEMA)                  500GB, 1TB, 2TB, 4TB
+
+FEATURES AND BENEFITS                                                                                                                                                                       500GB: PSD0CS2260-500-RB
+                                                                                                                                                                                            1TB: PSD0CS2260-1TB-RB
+                                                                                                                                                 PNY Part Number
+• Performance of up to 1,600 MB/s seq. read and 1,500 MB/s seq. write*                                                                                                                      2TB: PSD0CS2260-2TB-RB
+                                                                                                                                                                                            4TB: PSD0CS2260-4TB-RB
+• Durable, ultra-compact aluminum housing                                                                                                        Package Dimensions                         3.94" x 5.13" x 1.26"
+• Low power consumption                                                                                                                          Dimensions (L x W x H)                     2.50" x 2.25" x 0.43"
+• USB 3.2 Gen 2x2 connectivity, backwards compatible with USB 3.1                                                                                Weight                                     0.10lb
+
+  Gen2x1, USB 3.1 Gen1, USB 2.0 and USB 1.1                                                                                                                  *Sequential read and write data transfer rates based on PNY internal testing.
+                                                                                                                                                                                    Performance may differ depending upon host device
+• Compatible with Windows, Mac OS X and Linux kernel                                                                                                                                                  **For full details visit www.pny.com
+
+
+
+
+PNY Technologies, Inc. 100 Jefferson Road, Parsippany, NJ 07054 | Tel 973-515-9700 | Fax 973-560-5590 | www.PNY.com
+Features and specifications subject to change without notice. The PNY logo is a registered trademark of PNY Technologies, Inc.
+All other trademarks are the property of their respective owners. © 2022 PNY Technologies, Inc. All rights reserved.                                                                                                        ver. 04-29-22
+

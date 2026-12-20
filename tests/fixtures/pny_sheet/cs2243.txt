@@ -1,0 +1,83 @@
+PNY CS2243
+M.2 2280 NVMe Gen4 x4
+Solid State Drives
+
+
+
+
+UPGRADE YOUR SYSTEM
+The PNY CS2243 M.2 NVMe Gen4 x4 Solid State Drive is an excellent choice for a mainstream performance upgrade
+in an NVMe Gen4 enabled desktop or laptop computer. Upgrade to the latest in NVMe technology and experience
+the enhanced performance of up to 4,700 MB/s seq. read and 4,200 MB/s seq. write speeds. Experience faster boot
+times, quicker application launches, and improved overall system performance using the CS2243 Gen4 technology.2
+
+
+
+
+                                                                                   Performance
+Enhanced Reliability                     High Performance                          Optimization
+Non-volatile NAND up to 30 times         Get sequential speeds of up to 4,700      Optimized with Self-Monitoring,
+more robust than HDDs                    MB/s and 4,200 MB/s read and write2       Analysis and Reporting Technology
+                                                                                   (S.M.A.R.T), TRIM, and ECC
+                                    KEY FEATURES
+                                    • HIGH-PERFORMANCE GEN4 SPEEDS - The NVMe PCIe Gen4 x4 interface
+                                      delivers performance of up to 4,700 MB/s seq. read and 4,200 MB/s seq. write
+                                      speeds​2
+                                    • INCREASED STORAGE - Increase the storage on your M.2 2280 compatible
+                                      devices by up to 1TB to expand your game library, hold more files, or increase
+                                      your total capacity1
+INCREASE YOUR SPACE
+                                    • WIDE COMPATIBILITY - Designed for seamless integration into M.2 2280
+ Increase the storage on your         compatible desktops, laptops, and handheld gaming devices
+ M.2 2280 compatible devices        • POWER CONSUMPTION - Premium performance and ultra-low power
+ by up to 1TB to expand your          consumption ideal for demanding applications and high-end games
+game library, hold more files, or
+                                    • DATA ENCRPYTION - Supports TCG Pyrite™, the security software designed for
+ increase your total capacity1        personal client computing
+
+                                    PRODUCT SPECIFICATIONS
+                                        NAND Components                                                                                                            3D Flash Memory
+                                        Interface                                                                                                                        PCIe Gen4 x4
+                                        Form Factor                                                                                                                             M.2 2280
+                                        Read and Write Speeds                                                         Up to 4,700MB/s read, Up to 4,200MB/s write2
+                                        PCIe Power Management                                                              PS0/PS1/PS2/PS3/PS4, APST, ASPM, L1.2
+                                        Operating Temperature                                                                                                                  0°C ~ 70°C
+    COMPATIBILITY                       Storage Temperature                                                                                                                   -40°C ~ 85°C
+
+    Designed for M.2 2280               Certifications                                                                        BSMI, CE, FCC, KCC, REACH, RoHS, VCCI
+     compatible devices                 Mean Time Before Failures (MTBF)                                                                                             1,500,000 Hours
+                                        Error Correction Code                                                        LDPC (Low Density Parity Check) ECC Algorithm
+                                        Product Health Monitoring                                                               Self-Monitoring, Analysis and Reporting
+                                                                                                                                                Technology (S.M.A.R.T)
+                                        TCG Pyrite                                                                                                                                Enabled
+                                        NVMe                                                                                                                                   NVMe 2.0
+                                        Performance Optimization                                                                                   TRIM (requires OS support)
+
+
+                                    PRODUCT INFORMATION
+                                        PNY Part Number                                                                                                     M280CS2243-1TB-TB
+                                        UPC Code                                                                                                                      751492819273
+                                        EAN                                                                                                                         4711711811217
+  5-YEAR LIMITED
+ WARRANTY OR TBW*                       Part Dimensions                                                                                                                22 x 80 x 4mm
+                                        Box Dimensions                                                                                                         3.94” x 2.75” x 0.25”
+   Extended protection and
+        peace of mind               1
+                                        For Flash Media Devices, 1 megabyte = 1 million bytes; 1 gigabyte = 1 billion bytes. Actual useable capacity may be less than total
+                                        listed (some capacity is used for formatting and other functions, and thus is not available for data storage).
+                                    2
+                                        Noted speeds may vary depending on the host devices, user’s settings, configurations, OS, and applications.
+                                    *
+                                        Warranty: Please visit PNY website for more information regarding warranty in your region
+
+
+
+
+                                    PNY Technologies, Inc. 100 Jefferson Road, Parsippany, NJ 07054 | Tel 973-515-9700 | Fax 973-560-5590 | WWW.PNY.COM
+
+                                    Features and specifications subject to change without notice. The PNY logo is a registered trademark of PNY Technologies, Inc.
+                                    © 2026 PNY Technologies, Inc. All rights reserved.
+                                    All trademarks are properties of their respective owners.
+
+                                    ver. 11-09-26
+
