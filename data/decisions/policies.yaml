@@ -2147,6 +2147,28 @@ claim_policies:
     keys:
       lexar-us-ssd: [end.mtbf, end.tbw, end.warranty_years, gen.capacity, gen.device_class, gen.form_factor, hw.dram_size, hw.dram_type, hw.nand_type, if.pcie_gen,
         if.pcie_lanes, if.protocol, if.usb_standard, perf.seq_read, perf.seq_write, therm.temp_operating]
+- id: claim/mfr-ssd-pny@1
+  since: '2026-12-20'
+  rationale: 'A2-ssd3 r28 (brief coord-2026-12-20-r28-A2-ssd3; report team/reports/2026-12-20-A2-ssd3-r28.md). New source pny-us-ssd (crawler/adapters/pny_ssd.py v1):
+    www.pny.com server-rendered product pages (/productsitemap.xml discovery, 1 req/s; robots.txt only a * group, no AI-bot rules; source-policy 2026-12-20.1). Each page
+    shows ONE capacity (the other capacities are ASP.NET postbacks, never sent), so one SKU per page. Identity: configuration = the SKU line, which must equal the Features
+    table Part Number (a mismatch, LX2030/LX3030, yields nothing), model = the stem before the capacity token. Values from the page Features table for that capacity:
+    Capacity, Form Factor (length only when printed, bare M.2 = nothing), Interface (PCIe Gen x lanes / SATA; "NVMe GenN xM" rows take PCIe from the same page feature text), Drive Type / Interface (USB generation only when explicit: Gen 1 / 2 / 2x2 or a link rate, a bare "USB 3.2" gives no if.usb_standard), Max Sequential Read/Write (up to figures), NAND Type naming TLC/MLC (3D Flash Memory = nothing), MTBF, Operating Temperature, a plain N-Year Limited Warranty row, Standard TBW. Nine pages carry the same rows as a Specifications accordion of div label/value pairs, parsed identically (footnote marks stripped). The conditional "5-Year Limited Warranty or TBW" is not mapped; IOPS carry no queue depth. No PNY page checked prints DRAM / HMB: hw.dram_type is never claimed, silence is not dramless.'
+  audit:
+    by: A2-ssd3 r28
+    at: '2026-12-20'
+    evidence: 'team/reports/2026-12-20-A2-ssd3-r28.md; tests/test_pny_ssd.py; raw/pny-us-ssd (30 product pages, 28 SKUs); Codex r28 fixes: div spec rows, explicit USB generation; no import run (brief)'
+    parsers: {'pny_ssd@1': 'sha256:1c058a02e36c94cae225'}
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-20"}
+  match:
+    extractors: [pny_ssd@1]
+    source_ids: [pny-us-ssd]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    require_normalized: true
+    keys:
+      pny-us-ssd: [end.mtbf, end.tbw, end.warranty_years, gen.capacity, gen.device_class, gen.form_factor, hw.nand_type, if.pcie_gen, if.pcie_lanes, if.protocol, if.usb_standard, perf.seq_read, perf.seq_write, therm.temp_operating]
 relation_policies:
 - id: rel/appliances-siblings-es-pattern-coverage@1
   since: '2026-11-27'

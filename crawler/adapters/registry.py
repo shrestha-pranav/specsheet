@@ -45,6 +45,7 @@ SOURCES = {
     "teamgroup-us-ssd": {"brand": "team", "brand_name": "TEAMGROUP", "category": "ssds", "module": "teamgroup_ssd", "importer": "generic"},
     "kingston-us-ssd": {"brand": "kingston", "brand_name": "Kingston", "category": "ssds", "module": "kingston_ssd", "importer": "generic"},
     "lexar-us-ssd": {"brand": "lexar", "brand_name": "Lexar", "category": "ssds", "module": "lexar_ssd", "importer": "generic"},   # r27 A2-ssd
+    "pny-us-ssd": {"brand": "pny", "brand_name": "PNY", "category": "ssds", "module": "pny_ssd", "importer": "generic"},   # r28 A2-ssd3
     "corsair-us-ssd": {"brand": "corsair", "brand_name": "Corsair", "category": "ssds", "module": "corsair_ssd", "importer": "generic"},
     "sandisk-us-ssd-datasheets": {"brand": "western digital", "brand_name": "WD / SanDisk", "category": "ssds", "module": "sandisk_datasheets", "importer": "generic"},
     "samsung-ssd-datasheets": {"brand": "samsung", "brand_name": "Samsung", "category": "ssds", "module": "samsung_datasheets", "importer": "generic"},
