@@ -1,0 +1,2 @@
+- P2 — `crawler/adapters/pny_ssd_sheet.py:31`: `CAP_UP` can cross capacity boundaries. Input `1TB: Up to 7,500MB/s read,\n2TB: Up to 7,500MB/s read, Up to 6,850MB/s write` assigns 2TB’s write speed to 1TB. Split capacity blocks before matching speeds; add a missing-write regression test.
+- P2 — `crawler/adapters/pny_ssd_sheet.py:82`: Unqualified `DRAM Cache` matching emits `hw.dram_type=dram` even for `No DRAM Cache`. Require affirmative feature wording and reject negated mentions; add a regression test.
