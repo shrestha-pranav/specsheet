@@ -1,7 +1,7 @@
 {
  "generated_from": "data/source-policy.yaml",
- "policy_version": "2026-12-19.3",
- "policy_sha256": "c4b4b8b5a25be512fa4099c52776b6b6b7eaa79e951339ea914cbe5141089c85",
+ "policy_version": "2026-12-20.1",
+ "policy_sha256": "7ee7bb365a0e46492395bf6404af00d5e5d9dda9250a36cc3dd9458fbd8c64c7",
  "license_scope": "compilation + values whose sources[] include licence_grant:true; other values are facts with links, not licensed by us",
  "granted": [
   {
@@ -361,6 +361,16 @@
    "match": "exact",
    "kind": "maker",
    "credit": "Lexar official product pages",
+   "categories": [
+    "ssds"
+   ],
+   "to_clear": "Terms not read (owner override 2026-12-01: terms clauses alone do not block)."
+  },
+  {
+   "domain": "www.pny.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "PNY official product pages",
    "categories": [
     "ssds"
    ],
