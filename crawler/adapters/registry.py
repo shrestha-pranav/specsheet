@@ -345,6 +345,7 @@ def _iter_observations(source_id, reparse=False, stats=None):
     ad = None
     for key, rec in sorted(latest.items()):
         if key not in refs and meta.get("importer") != "strip":   # laptop adapters: only refs the discovery knows
+            stats["undiscovered_refs"] = stats.get("undiscovered_refs", 0) + 1   # import.py fails a source whose every snapshot lands here (r25 eero, r29 PNY sheet)
             continue
         p = store.dir / "parsed" / (safe(key) + ".json")
         hit = None if reparse else cache_read(p, parser, fp, rec["snapshot"])

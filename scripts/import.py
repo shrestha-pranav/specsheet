@@ -1164,6 +1164,9 @@ def main():
         for k_, v_ in cstats.items():
             st[k_] = v_; parse_cache[k_] += v_
         print(f"{sid}: {n} observations {cstats or ''}", file=sys.stderr)
+        if n == 0 and cstats.get("undiscovered_refs"):   # r29b guard: snapshots stored but no discovery.json ref for any of them -> silent 0-obs import
+            sys.exit(f"import: {sid}: {cstats['undiscovered_refs']} stored snapshots but none listed in raw/{sid}/discovery.json"
+                     f" ({'missing' if not dp.exists() else 'no matching refs'}); run the adapter's offline 'discover' first")
     for w in worlds.values():       # review 3: contradictory pages after every corroborated page of every source
         for sev, sid, ref, meta, rec, pr, extra, st in sorted(w.deferred, key=lambda t: t[:3]):
             IMPORTERS[meta.get("importer", "generic")](w, meta, sid, rec, pr, extra, st)
