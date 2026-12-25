@@ -85,7 +85,7 @@ SOURCES = {
     "baseus-us-chargers": {"brand": "baseus", "brand_name": "Baseus", "category": "chargers", "module": "baseus_store", "importer": "model"},   # 2026-12-01 A2-baseus (owner override)
     "kuxiu-us-chargers": {"brand": "kuxiu", "brand_name": "KUXIU", "category": "chargers", "module": "kuxiu_chargers", "importer": "model"},   # r11 A2-chg
     "ecoflow-us-stations": {"brand": "ecoflow", "brand_name": "EcoFlow", "category": "power-stations", "module": "shopify_powerstations", "importer": "model"},
-    "bluetti-us-stations": {"brand": "bluetti", "brand_name": "BLUETTI", "category": "power-stations", "module": "shopify_pwr_r37", "importer": "model"},   # r37 A2-pwr3 (r35 A2-pwr2 base)
+    "bluetti-us-stations": {"brand": "bluetti", "brand_name": "BLUETTI", "category": "power-stations", "module": "shopify_pwr_r38", "importer": "model"},   # r38 A2-pwr4 (r37 A2-pwr3, r35 A2-pwr2 base)
     "jackery-us-stations": {"brand": "jackery", "brand_name": "Jackery", "category": "power-stations", "module": "shopify_powerstations", "importer": "model"},
     "goalzero-us-stations": {"brand": "goal_zero", "brand_name": "Goal Zero", "category": "power-stations", "module": "shopify_powerstations", "importer": "model"},
     "ankersolix-us-stations": {"brand": "anker", "brand_name": "Anker", "category": "power-stations", "module": "ankersolix_stations", "importer": "model"},
