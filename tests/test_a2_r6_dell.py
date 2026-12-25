@@ -98,7 +98,7 @@ class Policies(unittest.TestCase):
         import yaml
         pol = {p["id"]: p for p in yaml.safe_load((ROOT / "data/decisions/policies.yaml").read_text())["claim_policies"]}
         self.assertEqual(pol["claim/mfr-monitor-dell@3"]["audit"]["parsers"]["dell_monitors@3"], registry.parser_fingerprint("dell_monitors"))
-        st = pol["claim/mfr-power-stations-structured@11"]["audit"]["parsers"]   # r35: stations @9 (BLUETTI @10 lives in shopify_pwr_r35)
+        st = pol["claim/mfr-power-stations-structured@12"]["audit"]["parsers"]   # r37: stations @9 (BLUETTI @11 lives in shopify_pwr_r37)
         self.assertEqual(st["jackery_stations@9"], registry.parser_fingerprint("shopify_powerstations"))
         self.assertEqual(st["ankersolix_stations@9"], registry.parser_fingerprint("ankersolix_stations"))
 

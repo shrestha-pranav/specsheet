@@ -25,7 +25,7 @@ def run(rows):
 
 class T(unittest.TestCase):
     def test_version(self):
-        self.assertEqual(SP.VERSION, 10)
+        self.assertEqual(SP.VERSION, 10)               # r37 A2-pwr3: the live adapter is shopify_pwr_r37 @11 (tests/test_a2_pwr3_r37.py); this module is the frozen @10
         self.assertEqual(SP.BluettiStations.version, 10)
         self.assertEqual(SP.BluettiStations.id, "bluetti_stations")
         self.assertEqual(SP0.VERSION, 9)
@@ -33,11 +33,9 @@ class T(unittest.TestCase):
     def test_pins(self):
         import yaml, registry as R
         d = yaml.safe_load((ROOT / "data" / "decisions" / "policies.yaml").read_text())
-        pol = {p["id"]: p for p in d["claim_policies"]}["claim/mfr-power-stations-structured@11"]
+        pol = {p["id"]: p for p in d["claim_policies"] + d["retired_policies"]}["claim/mfr-power-stations-structured@11"]      # retired by r37 @12
         self.assertEqual(pol["audit"]["parsers"]["bluetti_stations@10"], R.parser_fingerprint("shopify_pwr_r35"))
         self.assertIn("bluetti_stations@10", pol["match"]["extractors"])
-        self.assertEqual(R.SOURCES["bluetti-us-stations"]["module"], "shopify_pwr_r35")
-        self.assertEqual(R.adapter_for("bluetti-us-stations").version, 10)
 
     def test_label_count(self):           # AC50P / AC50B / HandsFree
         self.assertEqual(run({"OUTPUT / AC Outlet x 2": "700W in total", "INPUT / AC Input": "600W Max."})["out.ac_outlets"], [2])
