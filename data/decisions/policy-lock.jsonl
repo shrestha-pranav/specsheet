@@ -255,3 +255,7 @@
 {"at": "2026-12-25T18:20:30Z", "id": "rel/bundle-contents@11", "sha256": "sha256:3692ab9477647be2ef8a8aa9e6a4aea9d7f4ba2225162aa9e77afeb914b77c0f"}
 {"at": "2026-12-25T18:57:12Z", "id": "claim/mfr-power-stations-structured@12", "sha256": "sha256:23ee39f76c123f13bae9ef0e64c90da1d48054dddc25bcd0e3b5abf0b572fa30"}
 {"at": "2026-12-25T18:57:12Z", "id": "rel/bundle-contents@12", "sha256": "sha256:d4e14644bfc6bf1dd6a67008a61389edc84d97784a3b693837bb389360aa236b"}
+{"at": "2026-12-25T23:22:52Z", "id": "claim/mfr-power-stations-structured@14", "sha256": "sha256:f825343c4e4ce68900697b89f2cafb2d2be83152eecce8782a0ac60b8ef31401"}
+{"at": "2026-12-25T23:22:52Z", "id": "rel/bundle-contents@14", "sha256": "sha256:32fef3225c6280c2f25efdb7958db382a8abc7d4e122f881d930896ec49ee784"}
+{"at": "2026-12-25T23:22:52Z", "id": "claim/mfr-power-stations-structured@13", "sha256": "sha256:059ded7635d7234eb3a9f4b702351127b43128bf7e3a46ddde14a5ec34fc701b"}
+{"at": "2026-12-25T23:22:52Z", "id": "rel/bundle-contents@13", "sha256": "sha256:e36f7fbdef41666e6ca78d014217decb6721597774c7f534fcb1852b09b1bbad"}
