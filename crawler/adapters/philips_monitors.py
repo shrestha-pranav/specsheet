@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Philips monitors (MMD) US adapter v1 (contract ARCHITECTURE 15.5), category monitors (A2-mon3 r19, 2026-12-05).
+"""Philips monitors (MMD) US adapter v2 (contract ARCHITECTURE 15.5), category monitors (A2-mon3 r19, 2026-12-05).
+v2 (A2-philips2 r33, stored pages only): usb.usbc_inputs from 'Signal Input' (only USB-C ports whose own parenthetical names DP Alt mode / DisplayPort Alt
+mode; any USB-C item with an unstated or non-DP-Alt role voids the count; downstream ports never count; no zero is ever written) and flk.pwm 'none'
+from the explicit 'Flicker-free: Yes' row, else a 'TUV Flicker Free certified' item of 'Regulatory Approvals' (same declaration meaning as BenQ /
+Dell / Samsung). Every v1 claim is unchanged.
 
 Source policy: www.usa.philips.com crawl agent (robots 200, no Crawl-delay, monitor /c-p/ pages allowed; Philips terms of use carry no
 scraping clause, owner override 2026-12-01). Philips monitors are made by MMD (TP Vision's monitor business); brand id stays `philips`
@@ -16,7 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _contract as C
 import _run
 
-ID, VERSION, SOURCE = "philips_monitors", 1, "philips-us-monitors"
+ID, VERSION, SOURCE = "philips_monitors", 2, "philips-us-monitors"
 CATEGORIES = {"monitors"}
 ADAPTER = f"{ID}@{VERSION}"
 DELAY = 2.0
@@ -102,6 +106,38 @@ VSCAN = re.compile(r"(\d{2,3})\s*(?:Hz)?\s*[-~]\s*(\d{2,3})\s*Hz", re.I)
 SIZE = re.compile(r"\s*(\d{1,2}(?:\.\d+)?)\s*inch\s*/\s*(\d{2,3}(?:\.\d+)?)\s*cm\s*", re.I)
 PD_W = re.compile(r"\s*(?:up to|max(?:imum)?\.?)?\s*(\d{2,3})\s*W\b", re.I)
 PANEL = re.compile(r"\b(IPS|VA|TN)\b")
+USBC = re.compile(r"USB-?\s?C\b", re.I)
+DPALT = re.compile(r"\b(?:DP|DisplayPort)\s*[\d.]*\s*Alt", re.I)
+TUV_FF = re.compile(r"\bTUV\s+Flicker[- ]Free\s+certified\b", re.I)
+
+
+def split_items(s):
+    """Split on commas outside parentheses."""
+    out, depth, cur = [], 0, ""
+    for ch in s:
+        depth += (ch == "(") - (ch == ")")
+        if ch == "," and depth <= 0:
+            out.append(cur.strip())
+            cur = ""
+        else:
+            cur += ch
+    return out + [cur.strip()]
+
+
+def usbc_video_inputs(sig):
+    """Count of USB-C ports a Signal Input row names as DP Alt inputs, or None when nothing is provable (a USB-C item of unstated / other role voids it)."""
+    n = 0
+    for it in split_items(sig):
+        if not USBC.search(it):
+            continue
+        head, _, par = it.partition("(")
+        if re.search(r"downstream|output", par, re.I):
+            continue
+        if not DPALT.search(par):
+            return None
+        m = re.search(r"\bx\s*(\d+)\b", head, re.I) or re.search(r"\b(\d+)\s*x\b", head, re.I)
+        n += int(m[1]) if m else 1
+    return n or None
 
 
 def parse_rows(snap, b):
@@ -169,6 +205,12 @@ def parse_rows(snap, b):
     if len(set(pd.values())) == 1:
         lab = next(iter(pd))
         add("usb.usbc_pd_w", pd[lab], lab, "W")
+    if "Signal Input" in rows and (n := usbc_video_inputs(rows["Signal Input"])):
+        add("usb.usbc_inputs", n, "Signal Input")
+    if rows.get("Flicker-free", "").strip().lower() == "yes":
+        add("flk.pwm", "none", "Flicker-free")
+    elif "Flicker-free" not in rows and "Regulatory Approvals" in rows and any(TUV_FF.search(x) for x in split_items(rows["Regulatory Approvals"])):
+        add("flk.pwm", "none", "Regulatory Approvals")
     if (m := SIZE.fullmatch(rows["Panel Size"])) and abs(float(m[1]) * 2.54 - float(m[2])) <= 0.3:
         add("gen.viewable_diag", float(m[1]) if "." in m[1] else int(m[1]), "Panel Size", "in")
     fam = set(PANEL.findall(rows.get("LCD panel type", "")))

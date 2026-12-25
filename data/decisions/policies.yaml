@@ -1839,9 +1839,10 @@ claim_policies:
     keys:
       samsung-us-monitors: [ergo.vesa, flk.pwm, gen.size_class, gen.viewable_diag, hdr.marketed_label, hdr.vesa_tier, panel.technology, pwr.max, res.height_px,
         res.native, res.refresh_max, res.vrr_types, res.width_px, usb.usbc_pd_w, vin.dp_count, vin.hdmi_count, vin.hdmi_version]
-- id: claim/mfr-monitor-philips@1
-  since: '2026-12-05'
-  rationale: 'A2-mon3 r19 (brief coord-2026-12-05-r19-A2-mon3; A5 gap route #4). New source philips-us-monitors (crawler/adapters/philips_monitors.py):
+- id: claim/mfr-monitor-philips@2
+  since: '2026-12-25'
+  supersedes: claim/mfr-monitor-philips@1
+  rationale: 'A2-philips2 r33 (brief coord-2026-12-25-r33-A2-philips2; stored pages only, no fetch). philips_monitors@2 adds usb.usbc_inputs from Signal Input (only USB-C items whose own parenthetical names DP Alt mode / DisplayPort Alt mode, counted by their xN; downstream ports never count; any USB-C item of unstated or non-DP-Alt role voids the count; never 0) and flk.pwm none from the explicit Flicker-free: Yes row, else a TUV Flicker Free certified item of Regulatory Approvals (maker declaration, same meaning as BenQ / Dell / Samsung). Every @1 claim is byte-identical. Previous text follows. A2-mon3 r19 (brief coord-2026-12-05-r19-A2-mon3; A5 gap route #4). New source philips-us-monitors (crawler/adapters/philips_monitors.py):
     www.usa.philips.com /c-p/<CODE>_<NN>/<slug> monitor pages (slug names monitor / display) discovered from the B2C product sitemaps
     (robots 200, no Crawl-delay; terms of use read, no scraping clause; source-policy 2026-12-05.12). One ref per model code; the spec table is the
     page''s own server-rendered csItem payload. Retired models redirect to the home page and write nothing. Rules: res.refresh_max / res.refresh_native
@@ -1853,20 +1854,20 @@ claim_policies:
     cm agrees with the inch; panel.technology from the LCD panel type row when it names exactly one of IPS / VA / TN. Brand id philips on monitors is
     Philips (MMD), not Philips Hue (Signify): display name comes from research/monitors/category.yaml.'
   audit:
-    by: A2-mon3 r19
-    at: '2026-12-05'
-    evidence: 'team/reports/2026-12-05-A2-mon3-r19.md; 577 product refs fetched (all 200, 304 retired-model redirects, 33 non-monitor tables), 252 monitor pages with claims; tests/test_a2_mon3_r19.py'
-    parsers: {philips_monitors@1: 'sha256:304176e021dbc6012c8b'}
-  approval: {state: approved, by: coordinator-delegated, at: "2026-12-05"}
+    by: A2-philips2 r33
+    at: '2026-12-25'
+    evidence: 'team/reports/2026-12-25-A2-philips2-r33.md; tests/test_a2_philips2_r33.py; team/reports/2026-12-05-A2-mon3-r19.md; 577 product refs fetched (all 200, 304 retired-model redirects, 33 non-monitor tables), 252 monitor pages with claims; tests/test_a2_mon3_r19.py'
+    parsers: {philips_monitors@2: 'sha256:8c55c08f84aacac7da2d'}
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-25"}
   match:
-    extractors: [philips_monitors@1]
+    extractors: [philips_monitors@2]
     source_ids: [philips-us-monitors]
     kinds: [official]
     tiers: [manufacturer]
     statuses: [known]
     require_normalized: true
     keys:
-      philips-us-monitors: [gen.viewable_diag, panel.technology, res.refresh_max, res.refresh_native, usb.usbc_pd_w]
+      philips-us-monitors: [flk.pwm, gen.viewable_diag, panel.technology, res.refresh_max, res.refresh_native, usb.usbc_inputs, usb.usbc_pd_w]
 - id: claim/usbif-certified-products@1
   since: '2026-11-26'
   rationale: 'A2-usbif r12 (brief coord-2026-11-26-r12). USB-IF Certified Product List overlay: transform usbif-attach@1 (scripts/usbif.py) over
@@ -10530,3 +10531,32 @@ retired_policies:
     keys:
       router-eol: [sup.eol_policy, sup.security_updates_until]
   retired: {at: '2026-12-18', superseded_by: claim/router-eol@2, reason: 'Codex r22 review: NETGEAR source now carries linked_from, eol_policy text is URL-free, and a NETGEAR model needs EVERY matched SKU to share one validated EOS date; parser fingerprint changed'}
+- id: claim/mfr-monitor-philips@1
+  since: '2026-12-05'
+  rationale: 'A2-mon3 r19 (brief coord-2026-12-05-r19-A2-mon3; A5 gap route #4). New source philips-us-monitors (crawler/adapters/philips_monitors.py):
+    www.usa.philips.com /c-p/<CODE>_<NN>/<slug> monitor pages (slug names monitor / display) discovered from the B2C product sitemaps
+    (robots 200, no Crawl-delay; terms of use read, no scraping clause; source-policy 2026-12-05.12). One ref per model code; the spec table is the
+    page''s own server-rendered csItem payload. Retired models redirect to the home page and write nothing. Rules: res.refresh_max / res.refresh_native
+    from the Maximum resolution row only: ''(OC N Hz)'' gives native = the figure before it and max = N; any other OC / Overclock mention gives max
+    only; a plain row with one Hz figure gives native = max = it unless a Scanning Frequency range reaches higher (rows disagree: nothing); several
+    per-input figures give max = the largest, no native. usb.usbc_pd_w only from rows that state upstream power to the host (USB-C max. power
+    delivery / Max power delivery / Power delivery ''USB-C: ... up to N W'' / a lone USB-C in Signal Input ''PD up to N W''), all present rows agreeing on
+    one figure; the portable monitors'' USB-C (input) / (output) rows are never read. gen.viewable_diag only from the printed ''N inch / M cm'' pair whose
+    cm agrees with the inch; panel.technology from the LCD panel type row when it names exactly one of IPS / VA / TN. Brand id philips on monitors is
+    Philips (MMD), not Philips Hue (Signify): display name comes from research/monitors/category.yaml.'
+  audit:
+    by: A2-mon3 r19
+    at: '2026-12-05'
+    evidence: 'team/reports/2026-12-05-A2-mon3-r19.md; 577 product refs fetched (all 200, 304 retired-model redirects, 33 non-monitor tables), 252 monitor pages with claims; tests/test_a2_mon3_r19.py'
+    parsers: {philips_monitors@1: 'sha256:304176e021dbc6012c8b'}
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-05"}
+  match:
+    extractors: [philips_monitors@1]
+    source_ids: [philips-us-monitors]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    require_normalized: true
+    keys:
+      philips-us-monitors: [gen.viewable_diag, panel.technology, res.refresh_max, res.refresh_native, usb.usbc_pd_w]
+  retired: {at: '2026-12-25', superseded_by: claim/mfr-monitor-philips@2, reason: 'A2-philips2 r33: philips_monitors@2 adds usb.usbc_inputs and flk.pwm; parser fingerprint changed'}
