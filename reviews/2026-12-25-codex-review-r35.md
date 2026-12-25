@@ -1,0 +1,4 @@
+- P2 — [policies.yaml:1851](/home/pranavsh/projects/specsheet/data/decisions/policies.yaml:1851): Unrelated Philips policy changes from approved to pending, withholding previously accepted monitor claims. Restore its approval.
+- P2 — [policies.yaml:1097](/home/pranavsh/projects/specsheet/data/decisions/policies.yaml:1097): Retiring shared approved policies for pending replacements also withholds unchanged EcoFlow/Jackery/Goal Zero/Anker claims and non-BLUETTI bundles, including Dreame/Narwal. Preserve approved coverage for unchanged parsers.
+- P3 — [report:3](/home/pranavsh/projects/specsheet/team/reports/2026-12-25-A2-pwr2-r35.md:3): `in.ac_w 23→23` counts claims, not page coverage: only 20/29 parsed pages have this key. Report 20→20 known, 9→9 unknown.
+Coordinator: P2 Philips approval flip restored; P2 coverage — @11 claim + bundle approved (coordinator-delegated) so unchanged parsers keep coverage; P3 report count fixed.
