@@ -250,3 +250,4 @@
 {"at": "2026-12-20T06:57:10Z", "id": "claim/mfr-ssd-lexar@1", "sha256": "sha256:e67be4adca9834a57a018c5f32ca65faaf448add07118c8181220f8e5645d63f"}
 {"at": "2026-12-20T11:59:11Z", "id": "claim/mfr-ssd-pny@1", "sha256": "sha256:eba650ce11fbea7c052c5404b02f8fb677e882423f31c483381163d8e4df1b0f"}
 {"at": "2026-12-20T17:18:42Z", "id": "claim/mfr-ssd-pny@2", "sha256": "sha256:ed003c45e2e31b5ef78357a72723d3e47094d1406816323f4e1408b73f7fe536"}
+{"at": "2026-12-25T08:50:28Z", "id": "claim/mfr-monitor-philips@2", "sha256": "sha256:2dc2b6da67a0a31df14ca7ef0fc58dc74ef849e60033dab52a88e5c8dc39dea7"}
