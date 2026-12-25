@@ -28,16 +28,16 @@ class T(unittest.TestCase):
     def test_version_and_registry(self):
         import registry as R
         self.assertEqual((SP.VERSION, SP.BluettiStations.version, SP.BluettiStations.id), (11, 11, "bluetti_stations"))
-        self.assertEqual(R.SOURCES["bluetti-us-stations"]["module"], "shopify_pwr_r37")
-        self.assertEqual(R.adapter_for("bluetti-us-stations").version, 11)
+        self.assertEqual(R.SOURCES["bluetti-us-stations"]["module"], "shopify_pwr_r38")   # r38 A2-pwr4: live adapter is @12; this module is the frozen @11
+        self.assertEqual(R.adapter_for("bluetti-us-stations").version, 12)
 
     def test_pins(self):
         import yaml, registry as R
         d = yaml.safe_load((ROOT / "data" / "decisions" / "policies.yaml").read_text())
-        pol = {p["id"]: p for p in d["claim_policies"]}["claim/mfr-power-stations-structured@12"]
+        pol = {p["id"]: p for p in d["claim_policies"] + d["retired_policies"]}["claim/mfr-power-stations-structured@12"]   # retired by r38 @13
         self.assertEqual(pol["audit"]["parsers"]["bluetti_stations@11"], R.parser_fingerprint("shopify_pwr_r37"))
         self.assertIn("bluetti_stations@11", pol["match"]["extractors"])
-        rel = {p["id"]: p for p in d["relation_policies"]}["rel/bundle-contents@12"]
+        rel = {p["id"]: p for p in d["relation_policies"] + d["retired_policies"]}["rel/bundle-contents@12"]
         self.assertEqual(rel["audit"]["parsers"]["bluetti_stations@11"], R.parser_fingerprint("shopify_pwr_r37"))
 
     def test_combined_and_bypass_rows_stay_unknown(self):   # Premium 100 V2: 1,800W includes passthrough, 1,200W is AC + DC
