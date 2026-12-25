@@ -1094,18 +1094,18 @@ claim_policies:
     require_normalized: true
     keys:
       leviton: [cert.warranty_years, cord.gauge_awg, cord.jacket, cord.length_ft, cord.plug_type, load.max_amps, load.voltage, outlets.count, safety.led_details, surge.clamping_v, surge.emi_rfi, surge.joules, surge.max_surge_current, surge.mcov, surge.vpr_lg, surge.vpr_ln, surge.vpr_max, surge.vpr_ng, type.kind, type.ul1363_listed, type.ul1449_edition, type.ul1449_listed]
-- id: claim/mfr-power-stations-structured@11
+- id: claim/mfr-power-stations-structured@12
   since: '2026-12-25'
-  supersedes: claim/mfr-power-stations-structured@10
-  rationale: 'A2-pwr2 r35 (brief coord-2026-12-25-r35-A2-pwr2; stored pages only, no fetch). Every @10 rule unchanged for ankersolix / ecoflow / goalzero / jackery. BLUETTI moves to bluetti_stations@10 (new module shopify_pwr_r35, so the audited shopify_powerstations fingerprint and the r13 pins do not move): parse_station() as before, plus widen(): out.ac_outlets from a counted AC row the shared mapper cannot read (label ''AC Outlet x N'' with a W value; an ''AC Outlets'' row whose value is a bare integer; ''AC'' row ''100-120VAC*N''); a singular uncounted ''AC Outlet'', ''Yes'', ''0'' or no count writes nothing; never overrides a count the shared mapper wrote. exp.expandable true only from a ''Scalability'' row naming counted extra batteries (''4* B210''); ''No'' / ''No. Enter for ...'' / silence write nothing here. in.ac_w unchanged: no stored BLUETTI page prints an AC charging wattage the mapper misses. Same sources, kinds, tiers and key allowlists as @10.'
+  supersedes: claim/mfr-power-stations-structured@11
+  rationale: 'A2-pwr3 r37 (brief coord-2026-12-25-r37-A2-pwr3; stored pages only, no fetch). Every @11 rule unchanged for ankersolix / ecoflow / goalzero / jackery. BLUETTI moves to bluetti_stations@11 (new module shopify_pwr_r37, subclass of the r35 module, so shopify_powerstations / _powerstation fingerprints do not move): in.ac_w only. A COMBINED charging row (label AC + DC / AC Input + DC Input, AC + solar/PV, dual AC / dual adapters) no longer writes in.ac_w; if no in.ac_w is left, a plain AC Input row (optionally (Adapter); never (Charging + Bypass), whose figure includes passthrough) with exactly one W figure writes it. AC-only mode rows (Turbo / Standard) are unchanged. Effect on the 40 stored pages: only Premium 100 V2 changes, 1200 (AC + DC Charging) -> unknown (no AC-only charging figure; coordinator ruling r37). Same sources, kinds, tiers and key allowlists as @11.'
   audit:
-    by: A2-pwr2 r35
+    by: A2-pwr3 r37
     at: '2026-12-25'
-    evidence: 'team/reports/2026-12-25-A2-pwr2-r35.md; tests/test_a2_pwr2_r35.py; local parse of every stored BLUETTI station page (29 pages): out.ac_outlets known 12 -> 19, exp.expandable known 2 -> 3, every other key unchanged; the other four station sources keep their @9 parsers and fingerprints (shopify_powerstations / _powerstation untouched)'
-    parsers: {'ankersolix_stations@9': 'sha256:f886e47d4add8d75ba7a', 'bluetti_stations@10': 'sha256:b702f5618aa892c951f7', 'ecoflow_stations@9': 'sha256:700e176d2a6d99b255ad', 'goalzero_stations@9': 'sha256:700e176d2a6d99b255ad', 'jackery_stations@9': 'sha256:700e176d2a6d99b255ad'}
+    evidence: 'team/reports/2026-12-25-A2-pwr3-r37.md; tests/test_a2_pwr3_r37.py; local parse of every stored BLUETTI station page: 40 pages, in.ac_w changes for Premium 100 V2 only (1200 -> unknown); Codex r37 review fixed, every other key and page unchanged'
+    parsers: {'ankersolix_stations@9': 'sha256:f886e47d4add8d75ba7a', 'bluetti_stations@11': 'sha256:851b04ea8801b84d9abf', 'ecoflow_stations@9': 'sha256:700e176d2a6d99b255ad', 'goalzero_stations@9': 'sha256:700e176d2a6d99b255ad', 'jackery_stations@9': 'sha256:700e176d2a6d99b255ad'}
   approval: {state: approved, by: coordinator-delegated, at: "2026-12-25"}
   match:
-    extractors: [ankersolix_stations@9, bluetti_stations@10, ecoflow_stations@9, goalzero_stations@9, jackery_stations@9]
+    extractors: [ankersolix_stations@9, bluetti_stations@11, ecoflow_stations@9, goalzero_stations@9, jackery_stations@9]
     source_ids: [ecoflow-us-stations, bluetti-us-stations, jackery-us-stations, goalzero-us-stations, ankersolix-us-stations]
     kinds: [official]
     tiers: [manufacturer]
@@ -2260,15 +2260,15 @@ relation_policies:
   - method: es-pattern:unique-match
     types: [covered_by_certification]
     parsers: [energystar_appliances@1+escover@1]
-- id: rel/bundle-contents@11
+- id: rel/bundle-contents@12
   since: '2026-12-25'
-  supersedes: rel/bundle-contents@10
-  rationale: 'Same rules and transform (bundles@2) as @10. Re-pin only for the BLUETTI parser bump bluetti_stations@9 -> @10 (A2-pwr2 r35, claim/mfr-power-stations-structured@11: out.ac_outlets / exp.expandable only); no bundle code changed, identifiers and aliases come from the unchanged parse_station().'
+  supersedes: rel/bundle-contents@11
+  rationale: 'Same rules and transform (bundles@2) as @11. Re-pin only for the BLUETTI parser bump bluetti_stations@10 -> @11 (A2-pwr3 r37, claim/mfr-power-stations-structured@12: in.ac_w only); no bundle code changed, identifiers and aliases come from the unchanged parse_station().'
   audit:
-    by: A2-pwr2 r35
+    by: A2-pwr3 r37
     at: '2026-12-25'
-    evidence: 'team/reports/2026-12-25-A2-pwr2-r35.md; re-pin only: the BLUETTI change adds out.ac_outlets / exp.expandable claims, no identifier, alias or package change; bundles@2 untouched.'
-    parsers: {'ankersolix_stations@9': 'sha256:f886e47d4add8d75ba7a', 'bluetti_stations@10': 'sha256:b702f5618aa892c951f7', 'ecoflow_stations@9': 'sha256:700e176d2a6d99b255ad', 'jackery_stations@9': 'sha256:700e176d2a6d99b255ad', 'dreame_robovac@2': 'sha256:82418fe203d439831b23', 'narwal_robovac@2': 'sha256:2f212aa7076aff13a250', 'bundles@2': 'sha256:673c815897604268136d'}
+    evidence: 'team/reports/2026-12-25-A2-pwr3-r37.md; re-pin only: the BLUETTI change touches in.ac_w claims, no identifier, alias or package change; bundles@2 untouched.'
+    parsers: {'ankersolix_stations@9': 'sha256:f886e47d4add8d75ba7a', 'bluetti_stations@11': 'sha256:851b04ea8801b84d9abf', 'ecoflow_stations@9': 'sha256:700e176d2a6d99b255ad', 'jackery_stations@9': 'sha256:700e176d2a6d99b255ad', 'dreame_robovac@2': 'sha256:82418fe203d439831b23', 'narwal_robovac@2': 'sha256:2f212aa7076aff13a250', 'bundles@2': 'sha256:673c815897604268136d'}
   approval: {state: approved, by: coordinator-delegated, at: "2026-12-25"}
   rules:
   - method: bundle:ankersolix-us-stations
@@ -2276,7 +2276,7 @@ relation_policies:
     parsers: [ankersolix_stations@9+bundles@2]
   - method: bundle:bluetti-us-stations
     types: [contains]
-    parsers: [bluetti_stations@10+bundles@2]
+    parsers: [bluetti_stations@11+bundles@2]
   - method: bundle:ecoflow-us-stations
     types: [contains]
     parsers: [ecoflow_stations@9+bundles@2]
@@ -10625,3 +10625,68 @@ retired_policies:
     types: [contains]
     parsers: [narwal_robovac@2+bundles@2]
   retired: {at: '2026-12-25', superseded_by: rel/bundle-contents@11, reason: 'A2-pwr2 r35 re-pin: bluetti_stations@9 -> @10; @10 meaning frozen as locked'}
+- id: claim/mfr-power-stations-structured@11
+  since: '2026-12-25'
+  supersedes: claim/mfr-power-stations-structured@10
+  rationale: 'A2-pwr2 r35 (brief coord-2026-12-25-r35-A2-pwr2; stored pages only, no fetch). Every @10 rule unchanged for ankersolix / ecoflow / goalzero / jackery. BLUETTI moves to bluetti_stations@10 (new module shopify_pwr_r35, so the audited shopify_powerstations fingerprint and the r13 pins do not move): parse_station() as before, plus widen(): out.ac_outlets from a counted AC row the shared mapper cannot read (label ''AC Outlet x N'' with a W value; an ''AC Outlets'' row whose value is a bare integer; ''AC'' row ''100-120VAC*N''); a singular uncounted ''AC Outlet'', ''Yes'', ''0'' or no count writes nothing; never overrides a count the shared mapper wrote. exp.expandable true only from a ''Scalability'' row naming counted extra batteries (''4* B210''); ''No'' / ''No. Enter for ...'' / silence write nothing here. in.ac_w unchanged: no stored BLUETTI page prints an AC charging wattage the mapper misses. Same sources, kinds, tiers and key allowlists as @10.'
+  audit:
+    by: A2-pwr2 r35
+    at: '2026-12-25'
+    evidence: 'team/reports/2026-12-25-A2-pwr2-r35.md; tests/test_a2_pwr2_r35.py; local parse of every stored BLUETTI station page (29 pages): out.ac_outlets known 12 -> 19, exp.expandable known 2 -> 3, every other key unchanged; the other four station sources keep their @9 parsers and fingerprints (shopify_powerstations / _powerstation untouched)'
+    parsers: {'ankersolix_stations@9': 'sha256:f886e47d4add8d75ba7a', 'bluetti_stations@10': 'sha256:b702f5618aa892c951f7', 'ecoflow_stations@9': 'sha256:700e176d2a6d99b255ad', 'goalzero_stations@9': 'sha256:700e176d2a6d99b255ad', 'jackery_stations@9': 'sha256:700e176d2a6d99b255ad'}
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-25"}
+  match:
+    extractors: [ankersolix_stations@9, bluetti_stations@10, ecoflow_stations@9, goalzero_stations@9, jackery_stations@9]
+    source_ids: [ecoflow-us-stations, bluetti-us-stations, jackery-us-stations, goalzero-us-stations, ankersolix-us-stations]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    keys:
+      ecoflow-us-stations: [bat.chemistry, bat.cycle_life, cap.energy_wh, cap.pack_ah, cap.pack_voltage_v, conn.wireless, exp.expandable, exp.max_batteries,
+        exp.max_wh, gen.warranty_years, in.ac_w, in.car_w, in.solar_port_w, in.solar_ports, in.solar_voltage, in.solar_w, out.ac_boost_w, out.ac_continuous_w,
+        out.ac_outlets, out.ac_surge_w, out.ac_voltage, out.car_w, out.ports, out.usb_a_count, out.usb_c_count, out.usb_c_max_w, phys.dimensions, phys.weight,
+        ups.supported, ups.switchover_ms]
+      bluetti-us-stations: [bat.chemistry, bat.cycle_life, cap.energy_wh, cap.pack_ah, cap.pack_voltage_v, cert.marks, cert.ul2743, conn.wireless, exp.expandable,
+        gen.warranty_years, in.ac_w, in.max_w, in.passthrough, in.solar_voltage, in.solar_w, out.ac_boost_w, out.ac_continuous_w, out.ac_outlets, out.ac_surge_w,
+        out.ac_voltage, out.ac_waveform, out.car_w, out.ports, out.usb_a_count, out.usb_c_count, out.usb_c_max_w, out.wireless_w, phys.dimensions, phys.weight,
+        ups.supported, ups.switchover_ms]
+      jackery-us-stations: [bat.chemistry, bat.cycle_life, cap.energy_wh, cap.pack_ah, cap.pack_voltage_v, gen.warranty_years, in.solar_voltage, in.solar_w,
+        out.ac_continuous_w, out.ac_outlets, out.ac_surge_w, out.ac_voltage, out.ports, out.usb_a_count, out.usb_c_count, out.usb_c_max_w, phys.dimensions,
+        phys.weight, ups.supported, ups.switchover_ms]
+      goalzero-us-stations: [bat.chemistry, bat.cycle_life, cap.energy_wh, cap.pack_ah, cap.pack_voltage_v, cert.marks, exp.expandable, gen.warranty_years,
+        in.ac_w, in.recharge_ac_h, in.recharge_solar_h, in.solar_voltage, in.solar_w, out.ac_continuous_w, out.ac_outlets, out.ac_surge_w, out.ac_voltage,
+        out.ac_waveform, out.car_w, out.ports, out.usb_a_count, out.usb_c_count, out.usb_c_max_w, phys.dimensions, phys.weight, ups.supported, ups.switchover_ms]
+      ankersolix-us-stations: [bat.chemistry, bat.cycle_life, cap.energy_wh, conn.wireless, exp.expandable, exp.max_batteries, exp.max_wh, gen.warranty_years,
+        in.ac_w, in.solar_voltage, in.solar_w, out.ac_continuous_w, out.ac_outlets, out.ac_surge_w, out.ac_voltage, out.car_w, out.ports, out.usb_a_count,
+        out.usb_c_count, out.usb_c_max_w, phys.dimensions, phys.weight, ups.supported, ups.switchover_ms]
+  retired: {at: '2026-12-25', superseded_by: claim/mfr-power-stations-structured@12, reason: 'A2-pwr3 r37: BLUETTI parser bluetti_stations@10 -> @11 (in.ac_w never from a combined AC + DC / solar / dual-adapter or Charging + Bypass row); @11 meaning frozen as locked'}
+- id: rel/bundle-contents@11
+  since: '2026-12-25'
+  supersedes: rel/bundle-contents@10
+  rationale: 'Same rules and transform (bundles@2) as @10. Re-pin only for the BLUETTI parser bump bluetti_stations@9 -> @10 (A2-pwr2 r35, claim/mfr-power-stations-structured@11: out.ac_outlets / exp.expandable only); no bundle code changed, identifiers and aliases come from the unchanged parse_station().'
+  audit:
+    by: A2-pwr2 r35
+    at: '2026-12-25'
+    evidence: 'team/reports/2026-12-25-A2-pwr2-r35.md; re-pin only: the BLUETTI change adds out.ac_outlets / exp.expandable claims, no identifier, alias or package change; bundles@2 untouched.'
+    parsers: {'ankersolix_stations@9': 'sha256:f886e47d4add8d75ba7a', 'bluetti_stations@10': 'sha256:b702f5618aa892c951f7', 'ecoflow_stations@9': 'sha256:700e176d2a6d99b255ad', 'jackery_stations@9': 'sha256:700e176d2a6d99b255ad', 'dreame_robovac@2': 'sha256:82418fe203d439831b23', 'narwal_robovac@2': 'sha256:2f212aa7076aff13a250', 'bundles@2': 'sha256:673c815897604268136d'}
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-25"}
+  rules:
+  - method: bundle:ankersolix-us-stations
+    types: [contains]
+    parsers: [ankersolix_stations@9+bundles@2]
+  - method: bundle:bluetti-us-stations
+    types: [contains]
+    parsers: [bluetti_stations@10+bundles@2]
+  - method: bundle:ecoflow-us-stations
+    types: [contains]
+    parsers: [ecoflow_stations@9+bundles@2]
+  - method: bundle:jackery-us-stations
+    types: [contains]
+    parsers: [jackery_stations@9+bundles@2]
+  - method: bundle:dreame-us-robovac
+    types: [contains]
+    parsers: [dreame_robovac@2+bundles@2]
+  - method: bundle:narwal-us-robovac
+    types: [contains]
+    parsers: [narwal_robovac@2+bundles@2]
+  retired: {at: '2026-12-25', superseded_by: rel/bundle-contents@12, reason: 'A2-pwr3 r37: BLUETTI parser bluetti_stations@10 -> @11 (in.ac_w never from a combined AC + DC / solar / dual-adapter or Charging + Bypass row); @11 meaning frozen as locked'}
