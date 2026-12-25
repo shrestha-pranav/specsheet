@@ -33,11 +33,11 @@ class T(unittest.TestCase):
     def test_pins(self):
         import yaml, registry as R
         d = yaml.safe_load((ROOT / "data" / "decisions" / "policies.yaml").read_text())
-        pol = {p["id"]: p for p in d["claim_policies"]}["claim/mfr-power-stations-structured@13"]
+        pol = {p["id"]: p for p in d["claim_policies"] + d["retired_policies"]}["claim/mfr-power-stations-structured@13"]      # retired by r39 @14
         self.assertEqual(pol["audit"]["parsers"]["bluetti_stations@12"], R.parser_fingerprint("shopify_pwr_r38"))
         self.assertIn("bluetti_stations@12", pol["match"]["extractors"])
         self.assertEqual(pol["approval"]["state"], "approved")
-        rel = {p["id"]: p for p in d["relation_policies"]}["rel/bundle-contents@13"]
+        rel = {p["id"]: p for p in d["relation_policies"] + d["retired_policies"]}["rel/bundle-contents@13"]      # retired by r39 @14
         self.assertEqual(rel["audit"]["parsers"]["bluetti_stations@12"], R.parser_fingerprint("shopify_pwr_r38"))
         self.assertEqual(rel["approval"]["state"], "approved")
         old = {p["id"]: p for p in d["retired_policies"]}
