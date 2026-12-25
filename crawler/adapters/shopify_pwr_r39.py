@@ -23,14 +23,15 @@ class EcoflowStations(SP.EcoflowStations):
     version, categories = VERSION, CATEGORIES
     AC_ROW = re.compile(r"(?i)^AC Output$")
     SOCKET = re.compile(r"(?i)\b(\d{1,2})\s*A\s*\(\s*[x×]\s*(\d{1,2})\s*\)")      # '20A(x4)'
+    AMPS = re.compile(r"(?i)\b\d{1,2}\s*A\b")                                     # every '<N>A' socket mention on the row
 
     def socket_count(self, v):
         found = self.SOCKET.findall(v or "")
         amps = [a for a, _ in found]
-        if not found or len(set(amps)) != len(amps):
+        # every socket type on the row must carry its own (xM) with M > 0; an uncounted type or a zero makes the total unknown (Codex r39 P2)
+        if not found or len(set(amps)) != len(amps) or len(self.AMPS.findall(v)) != len(found) or any(int(m) == 0 for _, m in found):
             return None
-        n = sum(int(m) for _, m in found)
-        return n if n > 0 else None
+        return sum(int(m) for _, m in found)
 
     def widen(self, pr, snap, model, rows):
         if any(c["key"] == "out.ac_outlets" for c in pr.claims):

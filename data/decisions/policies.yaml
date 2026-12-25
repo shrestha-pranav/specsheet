@@ -1102,8 +1102,8 @@ claim_policies:
     by: A2-pwr5 r39
     at: '2026-12-25'
     evidence: 'team/reports/2026-12-25-A2-pwr5-r39.md; tests/test_a2_pwr5_r39.py; local parse of every stored EcoFlow station page: out.ac_outlets changes only for Delta 3 Max / Max Plus (4) and Delta 3 Ultra / Ultra Plus (5)'
-    parsers: {'ankersolix_stations@9': 'sha256:f886e47d4add8d75ba7a', 'bluetti_stations@12': 'sha256:14d4562d6c56946706a1', 'ecoflow_stations@10': 'sha256:0d2e682dcf64a4de1b83', 'goalzero_stations@9': 'sha256:700e176d2a6d99b255ad', 'jackery_stations@9': 'sha256:700e176d2a6d99b255ad'}
-  approval: {state: pending}
+    parsers: {'ankersolix_stations@9': 'sha256:f886e47d4add8d75ba7a', 'bluetti_stations@12': 'sha256:14d4562d6c56946706a1', 'ecoflow_stations@10': 'sha256:ae88e797fc1aba1b8a37', 'goalzero_stations@9': 'sha256:700e176d2a6d99b255ad', 'jackery_stations@9': 'sha256:700e176d2a6d99b255ad'}
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-25"}
   match:
     extractors: [ankersolix_stations@9, bluetti_stations@12, ecoflow_stations@10, goalzero_stations@9, jackery_stations@9]
     source_ids: [ecoflow-us-stations, bluetti-us-stations, jackery-us-stations, goalzero-us-stations, ankersolix-us-stations]
@@ -2268,8 +2268,8 @@ relation_policies:
     by: A2-pwr5 r39
     at: '2026-12-25'
     evidence: 'team/reports/2026-12-25-A2-pwr5-r39.md; re-pin only: the EcoFlow change touches out.ac_outlets claims, no identifier, alias or package change; bundles@2 untouched.'
-    parsers: {'ankersolix_stations@9': 'sha256:f886e47d4add8d75ba7a', 'bluetti_stations@12': 'sha256:14d4562d6c56946706a1', 'ecoflow_stations@10': 'sha256:0d2e682dcf64a4de1b83', 'jackery_stations@9': 'sha256:700e176d2a6d99b255ad', 'dreame_robovac@2': 'sha256:82418fe203d439831b23', 'narwal_robovac@2': 'sha256:2f212aa7076aff13a250', 'bundles@2': 'sha256:673c815897604268136d'}
-  approval: {state: pending}
+    parsers: {'ankersolix_stations@9': 'sha256:f886e47d4add8d75ba7a', 'bluetti_stations@12': 'sha256:14d4562d6c56946706a1', 'ecoflow_stations@10': 'sha256:ae88e797fc1aba1b8a37', 'jackery_stations@9': 'sha256:700e176d2a6d99b255ad', 'dreame_robovac@2': 'sha256:82418fe203d439831b23', 'narwal_robovac@2': 'sha256:2f212aa7076aff13a250', 'bundles@2': 'sha256:673c815897604268136d'}
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-25"}
   rules:
   - method: bundle:ankersolix-us-stations
     types: [contains]
