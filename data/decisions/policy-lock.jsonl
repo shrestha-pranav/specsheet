@@ -253,3 +253,5 @@
 {"at": "2026-12-25T08:50:28Z", "id": "claim/mfr-monitor-philips@2", "sha256": "sha256:2dc2b6da67a0a31df14ca7ef0fc58dc74ef849e60033dab52a88e5c8dc39dea7"}
 {"at": "2026-12-25T18:20:30Z", "id": "claim/mfr-power-stations-structured@11", "sha256": "sha256:755434657ed68dd915e0b4d62274e176f2d0fefb217d9afc28b56574a7f8ea17"}
 {"at": "2026-12-25T18:20:30Z", "id": "rel/bundle-contents@11", "sha256": "sha256:3692ab9477647be2ef8a8aa9e6a4aea9d7f4ba2225162aa9e77afeb914b77c0f"}
+{"at": "2026-12-25T18:57:12Z", "id": "claim/mfr-power-stations-structured@12", "sha256": "sha256:23ee39f76c123f13bae9ef0e64c90da1d48054dddc25bcd0e3b5abf0b572fa30"}
+{"at": "2026-12-25T18:57:12Z", "id": "rel/bundle-contents@12", "sha256": "sha256:d4e14644bfc6bf1dd6a67008a61389edc84d97784a3b693837bb389360aa236b"}
