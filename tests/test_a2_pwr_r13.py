@@ -101,7 +101,7 @@ class Wiring(unittest.TestCase):
         d = yaml.safe_load((ROOT / "data" / "decisions" / "policies.yaml").read_text())
         act = {x["id"]: x for x in d["claim_policies"]}
         self.assertEqual(act["claim/mfr-chargers-structured@4"]["audit"]["parsers"]["ugreen_chargers@3"], R.parser_fingerprint("shopify_chargers"))
-        self.assertEqual(act["claim/mfr-power-stations-structured@13"]["audit"]["parsers"]["ecoflow_stations@9"], R.parser_fingerprint("shopify_powerstations"))
+        self.assertEqual(act["claim/mfr-power-stations-structured@14"]["audit"]["parsers"]["ecoflow_stations@10"], R.parser_fingerprint("shopify_pwr_r39"))
 
     def test_policy_invariant(self):
         d = yaml.safe_load((ROOT / "data" / "decisions" / "policies.yaml").read_text())
