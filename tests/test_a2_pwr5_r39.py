@@ -48,6 +48,8 @@ class T(unittest.TestCase):
         for rows in ({"AC Output": "120V~60Hz 1800W total"},                       # no (xM)
                      {"AC Output": "20A(x4), 20A(x2)"},                             # repeated amperage: ambiguous
                      {"AC Output": "20A(x0)"},
+                     {"AC Output": "20A(x4), 30A Max per port"},                    # uncounted socket type (Codex r39 P2)
+                     {"AC Output": "20A(x4), 30A(x0)"},                             # zero multiplier on one type (Codex r39 P2)
                      {"USB-C Output": "20A(x4)"}, {"DC Output": "30A(x1)"},         # not AC rows
                      {"120V AC Output": "20A(x4)"}):
             self.assertEqual(run(rows), [], rows)
