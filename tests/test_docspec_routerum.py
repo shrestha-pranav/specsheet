@@ -84,6 +84,8 @@ class Extractor(unittest.TestCase):
             self.assertEqual(kv(UM.rates(doc(*tail))), {"wifi.rate_24_mbps": 688, "wifi.rate_5_mbps": 4320, "wifi.rate_6_mbps": 5760}, line)
         extra = list(SYN[:9]) + ["•   Additional 5 GHz wireless radio dedicated to backhaul."] + list(SYN[9:])   # Codex r44e P2
         self.assertEqual(UM.rates(doc(*extra)), [])
+        extra = list(SYN[:9]) + ["•   A fourth wireless transceiver dedicated to backhaul."] + list(SYN[9:])     # Codex r44f P2
+        self.assertEqual(UM.rates(doc(*extra)), [])
         rate = list(SYN[:9]) + ["•   To add backhaul, a 5 GHz radio provides 2400 Mbps."] + list(SYN[9:])
         self.assertEqual(UM.rates(doc(*rate)), [])                                                   # prose opener but states a rate: voids
 
