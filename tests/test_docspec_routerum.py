@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""docspec-router-um@1 / docspec-attach-r3@3 (r43, A2-ngdoc, 2026-12-26): per-radio rate sentences from router user manuals and the
+"""docspec-router-um@2 / docspec-attach-r3@4 (r43; r44 follow-bullet anchor, A2-ngdoc, 2026-12-26): per-radio rate sentences from router user manuals and the
 series-document guard (r41 rulings, team/briefs/coord-2026-12-25-r41-A2-ngdoc-scoping.md). Real stored NETGEAR UM text when present
 (raw/_documents/text, local only), synthetic text otherwise."""
 import json, sys, unittest
@@ -72,6 +72,12 @@ class Extractor(unittest.TestCase):
         self.assertEqual(UM.rates(doc("The router delivers a throughput of 5765 Mbps on 5 GHz.")), [])
         extra = list(SYN[:9]) + ["•   One 5 GHz radio delivers 9999 Mbps."] + list(SYN[9:])     # Codex r43 P2-2: radio-shaped, unreadable
         self.assertEqual(UM.rates(doc(*extra)), [])
+        more = list(SYN[:9]) + ["•   An additional 5 GHz radio that supports 802.11be for a throughput of 1 Mbps."] + list(SYN[9:])
+        self.assertEqual(UM.rates(doc(*more)), [])                                                   # r44: radio item at bullet start still voids
+
+    def test_trailing_prose_bullet_does_not_void(self):                                              # r44 (Codex r43b P2)
+        tail = list(SYN[:9]) + ["•   To change the 5 GHz radio settings, open Wireless Settings."] + list(SYN[9:])
+        self.assertEqual(kv(UM.rates(doc(*tail))), {"wifi.rate_24_mbps": 688, "wifi.rate_5_mbps": 4320, "wifi.rate_6_mbps": 5760})
 
 
 TITLES = {"RBE770": "Orbi 770 Add-On Satellite in white — Add Up to 2,750 sq ft to your Mesh Router",     # stored page titles
@@ -111,7 +117,7 @@ class SeriesAttach(Attach):
             self.assertEqual(c["conditions"]["identity_variant"], "series")
             self.assertEqual(c["locator"]["identifiers"], ["RBE770", "RBE771"])
             self.assertEqual(c["locator"]["linked_from"], f"https://acme.example/{kit.lower()}")
-            self.assertEqual(c["method"]["extractor"], "docspec-router-um@1")
+            self.assertEqual(c["method"]["extractor"], "docspec-router-um@2")
         own = self.mine(ents, "RBE771")["wifi.rate_5_mbps"]                   # system named exactly: identity as @2
         self.assertEqual((own["conditions"]["identity"], own["conditions"]["identity_variant"]), ("text_layer", "exact"))
         self.assertFalse(self.mine(ents, "RBE770"))                           # add-on satellite page: a system radio list is not per-unit

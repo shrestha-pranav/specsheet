@@ -20,6 +20,8 @@ r6 (docspec-attach-r3@2, router documents only; TV / laptop binding unchanged):
     page, which @1 let through at document scope), a fact attaches only if its own row (docspec-router@2 `row`: the bullet item / cell
     group it was read from) quotes this entity's identifier and no sibling's. Such claims carry identity_scope=row.
 
+r44: docspec-attach-r3@4 = @3 + docspec-router-um@2 (follow-bullet radio check anchored to the bullet start; nothing else changes).
+
 r43 (docspec-attach-r3@3, A2-ngdoc; rulings team/briefs/coord-2026-12-25-r41-A2-ngdoc-scoping.md): router user manuals (kind `manual`) are
 read, by the separate extractor docspec-router-um@1 (crawler/adapters/_docspec_routerum.py) and for the per-radio rate keys only
 (UM_KEYS). Datasheet / spec sheet reading and every TV / laptop path are byte-for-byte the @2 behaviour. A manual binds:
@@ -50,7 +52,7 @@ import re  # noqa: E402
 import docattach as DA  # noqa: E402
 import docspec_attach as DS  # noqa: E402
 
-TRANSFORM = "docspec-attach-r3@3"
+TRANSFORM = "docspec-attach-r3@4"
 SOURCE_ID = DA.SOURCE_ID
 KEYS = {
     "tvs": {"hdmi.count", "hdmi.earc", "hdmi.has_4k120", "hdmi.ports_4k120", "refresh.native_hz", "panel.backlight", "panel.lcd_type",
