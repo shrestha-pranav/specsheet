@@ -1704,7 +1704,7 @@ claim_policies:
       order / labels, fail-closed cases); tests/test_docspec_r3.py, tests/test_docspec_router2.py; replay over the 60 stored router manuals: facts only
       from RBE771_RBE770_UM, RBE971_RBE970_UM and RBE871_RBE870_UM (the last binds nobody: RBE870 catalogued and not linked from it).'
     parsers:
-      docspec-attach-r3@4: 'sha256:8baa3d3cb6e4949959d4'
+      docspec-attach-r3@4: 'sha256:8eeb62d760ac9008a186'
   approval: {state: pending}
   match:
     extractors: [docspec-tv@1, docspec-router@2, docspec-laptop@1, docspec-router-um@2]

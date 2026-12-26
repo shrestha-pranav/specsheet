@@ -1,0 +1,5 @@
+- **P2 — Extra radio bullets bypass the completeness guard.** [crawler/adapters/_docspec_routerum.py:34](/home/pranavsh/projects/specsheet/crawler/adapters/_docspec_routerum.py:34): the new prefix whitelist misses `A second` and `One more`. Repro: insert `• A second 5 GHz radio delivers 9999 Mbps.` after the three radio items (`SYN[:9]`). HEAD emits 688/4320/5760; HEAD^ emits nothing. This restores the r43 P2-2 under-block for an unreadable fourth radio. Extend the guard and regression tests.
+
+Policy checks passed: retired @3 preserved verbatim except added retirement metadata; @4 changes only intended fields; fingerprint matches `sha256:8baa3d3cb6e4949959d4`.
+
+Tests cover the exact r43b and original P2-2 reproductions. Eight extractor/cell unittest tests passed. Requested pytest run unavailable: neither installed Python environment has pytest. Read-only; no network.
