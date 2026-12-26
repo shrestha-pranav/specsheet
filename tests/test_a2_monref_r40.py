@@ -51,6 +51,15 @@ class T(unittest.TestCase):
     def test_disagreeing_rows(self):
         self.assertNotIn("res.refresh_native", vals(run([("Display", "Frame Rate", "60Hz"), ("Features", "Refresh Rate", "Max 75Hz")])))
 
+    def test_page_wide_oc_guard(self):
+        # Codex r40 P2: OC / overclock wording or an extra refresh row anywhere in the spec rows withholds native.
+        base = [("Display", "Frame Rate", "144Hz")]
+        for extra in (("Features", "Overclock", "Yes"), ("Features", "Game Mode", "OC 165Hz"), ("Display", "Refresh Rate (OC)", "165Hz"),
+                      ("Features", "Max Refresh Rate", "165Hz")):
+            self.assertNotIn("res.refresh_native", vals(run(base + [extra])), extra)
+        self.assertIn("res.refresh_native", vals(run(base + [("Features", "Eye Saver Mode", "Yes")])))
+        self.assertIn("res.refresh_native", vals(run(base + [("Features", "Refresh Rate Optimizor", "Yes")])))
+
     def test_v1_claims_unchanged(self):
         rows = [("Display", "Frame Rate", "144Hz")]
         a = {c["key"]: c["value"] for c in S1.parse_bundle(C.Snapshot("sha256:x", C.Ref("samsung-us-monitors", "LC27FG70FQNXZA", "https://www.samsung.com/us/monitors/x/y-sku-lc27fg70fqnxza/"), 200, "2026-12-25T00:00:00Z", "u", {}),

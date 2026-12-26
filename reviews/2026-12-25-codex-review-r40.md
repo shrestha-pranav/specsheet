@@ -1,0 +1,3 @@
+- **P2 — [samsung_monitors_r40.py:45](/home/pranavsh/projects/specsheet/crawler/adapters/samsung_monitors_r40.py:45):** Native eligibility checks only three refresh labels. The r10 ruling requires no OC/mode wording elsewhere on the page; Samsung’s stored bundles contain only API specs, with no product-page body. Even an additional `Overclock: Yes` row would be ignored. Require sufficient stored page evidence and a page-wide guard, or explicit native labeling; add a regression test.
+
+Otherwise verified: 10 new native claims, v1 claims unchanged except extractor/IDs, exact policy retirement, no other approval changes, matching parser fingerprints, and all 14 Samsung tests passing.
