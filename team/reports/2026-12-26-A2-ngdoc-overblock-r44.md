@@ -13,5 +13,6 @@ r3@4 not yet locked; expected until release import).
 Replay: old (HEAD) vs new extractor over all 1044 stored text files incl. the 60 router manuals: 0 differences (facts only from the
 Coordinator follow-up (Codex r44 P2: "A second" / "One more" bypassed the whitelist): RADIO prefix widened (+The, more/other/separate/second/third/fourth/2nd-4th, up to 2 modifiers), tests added, re-pinned sha256:8eeb62d760ac9008a186; replay still 0 diffs / 3 docs with facts; targeted 31 OK.
 Codex r44b P2 ('An independent' / 'One dedicated backhaul' bypass): guard rewritten as shape, not whitelist: count/article word + <=3 words + band GHz, or <=2 words + 'band GHz radio', or bare band GHz at bullet start. Re-pinned sha256:f8996027a85909a830af; replay 0 diffs; targeted 31 OK.
+Codex r44c P2 (punctuation 'A second, dedicated' bypass): word tokens = any non-space run. Re-pinned sha256:5494b63dc0db2342587c; replay 0 diffs; targeted OK. Accepted residual (Codex r44c): a 4th radio bullet with >3 words before the band.
 RBE771_RBE770 / RBE971_RBE970 / RBE871_RBE870 UMs, unchanged, so NETGEAR rate_5 stays 15/21).
 Ruling needed: approval of claim/document-spec-r3@4 (until approved, all TV/router/laptop r3 doc claims are held, as in r43); Codex review optional (narrowing of a fail-closed guard only).
