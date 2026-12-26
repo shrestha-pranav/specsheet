@@ -259,3 +259,4 @@
 {"at": "2026-12-25T23:22:52Z", "id": "rel/bundle-contents@14", "sha256": "sha256:32fef3225c6280c2f25efdb7958db382a8abc7d4e122f881d930896ec49ee784"}
 {"at": "2026-12-25T23:22:52Z", "id": "claim/mfr-power-stations-structured@13", "sha256": "sha256:059ded7635d7234eb3a9f4b702351127b43128bf7e3a46ddde14a5ec34fc701b"}
 {"at": "2026-12-25T23:22:52Z", "id": "rel/bundle-contents@13", "sha256": "sha256:e36f7fbdef41666e6ca78d014217decb6721597774c7f534fcb1852b09b1bbad"}
+{"at": "2026-12-26T05:02:38Z", "id": "claim/mfr-monitor-samsung@2", "sha256": "sha256:2b3f2044772a4c03886446bec85688590c91f410d77dd4b34528efa40b251aa9"}
