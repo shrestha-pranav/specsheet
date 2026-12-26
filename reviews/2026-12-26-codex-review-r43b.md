@@ -1,0 +1,3 @@
+- **P2 — New over-block:** [crawler/adapters/_docspec_routerum.py:62](/home/pranavsh/projects/specsheet/crawler/adapters/_docspec_routerum.py:62). `RADIO.search` scans the entire following bullet. Appending `• To change the 5 GHz radio settings, open Wireless Settings.` after the complete fixture drops all three valid rates.
+
+Both original reproductions are fixed. No TOKEN regression found in the checked kit/non-model cases. Four extractor tests and six attachment/role tests passed using in-memory fixtures. Read-only; no network.
