@@ -31,7 +31,11 @@ WORDS = {"two": 2, "three": 3, "four": 4, "five": 5}
 BULLET = "•●▪"
 LEAD = re.compile(r"(?i)\bprovides\s+(two|three|four|five)\s+(?:WiFi\s+|wireless\s+)?radios\s+that\s+operate\s+simultaneously\s*:")
 ITEM = re.compile(r"(?i)^One\s+(2\.4|5|6)\s*GHz(?:\s*-\s*([12]))?\s+radio\b(.*?)\bfor\s+a\s+throughput\s+of\s+(\d{3,5}|\d{1,2},\d{3})\s*Mbps\b")
-RADIO = re.compile(r"(?i)^(?:(?:One|Two|Three|Four|An?|Another|The|\d+)(?:\s+\S+){0,3}?\s+(?:2\.4|5|6)\s*GHz\b|(?:\S+\s+){0,2}(?:2\.4|5|6)\s*GHz(?:\s*-\s*[12])?\s+radios?\b|(?:2\.4|5|6)\s*GHz\b)")   # Codex r43 P2-2; r44/r44b/r44c: bullet start only, count/article word + <=3 words, or <=2 words + "GHz radio"
+RADIO = re.compile(r"(?i)^(?:(?:One|Two|Three|Four|An?|Another|The|\d+)(?:\s+\S+){0,3}?\s+(?:2\.4|5|6)\s*GHz\b|(?:2\.4|5|6)\s*GHz\b)")   # Codex r43 P2-2: item-shaped bullet start
+RADIO_ANY = re.compile(r"(?i)\bGHz(?:\s*-\s*[12])?\s+radios?\b|\b(?:Mbps|Gbps|throughput)\b")    # r43 guard: radio / rate wording anywhere...
+PROSE = re.compile(r"(?i)^(?:To|If|Click|Tap|Select|Open|Go|Change|Set|Enable|Disable|Configure|Use|See|Note|For|When|You|Your)\b(?!.*\b(?:Mbps|Gbps|throughput)\b)")
+# ...unless the bullet opens as procedure / instruction prose and states no rate (r44, Codex r43b-r44d: a blacklist of prose openers fails closed,
+# a whitelist of radio-item openers did not)
 KEY = {"24": "wifi.rate_24_mbps", "5": "wifi.rate_5_mbps", "5_2": "wifi.rate_5_2_mbps", "6": "wifi.rate_6_mbps"}
 
 
@@ -59,7 +63,8 @@ def enumeration(text, page):
         got = [ITEM.match(s) for s in segs[:n]]
         if not all(got) or any(len(re.findall(r"(?i)\bthroughput\b", g[0])) != 1 for g in got):
             continue
-        if len(segs) > n and (ITEM.match(segs[n]) or RADIO.match(segs[n])):
+        nxt = re.split(r"(?<=[.!?])\s", segs[n], maxsplit=1)[0] if len(segs) > n else ""   # the bullet's first sentence (the segment runs on into body text)
+        if len(segs) > n and (ITEM.match(segs[n]) or RADIO.match(segs[n]) or (RADIO_ANY.search(nxt) and not PROSE.match(nxt))):
             continue                                                     # another radio-shaped item (readable or not): not complete
         radios = [({"2.4": "24", "5": "5", "6": "6"}[g[1]], g[2], int(g[4].replace(",", "")), g[0]) for g in got]
         facts = []
