@@ -1,0 +1,15 @@
+# A2-ngdoc over-block fix r44 (2026-12-26, Sonnet, stored only, no fetch, NOT committed, NOT approved, NOT released)
+Fix: crawler/adapters/_docspec_routerum.py RADIO check on the bullet after the N stated items now uses .match (bullet start only):
+optional count/article (One|Two|Three|Four|A|An|Another|digits) + optional (additional|extra|dedicated) + <2.4|5|6> GHz (+ optional -1/-2).
+"To change the 5 GHz radio settings ..." no longer voids a complete list; "One 5 GHz radio delivers 9999 Mbps." and
+"An additional 5 GHz radio ..." still do. Extractor VERSION 1 -> 2.
+Transform: scripts/docspec_r3.py TRANSFORM docspec-attach-r3@3 -> @4 (docstring note). New pin docspec-attach-r3@4 sha256:8baa3d3cb6e4949959d4.
+Policy: data/decisions/policies.yaml: new claim/document-spec-r3@4 (supersedes @3, approval pending, extractor docspec-router-um@2,
+rationale "r44: only change = follow-bullet radio check anchored to bullet start"); @3 moved verbatim to retired_policies (+ retired:, approval untouched).
+Tests: tests/test_docspec_routerum.py +1 test (r43b repro: complete fixture + trailing settings bullet -> 688/4320/5760) and +1 assertion
+(An additional 5 GHz radio follow bullet -> nothing); extractor-name assertion -> @2; tests/test_docspec_router2.py docstring -> @2.
+Targeted: test_docspec_routerum + router2 + r3 = 31 OK. Full scripts/run-tests.sh: 103 passed, 1 failed (test_adversarial policy-lock check:
+r3@4 not yet locked; expected until release import).
+Replay: old (HEAD) vs new extractor over all 1044 stored text files incl. the 60 router manuals: 0 differences (facts only from the
+RBE771_RBE770 / RBE971_RBE970 / RBE871_RBE870 UMs, unchanged, so NETGEAR rate_5 stays 15/21).
+Ruling needed: approval of claim/document-spec-r3@4 (until approved, all TV/router/laptop r3 doc claims are held, as in r43); Codex review optional (narrowing of a fail-closed guard only).

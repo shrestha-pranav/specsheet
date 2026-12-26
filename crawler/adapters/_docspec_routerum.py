@@ -1,5 +1,5 @@
-"""Per-radio throughput sentences from router user manuals, r43 (2026-12-26, A2-ngdoc): docspec-router-um@1. No network, deterministic,
-text layer only. Read by docspec-attach-r3@3 (scripts/docspec_r3.py) for router documents of kind `manual` only.
+"""Per-radio throughput sentences from router user manuals, r43 (2026-12-26, A2-ngdoc): docspec-router-um@2 (r44: the follow-bullet radio check is anchored to the bullet start; @1 matched "GHz radio" anywhere). No network, deterministic,
+text layer only. Read by docspec-attach-r3@4 (scripts/docspec_r3.py) for router documents of kind `manual` only.
 
 Rulings: team/briefs/coord-2026-12-25-r41-A2-ngdoc-scoping.md (r41 rulings 2 + 3). The one layout read (NETGEAR Orbi 770 / 970 UMs):
 
@@ -24,14 +24,14 @@ import re
 
 import _docspec_tv as T
 
-VERSION = 1
+VERSION = 2
 NAME = "docspec-router-um"
 
 WORDS = {"two": 2, "three": 3, "four": 4, "five": 5}
 BULLET = "•●▪"
 LEAD = re.compile(r"(?i)\bprovides\s+(two|three|four|five)\s+(?:WiFi\s+|wireless\s+)?radios\s+that\s+operate\s+simultaneously\s*:")
 ITEM = re.compile(r"(?i)^One\s+(2\.4|5|6)\s*GHz(?:\s*-\s*([12]))?\s+radio\b(.*?)\bfor\s+a\s+throughput\s+of\s+(\d{3,5}|\d{1,2},\d{3})\s*Mbps\b")
-RADIO = re.compile(r"(?i)^(?:One|Two|Three|\d)\s+(?:2\.4|5|6)\s*GHz\b|\bGHz(?:\s*-\s*[12])?\s+radios?\b")      # Codex r43 P2-2
+RADIO = re.compile(r"(?i)^(?:(?:One|Two|Three|Four|An?|Another|\d+)\s+)?(?:(?:additional|extra|dedicated)\s+)?(?:2\.4|5|6)\s*GHz(?:\s*-\s*[12])?\b")   # Codex r43 P2-2; r44: bullet start only
 KEY = {"24": "wifi.rate_24_mbps", "5": "wifi.rate_5_mbps", "5_2": "wifi.rate_5_2_mbps", "6": "wifi.rate_6_mbps"}
 
 
@@ -59,7 +59,7 @@ def enumeration(text, page):
         got = [ITEM.match(s) for s in segs[:n]]
         if not all(got) or any(len(re.findall(r"(?i)\bthroughput\b", g[0])) != 1 for g in got):
             continue
-        if len(segs) > n and (ITEM.match(segs[n]) or RADIO.search(segs[n])):
+        if len(segs) > n and (ITEM.match(segs[n]) or RADIO.match(segs[n])):
             continue                                                     # another radio-shaped item (readable or not): not complete
         radios = [({"2.4": "24", "5": "5", "6": "6"}[g[1]], g[2], int(g[4].replace(",", "")), g[0]) for g in got]
         facts = []

@@ -1679,10 +1679,10 @@ claim_policies:
     keys:
       kingston-us-ssd: [end.mtbf, end.tbw, end.warranty_years, gen.capacity, gen.device_class, gen.form_factor, hw.controller, hw.controller_vendor,
         hw.dram_type, hw.nand_type, if.pcie_gen, if.pcie_lanes, if.protocol, if.usb_standard, perf.seq_read, perf.seq_write, therm.temp_operating]
-- id: claim/document-spec-r3@3
+- id: claim/document-spec-r3@4
   since: '2026-12-26'
-  supersedes: claim/document-spec-r3@2
-  rationale: 'r43 A2-ngdoc (brief team/briefs/coord-2026-12-25-r43-A2-ngdoc-opus.md; rulings team/briefs/coord-2026-12-25-r41-A2-ngdoc-scoping.md). Every
+  supersedes: claim/document-spec-r3@3
+  rationale: 'r44: only change = follow-bullet radio check anchored to bullet start (Codex r43b P2: prose such as "To change the 5 GHz radio settings" in the bullet after the N radio items no longer voids a complete enumeration; a bullet that STARTS like a radio item, e.g. "One 5 GHz radio ..." or "An additional 5 GHz radio ...", still does). Extractor docspec-router-um@1 -> @2, transform docspec-attach-r3@3 -> @4; every other rule of @3 unchanged. Previous text follows. r43 A2-ngdoc (brief team/briefs/coord-2026-12-25-r43-A2-ngdoc-opus.md; rulings team/briefs/coord-2026-12-25-r41-A2-ngdoc-scoping.md). Every
     rule of claim/document-spec-r3@2 is unchanged (datasheet / spec sheet router reading, TV, laptop, identity, row scoping). Transform docspec-attach-r3@3
     adds one path: router documents of kind manual are read ONLY by the new extractor docspec-router-um@1 (crawler/adapters/_docspec_routerum.py) and
     ONLY for wifi.rate_24_mbps / wifi.rate_5_mbps / wifi.rate_5_2_mbps / wifi.rate_6_mbps. Extractor: a lead-in "<router|system> ... provides <N words>
@@ -1697,17 +1697,17 @@ claim_policies:
     router / N-pack binds; an add-on satellite / extender page, or a title naming neither, gets nothing. An entity whose own identifier is quoted keeps identity text_layer; a kit bound through the stem carries conditions identity
     series_document, identity_variant series, locator.identifiers = the series tokens printed, locator.linked_from. No row scoping for manuals.'
   audit:
-    by: A2-ngdoc r43
+    by: A2-ngdoc r44
     at: '2026-12-26'
-    evidence: 'team/reports/2026-12-26-A2-ngdoc-r43.md; tests/test_docspec_routerum.py (stored RBE771_RBE770_UM / RBE971_RBE970_UM text, kit series
+    evidence: 'team/reports/2026-12-26-A2-ngdoc-overblock-r44.md; tests/test_docspec_routerum.py (r44 trailing-prose-bullet and additional-radio cases); replay of the 60 stored router manuals: same fact set as r43. team/reports/2026-12-26-A2-ngdoc-r43.md; tests/test_docspec_routerum.py (stored RBE771_RBE770_UM / RBE971_RBE970_UM text, kit series
       attach, satellite and undetermined-role pages get nothing, out-of-series token blocks, other-series kit not bound, unlinked catalogued series model blocks, datasheet guard not widened, radio
       order / labels, fail-closed cases); tests/test_docspec_r3.py, tests/test_docspec_router2.py; replay over the 60 stored router manuals: facts only
       from RBE771_RBE770_UM, RBE971_RBE970_UM and RBE871_RBE870_UM (the last binds nobody: RBE870 catalogued and not linked from it).'
     parsers:
-      docspec-attach-r3@3: 'sha256:2c455bf324fe656a1584'
-  approval: {state: approved, by: coordinator-delegated, at: "2026-12-26"}
+      docspec-attach-r3@4: 'sha256:8baa3d3cb6e4949959d4'
+  approval: {state: pending}
   match:
-    extractors: [docspec-tv@1, docspec-router@2, docspec-laptop@1, docspec-router-um@1]
+    extractors: [docspec-tv@1, docspec-router@2, docspec-laptop@1, docspec-router-um@2]
     source_ids: [documents]
     kinds: [official]
     tiers: [manufacturer]
@@ -4382,6 +4382,44 @@ retired_policies:
       - phys.weight
     require_normalized: true
   retired: {at: '2026-11-26', superseded_by: claim/mfr-power-banks-structured@8, reason: 'r7 PPS parser bump (iniu/cuktech/ecoflow/sharge/kuxiu/mophie/anker @5 -> @6); @7 meaning frozen as locked'}
+- id: claim/document-spec-r3@3
+  since: '2026-12-26'
+  supersedes: claim/document-spec-r3@2
+  rationale: 'r43 A2-ngdoc (brief team/briefs/coord-2026-12-25-r43-A2-ngdoc-opus.md; rulings team/briefs/coord-2026-12-25-r41-A2-ngdoc-scoping.md). Every
+    rule of claim/document-spec-r3@2 is unchanged (datasheet / spec sheet router reading, TV, laptop, identity, row scoping). Transform docspec-attach-r3@3
+    adds one path: router documents of kind manual are read ONLY by the new extractor docspec-router-um@1 (crawler/adapters/_docspec_routerum.py) and
+    ONLY for wifi.rate_24_mbps / wifi.rate_5_mbps / wifi.rate_5_2_mbps / wifi.rate_6_mbps. Extractor: a lead-in "<router|system> ... provides <N words>
+    WiFi radios that operate simultaneously:" followed by exactly N bullet items "One <band> GHz radio ... for a throughput of <M> Mbps" (complete
+    enumeration or nothing; a lead-in naming a satellite / extender / add-on is never read; the total-throughput sentence is never read; nothing summed,
+    maxed or derived from a class or stream count). Two 5 GHz radios: "5 GHz-1/-2" labels decide, else first-listed = rate_5, second = rate_5_2;
+    mixed / repeated labels or a third 5 GHz radio -> no 5 GHz rate. Identity for manuals: (a) verified linking edge (found_on = the entity''s own
+    page, as @2); (b) series document: every same-brand model token in the text (letter prefix of a catalogued same-brand mfr_model) shares one series
+    stem (letters + first two digits) and it is the entity''s own stem, else nothing binds; (c) multi_model_other_page unchanged (a catalogued
+    same-brand entity named and not linked from the document''s pages blocks; the overlap exemption covers only the entity''s own quoted
+    identifiers); (d) coordinator ruling r43: the list is the mesh SYSTEM''s radios, so only an entity whose own stored page title names a system /
+    router / N-pack binds; an add-on satellite / extender page, or a title naming neither, gets nothing. An entity whose own identifier is quoted keeps identity text_layer; a kit bound through the stem carries conditions identity
+    series_document, identity_variant series, locator.identifiers = the series tokens printed, locator.linked_from. No row scoping for manuals.'
+  audit:
+    by: A2-ngdoc r43
+    at: '2026-12-26'
+    evidence: 'team/reports/2026-12-26-A2-ngdoc-r43.md; tests/test_docspec_routerum.py (stored RBE771_RBE770_UM / RBE971_RBE970_UM text, kit series
+      attach, satellite and undetermined-role pages get nothing, out-of-series token blocks, other-series kit not bound, unlinked catalogued series model blocks, datasheet guard not widened, radio
+      order / labels, fail-closed cases); tests/test_docspec_r3.py, tests/test_docspec_router2.py; replay over the 60 stored router manuals: facts only
+      from RBE771_RBE770_UM, RBE971_RBE970_UM and RBE871_RBE870_UM (the last binds nobody: RBE870 catalogued and not linked from it).'
+    parsers:
+      docspec-attach-r3@3: 'sha256:2c455bf324fe656a1584'
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-26"}
+  match:
+    extractors: [docspec-tv@1, docspec-router@2, docspec-laptop@1, docspec-router-um@1]
+    source_ids: [documents]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    require_normalized: true
+    keys: [hdmi.count, hdmi.earc, hdmi.has_4k120, hdmi.ports_4k120, refresh.native_hz, panel.backlight, panel.lcd_type, vrr.supported,
+      wifi.generation, wifi.band_count, wifi.has_6ghz, port.lan_count, port.wan_speed_mbps, port.lan_max_mbps, hw.cpu_cores, hw.cpu_ghz,
+      hw.soc_vendor, mem.soldered, mem.slots, mem.max, pwr.max_pd_in, wifi.rate_24_mbps, wifi.rate_5_mbps, wifi.rate_5_2_mbps, wifi.rate_6_mbps]
+  retired: {at: '2026-12-26', superseded_by: claim/document-spec-r3@4, reason: 'r44 A2-ngdoc: transform docspec-attach-r3@3 -> @4 and extractor docspec-router-um@1 -> @2 (follow-bullet radio check anchored to the bullet start); every other rule unchanged; transform fingerprint changed'}
 - id: claim/document-spec-r3@2
   since: '2026-11-25'
   supersedes: claim/document-spec-r3@1
