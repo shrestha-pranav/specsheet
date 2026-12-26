@@ -110,7 +110,7 @@ SOURCES = {
     "csa-dcl-robovac": {"brand": "csa", "brand_name": "CSA Matter DCL (cross-brand)", "category": "robot-vacuums", "module": "csa_dcl_robovac", "importer": "model"},
     "energystar-tvs": {"brand": "energystar", "brand_name": "ENERGY STAR (cross-brand)", "category": "tvs", "module": "energystar_tvs", "importer": "model"},
     "samsung-us-tvs": {"brand": "samsung", "brand_name": "Samsung", "category": "tvs", "module": "samsung_tvs", "importer": "model"},
-    "samsung-us-monitors": {"brand": "samsung", "brand_name": "Samsung", "category": "monitors", "module": "samsung_monitors", "importer": "model"},
+    "samsung-us-monitors": {"brand": "samsung", "brand_name": "Samsung", "category": "monitors", "module": "samsung_monitors_r40", "importer": "model"},
     "lg-us-tvs": {"brand": "lg", "brand_name": "LG", "category": "tvs", "module": "lg_tvs", "importer": "model"},
     "tcl-us-tvs": {"brand": "tcl", "brand_name": "TCL", "category": "tvs", "module": "tcl_tvs", "importer": "model"},
     "vizio-us-tvs": {"brand": "vizio", "brand_name": "Vizio", "category": "tvs", "module": "vizio_tvs", "importer": "model"},

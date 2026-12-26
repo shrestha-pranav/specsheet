@@ -1800,9 +1800,10 @@ claim_policies:
     keys:
       aoc-us-monitors: [ergo.vesa, flk.pwm, gen.size_class, gen.viewable_diag, panel.technology, pwr.max, res.height_px, res.native, res.refresh_max, res.refresh_native,
         res.width_px, usb.kvm, usb.usbc_alt_dp, usb.usbc_inputs, usb.usbc_pd_w, vin.dp_count, vin.hdmi_count, vin.hdmi_version]
-- id: claim/mfr-monitor-samsung@1
-  since: '2026-12-01'
-  rationale: 'A2-sam r16 (brief coord-2026-12-01-r16-A2-sam; owner 2026-12-01 "I allow samsung monitors"). New source samsung-us-monitors
+- id: claim/mfr-monitor-samsung@2
+  since: '2026-12-25'
+  supersedes: claim/mfr-monitor-samsung@1
+  rationale: 'A2-monref r40 (brief coord-2026-12-25-r40-A2-monref; stored pages only, no fetch). samsung_monitors@2 (new module samsung_monitors_r40, subclass of v1, so the audited v1 fingerprint does not move) adds res.refresh_native under the BenQ / Dell / ASUS ruling (team/reports/2026-11-26-a2-r10-refresh.md): only when every Hz-bearing refresh row (Frame Rate / Refresh Rate (Hz) / Refresh Rate) is a plain ''N Hz'' figure and they agree; any Max / up to / OC / per-input (DP vs HDMI) / per-resolution wording writes no native. Never from model name, max or panel class. Effect on stored pages: 10 models gain native (all plain 60/100/120/144 Hz, native = max); every @1 claim is unchanged except the extractor/claim id. Previous text follows. A2-sam r16 (brief coord-2026-12-01-r16-A2-sam; owner 2026-12-01 "I allow samsung monitors"). New source samsung-us-monitors
     (crawler/adapters/samsung_monitors.py): www.samsung.com /us/monitors/<line>/<slug>-sku-<code>/ product pages discovered from /us/vd-sitemap.xml (150 URLs),
     spec table from the same /us/gapi bridge-data Specs API the page itself calls (robots: only /us/api/ disallowed for the generic agent; same path as
     samsung_tvs). One ref = one model code (mfr_model = full US code incl. XZA/XAA tail); pages without Display > Resolution and Panel Type rows
@@ -1814,13 +1815,13 @@ claim_policies:
     agree on one W figure (a second Thunderbolt port withholds it); gen.size_class = the Screen Size (Class) row as printed; gen.viewable_diag only from the
     Screen Size (Inch) row; vin counts only from Interface-group rows; ergo.vesa from Wall Mount; pwr.max from Power Consumption (Max).'
   audit:
-    by: A2-sam r16
-    at: '2026-12-01'
-    evidence: 'team/reports/2026-12-01-A2-sam-r16.md; 150 refs 200, 148 models with claims; tests/test_a2_r16_samsung_monitors.py'
-    parsers: {samsung_monitors@1: 'sha256:a68f3237b628ca7d400f'}
-  approval: {state: approved, by: coordinator-delegated, at: "2026-12-02"}
+    by: A2-monref r40
+    at: '2026-12-25'
+    evidence: 'team/reports/2026-12-25-A2-monref-r40.md; tests/test_a2_monref_r40.py; local parse of 166 stored models: res.refresh_native 0 -> 10, no other claim changes'
+    parsers: {samsung_monitors@2: 'sha256:e3278e8eb654eee1dd52'}
+  approval: {state: pending}
   match:
-    extractors: [samsung_monitors@1]
+    extractors: [samsung_monitors@2]
     source_ids: [samsung-us-monitors]
     kinds: [official]
     tiers: [manufacturer]
@@ -1828,7 +1829,7 @@ claim_policies:
     require_normalized: true
     keys:
       samsung-us-monitors: [ergo.vesa, flk.pwm, gen.size_class, gen.viewable_diag, hdr.marketed_label, hdr.vesa_tier, panel.technology, pwr.max, res.height_px,
-        res.native, res.refresh_max, res.vrr_types, res.width_px, usb.usbc_pd_w, vin.dp_count, vin.hdmi_count, vin.hdmi_version]
+        res.native, res.refresh_max, res.refresh_native, res.vrr_types, res.width_px, usb.usbc_pd_w, vin.dp_count, vin.hdmi_count, vin.hdmi_version]
 - id: claim/mfr-monitor-philips@2
   since: '2026-12-25'
   supersedes: claim/mfr-monitor-philips@1
@@ -10820,3 +10821,33 @@ retired_policies:
     types: [contains]
     parsers: [narwal_robovac@2+bundles@2]
   retired: {at: '2026-12-25', superseded_by: rel/bundle-contents@14, reason: 'A2-pwr5 r39 re-pin: ecoflow_stations@9 -> @10; @13 meaning frozen as locked'}
+- id: claim/mfr-monitor-samsung@1
+  since: '2026-12-01'
+  rationale: 'A2-sam r16 (brief coord-2026-12-01-r16-A2-sam; owner 2026-12-01 "I allow samsung monitors"). New source samsung-us-monitors
+    (crawler/adapters/samsung_monitors.py): www.samsung.com /us/monitors/<line>/<slug>-sku-<code>/ product pages discovered from /us/vd-sitemap.xml (150 URLs),
+    spec table from the same /us/gapi bridge-data Specs API the page itself calls (robots: only /us/api/ disallowed for the generic agent; same path as
+    samsung_tvs). One ref = one model code (mfr_model = full US code incl. XZA/XAA tail); pages without Display > Resolution and Panel Type rows
+    (rolling stand accessory) write nothing. Rules: res.native / width / height from the Resolution row; res.refresh_max only when the Frame Rate / Refresh
+    Rate rows agree on one Hz figure (none states OC); panel.technology from Panel Type IPS / VA / TN, Mini-LED IPS / VA only when the Mini LED Local Dimming
+    row is Yes, bare OLED writes nothing (the page names no QD-OLED/WOLED subtype); hdr.vesa_tier only from a VESA DisplayHDR [True Black] N string, other
+    HDR strings (not Yes) go to hdr.marketed_label; flk.pwm none only from a Flicker Free row reading Yes (same rule as AOC); res.vrr_types from positive
+    FreeSync / G-Sync Compatible rows only; usb.usbc_pd_w from the USB-C Charging Power / USB-C Power Delivery / Thunderbolt Port 1 charging rows when they
+    agree on one W figure (a second Thunderbolt port withholds it); gen.size_class = the Screen Size (Class) row as printed; gen.viewable_diag only from the
+    Screen Size (Inch) row; vin counts only from Interface-group rows; ergo.vesa from Wall Mount; pwr.max from Power Consumption (Max).'
+  audit:
+    by: A2-sam r16
+    at: '2026-12-01'
+    evidence: 'team/reports/2026-12-01-A2-sam-r16.md; 150 refs 200, 148 models with claims; tests/test_a2_r16_samsung_monitors.py'
+    parsers: {samsung_monitors@1: 'sha256:a68f3237b628ca7d400f'}
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-02"}
+  match:
+    extractors: [samsung_monitors@1]
+    source_ids: [samsung-us-monitors]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    require_normalized: true
+    keys:
+      samsung-us-monitors: [ergo.vesa, flk.pwm, gen.size_class, gen.viewable_diag, hdr.marketed_label, hdr.vesa_tier, panel.technology, pwr.max, res.height_px,
+        res.native, res.refresh_max, res.vrr_types, res.width_px, usb.usbc_pd_w, vin.dp_count, vin.hdmi_count, vin.hdmi_version]
+  retired: {at: '2026-12-25', superseded_by: claim/mfr-monitor-samsung@2, reason: 'A2-monref r40: samsung_monitors@1 -> @2 (res.refresh_native from a plain N Hz refresh row only); @1 meaning frozen as locked'}
