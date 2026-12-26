@@ -74,13 +74,16 @@ class Extractor(unittest.TestCase):
         self.assertEqual(UM.rates(doc(*extra)), [])
         more = list(SYN[:9]) + ["•   An additional 5 GHz radio that supports 802.11be for a throughput of 1 Mbps."] + list(SYN[9:])
         self.assertEqual(UM.rates(doc(*more)), [])                                                   # r44: radio item at bullet start still voids
-        for lead in ("A second", "One more", "The other", "Another dedicated", "An independent", "One dedicated backhaul", "Independent", "A second, dedicated"):   # Codex r44/r44b/r44c P2
+        for lead in ("A second", "One more", "The other", "Another dedicated", "An independent", "One dedicated backhaul", "Independent", "A second, dedicated", "Dedicated wireless backhaul", "For backhaul, a fourth"):   # Codex r44-r44d P2
             more = list(SYN[:9]) + [f"•   {lead} 5 GHz radio delivers 9999 Mbps."] + list(SYN[9:])
             self.assertEqual(UM.rates(doc(*more)), [], lead)
 
     def test_trailing_prose_bullet_does_not_void(self):                                              # r44 (Codex r43b P2)
-        tail = list(SYN[:9]) + ["•   To change the 5 GHz radio settings, open Wireless Settings."] + list(SYN[9:])
-        self.assertEqual(kv(UM.rates(doc(*tail))), {"wifi.rate_24_mbps": 688, "wifi.rate_5_mbps": 4320, "wifi.rate_6_mbps": 5760})
+        for line in ("To change the 5 GHz radio settings, open Wireless Settings.", "Note: The 6 GHz radio requires a WiFi 7 client."):
+            tail = list(SYN[:9]) + [f"•   {line}"] + list(SYN[9:])
+            self.assertEqual(kv(UM.rates(doc(*tail))), {"wifi.rate_24_mbps": 688, "wifi.rate_5_mbps": 4320, "wifi.rate_6_mbps": 5760}, line)
+        rate = list(SYN[:9]) + ["•   To add backhaul, a 5 GHz radio provides 2400 Mbps."] + list(SYN[9:])
+        self.assertEqual(UM.rates(doc(*rate)), [])                                                   # prose opener but states a rate: voids
 
 
 TITLES = {"RBE770": "Orbi 770 Add-On Satellite in white — Add Up to 2,750 sq ft to your Mesh Router",     # stored page titles
