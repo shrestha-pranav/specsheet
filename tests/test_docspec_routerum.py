@@ -74,7 +74,7 @@ class Extractor(unittest.TestCase):
         self.assertEqual(UM.rates(doc(*extra)), [])
         more = list(SYN[:9]) + ["•   An additional 5 GHz radio that supports 802.11be for a throughput of 1 Mbps."] + list(SYN[9:])
         self.assertEqual(UM.rates(doc(*more)), [])                                                   # r44: radio item at bullet start still voids
-        for lead in ("A second", "One more", "The other", "Another dedicated"):                     # Codex r44 P2
+        for lead in ("A second", "One more", "The other", "Another dedicated", "An independent", "One dedicated backhaul", "Independent"):   # Codex r44/r44b P2
             more = list(SYN[:9]) + [f"•   {lead} 5 GHz radio delivers 9999 Mbps."] + list(SYN[9:])
             self.assertEqual(UM.rates(doc(*more)), [], lead)
 

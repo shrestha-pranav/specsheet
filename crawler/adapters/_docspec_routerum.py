@@ -31,7 +31,7 @@ WORDS = {"two": 2, "three": 3, "four": 4, "five": 5}
 BULLET = "•●▪"
 LEAD = re.compile(r"(?i)\bprovides\s+(two|three|four|five)\s+(?:WiFi\s+|wireless\s+)?radios\s+that\s+operate\s+simultaneously\s*:")
 ITEM = re.compile(r"(?i)^One\s+(2\.4|5|6)\s*GHz(?:\s*-\s*([12]))?\s+radio\b(.*?)\bfor\s+a\s+throughput\s+of\s+(\d{3,5}|\d{1,2},\d{3})\s*Mbps\b")
-RADIO = re.compile(r"(?i)^(?:(?:One|Two|Three|Four|An?|Another|The|\d+)\s+)?(?:(?:more|additional|extra|dedicated|other|separate|second|third|fourth|2nd|3rd|4th)\s+){0,2}(?:2\.4|5|6)\s*GHz(?:\s*-\s*[12])?\b")   # Codex r43 P2-2; r44: bullet start only (+ Codex r44 'A second' / 'One more')
+RADIO = re.compile(r"(?i)^(?:(?:One|Two|Three|Four|An?|Another|The|\d+)(?:\s+[\w-]+){0,3}?\s+(?:2\.4|5|6)\s*GHz\b|(?:[\w-]+\s+){0,2}(?:2\.4|5|6)\s*GHz(?:\s*-\s*[12])?\s+radios?\b|(?:2\.4|5|6)\s*GHz\b)")   # Codex r43 P2-2; r44/r44b: bullet start only, count/article word + <=3 words, or <=2 words + "GHz radio"
 KEY = {"24": "wifi.rate_24_mbps", "5": "wifi.rate_5_mbps", "5_2": "wifi.rate_5_2_mbps", "6": "wifi.rate_6_mbps"}
 
 
