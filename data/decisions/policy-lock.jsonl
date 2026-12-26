@@ -261,3 +261,4 @@
 {"at": "2026-12-25T23:22:52Z", "id": "rel/bundle-contents@13", "sha256": "sha256:e36f7fbdef41666e6ca78d014217decb6721597774c7f534fcb1852b09b1bbad"}
 {"at": "2026-12-26T05:02:38Z", "id": "claim/mfr-monitor-samsung@2", "sha256": "sha256:2b3f2044772a4c03886446bec85688590c91f410d77dd4b34528efa40b251aa9"}
 {"at": "2026-12-26T10:34:28Z", "id": "claim/document-spec-r3@3", "sha256": "sha256:a99fa832b4bb4c9df7d9914197eb19f802d9e8a0a3d13160411849622df5218b"}
+{"at": "2026-12-26T14:50:52Z", "id": "claim/document-spec-r3@4", "sha256": "sha256:0e3e007678c07fdfb6b04bacd4fe7d0c225516ac88c3a9e74103f6ebe632918d"}
