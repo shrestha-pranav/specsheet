@@ -36,3 +36,25 @@ Scope check only: no fetch, no code. Lane for a later window. Gap: 19 NETGEAR wi
 Sonnet, no fetch: a parser over the two stored UM texts, `throughput of N Mbps` per radio sentence, mapping to
 the 11 model pages. Bump the netgear_routers (or new) adapter version, grep tests for pins, run the full suite,
 then Codex review. Claims follow the r22 claim/router-* approval flow.
+
+## Rulings (2026-12-25 21:32, coordinator, run15; desk check, no fetch, no code)
+Facts checked: discovery.json `found_on` for RBE771_RBE770_UM = rbe770/rbe772/rbe773 pages; for RBE971_RBE970_UM = all 8
+970-series pages (rbe970, rbe970b, rbe971s, rbe971sb, rbe972s, rbe972sb, rbe973s, rbe973sb). Stored text names only
+RBE770+RBE771 / RBE970+RBE971 (no kit SKU). Router documents go through scripts/docspec_r3.py (extractor _docspec_router),
+whose guard is the same as docspec_attach: exact own mfr_model/mfr_sku in text, or base SKU before the first '-'.
+
+1. **Series attribution: yes, as a bounded guard widening, not a Sonnet lane.** Under the current guard only rbe770 and
+   rbe970 attach (kits 772/773, 970B, 971S..973SB fail model_not_named; 'RBE973S' has no '-' so the base-SKU rule misses).
+   Widening rule to build: a document may attach to a kit entity when (a) the document is linked from that entity's own
+   page (found_on), (b) every same-brand identifier the text names is the series stem the kit's mfr_model shares
+   (RBE77x <-> RBE770/RBE771; RBE97x[S][B] <-> RBE970/RBE971; stem = letters + first two digits, compared within brand),
+   (c) no catalogued same-brand entity outside the linking pages is named (multi_model_other_page unchanged). Record
+   condition `identity: series_document` + locator.linked_from on each claim so it can be revoked. Opus build + Codex review;
+   a new transform version (docspec-r3 bump), pins grepped.
+2. **Two 5 GHz radios: follow the existing per_band convention** (crawler/adapters/_router.py per_band): the first-listed
+   (or '-1'-labelled) 5 GHz radio is `wifi.rate_5_mbps`, the second is `wifi.rate_5_2_mbps`. Never sum, never pick the max.
+   The lane reads the UM's radio order from the text; if the order or labels are ambiguous, rate_5 stays unknown for the 970 series.
+3. Only per-radio "throughput of N Mbps" sentences in the router's own section are read; satellite sections are a different
+   unit (same rule as the TS bullets). 2.4 / 6 GHz rates from the same sentences may fill rate_24 / rate_6 where unknown.
+
+Next: Opus lane r42 (needs ~60 min + Codex + release: start early in a window, not after 21:00).
