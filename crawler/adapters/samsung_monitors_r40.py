@@ -18,6 +18,11 @@ VERSION = 2
 ADAPTER = f"{S.ID}@{VERSION}"
 PLAIN = re.compile(r"\s*(\d{2,3})\s*Hz\s*", re.I)
 LABELS = ("Frame Rate", "Refresh Rate (Hz)", "Refresh Rate")
+# Page-wide guard (Codex r40 P2): the stored bundle is the spec API only (no page body), so any overclock / OC wording anywhere in the model's
+# spec rows, or any other refresh / frame-rate row outside LABELS that carries a Hz figure, withholds native ('Refresh Rate Optimizor: Yes' is a
+# latency feature toggle on 3 stored models, not a rate).
+OVER = re.compile(r"(?i)over\s*-?\s*clock|\bOC\b")
+OTHER = re.compile(r"(?i)refresh|frame\s*rate")
 
 
 def retag(c):
@@ -35,14 +40,16 @@ def parse_bundle(snap, b):
     pr.claims = [retag(c) for c in pr.claims]
     if mdl is None or not pr.claims:
         return pr
-    rows = {}
+    rows, tainted = {}, False
     for g in mdl.get("fullSpecs") or []:
         for x in g.get("specList") or []:
             n = re.sub(r"\s+", " ", x.get("name") or "").strip()
+            if OVER.search(n) or OVER.search(str(x.get("value") or "")) or (n not in LABELS and OTHER.search(n) and re.search(r"(?i)\d\s*hz", str(x.get("value") or ""))):
+                tainted = True
             if n in LABELS:
                 rows.setdefault(n, (g.get("groupName"), re.sub(r"\s+", " ", re.sub(r"<br\s*/?>", "; ", str(x.get("value") or ""))).strip()))
     hz = {l: v for l, (g, v) in rows.items() if re.search(r"(?i)\d\s*hz", v)}
-    if hz and all(PLAIN.fullmatch(v) for v in hz.values()) and len({int(PLAIN.fullmatch(v)[1]) for v in hz.values()}) == 1:
+    if hz and not tainted and all(PLAIN.fullmatch(v) for v in hz.values()) and len({int(PLAIN.fullmatch(v)[1]) for v in hz.values()}) == 1:
         lab = next(l for l in LABELS if l in hz)
         z = int(PLAIN.fullmatch(hz[lab])[1])
         q = "; ".join(f"{l}: {v}" for l, v in hz.items())

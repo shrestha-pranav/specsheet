@@ -1818,8 +1818,8 @@ claim_policies:
     by: A2-monref r40
     at: '2026-12-25'
     evidence: 'team/reports/2026-12-25-A2-monref-r40.md; tests/test_a2_monref_r40.py; local parse of 166 stored models: res.refresh_native 0 -> 10, no other claim changes'
-    parsers: {samsung_monitors@2: 'sha256:e3278e8eb654eee1dd52'}
-  approval: {state: pending}
+    parsers: {samsung_monitors@2: 'sha256:922059ce3d609532bdd2'}
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-25"}
   match:
     extractors: [samsung_monitors@2]
     source_ids: [samsung-us-monitors]
