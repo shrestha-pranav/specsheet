@@ -1,0 +1,5 @@
+- **P2 — Radio-prefix whitelist still misses extra radio items.** [crawler/adapters/_docspec_routerum.py:34](/home/pranavsh/projects/specsheet/crawler/adapters/_docspec_routerum.py:34). Repro: insert `• An independent 5 GHz radio delivers 9999 Mbps.` between `SYN[:9]` and `SYN[9:]`. HEAD emits 688/4320/5760 despite the unreadable fourth radio; the pre-r44 unanchored guard emits nothing. `One dedicated backhaul 5 GHz radio delivers 9999 Mbps.` also bypasses it. This residual bypass predates HEAD’s fix.
+
+Policy checks passed: @3 retired verbatim plus retirement metadata; @4 changes only intended fields; pin matches `fingerprint()`: `sha256:8eeb62d760ac9008a186`.
+
+Tests cover r43b and original P2-2. Eight extractor/cell unittest tests passed. Requested pytest run unavailable (`No module named pytest`). Read-only; no network.
