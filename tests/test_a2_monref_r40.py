@@ -1,5 +1,7 @@
 """A2-monref r40 (2026-12-25): samsung_monitors@2 res.refresh_native only from plain 'N Hz' refresh rows. Pure parse; row values are copied verbatim
-from the stored Samsung spec bundles in raw/samsung-us-monitors (python3 -I tests/test_a2_monref_r40.py)."""
+from the stored Samsung spec bundles in raw/samsung-us-monitors (python3 -I tests/test_a2_monref_r40.py). test_stored_pages reads the committed
+trimmed copy tests/fixtures/samsung_monitors/refresh_bundles.jsonl (raw/ is gitignored, so CI has no store); regenerate it with
+tests/fixtures/samsung_monitors/regen.py when the store or the parser's inputs change."""
 import json, sys, unittest
 from pathlib import Path
 
@@ -10,6 +12,7 @@ import samsung_monitors as S1  # noqa: E402
 import samsung_monitors_r40 as S  # noqa: E402
 import registry  # noqa: E402
 
+FIXTURE = ROOT / "tests" / "fixtures" / "samsung_monitors" / "refresh_bundles.jsonl"
 BASE = [("Display", "Resolution", "FHD (1,920 x 1,080)"), ("Display", "Panel Type", "VA")]
 
 
@@ -69,8 +72,8 @@ class T(unittest.TestCase):
 
     def test_stored_pages(self):
         got = {}
-        for f in (ROOT / "raw" / "samsung-us-monitors" / "blobs").glob("*.json"):
-            b = json.loads(f.read_text())
+        for line in FIXTURE.read_text().splitlines():
+            b = json.loads(line)
             for m in b["specs"] if isinstance(b["specs"], list) else []:
                 code = m["modelCode"].upper()
                 snap = C.Snapshot("sha256:x", C.Ref("samsung-us-monitors", code, "https://www.samsung.com/us/monitors/x/y-sku-%s/" % code.lower()), 200, "2026-12-25T00:00:00Z", "u", {})

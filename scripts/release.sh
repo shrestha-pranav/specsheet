@@ -23,8 +23,13 @@ python3 -I scripts/build.py > /tmp/specsheet-build.log
 node scripts/smoke.mjs
 node scripts/frontend-smoke.mjs
 python3 -I scripts/zero_trace.py > /tmp/specsheet-zero-trace.log || { tail -20 /tmp/specsheet-zero-trace.log; echo "release: free:false host trace in published artifacts" >&2; exit 3; }
-scripts/run-tests.sh > /tmp/specsheet-tests.log || { grep -v '^PASS' /tmp/specsheet-tests.log; echo "release: tests FAILED (full list /tmp/specsheet-tests.log)" >&2; exit 3; }
+# CI parity runs alongside: the same suite over a copy without raw/ state/ docs/api (what GitHub Actions sees), so a test that needs the local
+# store but lacks a skip guard fails here instead of failing CI on every push (2026-12-26).
+scripts/ci-parity.sh > /tmp/specsheet-ci-parity.log 2>&1 & cip=$!
+scripts/run-tests.sh > /tmp/specsheet-tests.log || { kill $cip 2>/dev/null; grep -v '^PASS' /tmp/specsheet-tests.log; echo "release: tests FAILED (full list /tmp/specsheet-tests.log)" >&2; exit 3; }
 tail -1 /tmp/specsheet-tests.log
+wait $cip || { grep -v '^PASS' /tmp/specsheet-ci-parity.log; echo "release: CI-parity tests FAILED (no local store; full list /tmp/specsheet-ci-parity.log)" >&2; exit 3; }
+tail -1 /tmp/specsheet-ci-parity.log
 # Coverage regression guard: a category losing > 5% free records/values vs the live gh-pages coverage.json fails (RELEASE_ALLOW_DROP=1 overrides)
 python3 -I scripts/coverage_guard.py || { echo "release: coverage dropped vs the published site" >&2; exit 4; }
 # Determinism (scripts/determinism.sh, two full builds into temp dirs) is NOT run here: ~7 min on 2026-11-26, over the 60 s budget. Run it by hand.

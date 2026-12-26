@@ -10,6 +10,7 @@ name: tests
 #   test_review10.EndToEnd.* (3)                                           PSREF raw store
 #   test_review3.ReleaseStore.test_page_conflicts_reviewable_and_ids_kept release store
 #   test_zero_trace.Live.test_no_trace_in_served_artifacts                 store + pack
+# scripts/release.sh also runs scripts/ci-parity.sh (the suite over committed files only) so a missing skip guard fails before the push.
 # Not runnable here: scripts/smoke.mjs and scripts/frontend-smoke.mjs (they validate the real dataset, which needs the store).
 # `build.py --no-state` (demo category only) runs AFTER the tests (a built docs/api would un-skip the dataset tests), then zero_trace.py
 # runs its url/label checks over docs/ (no store = no value check). No secrets are used.
