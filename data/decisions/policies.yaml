@@ -1679,34 +1679,35 @@ claim_policies:
     keys:
       kingston-us-ssd: [end.mtbf, end.tbw, end.warranty_years, gen.capacity, gen.device_class, gen.form_factor, hw.controller, hw.controller_vendor,
         hw.dram_type, hw.nand_type, if.pcie_gen, if.pcie_lanes, if.protocol, if.usb_standard, perf.seq_read, perf.seq_write, therm.temp_operating]
-- id: claim/document-spec-r3@2
-  since: '2026-11-25'
-  supersedes: claim/document-spec-r3@1
-  rationale: 'r6 router reissue. Transform docspec-attach-r3@2 (scripts/docspec_r3.py) + extractor docspec-router@2 (crawler/adapters/_docspec_router.py);
-    docspec-tv@1 and docspec-laptop@1 unchanged, TV / laptop binding unchanged. Router @2 reads, besides the @1 cells: NETGEAR Technical
-    Specifications bullet prose (column-aware items; only items opening with a key phrase: "WiFi 7 BE9300 Router Tri-band WiFi", "Tri-band with
-    N streams", "- 6 GHz (2x2)" / "Radio N: IEEE 802.11.. 6GHz" radio rows, "(1) 2.5 Gbps internet port", "(N) ... LAN ports" summed per
-    port group, "(5) ... ports" + "1 WAN & 4 LAN", "Powerful quad-core 2.0 GHz processor"; items under a Satellite(s) / (each) parent never
-    read; a port group with an unreadable port line reads no LAN facts), GL.iNet in-cell sub-labels ("WAN Port: 1 x 2.5G Port", band rows
-    "5GHz: 802.11a/n/ac/ax/be", "Ethernet Port 1 x 2.5G WAN, 1 x 2.5G LAN", CPU "Qualcomm Quad-core @1.1GHz"), Ubiquiti cells with
-    continuation lines (Networking interface LAN/WAN rows, WiFi standards, Processor, MIMO/TX/throughput 6 GHz sub-rows) and the NETGEAR page
-    heading ("Whole Home Tri-band Mesh WiFi 7 System"). New router keys: port.lan_max_mbps, hw.cpu_cores, hw.cpu_ghz, hw.soc_vendor. Binding
-    (routers): datasheet / spec_sheet documents only; multi-model sheets (another catalogued same-brand entity named, even one linked from the
-    same page) bind row-scoped: the fact''s own row must quote this entity and no sibling (identity_scope=row). Per-group facts; a key whose
-    groups disagree reads nothing (UDM-Pro RJ45 WAN 1G vs SFP+ WAN 10G). Affirmative only; 802.11ax + 6 GHz never promoted to 6E; AX class
-    code alone sets nothing; no false / zero from silence. Identity otherwise = r3@1 (verified edge, own identifier quoted, no unlinked
-    same-brand model named).'
+- id: claim/document-spec-r3@3
+  since: '2026-12-26'
+  supersedes: claim/document-spec-r3@2
+  rationale: 'r43 A2-ngdoc (brief team/briefs/coord-2026-12-25-r43-A2-ngdoc-opus.md; rulings team/briefs/coord-2026-12-25-r41-A2-ngdoc-scoping.md). Every
+    rule of claim/document-spec-r3@2 is unchanged (datasheet / spec sheet router reading, TV, laptop, identity, row scoping). Transform docspec-attach-r3@3
+    adds one path: router documents of kind manual are read ONLY by the new extractor docspec-router-um@1 (crawler/adapters/_docspec_routerum.py) and
+    ONLY for wifi.rate_24_mbps / wifi.rate_5_mbps / wifi.rate_5_2_mbps / wifi.rate_6_mbps. Extractor: a lead-in "<router|system> ... provides <N words>
+    WiFi radios that operate simultaneously:" followed by exactly N bullet items "One <band> GHz radio ... for a throughput of <M> Mbps" (complete
+    enumeration or nothing; a lead-in naming a satellite / extender / add-on is never read; the total-throughput sentence is never read; nothing summed,
+    maxed or derived from a class or stream count). Two 5 GHz radios: "5 GHz-1/-2" labels decide, else first-listed = rate_5, second = rate_5_2;
+    mixed / repeated labels or a third 5 GHz radio -> no 5 GHz rate. Identity for manuals: (a) verified linking edge (found_on = the entity''s own
+    page, as @2); (b) series document: every same-brand model token in the text (letter prefix of a catalogued same-brand mfr_model) shares one series
+    stem (letters + first two digits) and it is the entity''s own stem, else nothing binds; (c) multi_model_other_page unchanged (a catalogued
+    same-brand entity named and not linked from the document''s pages blocks; the overlap exemption covers only the entity''s own quoted
+    identifiers); (d) coordinator ruling r43: the list is the mesh SYSTEM''s radios, so only an entity whose own stored page title names a system /
+    router / N-pack binds; an add-on satellite / extender page, or a title naming neither, gets nothing. An entity whose own identifier is quoted keeps identity text_layer; a kit bound through the stem carries conditions identity
+    series_document, identity_variant series, locator.identifiers = the series tokens printed, locator.linked_from. No row scoping for manuals.'
   audit:
-    by: A3-docs r6
-    at: '2026-11-25'
-    evidence: 'team/reports/2026-11-25-a3-r6-router-docs.md; tests/test_docspec_r3.py (NETGEAR bullet sheet, GL.iNet in-cell, Ubiquiti cells,
-      multi-model sheet that must not cross-bind, kit satellite block, @1 cell cases); replay over every stored router datasheet / spec sheet
-      (66) with per-document fact review; TV / laptop facts unchanged vs @1.'
+    by: A2-ngdoc r43
+    at: '2026-12-26'
+    evidence: 'team/reports/2026-12-26-A2-ngdoc-r43.md; tests/test_docspec_routerum.py (stored RBE771_RBE770_UM / RBE971_RBE970_UM text, kit series
+      attach, satellite and undetermined-role pages get nothing, out-of-series token blocks, other-series kit not bound, unlinked catalogued series model blocks, datasheet guard not widened, radio
+      order / labels, fail-closed cases); tests/test_docspec_r3.py, tests/test_docspec_router2.py; replay over the 60 stored router manuals: facts only
+      from RBE771_RBE770_UM, RBE971_RBE970_UM and RBE871_RBE870_UM (the last binds nobody: RBE870 catalogued and not linked from it).'
     parsers:
-      docspec-attach-r3@2: 'sha256:b87c21c80003125b3123'
-  approval: {state: approved, by: shrestha-pranav, at: '2026-11-25', note: owner standing approval 2026-11-24; coordinator reviewed round 2026-11-25d}
+      docspec-attach-r3@3: 'sha256:2c455bf324fe656a1584'
+  approval: {state: pending}
   match:
-    extractors: [docspec-tv@1, docspec-router@2, docspec-laptop@1]
+    extractors: [docspec-tv@1, docspec-router@2, docspec-laptop@1, docspec-router-um@1]
     source_ids: [documents]
     kinds: [official]
     tiers: [manufacturer]
@@ -1714,7 +1715,7 @@ claim_policies:
     require_normalized: true
     keys: [hdmi.count, hdmi.earc, hdmi.has_4k120, hdmi.ports_4k120, refresh.native_hz, panel.backlight, panel.lcd_type, vrr.supported,
       wifi.generation, wifi.band_count, wifi.has_6ghz, port.lan_count, port.wan_speed_mbps, port.lan_max_mbps, hw.cpu_cores, hw.cpu_ghz,
-      hw.soc_vendor, mem.soldered, mem.slots, mem.max, pwr.max_pd_in]
+      hw.soc_vendor, mem.soldered, mem.slots, mem.max, pwr.max_pd_in, wifi.rate_24_mbps, wifi.rate_5_mbps, wifi.rate_5_2_mbps, wifi.rate_6_mbps]
 - id: claim/document-tv-ports@3
   since: '2026-11-26'
   supersedes: claim/document-tv-ports@2
@@ -4381,6 +4382,43 @@ retired_policies:
       - phys.weight
     require_normalized: true
   retired: {at: '2026-11-26', superseded_by: claim/mfr-power-banks-structured@8, reason: 'r7 PPS parser bump (iniu/cuktech/ecoflow/sharge/kuxiu/mophie/anker @5 -> @6); @7 meaning frozen as locked'}
+- id: claim/document-spec-r3@2
+  since: '2026-11-25'
+  supersedes: claim/document-spec-r3@1
+  rationale: 'r6 router reissue. Transform docspec-attach-r3@2 (scripts/docspec_r3.py) + extractor docspec-router@2 (crawler/adapters/_docspec_router.py);
+    docspec-tv@1 and docspec-laptop@1 unchanged, TV / laptop binding unchanged. Router @2 reads, besides the @1 cells: NETGEAR Technical
+    Specifications bullet prose (column-aware items; only items opening with a key phrase: "WiFi 7 BE9300 Router Tri-band WiFi", "Tri-band with
+    N streams", "- 6 GHz (2x2)" / "Radio N: IEEE 802.11.. 6GHz" radio rows, "(1) 2.5 Gbps internet port", "(N) ... LAN ports" summed per
+    port group, "(5) ... ports" + "1 WAN & 4 LAN", "Powerful quad-core 2.0 GHz processor"; items under a Satellite(s) / (each) parent never
+    read; a port group with an unreadable port line reads no LAN facts), GL.iNet in-cell sub-labels ("WAN Port: 1 x 2.5G Port", band rows
+    "5GHz: 802.11a/n/ac/ax/be", "Ethernet Port 1 x 2.5G WAN, 1 x 2.5G LAN", CPU "Qualcomm Quad-core @1.1GHz"), Ubiquiti cells with
+    continuation lines (Networking interface LAN/WAN rows, WiFi standards, Processor, MIMO/TX/throughput 6 GHz sub-rows) and the NETGEAR page
+    heading ("Whole Home Tri-band Mesh WiFi 7 System"). New router keys: port.lan_max_mbps, hw.cpu_cores, hw.cpu_ghz, hw.soc_vendor. Binding
+    (routers): datasheet / spec_sheet documents only; multi-model sheets (another catalogued same-brand entity named, even one linked from the
+    same page) bind row-scoped: the fact''s own row must quote this entity and no sibling (identity_scope=row). Per-group facts; a key whose
+    groups disagree reads nothing (UDM-Pro RJ45 WAN 1G vs SFP+ WAN 10G). Affirmative only; 802.11ax + 6 GHz never promoted to 6E; AX class
+    code alone sets nothing; no false / zero from silence. Identity otherwise = r3@1 (verified edge, own identifier quoted, no unlinked
+    same-brand model named).'
+  audit:
+    by: A3-docs r6
+    at: '2026-11-25'
+    evidence: 'team/reports/2026-11-25-a3-r6-router-docs.md; tests/test_docspec_r3.py (NETGEAR bullet sheet, GL.iNet in-cell, Ubiquiti cells,
+      multi-model sheet that must not cross-bind, kit satellite block, @1 cell cases); replay over every stored router datasheet / spec sheet
+      (66) with per-document fact review; TV / laptop facts unchanged vs @1.'
+    parsers:
+      docspec-attach-r3@2: 'sha256:b87c21c80003125b3123'
+  approval: {state: approved, by: shrestha-pranav, at: '2026-11-25', note: owner standing approval 2026-11-24; coordinator reviewed round 2026-11-25d}
+  match:
+    extractors: [docspec-tv@1, docspec-router@2, docspec-laptop@1]
+    source_ids: [documents]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    require_normalized: true
+    keys: [hdmi.count, hdmi.earc, hdmi.has_4k120, hdmi.ports_4k120, refresh.native_hz, panel.backlight, panel.lcd_type, vrr.supported,
+      wifi.generation, wifi.band_count, wifi.has_6ghz, port.lan_count, port.wan_speed_mbps, port.lan_max_mbps, hw.cpu_cores, hw.cpu_ghz,
+      hw.soc_vendor, mem.soldered, mem.slots, mem.max, pwr.max_pd_in]
+  retired: {at: '2026-12-26', superseded_by: claim/document-spec-r3@3, reason: 'r43 A2-ngdoc: transform docspec-attach-r3@2 -> @3 (router user manuals read by the new extractor docspec-router-um@1 for per-radio rate keys, series-document identity guard); datasheet / TV / laptop rules unchanged; transform fingerprint changed'}
 - id: claim/document-spec-r3@1
   since: '2026-11-25'
   rationale: 'New transform docspec-attach-r3@1 (scripts/docspec_r3.py; extractors docspec-tv@1, docspec-router@1, docspec-laptop@1 in

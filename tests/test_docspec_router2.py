@@ -128,13 +128,15 @@ class RowScoped(Attach):
         self.assertGreaterEqual(st["r3_row_scoped_dropped"], 2)
 
     def test_manual_not_read_for_routers(self):
+        """r3@3 (r43): a router manual is read only by docspec-router-um@1 (rate sentences); its spec cells are never read."""
         d = doc("Model: RS700", "WiFi Standard        WiFi 7 (802.11be)")
         w, ents = self.world("routers", ["RS700"], ("wifi.band_count", 3))
         tmp = self.store("routers", d, ["rs700"])
         disc = tmp / "discovery.json"
         disc.write_text(disc.read_text().replace('"spec_sheet"', '"manual"'))
         st = R3.apply({"routers": w}, [], {}, root=tmp)
-        self.assertEqual(st["r3_kind_skipped:routers"], 1)
+        self.assertEqual(st["r3_docs_parsed:routers:manual"], 1)
+        self.assertNotIn("r3_kind_skipped:routers", st)
         self.assertFalse([c for c, ob in ents["RS700"].claims if ob[0] == R3.SOURCE_ID])
 
 
