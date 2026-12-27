@@ -145,7 +145,8 @@ class EnergyStarWaterHeaters(E._EnergyStarAppliance):
                     if num(r.get(col)) in (0.0, 1.0):
                         blanked.setdefault(r["pd_id"], {})[col] = r.pop(col)
             clean_rows.append(r)
-        draws = {DRAW.get(clean(r.get("draw_pattern")).lower(), "other") if clean(r.get("draw_pattern")) else None for r in clean_rows}
+        draws = {DRAW.get(clean(r.get("draw_pattern")).lower(), "other") if clean(r.get("draw_pattern")) else None for r in clean_rows
+                 if "united states" in (r.get("markets") or "").lower() and clean(r.get("type")).lower() not in self.drop_types}  # same row set as shared parse_rows
         draw = draws.pop() if len(draws) == 1 else None
         if draw in (None, "other"):
             self.quarantine = dict(type(self).quarantine, **{k: (lambda v: DRAW_UNKNOWN) for k in DRAW_KEYS})

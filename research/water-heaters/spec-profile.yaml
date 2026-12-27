@@ -233,8 +233,8 @@ specs:
   type: number
   unit: null
   tier: core
-  conditions: [test_procedure]
-  basis_conditions: [test_procedure]
+  conditions: [test_procedure, draw_pattern]
+  basis_conditions: [test_procedure, draw_pattern]
   facet: {kind: range, column: true}
   why: "The federal efficiency metric (higher is better); heat pumps run 2.8-4.5, gas tankless 0.86-0.98, gas storage 0.64-0.9."
   traps:
@@ -248,8 +248,8 @@ specs:
   type: number
   unit: kWh/yr
   tier: core
-  conditions: [test_procedure]
-  basis_conditions: [test_procedure]
+  conditions: [test_procedure, draw_pattern]
+  basis_conditions: [test_procedure, draw_pattern]
   facet: {kind: range, column: true}
   why: "Running cost for heat pumps."
   traps:
@@ -262,8 +262,8 @@ specs:
   type: number
   unit: therm/yr
   tier: core
-  conditions: [test_procedure]
-  basis_conditions: [test_procedure]
+  conditions: [test_procedure, draw_pattern]
+  basis_conditions: [test_procedure, draw_pattern]
   facet: {kind: range}
   why: "Running cost for gas models."
   traps:
@@ -276,8 +276,8 @@ specs:
   type: number
   unit: gal/yr
   tier: detail
-  conditions: [test_procedure]
-  basis_conditions: [test_procedure]
+  conditions: [test_procedure, draw_pattern]
+  basis_conditions: [test_procedure, draw_pattern]
   facet: false
   why: "Running cost on propane."
   traps:

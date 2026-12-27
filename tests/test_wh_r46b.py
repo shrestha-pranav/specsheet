@@ -79,6 +79,13 @@ class WaterHeaters(unittest.TestCase):
         self.assertEqual(c["energy.uef"]["status"], "unknown", "missing draw pattern = no basis")
         self.assertEqual({f[4] is W.TP for f in W.FIELDS if f[1] in W.DRAW_KEYS}, {True}, "class fields not mutated")
         self.assertNotIn("fields", W.EnergyStarWaterHeaters().__dict__)
+        ca = dict(HPWH, pd_id="9000010", markets="Canada", draw_pattern="Low-Usage")
+        c = claims(parse([HPWH, ca], "ZHP50-T2-AB1", False))
+        self.assertEqual(c["energy.uef"]["value"], 3.7, "Canada-only row does not void the US draw pattern (Codex r46c P2)")
+        prof = yaml.safe_load((CODE / "research" / "water-heaters" / "spec-profile.yaml").read_text())
+        for s in prof["specs"]:
+            if s["key"] in W.DRAW_KEYS:
+                self.assertIn("draw_pattern", s["conditions"], s["key"]); self.assertIn("draw_pattern", s["basis_conditions"], s["key"])
 
     def test_fahrenheit_unit_affine(self):
         """Codex r46b P2: F converts to the Kelvin base (value_base = value*factor + offset)."""
