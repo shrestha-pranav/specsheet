@@ -17,14 +17,15 @@ const ROOT = join(HERE, "..", "..");
 const CATALOGUE = join(HERE, "..", "pack", "match", "catalogue.json");
 const API = join(ROOT, "docs", "api", "v1");
 const FIXTURES = ["match_titles.jsonl", "match_titles_heldout.jsonl"];
-const skip = !existsSync(CATALOGUE) ? "pack/match/catalogue.json not built" : !existsSync(join(API, "categories.json")) ? "docs/api/v1 not built" : false;
+const TITLES = join(ROOT, "raw", "_tests");   // real title sets: local store only (owner rule 2026-12-27, team/ROLES.md "Test fixtures")
+const skip = !existsSync(CATALOGUE) ? "pack/match/catalogue.json not built" : !existsSync(join(API, "categories.json")) ? "docs/api/v1 not built" : !existsSync(join(TITLES, FIXTURES[0])) ? "raw/_tests title sets absent (local store only)" : false;
 
 interface Case { title: string; category?: string; expect?: string | null; fixture?: string }
 
 function cases(): Case[] {
   const out: Case[] = [];
   for (const f of FIXTURES) {
-    for (const ln of readFileSync(join(ROOT, "tests", "fixtures", f), "utf8").split("\n")) {
+    for (const ln of readFileSync(join(TITLES, f), "utf8").split("\n")) {
       if (!ln.trim()) continue;
       const x = JSON.parse(ln);
       out.push({ title: x.title, expect: x.expect ?? null, fixture: f });
@@ -33,7 +34,7 @@ function cases(): Case[] {
   // tests/test_match.py lookalikes
   for (const t of ["Anker 735 Charger (Nano II 65W)", "Anker 737 Charger (GaNPrime 120W)", "Anker Nano II 65W Charger", "Anker 711 Charger (Nano II 30W)",
     "Anker 511 Charger (Nano 3) 30W", "Belkin BoostCharge Pro 108W WCH010 GaN charger $49 at Amazon", "Anker 30W Nano USB-C Charger, 2 Pack",
-    "[title removed 2026-12-27]"]) out.push({ title: t });
+    "Anker 735 Charger (Nano II 65W) 3-port GaN, new"]) out.push({ title: t });
   out.push({ title: "Belkin BoostCharge Pro 108W WCH010", category: "tvs" });
   // adversarial
   out.push(

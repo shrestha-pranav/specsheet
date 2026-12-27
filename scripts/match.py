@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Title -> product matcher over the published static dataset (docs/api/v1). Precision first: no answer beats a wrong answer.
 
-    python3 scripts/match.py "[title removed 2026-12-27]" [--category chargers] [--json]
+    python3 scripts/match.py "Anker 735 Charger (Nano II 65W) 3-port GaN, new" [--category chargers] [--json]
     from match import match; match(title, category=None) -> [ {id, category, brand, name, basis, confidence, evidence} ]
     python3 scripts/match.py --build-aliases [--api docs/api/v1]      (build.py calls write_aliases() after publishing)
 

@@ -13,11 +13,9 @@ FIX = ROOT / "tests" / "fixtures"
 sys.path.insert(0, str(ROOT / "scripts"))
 import source_policy  # noqa: E402
 
-# Files committed before the rule, awaiting an owner ruling. This list may only shrink.
-PENDING_FROZEN = {
-    "documents/a2667-manual.json", "match_titles.jsonl", "match_titles_heldout.jsonl",
-    "pny_sheet/cs2140.txt", "pny_sheet/cs2243.txt", "pny_sheet/cs2342.txt", "pny_sheet/cs3140.txt", "pny_sheet/elitex.txt",
-}
+# Files committed before the rule, awaiting an owner ruling. Empty since 2026-12-27 (all replaced with synthetic data, owner ruling 4A);
+# it may only stay empty.
+PENDING_FROZEN = set()
 HEX64 = re.compile(r"\b[0-9a-f]{64}\b")
 DIGEST = re.compile(r"sha256:[0-9a-f]{12,}")
 META_KEY = re.compile(r"""["']?\b(blob|blobs|group_id|page_url|fetched_at|fetch_time|etag|last_modified|snapshot|snapshot_id|response_headers)\b["']?\s*[:=]""", re.I)

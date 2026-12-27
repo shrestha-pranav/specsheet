@@ -19,8 +19,39 @@ import resolve as R  # noqa: E402
 import source_policy as SP  # noqa: E402
 import yaml  # noqa: E402
 
-FIX = CODE / "tests" / "fixtures" / "documents"
-A2667 = json.loads((FIX / "a2667-manual.json").read_text())
+sys.path.insert(0, str(CODE / "tests"))
+from _local_store import local_only  # noqa: E402
+
+DOCS_STORE = CODE / "raw" / "_documents"
+REAL_MANUAL = DOCS_STORE / "text" / "17114aa711197e6aef0a476ca08b07d40672c77e327d054d5c0e120d9c338b06.json"     # stored text of the real A2667 manual
+
+
+def _blk(*lines):
+    return {"lines": list(lines)}
+
+
+def _syn_manual(model):
+    """Hand-written 3-port charger manual in the style of a vendor leaflet (invented model code, invented numbers, no source text).
+    Page 1: port labels + 'Product Number'. Page 2: conformity line + per-combination output tables (single-port section has PPS)."""
+    p1 = [_blk("USB-C1/C2"), _blk("USB-C1"), _blk("USB-C2"), _blk("USB- A"), _blk(f"Product Number: {model}")]
+    p2 = [_blk(f"This device, model {model}, conforms to the applicable safety directives.", "Contact the maker for the full declaration."),
+          _blk("Input", "AC"),
+          _blk("Use Two Ports:", "USB-C1 + USB-C2 :", "USB-C1: 5.0V 3.0A / 9.0V 3.0A / 15.0V 3.0A", "20.0V 2.0A (40.0W Max)",
+               "PPS: 3.3V-11.0V 3.0A Max (33.0W Max)", "USB-C2: 5.0V 3.0A / 9.0V 2.0A (18.0W Max)"),
+          _blk("USB-C1 + USB-A:", "USB-C1: 5.0V 3.0A / 9.0V 3.0A / 15.0V 2.0A", "20.0V 1.5A (30.0W Max)",
+               "PPS: 3.3V-11.0V 2.0A Max (22.0W Max)", "USB-A: 5.0V 3.0A / 9.0V 2.0A (18.0W Max)"),
+          _blk("Total Output : 65.0W Max"),
+          _blk("Use One Port:", "USB-C1 / USB-C2 :", "5.0V 3.0A / 9.0V 3.0A / 15.0V 3.0A", "20.0V 3.25A (65.0W Max)",
+               "PPS: 3.3V-11.0V 3.25A Max (35.0W Max)", "USB-A: 5.0V 3.0A / 9.0V 2.0A / 12.0V 1.5A (22.5W Max)"),
+          _blk("Use Three Ports:", "USB1 + USB2 + USB3:", "USB-C1: 5.0V 3.0A / 9.0V 3.0A / 15.0V", "20.0V 1.5A (30W Max)",
+               "PPS: 3.3V-11.0V 2.0A Max (22.0W Max)", "USB-C2 + USB-A: 10.0W Max Per Port")]
+    pages = []
+    for n, bl in ((1, p1), (2, p2)):
+        pages.append({"n": n, "method": "text_layer", "blocks": bl, "text": "\n".join(" ".join(b["lines"]) for b in bl)})
+    return {"extractor": "doctext@1", "source": "https://cdn.example/manuals/syn-manual.pdf", "pages": pages}
+
+
+A2667 = _syn_manual("SYN9001")          # synthetic stand-in for the real A2667 manual (real one: RealManual below, local store only)
 PAGE_PORTS = [{"name": "USB-C 1", "type": "usb_c", "direction": "out", "max_w": 65, "fixed_pdos": None, "pps": None},
               {"name": "USB-C 2", "type": "usb_c", "direction": "out", "max_w": 65, "fixed_pdos": None, "pps": None},
               {"name": "USB-A", "type": "usb_a", "direction": "out", "max_w": 22.5, "fixed_pdos": None, "pps": None}]
@@ -49,24 +80,36 @@ def pports(rows):
     return [(r["name"], [t for t in DA.P.port_tokens(r["name"]) if t], r) for r in rows]
 
 
+class RealManual(unittest.TestCase):
+    """Real-data check at release (local store only): the stored text of the real A2667 manual still parses to per-port rows."""
+    @local_only(REAL_MANUAL, why="needs raw/_documents (the stored A2667 manual text)")
+    def test_real_manual_single_port_rows(self):
+        doc = json.loads(REAL_MANUAL.read_text())
+        rows = {r["name"]: r for r in X.power_output(doc)["ports"]}
+        self.assertEqual(set(rows), {"USB-C1 / USB-C2", "USB-A"})
+        self.assertEqual((rows["USB-C1 / USB-C2"]["mode"], rows["USB-C1 / USB-C2"]["pps"], rows["USB-C1 / USB-C2"]["max_w"]), ("single", "3.3-16V 3.25A", 65))
+        self.assertIsNone(rows["USB-A"]["pps"])
+        self.assertIn("A2667", X.full_text(doc))
+
+
 class A2667Manual(unittest.TestCase):
     def test_single_port_rows_only(self):
         rows = {r["name"]: r for r in X.power_output(A2667)["ports"]}
         self.assertEqual(set(rows), {"USB-C1 / USB-C2", "USB-A"})          # combination sections ('Use Two Ports') never set a port
         c = rows["USB-C1 / USB-C2"]
-        self.assertEqual((c["mode"], c["pps"], c["max_w"]), ("single", "3.3-16V 3.25A", 65))
+        self.assertEqual((c["mode"], c["pps"], c["max_w"]), ("single", "3.3-11V 3.25A", 65))
         self.assertEqual(c["fixed_pdos"], "5V3A 9V3A 15V3A 20V3.25A")
         self.assertIsNone(rows["USB-A"]["pps"])
 
     def test_claims_per_port_and_device(self):
-        cs, unattr = DA.claims_for("chargers", parsed(A2667), "manual", "https://cdn.shopify.com/x/A2667_Manual.pdf", pports(PAGE_PORTS))
+        cs, unattr = DA.claims_for("chargers", parsed(A2667), "manual", "https://cdn.shopify.com/x/SYN9001_Manual.pdf", pports(PAGE_PORTS))
         by = {c["key"]: c for c in cs}
         self.assertEqual(unattr, 0)
         ports = {r["name"]: r for r in by["out.ports"]["value"]}
-        self.assertEqual(ports["USB-C 1"]["pps"], "3.3-16V 3.25A")
-        self.assertEqual(ports["USB-C 2"]["pps"], "3.3-16V 3.25A")
+        self.assertEqual(ports["USB-C 1"]["pps"], "3.3-11V 3.25A")
+        self.assertEqual(ports["USB-C 2"]["pps"], "3.3-11V 3.25A")
         self.assertIsNone(ports["USB-A"]["pps"])
-        self.assertEqual((by["pd.pps"]["value"], by["pd.pps_max_voltage"]["value"], by["pd.pps_max_current_a"]["value"]), (True, 16, 3.25))
+        self.assertEqual((by["pd.pps"]["value"], by["pd.pps_max_voltage"]["value"], by["pd.pps_max_current_a"]["value"]), (True, 11, 3.25))
         for c in cs:
             self.assertEqual(c["kind"], "official")
             self.assertEqual(c["conditions"], {"document_kind": "manual", **IDC})
@@ -83,7 +126,7 @@ class A2667Manual(unittest.TestCase):
         r = R.resolve_spec(spec, claims, [])
         self.assertEqual(r["status"], "known")
         self.assertEqual(r["note"], R.MERGE_NOTE)
-        self.assertEqual([p["pps"] for p in r["value"]], ["3.3-16V 3.25A", "3.3-16V 3.25A", None])
+        self.assertEqual([p["pps"] for p in r["value"]], ["3.3-11V 3.25A", "3.3-11V 3.25A", None])
         self.assertEqual([p["max_w"] for p in r["value"]], [65, 65, 22.5])           # page values untouched
         self.assertTrue(R.supports(PAGE_PORTS, r["value"]) and R.supports(doc_val, r["value"]))
         # a document that disagrees with a value the page states stays a visible conflict, never an overwrite
@@ -94,7 +137,7 @@ class A2667Manual(unittest.TestCase):
     def test_scalar_conflict_visible(self):
         spec = {"key": "pd.pps_max_voltage", "type": "number"}
         cs = [{"id": "a", "status": "known", "kind": "official", "cond": {}, "ok": True, "value": 21, "source": "s1"},
-              {"id": "b", "status": "known", "kind": "official", "cond": {"document_kind": "manual"}, "ok": True, "value": 16, "source": "s2"}]
+              {"id": "b", "status": "known", "kind": "official", "cond": {"document_kind": "manual"}, "ok": True, "value": 11, "source": "s2"}]
         self.assertEqual(R.resolve_spec(spec, cs, [])["status"], "conflicted")
         cs[1]["value"] = 21
         r = R.resolve_spec(spec, cs, [])
@@ -166,7 +209,7 @@ class Classification(unittest.TestCase):
     def test_non_english_duplicate(self):
         mk = lambda u: dict(zip(("kind", "lang"), D.classify(u)), url=u, stem=D.stem(u), dedicated=False, categories=["chargers"],
                             found_on=[{"source_id": "anker-us-chargers", "ref": "a1"}])
-        docs = D.decide([mk("https://cdn.shopify.com/f/A2667_Manual_EN.pdf"), mk("https://cdn.shopify.com/f/A2667_Manual_DE.pdf"),
+        docs = D.decide([mk("https://cdn.shopify.com/f/SYN9001_Manual_EN.pdf"), mk("https://cdn.shopify.com/f/SYN9001_Manual_DE.pdf"),
                          mk("https://cdn.shopify.com/f/A9999_Manual_FR.pdf")])
         self.assertEqual([d["decision"] for d in docs], ["fetch", "skip:non_english_duplicate", "fetch"])   # a sole French manual is kept
 
@@ -242,18 +285,18 @@ class _Store:
 
 class IdentityGuard(_Store, unittest.TestCase):
     def test_a2667_attaches_and_mismatch_proposes(self):
-        w, ents = self.world([("A2667", "a2667"), ("A2663", "a2663")])
-        self.store([("A2667_Manual", A2667, ["a2667", "a2663"])])        # the same manual linked from the A2663 page as well
+        w, ents = self.world([("SYN9001", "syn9001"), ("SYN9002", "syn9002")])
+        self.store([("SYN9001_Manual", A2667, ["syn9001", "syn9002"])])        # the same manual linked from the SYN9002 page as well
         ev = []
         st = DA.apply({"chargers": w}, ev, {}, root=self.tmp)
         self.assertEqual((st["attached"], st["proposal_model_not_named"]), (1, 1))
-        got = [c for c, ob in ents["A2667"].claims if ob[0] == DA.SOURCE_ID]
+        got = [c for c, ob in ents["SYN9001"].claims if ob[0] == DA.SOURCE_ID]
         self.assertIn("out.ports", {c["key"] for c in got})
-        self.assertFalse([c for c, ob in ents["A2663"].claims if ob[0] == DA.SOURCE_ID])      # model text does not match: no claim
+        self.assertFalse([c for c, ob in ents["SYN9002"].claims if ob[0] == DA.SOURCE_ID])      # model text does not match: no claim
         prop = [e for e in ev if e[0] == "document_proposal"]
-        self.assertEqual((prop[0][2] is ents["A2663"], prop[0][5]["reason"]), (True, "model_not_named"))
-        src = next(s for k, s in ents["A2667"].srcs.items() if "#page=" in k)
-        self.assertEqual(src["linked_from"], "https://www.anker.com/products/a2667")
+        self.assertEqual((prop[0][2] is ents["SYN9002"], prop[0][5]["reason"]), (True, "model_not_named"))
+        src = next(s for k, s in ents["SYN9001"].srcs.items() if "#page=" in k)
+        self.assertEqual(src["linked_from"], "https://www.anker.com/products/syn9001")
         self.assertTrue(src["url"].endswith(".pdf#page=2"))
 
     def test_multi_model_needs_explicit_row(self):
@@ -401,7 +444,7 @@ class Review6Combination(_Store, unittest.TestCase):
         self.assertEqual(json.dumps(r1, sort_keys=True, default=str), json.dumps(r2, sort_keys=True, default=str))
         sc = {"key": "pd.pps_max_voltage", "type": "number"}
         a = {"id": "a", "status": "known", "kind": "official", "cond": {}, "ok": True, "value": 21, "source": "s1"}
-        b = {"id": "b", "status": "known", "kind": "official", "cond": {"document_kind": "manual", **IDC}, "ok": True, "value": 16, "source": "s2"}
+        b = {"id": "b", "status": "known", "kind": "official", "cond": {"document_kind": "manual", **IDC}, "ok": True, "value": 11, "source": "s2"}
         self.assertEqual(json.dumps(R.resolve_spec(sc, [a, b], []), sort_keys=True, default=str), json.dumps(R.resolve_spec(sc, [b, a], []), sort_keys=True, default=str))
 
 
@@ -484,13 +527,13 @@ class DocumentHostPolicy(unittest.TestCase):
         self.pol = SP.load(p)
 
     def test_inherits_linking_page(self):
-        u = "https://cdn.shopify.com/s/files/1/A2667_Manual.pdf#page=2"
+        u = "https://cdn.shopify.com/s/files/1/SYN9001_Manual.pdf#page=2"
         self.assertFalse(self.pol.allowed(u, "free"))                                   # no linking page: withheld
-        self.assertTrue(self.pol.allowed(u, "free", linked_from="https://www.anker.com/products/a2667"))
-        self.assertTrue(self.pol.allowed({"url": u, "linked_from": "https://www.anker.com/products/a2667"}, "free"))
+        self.assertTrue(self.pol.allowed(u, "free", linked_from="https://www.anker.com/products/syn9001"))
+        self.assertTrue(self.pol.allowed({"url": u, "linked_from": "https://www.anker.com/products/syn9001"}, "free"))
         self.assertFalse(self.pol.allowed(u, "free", linked_from="https://maker-b.example/p"))     # same CDN, other maker's disposition
         self.assertFalse(self.pol.allowed(u, "free", linked_from="https://cdn.shopify.com/other.pdf"))   # no chains
-        self.assertFalse(self.pol.allowed(u, "paid", linked_from="https://www.anker.com/products/a2667"))
+        self.assertFalse(self.pol.allowed(u, "paid", linked_from="https://www.anker.com/products/syn9001"))
 
     def test_validation(self):
         doc = yaml.safe_load((CODE / "data" / "source-policy.yaml").read_text())
