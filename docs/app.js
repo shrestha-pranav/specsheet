@@ -426,7 +426,14 @@
     const title = `${scope.basis || ''}${parts.length ? ` Excluded: ${parts.join('; ')}.` : ''}`;
     return `<p class="preset-cover muted"><span data-cover>Covers ${plural(brands.length, 'brand', 'brands')}${brands.length ? `: ${escapeHtml(coverNames(brands))}` : ''} · ${scope.in_scope.toLocaleString('en-US')} of ${scope.category_total.toLocaleString('en-US')} ${escapeHtml((preset.category_name || preset.category).toLowerCase())} in scope</span></p>`
       + (scope.basis ? `<p class="preset-basis muted" title="${escapeHtml(title)}">${escapeHtml(firstSentence(scope.basis))}</p>` : '')
-      + (notCovered ? `<p class="preset-notcovered muted">Not covered: ${escapeHtml(notCovered)}${(scope.not_covered || []).length > 4 ? ', …' : ''}.</p>` : '');
+      + (notCovered ? `<p class="preset-notcovered muted">Not covered: ${escapeHtml(notCovered)}${(scope.not_covered || []).length > 4 ? ', …' : ''}.</p>` : '')
+      + excludedLine(preset);
+  };
+  // Owner ruling Q5=A (scope.brands_with_data): brands with no value on a key are left out of that key's denominator; the card names them per key.
+  const excludedLine = preset => {
+    const parts = (preset.gate.keys || []).filter(item => item.excluded_brands?.length)
+      .map(item => `${item.label}: ${brandList(item.excluded_brands.slice(0, 6), item.excluded_brands.length)} (${plural(item.excluded_rows || 0, 'row', 'rows')})`);
+    return parts.length ? `<p class="preset-excluded muted" data-excluded>Left out of the count (brand has no value yet): ${escapeHtml(parts.join('; '))}.</p>` : '';
   };
   // "Help fill this" opens the corrections form for the weakest key, with the preset's evidence type prefilled (D9.2).
   const fillRequestUrl = preset => { const params = new URLSearchParams({template:'field-correction.yml', title:`Specification correction: ${preset.gate.label} (${preset.category_name})`, payload:JSON.stringify({category:preset.category, key:preset.gate.key, preset:preset.id, build:BUILD})}); if (preset.evidence_type) params.set('evidence_type', preset.evidence_type); return `${issueBase()}?${params}`; };

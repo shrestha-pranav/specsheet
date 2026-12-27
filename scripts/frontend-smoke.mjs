@@ -331,7 +331,10 @@ function d8Gate(preset, all, facets, scope, minFill = preset.min_fill ?? 0.8, mi
   const pool = all.filter(r => ui.inPresetScope(r, scope));
   const ruledOut = (r, key) => { const own = Object.fromEntries(Object.entries(filters).filter(([k]) => k.startsWith(`f_${key}_`))); const f = facets.filter(x => x.key === key); return !ui.facetPass(r, f, own, true); };
   const by = preset.scope?.by || [];
-  const out = keys.map(key => { const pop = pool.filter(r => !by.some(b => b !== key && ruledOut(r, b)) && r.specs[key]?.status !== 'not_applicable'); return {key, pop, known:pop.filter(r => r.specs[key]?.status === 'known').length, total:pop.length}; });
+  const withData = preset.scope?.brands_with_data || scope?.brands_with_data;   // owner ruling Q5=A: per key, brands with no known value leave the denominator
+  const out = keys.map(key => { let pop = pool.filter(r => !by.some(b => b !== key && ruledOut(r, b)) && r.specs[key]?.status !== 'not_applicable');
+    if (withData) { const has = new Set(pop.filter(r => r.specs[key]?.status === 'known').map(r => r.brand || '')); pop = pop.filter(r => has.has(r.brand || '')); }
+    return {key, pop, known:pop.filter(r => r.specs[key]?.status === 'known').length, total:pop.length}; });
   let covered = null;
   for (const k of out) { const have = new Set(k.pop.filter(r => r.specs[k.key]?.status === 'known' && r.brand).map(r => r.brand)); covered = covered ? new Set([...covered].filter(b => have.has(b))) : have; }
   const coveredList = [...(covered || [])].sort();
@@ -408,6 +411,9 @@ function d8Gate(preset, all, facets, scope, minFill = preset.min_fill ?? 0.8, mi
   for (const f of [0.8, 0.7]) assert.match(ui.presetCard(fake(f)), /Covers 2 brands: Acme, Beta · 10 of 14 laptops in scope/, 'every card carries the coverage line');
   assert.match(ui.presetCard(fake(0.8)), /Maker pages\./, 'and the basis');
   assert.equal(ui.pct(0.796), '79.6%', 'a failing 79.6% never displays as 80%');
+  { const ex = fake(0.7); ex.gate.keys = [{key:'a', label:'Field', known:7, total:10, fill:0.7, excluded_brands:[{brand:'Ring', rows:5}, {brand:'Greenlite', rows:2}], excluded_rows:7}];
+    assert.match(ui.presetCard(ex), /data-excluded>Left out of the count \(brand has no value yet\): Field: Ring, Greenlite \(7 rows\)\./, 'brands_with_data exclusions are named on the card');
+    assert.doesNotMatch(ui.presetCard(fake(0.7)), /data-excluded/, 'no exclusion line without exclusions'); }
   // The unknown filter: unknown is never no, and only unknown rows are "might match".
   const bool = {key:'b', type:'bool', facet:true}, unknownRow = {specs:{}}, noRow = {specs:{b:{status:'known', value:false}}}, yesRow = {specs:{b:{status:'known', value:true}}};
   assert.equal(ui.facetPass(unknownRow, [bool], {f_b_value:'yes'}, false), false); assert.equal(ui.facetPass(unknownRow, [bool], {f_b_value:'yes'}, true), true, 'unknown might match');
