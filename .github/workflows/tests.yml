@@ -1,4 +1,5 @@
 name: tests
+# Fast tier: every push / PR, no browser. Slow tier (browser-guard tests with Playwright): .github/workflows/slow.yml, weekly + on demand.
 # A3-rob r11. Runs what works from committed files alone: raw/, state/ (specsheet.sqlite), docs/api/ and api-worker/pack/ are gitignored,
 # so CI never has the store or a built dataset. Every tests/test_*.py runs; tests needing local-only data skip themselves (unittest skip),
 # and scripts/run-tests.sh prints the skip count per file. Local-only (skipped in CI, run by scripts/release.sh on roxy):
