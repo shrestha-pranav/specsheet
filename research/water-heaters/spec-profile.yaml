@@ -49,12 +49,18 @@ units:
   - {unit: Btu/h, base: W, factor: 0.29307107}
   - {unit: gal/yr, base: gal/yr, factor: 1}
   - {unit: kWh/yr, base: kWh/yr, factor: 1}
+  - {unit: F, base: K, factor: 0.5555555555555556, offset: 255.37222222222223}
 conditions:
 - id: test_procedure
   label: DOE test procedure
   type: enum
   enum: [appendix_e, maker_unstated]
   description: 'Basis of a UEF, first-hour, flow or annual-energy figure: 10 CFR 430 Subpart B Appendix E (UEF, in force since 2015-06-12). Pre-2015 Energy Factor (EF) figures are a different scale and never mix. ES pbpq-swnu rows are current-procedure by construction.'
+- id: draw_pattern
+  label: DOE draw pattern
+  type: enum
+  enum: [very_small, low, medium, high]
+  description: 'Appendix E draw pattern a UEF / annual-energy figure was rated at (from first-hour rating or max GPM). Values at different draw patterns never compare; ES rows whose re-filings disagree leave these keys unknown.'
 groups:
 - {id: general, label: "General & identity", order: 0}
 - {id: config, label: "Configuration", order: 1}

@@ -57,12 +57,37 @@ class WaterHeaters(unittest.TestCase):
         c = claims(parse([HPWH], "ZHP50-T2-AB1", False))
         self.assertEqual((c["config.es_type"]["value"], c["config.hpwh_type"]["value"]), ("heat_pump", "integrated_240v"))
         self.assertEqual((c["capacity.tank_gal"]["value"], c["capacity.first_hour_gal"]["value"], c["energy.uef"]["value"]), (47, 63, 3.7))
-        self.assertEqual(c["energy.uef"]["conditions"], {"test_procedure": "appendix_e"})
+        self.assertEqual(c["energy.uef"]["conditions"], {"test_procedure": "appendix_e", "draw_pattern": "high"})
+        self.assertEqual(c["energy.annual_kwh"]["conditions"], {"test_procedure": "appendix_e", "draw_pattern": "high"})
+        self.assertEqual(c["capacity.first_hour_gal"]["conditions"], {"test_procedure": "appendix_e"})
         self.assertEqual((c["elec.voltage"]["value"], c["noise.dba"]["value"], c["hpwh.compressor_cutoff_low_f"]["value"]), (240, 49, 37))
         self.assertEqual((c["refrigerant.type"]["value"], c["refrigerant.gwp"]["value"]), ("r1234yf", 4))
         self.assertEqual(c["conn.protocols"]["value"], ["cta2045", "wifi"])
         self.assertIs(c["gen.is_pattern"]["value"], False)
         self.assertNotIn("energy.annual_therms", c, "blank gas column on an electric unit = unknown, no claim")
+
+    def test_draw_pattern_disagreement_fails_closed(self):
+        """Codex r46b P2: re-filings with the same UEF but different draw patterns must not leave UEF known with no comparable basis."""
+        a, b = dict(HPWH), dict(HPWH, pd_id="9000009", draw_pattern="Low-Usage")
+        c = claims(parse([a, b], "ZHP50-T2-AB1", False))
+        self.assertEqual(c["config.draw_pattern"]["status"], "unknown")
+        for k in W.DRAW_KEYS[:2]:
+            self.assertEqual(c[k]["status"], "unknown", k)
+            self.assertNotIn("value", c[k])
+        self.assertEqual(c["capacity.tank_gal"]["value"], 47, "draw-independent keys unaffected")
+        c = claims(parse([dict(HPWH, draw_pattern="")], "ZHP50-T2-AB1", False))
+        self.assertEqual(c["energy.uef"]["status"], "unknown", "missing draw pattern = no basis")
+        self.assertEqual({f[4] is W.TP for f in W.FIELDS if f[1] in W.DRAW_KEYS}, {True}, "class fields not mutated")
+        self.assertNotIn("fields", W.EnergyStarWaterHeaters().__dict__)
+
+    def test_fahrenheit_unit_affine(self):
+        """Codex r46b P2: F converts to the Kelvin base (value_base = value*factor + offset)."""
+        prof = yaml.safe_load((CODE / "research" / "water-heaters" / "spec-profile.yaml").read_text())
+        u = {x["unit"]: x for x in prof["units"]["custom"]}["F"]
+        self.assertEqual(u["base"], "K")
+        for f, k in ((32, 273.15), (212, 373.15), (-40, 233.15)):
+            self.assertAlmostEqual(f * u["factor"] + u["offset"], k, places=6)
+        self.assertIn("draw_pattern", {c["id"] for c in prof["conditions"]})
 
     def test_tankless_placeholders_blanked_and_btu_unscaled(self):
         pr = parse([TANKLESS], "QT-199-**", True)

@@ -119,6 +119,10 @@ PATTERN_KEYS = ("cert.energy_star", "cert.es_date", "gen.is_pattern", "config.es
                 "capacity.tank_gal", "capacity.first_hour_gal", "flow.max_gpm", "energy.uef", "energy.annual_kwh", "energy.annual_therms",
                 "refrigerant.type")
 TANKLESS_BLANK = ("storage_volume_gallons", "tank_height_inches", "tank_diameter_inches")
+# UEF and annual energy are rated at one draw pattern and never compare across patterns (spec-profile energy.uef): the pattern is carried as a
+# measurement condition; a group whose rows disagree on (or omit) the draw pattern leaves these keys unknown (fail closed, Codex r46b P2).
+DRAW_KEYS = ("energy.uef", "energy.annual_kwh", "energy.annual_therms", "energy.annual_propane_gal")
+DRAW_UNKNOWN = "draw pattern missing or disagreeing across rows: rated value has no comparable basis; quarantined"
 
 
 class EnergyStarWaterHeaters(E._EnergyStarAppliance):
@@ -141,7 +145,16 @@ class EnergyStarWaterHeaters(E._EnergyStarAppliance):
                     if num(r.get(col)) in (0.0, 1.0):
                         blanked.setdefault(r["pd_id"], {})[col] = r.pop(col)
             clean_rows.append(r)
-        pr = self._parse_rows(snap, h, clean_rows)
+        draws = {DRAW.get(clean(r.get("draw_pattern")).lower(), "other") if clean(r.get("draw_pattern")) else None for r in clean_rows}
+        draw = draws.pop() if len(draws) == 1 else None
+        if draw in (None, "other"):
+            self.quarantine = dict(type(self).quarantine, **{k: (lambda v: DRAW_UNKNOWN) for k in DRAW_KEYS})
+        else:
+            self.fields = [(c, k, u, f, dict(cond, draw_pattern=draw) if k in DRAW_KEYS else cond) for c, k, u, f, cond in FIELDS]
+        try:
+            pr = self._parse_rows(snap, h, clean_rows)
+        finally:
+            self.__dict__.pop("fields", None); self.__dict__.pop("quarantine", None)
         if blanked:
             pr.fingerprints["placeholder_blanked"] = blanked
         return pr
