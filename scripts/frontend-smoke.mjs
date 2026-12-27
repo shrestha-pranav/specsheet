@@ -331,7 +331,7 @@ function d8Gate(preset, all, facets, scope, minFill = preset.min_fill ?? 0.8, mi
   const pool = all.filter(r => ui.inPresetScope(r, scope));
   const ruledOut = (r, key) => { const own = Object.fromEntries(Object.entries(filters).filter(([k]) => k.startsWith(`f_${key}_`))); const f = facets.filter(x => x.key === key); return !ui.facetPass(r, f, own, true); };
   const by = preset.scope?.by || [];
-  const withData = preset.scope?.brands_with_data || scope?.brands_with_data;   // owner ruling Q5=A: per key, brands with no known value leave the denominator
+  const withData = Boolean(preset.scope?.brands_with_data);   // owner ruling Q5=A: per key, brands with no known value leave the denominator
   const out = keys.map(key => { let pop = pool.filter(r => !by.some(b => b !== key && ruledOut(r, b)) && r.specs[key]?.status !== 'not_applicable');
     if (withData) { const has = new Set(pop.filter(r => r.specs[key]?.status === 'known').map(r => r.brand || '')); pop = pop.filter(r => has.has(r.brand || '')); }
     return {key, pop, known:pop.filter(r => r.specs[key]?.status === 'known').length, total:pop.length}; });
