@@ -1,0 +1,515 @@
+# r46b water-heaters pilot (2026-12-27): ENERGY STAR only (pbpq-swnu, 1,382 rows live 2026-12-27: 719 heat pump, 464 gas tankless, 73 gas storage,
+# 71 gas-fired storage residential-duty commercial, 55 solar; 595 rows have '*' wildcard model numbers; 180 are Canada-only).
+# Dataset metadata documents the wildcard: "an asterisk symbol (*) represents a letter, and a number symbol (#) a digit" (the sentence before says
+# 'any letter or digit'); same ambiguity and same strict_letter ruling as freezers (research/freezers/spec-profile.yaml header).
+profile_format: specsheet.category-profile/1
+category: water-heaters
+version: 0.1
+label: Water heaters
+market: US
+status: draft
+scope: 'Residential and residential-duty water heaters sold in the US: heat pump (hybrid electric), gas tankless, gas storage, gas-fired storage residential-duty commercial, and solar with electric or gas backup, tested under DOE 10 CFR 430 Subpart B Appendix E (UEF). Electric resistance tanks are not in ENERGY STAR and not covered by this pilot. Commercial water heaters excluded.'
+identity:
+  levels:
+  - level: family
+    label: Line
+    meaning: 'Marketing line (Rheem ProTerra, Rinnai RU, Navien NPE). Browse only; never passes values down.'
+    key_schemes: [mfr_family]
+    inherits: false
+  - level: model
+    label: Model number / certified pattern
+    meaning: 'A concrete maker model (Rheem PROPH50 T2 RH351 DC) or an ENERGY STAR pattern row (one certified basic model with wildcards).'
+    key_schemes: [mfr_model, x_energystar_model_pattern]
+    inherits: true
+  - level: package
+    label: Trade item / UPC
+    meaning: 'UPC (filed on 81 of 1,382 rows); covered-UPC lookup alias on a pattern row, never a merge key.'
+    key_schemes: [gtin]
+    inherits: true
+  primary_key: 'Maker model number as filed with ENERGY STAR (suffix letters and revision tails included). ES pattern strings are a separate key scheme. Retail titles and line names are aliases.'
+  per_brand:
+    rheem: 'Rheem, Ruud and Richmond are three ES brand_name values for one partner (Rheem Sales Company); model strings differ only by brand prefix (PROPH50 T2 RH351 / PROUH50 T0 RU120). Not folded: same technology, different brand.'
+    rinnai: 'RU199iN style, plus parenthesised alternates such as (RX199I) REU-NB3237FF-US; the parenthesised text is part of the string, never split on its comma.'
+    a_o_smith: 'GT15-540-NO 1** style: trailing ** = revision letters/digits; State, American and Reliance are separate ES brand_name values.'
+    navien: 'NPE-240A2 style; human_only for maker pages.'
+  schemes:
+  - {scheme: mfr_family, level: family}
+  - {scheme: mfr_model, level: model, normalize: upper_strip_spaces}
+  - {scheme: x_energystar_model_pattern, level: model, pattern: '[*#/]', normalize: upper_strip_spaces}
+  - {scheme: x_energystar_pd_id, level: model}
+  - {scheme: gtin, issuer: GS1, level: package, alias_only: true}
+  variant_axes: []
+  model_defining: [config.es_type, capacity.tank_gal, energy.uef]
+  note: 'Join rules as freezers/refrigerators identity.note (exact normalised brand + model, additional_model_information tokens, coverage edges only, re-filings latest-date with disagreement = unknown, Canada-only rows dropped). Model cells with a comma inside parentheses (31 rows) are ONE string.'
+units:
+  system: us_customary
+  custom:
+  - {unit: gal/min, base: m3/s, factor: 0.0000630901964}
+  - {unit: therm/yr, base: kWh/yr, factor: 29.3001111}
+  - {unit: Btu/h, base: W, factor: 0.29307107}
+  - {unit: gal/yr, base: gal/yr, factor: 1}
+  - {unit: kWh/yr, base: kWh/yr, factor: 1}
+conditions:
+- id: test_procedure
+  label: DOE test procedure
+  type: enum
+  enum: [appendix_e, maker_unstated]
+  description: 'Basis of a UEF, first-hour, flow or annual-energy figure: 10 CFR 430 Subpart B Appendix E (UEF, in force since 2015-06-12). Pre-2015 Energy Factor (EF) figures are a different scale and never mix. ES pbpq-swnu rows are current-procedure by construction.'
+groups:
+- {id: general, label: "General & identity", order: 0}
+- {id: config, label: "Configuration", order: 1}
+- {id: capacity, label: "Capacity", order: 2}
+- {id: flow, label: "Flow", order: 3}
+- {id: energy, label: "Energy & certification", order: 4}
+- {id: elec, label: "Electrical", order: 5}
+- {id: hpwh, label: "Heat pump", order: 6}
+- {id: noise, label: "Noise", order: 7}
+- {id: dims, label: "Size & fit", order: 8}
+- {id: refrigerant, label: "Refrigerant", order: 9}
+- {id: conn, label: "Connectivity", order: 10}
+specs:
+- key: gen.brand
+  label: "Brand"
+  group: general
+  type: enum
+  enum: [rheem, ruud, richmond, rinnai, a_o_smith, state, american, navien, bradford_white, noritz, takagi, lochinvar, friedrich, midea, ge, lg, bosch]
+  enum_open: true
+  unit: null
+  tier: core
+  level: family
+  facet: {kind: enum, column: true}
+  why: "Filter. Rheem files under three ES brand names (Rheem, Ruud, Richmond) and A. O. Smith under four (A. O. Smith, State, American, Reliance/John Wood families)."
+  traps:
+  - "ES brand_name is the filing brand, not the partner: Ruud and Richmond are Rheem Sales Company filings, State / American / A. O. Smith are A. O. Smith Corporation filings, and Lochinvar also files under A. O. Smith / American names. Never fold on the partner column."
+  - "Retail private labels are filed under their own brand_name; keep them as filed."
+  sources: [ES brand_name]
+  example: "rheem"
+- key: gen.is_pattern
+  label: "Certified pattern (covers several SKUs)"
+  group: general
+  type: bool
+  unit: null
+  tier: important
+  facet: {kind: bool}
+  why: "This row is one certified basic model whose model string contains wildcards (about 43% of water-heater rows); the buyer matches their SKU to it."
+  traps:
+  - "Derived from the model string only ('*'; 595 of 1,382 ES rows). Strict wildcard: '*' = one letter, '#' = one digit (dataset metadata) - but the same metadata sentence says 'any letter or digit'; the pilot uses strict_letter like freezers, see open question in the build report."
+  sources: [ES model_number]
+  example: false
+- key: config.es_type
+  label: "Type (ENERGY STAR)"
+  group: config
+  type: enum
+  enum: [heat_pump, gas_tankless, gas_storage, gas_storage_rdc, solar_electric_backup, solar_gas_backup]
+  unit: null
+  tier: core
+  facet: {kind: enum, column: true}
+  why: "The first water-heater decision: heat pump (electric, UEF 3+), gas tankless, gas storage, or solar."
+  traps:
+  - "gas_storage_rdc = 'Gas-fired Storage Residential-duty Commercial' (71 rows): a commercial-class tank rated under the residential-duty UEF procedure; do not merge with gas_storage."
+  - "Solar rows (55) carry only SUEF / collector / OG-300 columns: no UEF, no first-hour rating mapped; they never sort in a UEF facet."
+  sources: [ES type]
+  example: "heat_pump"
+- key: config.hpwh_type
+  label: "Heat pump configuration"
+  group: config
+  type: enum
+  enum: [integrated_240v, integrated_120v, split]
+  unit: null
+  tier: important
+  facet: {kind: enum}
+  why: "A 120 V integrated unit plugs into a normal outlet (no 240 V circuit); split systems put the compressor outdoors."
+  traps:
+  - "Blank on every non-heat-pump row: unknown / not applicable, never 'none'."
+  sources: [ES heat_pump_type]
+  example: "integrated_240v"
+- key: config.fuel
+  label: "Fuel"
+  group: config
+  type: list
+  items: enum
+  enum: [natural_gas, propane, electric]
+  enum_open: true
+  unit: null
+  tier: core
+  facet: {kind: enum, column: true}
+  why: "Gas type decides installability (natural gas vs propane); many units convert."
+  traps:
+  - "ES cell 'Natural Gas, Propane' = convertible or dual rated: a set, order not meaningful. Blank on solar rows (30): unknown."
+  sources: [ES fuel]
+  example: [natural_gas, propane]
+- key: config.vent_type
+  label: "Vent type"
+  group: config
+  type: list
+  items: enum
+  enum: [power_vent, power_direct_vent, direct_vent]
+  enum_open: true
+  unit: null
+  tier: important
+  facet: {kind: enum}
+  why: "Decides whether a replacement fits the existing flue (direct vent = PVC through the wall)."
+  traps:
+  - "Cell order varies ('Power Vent,Power Direct Vent' vs the reverse): a set. Blank on electric rows: not applicable."
+  sources: [ES vent_type]
+  example: [power_direct_vent]
+- key: config.draw_pattern
+  label: "Intended usage (draw pattern)"
+  group: config
+  type: enum
+  enum: [very_small, low, medium, high]
+  unit: null
+  tier: important
+  facet: {kind: enum}
+  why: "The DOE draw pattern the UEF was measured under (roughly household size)."
+  traps:
+  - "UEF is only comparable inside the same draw pattern: a high-usage 0.95 and a low-usage 0.95 are different test loads."
+  sources: [ES draw_pattern]
+  example: "high"
+- key: capacity.tank_gal
+  label: "Tank volume"
+  group: capacity
+  type: number
+  unit: gal
+  tier: core
+  facet: {kind: range, column: true}
+  why: "Storage capacity; pairs with first-hour rating."
+  traps:
+  - "PLACEHOLDER VALUES: on gas tankless rows ES stores 0 or 1 (295 of 464) although 'Storage Volume is not applicable for gas tankless'. The adapter blanks them (unknown); never show 1 gal. Solar rows use solar_tank_volume_gallons (not mapped)."
+  - "Nominal vs rated volume: ES holds the DOE rated figure (a '50 gal' tank is often 46-48)."
+  sources: [ES storage_volume_gallons]
+  example: 46
+- key: capacity.first_hour_gal
+  label: "First hour rating"
+  group: capacity
+  type: number
+  unit: gal
+  tier: core
+  conditions: [test_procedure]
+  basis_conditions: [test_procedure]
+  facet: {kind: range, column: true}
+  why: "Hot water delivered in the first hour of use from a full tank: the size figure that matches household demand."
+  traps:
+  - "Storage heaters only (heat pump, gas storage, gas-fired storage RDC); tankless use flow.max_gpm instead; never converted between the two."
+  sources: [ES first_hour_rating_gallons]
+  example: 51
+- key: flow.max_gpm
+  label: "Maximum flow"
+  group: flow
+  type: number
+  unit: gal/min
+  tier: core
+  conditions: [test_procedure]
+  basis_conditions: [test_procedure]
+  facet: {kind: range, column: true}
+  why: "Tankless headline: gallons per minute at the rated temperature rise."
+  traps:
+  - "Rated at a stated temperature rise (ES does not state it); winter inlet water gives lower real flow. Blank on tank models."
+  sources: [ES maximum_gallons_per_minute]
+  example: 5.8
+- key: flow.min_gpm
+  label: "Minimum activation flow"
+  group: flow
+  type: number
+  unit: gal/min
+  tier: detail
+  conditions: [test_procedure]
+  basis_conditions: [test_procedure]
+  facet: false
+  why: "Lowest flow at which a tankless unit fires; below it you get cold water."
+  traps:
+  - "Tankless only."
+  sources: [ES minimum_gallons_per_minute]
+  example: 1.0
+- key: energy.uef
+  label: "Uniform Energy Factor (UEF)"
+  group: energy
+  type: number
+  unit: null
+  tier: core
+  conditions: [test_procedure]
+  basis_conditions: [test_procedure]
+  facet: {kind: range, column: true}
+  why: "The federal efficiency metric (higher is better); heat pumps run 2.8-4.5, gas tankless 0.86-0.98, gas storage 0.64-0.9."
+  traps:
+  - "Compare only within the same fuel/type AND the same draw pattern; a heat-pump UEF of 3.5 and a gas UEF of 0.95 are different scales (electric resistance ~0.9-0.95)."
+  - "Test procedure is 10 CFR 430 Appendix E; pre-2015 EF figures never mix."
+  sources: [ES uniform_energy_factor_uef, EnergyGuide label]
+  example: 3.0
+- key: energy.annual_kwh
+  label: "Electricity use"
+  group: energy
+  type: number
+  unit: kWh/yr
+  tier: core
+  conditions: [test_procedure]
+  basis_conditions: [test_procedure]
+  facet: {kind: range, column: true}
+  why: "Running cost for heat pumps."
+  traps:
+  - "DOE test-load figure at the stated draw pattern, not your bill."
+  sources: [ES electric_usage_kwh_yr]
+  example: 1082
+- key: energy.annual_therms
+  label: "Natural gas use"
+  group: energy
+  type: number
+  unit: therm/yr
+  tier: core
+  conditions: [test_procedure]
+  basis_conditions: [test_procedure]
+  facet: {kind: range}
+  why: "Running cost for gas models."
+  traps:
+  - "Gas rows only; electric rows blank (unknown), never 0."
+  sources: [ES therms_year_for_natural_gas]
+  example: 178
+- key: energy.annual_propane_gal
+  label: "Propane use"
+  group: energy
+  type: number
+  unit: gal/yr
+  tier: detail
+  conditions: [test_procedure]
+  basis_conditions: [test_procedure]
+  facet: false
+  why: "Running cost on propane."
+  traps:
+  - "Present only when the unit is rated for propane."
+  sources: [ES gallons_year_for_propane]
+  example: 194.53
+- key: energy.input_btu_h
+  label: "Gas input rate"
+  group: energy
+  type: number
+  unit: Btu/h
+  tier: important
+  facet: {kind: range}
+  why: "Burner size; decides gas line and venting sizing."
+  traps:
+  - "TRAP: the ES column is named '...thousand_btu_per_hour' but holds plain Btu/hr (199000 = 199,000 Btu/h; header says 'Btu/hr'). Never scaled by 1000."
+  sources: [ES input_rate_for_gas_thousand_btu_per_hour]
+  example: 199000
+- key: energy.input_kw
+  label: "Electric input"
+  group: energy
+  type: number
+  unit: kW
+  tier: detail
+  facet: false
+  why: "Heating element / compressor input."
+  traps:
+  - "Heat pump rows list the compressor+element input; not the same as the breaker size."
+  sources: [ES electric_input_kw]
+  example: 1.3
+- key: energy.recovery_eff_pct
+  label: "Recovery efficiency"
+  group: energy
+  type: number
+  unit: '%'
+  tier: detail
+  facet: false
+  why: "How well heat reaches the water."
+  traps:
+  - "Gas rows: thermal efficiency (< 100). Heat pump rows: values 350-457, an effectiveness above 100 %; never compare gas with heat pump on this key."
+  sources: [ES recovery_efficiency]
+  example: 98
+- key: elec.voltage
+  label: "Voltage"
+  group: elec
+  type: number
+  unit: V
+  tier: important
+  facet: {kind: range}
+  why: "120 V heat pumps need no new circuit; 240 V units do."
+  traps:
+  - "Filed on heat-pump rows only (input_volts_for_hpwh); gas models are blank: unknown, not 120."
+  - "Values 220 and 230 (12 rows) are nominal 240 V filings; kept as filed."
+  sources: [ES input_volts_for_hpwh]
+  example: 240
+- key: elec.max_amps
+  label: "Maximum amps"
+  group: elec
+  type: number
+  unit: A
+  tier: detail
+  facet: false
+  why: "Breaker and wiring size (heat pump) or control power (gas)."
+  traps:
+  - "Gas units are control-board amps (0.7-5), not a circuit size."
+  sources: [ES max_amps]
+  example: 15
+- key: hpwh.compressor_cutoff_low_f
+  label: "Compressor cut-off (low)"
+  group: hpwh
+  type: number
+  unit: F
+  tier: important
+  facet: {kind: range}
+  why: "Ambient temperature below which the heat pump stops and falls back to electric resistance; matters for cold garages and basements."
+  traps:
+  - "26 rows (210 / 220) are not temperatures: quarantined to unknown, raw kept."
+  - "89 rows list exactly 1.0, which looks like a unit/placeholder filing; kept as filed, flagged for review."
+  sources: [ES lower_compressor_cut_off_temp_for_hpwh_f]
+  example: 37
+- key: hpwh.compressor_cutoff_high_f
+  label: "Compressor cut-off (high)"
+  group: hpwh
+  type: number
+  unit: F
+  tier: detail
+  facet: false
+  why: "Ambient temperature above which the compressor stops."
+  traps:
+  - "Filed on 113 rows only."
+  sources: [ES upper_compressor_cut_off_temp_for_hpwh_f]
+  example: 107.6
+- key: noise.dba
+  label: "Sound level"
+  group: noise
+  type: number
+  unit: dBA
+  tier: important
+  facet: {kind: range}
+  why: "Heat pumps are audible in living spaces."
+  traps:
+  - "Measured per the NEEA Advanced Water Heating Specification (ES metadata), filed on only 166 rows (156 heat pump): blank is unknown."
+  sources: [ES sound_pressure_level]
+  example: 49
+- key: dims.height_in
+  label: "Overall height"
+  group: dims
+  type: number
+  unit: in
+  tier: important
+  facet: {kind: range}
+  why: "Fit in the closet / alcove."
+  traps:
+  - "ES column is 'Water Heater Height'; filed on tankless (461) and 7 heat-pump rows. Tank models carry tank height and diameter instead (dims.tank_*); never sum height_to_vent."
+  sources: [ES water_heater_height_inches]
+  example: 22
+- key: dims.width_in
+  label: "Width"
+  group: dims
+  type: number
+  unit: in
+  tier: important
+  facet: {kind: range}
+  why: "Fit."
+  traps:
+  - "Tankless rows only (water_heater_width_inches)."
+  sources: [ES water_heater_width_inches]
+  example: 18
+- key: dims.depth_in
+  label: "Depth"
+  group: dims
+  type: number
+  unit: in
+  tier: important
+  facet: {kind: range}
+  why: "Fit."
+  traps:
+  - "Tankless rows only (water_heater_depth_inches)."
+  sources: [ES water_heater_depth_inches]
+  example: 11
+- key: dims.tank_height_in
+  label: "Tank height"
+  group: dims
+  type: number
+  unit: in
+  tier: important
+  facet: {kind: range}
+  why: "Fit under a ceiling or in a closet (heat pumps are tall, 60-80 in)."
+  traps:
+  - "Tank models. On gas tankless rows ES stores 0 / 1 as a placeholder: blanked by the adapter."
+  sources: [ES tank_height_inches]
+  example: 65
+- key: dims.tank_diameter_in
+  label: "Tank diameter"
+  group: dims
+  type: number
+  unit: in
+  tier: important
+  facet: {kind: range}
+  why: "Fit through doors and in alcoves."
+  traps:
+  - "Same tankless placeholder (0 / 1) blanked."
+  sources: [ES tank_diameter_inches]
+  example: 22.3
+- key: refrigerant.type
+  label: "Refrigerant"
+  group: refrigerant
+  type: enum
+  enum: [r134a, r744, r513a, r1234yf, r32, other]
+  enum_open: true
+  unit: null
+  tier: detail
+  facet: {kind: enum}
+  why: "Heat pump refrigerant (CO2 R-744 and low-GWP R-513A / R-1234yf are the newer options)."
+  traps:
+  - "Heat pump rows only; ES spells the same gas several ways (R-1234YF / R1234YF, R-513A / R513A): normalised to the R-number. 'R-744 (CO2)' = r744."
+  sources: [ES refrigerant_type]
+  example: "r134a"
+- key: refrigerant.gwp
+  label: "Refrigerant GWP"
+  group: refrigerant
+  type: number
+  unit: null
+  tier: detail
+  facet: false
+  why: "Climate impact of a leak."
+  traps:
+  - "Only from an explicit 'GWP' token."
+  sources: [ES refrigerant_with_gwp]
+  example: 1430
+- key: conn.connected
+  label: "Connected capable"
+  group: conn
+  type: bool
+  unit: null
+  tier: important
+  facet: {kind: bool}
+  why: "Grid-connected (demand response / time-of-use) models qualify for some utility rebates."
+  traps:
+  - "ES 'connected' = demand-response capable (CTA-2045 port), not necessarily app control."
+  sources: [ES connected_capable]
+  example: true
+- key: conn.protocols
+  label: "Connectivity"
+  group: conn
+  type: list
+  items: enum
+  enum: [wifi, bluetooth, cta2045, other]
+  enum_open: true
+  unit: null
+  tier: detail
+  facet: {kind: enum}
+  why: "How a connected unit talks to the grid or an app."
+  traps:
+  - "CTA-2045 is a utility demand-response port, not a home-network protocol."
+  sources: [ES connects_using]
+  example: [cta2045, wifi]
+- key: cert.energy_star
+  label: "ENERGY STAR certified"
+  group: energy
+  type: bool
+  unit: null
+  tier: core
+  absence: [unknown, not_published, conflicted]
+  facet: {kind: bool, column: true}
+  why: "Rebate and efficiency filter (many utility and federal heat-pump rebates key on it)."
+  traps:
+  - "ES lists only certified models: absent from pbpq-swnu = UNKNOWN, never false. 180 of 1,382 rows are Canada-only and dropped."
+  - "Wildcard pattern rows (`*`): one certified basic model. Transfer list (pattern_keys): cert.*, config.es_type / hpwh_type / fuel / draw_pattern, capacity.tank_gal / first_hour_gal, flow.max_gpm, energy.uef / annual_kwh / annual_therms, refrigerant.type. NOT per SKU: dimensions, voltage, noise, connectivity, cut-off temperatures, UPC, price."
+  sources: [ES pbpq-swnu row, date_certified]
+  example: true
+- key: cert.es_date
+  label: "Certified on"
+  group: energy
+  type: date
+  unit: null
+  tier: detail
+  facet: false
+  why: "Dates the certification."
+  sources: [ES date_certified]
+  example: "2023-02-23"

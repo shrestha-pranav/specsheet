@@ -1,0 +1,14 @@
+name: Water heaters
+description: "US residential water heaters (heat pump, gas tankless, gas storage, solar) by maker model number and by ENERGY STAR certified pattern (one certified basic model whose model string carries wildcards, shown as its own row and flagged): type, fuel, UEF under DOE Appendix E, tank volume and first-hour rating (storage) or maximum flow in gallons per minute (tankless), annual kWh / therms, voltage, sound level (dBA, heat pumps), compressor cut-off temperature, size, refrigerant, connected. Source: ENERGY STAR Certified Water Heaters (U.S. EPA). Absent from ENERGY STAR = unknown, never 'not certified'. Electric resistance tanks are not ENERGY STAR and are not in this pilot."
+columns: [config.es_type, energy.uef, capacity.first_hour_gal, flow.max_gpm, capacity.tank_gal, cert.energy_star]
+# r46b pilot: same pattern-entity rules as freezers (scripts/escover_strict.py, '*' = one letter, '#' = one digit).
+features: [es_pattern_entities]
+es_patterns: {source: energystar-water-heaters, wildcard: strict_letter}
+brand_aliases: {ao_smith: a_o_smith, a_o_smith_corporation: a_o_smith, ge_profile: ge, reliance_water_heaters: reliance, gsw_water_heaters: gsw,
+  american_standard_water_heaters: american_standard, vaughn_thermal: vaughn}
+brand_names: {rheem: Rheem, ruud: Ruud, richmond: Richmond, rinnai: Rinnai, a_o_smith: A. O. Smith, state: State, american: American, navien: Navien,
+  bradford_white: Bradford White, noritz: Noritz, takagi: Takagi, lochinvar: Lochinvar, friedrich: Friedrich, midea: Midea, ge: GE Appliances (GE / Profile),
+  lg: LG, bosch: Bosch, reliance: Reliance, gsw: GSW, john_wood: John Wood, giant: Giant, laars: Laars, htp: HTP}
+identity_scope:
+  cross_market_brands: "*"
+  market_scoped_brands: []

@@ -1,0 +1,13 @@
+# r46b water-heaters pilot discovery (US), 2026-12-27. ES endpoint verified read-only with the shared crawler UA family, 1 request per 1.5 s, no maker site contacted.
+# status: adapter = built; blocked / human_only = no agent collection (category-survey-r2 s.0); not_probed = later round (robots + terms first).
+cross_brand_sources:
+  energystar:
+    status: adapter            # crawler/adapters/energystar_waterheaters.py, raw/energystar-water-heaters
+    url: https://data.energystar.gov/resource/pbpq-swnu.json   # Socrata, paged $limit 1000, robots Crawl-delay 1 (we wait 1.5 s); column metadata /api/views/pbpq-swnu.json
+    rows: "1,382 rows on 2026-12-27 (719 heat pump, 464 gas tankless, 73 gas storage, 71 gas-fired storage RDC, 55 solar); 180 Canada-only; 595 wildcard model numbers; 1,193 US model groups"
+    note: pattern rows are their own entities (x_energystar_model_pattern); concrete SKUs link via covered_by_certification proposals only
+manufacturers:
+  rheem:     {status: not_probed, how: 'Rheem / Ruud / Richmond (one partner, Rheem Sales Company; 411 ES rows, 30% of the dataset). Re-read rheem.com robots + terms before any fetch; pilot is ES only.'}
+  rinnai:    {status: not_probed, how: 'rinnai.us (25 ES rows). Re-read robots + terms before any fetch; pilot is ES only.'}
+  a_o_smith: {status: human_only, how: 'A. O. Smith (also State, American, Reliance filings; ~300 rows) is a human_only candidate: no crawl added (owner brief r46b). ES values only.'}
+  navien:    {status: human_only, how: 'Navien (13 ES rows) is a human_only candidate: no crawl added (owner brief r46b). ES values only.'}
