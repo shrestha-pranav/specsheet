@@ -22,4 +22,5 @@ tmp=$(mktemp -d /tmp/specsheet-ci-parity.XXXXXX); trap 'rm -rf "$tmp"' EXIT; tra
 git ls-files -z -co --exclude-standard | while IFS= read -r -d '' f; do [ -e "$f" ] && printf '%s\0' "$f"; done \
   | tar --null -T - -cf - | tar -xf - -C "$tmp"
 cd "$tmp"
+export SPECSHEET_CI_PARITY=1   # tests/_local_store.py: store-backed tests skip here as in CI (under release.sh RELEASE=1 they would fail)
 scripts/run-tests.sh "${files[@]}"

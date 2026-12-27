@@ -1,7 +1,7 @@
 """A2-monref r40 (2026-12-25): samsung_monitors@2 res.refresh_native only from plain 'N Hz' refresh rows. Pure parse; row values are copied verbatim
-from the stored Samsung spec bundles in raw/samsung-us-monitors (python3 -I tests/test_a2_monref_r40.py). test_stored_pages reads the committed
-trimmed copy tests/fixtures/samsung_monitors/refresh_bundles.jsonl (raw/ is gitignored, so CI has no store); regenerate it with
-tests/fixtures/samsung_monitors/regen.py when the store or the parser's inputs change."""
+from the stored Samsung spec bundles in raw/samsung-us-monitors (python3 -I tests/test_a2_monref_r40.py). Model codes in the synthetic cases are
+invented. test_stored_pages reads the real store (roxy, release); SyntheticPages is its CI twin (owner 2026-12-27: no verbatim source copies in
+committed fixtures, see tests/_local_store.py)."""
 import json, sys, unittest
 from pathlib import Path
 
@@ -11,13 +11,15 @@ import _contract as C  # noqa: E402
 import samsung_monitors as S1  # noqa: E402
 import samsung_monitors_r40 as S  # noqa: E402
 import registry  # noqa: E402
+sys.path.insert(0, str(ROOT / "tests"))
+from _local_store import local_only  # noqa: E402
 
-FIXTURE = ROOT / "tests" / "fixtures" / "samsung_monitors" / "refresh_bundles.jsonl"
+BLOBS = ROOT / "raw" / "samsung-us-monitors" / "blobs"
 BASE = [("Display", "Resolution", "FHD (1,920 x 1,080)"), ("Display", "Panel Type", "VA")]
 
 
-def run(rows, code="LC27FG70FQNXZA"):
-    snap = C.Snapshot("sha256:x", C.Ref("samsung-us-monitors", code, "https://www.samsung.com/us/monitors/x/y-sku-lc27fg70fqnxza/"), 200, "2026-12-25T00:00:00Z", "u", {})
+def run(rows, code="LS27SYN144NXZA"):
+    snap = C.Snapshot("sha256:x", C.Ref("samsung-us-monitors", code, "https://www.samsung.com/us/monitors/x/y-sku-ls27syn144nxza/"), 200, "2026-12-25T00:00:00Z", "u", {})
     groups = {}
     for g, n, v in BASE + rows:
         groups.setdefault(g, []).append({"name": n, "value": v})
@@ -65,15 +67,16 @@ class T(unittest.TestCase):
 
     def test_v1_claims_unchanged(self):
         rows = [("Display", "Frame Rate", "144Hz")]
-        a = {c["key"]: c["value"] for c in S1.parse_bundle(C.Snapshot("sha256:x", C.Ref("samsung-us-monitors", "LC27FG70FQNXZA", "https://www.samsung.com/us/monitors/x/y-sku-lc27fg70fqnxza/"), 200, "2026-12-25T00:00:00Z", "u", {}),
-             {"group_id": "1", "specs": [{"modelCode": "LC27FG70FQNXZA", "fullSpecs": [{"groupName": "Display", "specList": [{"name": n, "value": v} for g, n, v in BASE + rows]}]}]}).claims}
+        a = {c["key"]: c["value"] for c in S1.parse_bundle(C.Snapshot("sha256:x", C.Ref("samsung-us-monitors", "LS27SYN144NXZA", "https://www.samsung.com/us/monitors/x/y-sku-ls27syn144nxza/"), 200, "2026-12-25T00:00:00Z", "u", {}),
+             {"group_id": "1", "specs": [{"modelCode": "LS27SYN144NXZA", "fullSpecs": [{"groupName": "Display", "specList": [{"name": n, "value": v} for g, n, v in BASE + rows]}]}]}).claims}
         b = vals(run(rows))
         self.assertTrue(all(b[k] == v for k, v in a.items()))
 
+    @local_only(BLOBS, why="stored Samsung spec bundles")
     def test_stored_pages(self):
         got = {}
-        for line in FIXTURE.read_text().splitlines():
-            b = json.loads(line)
+        for f in BLOBS.glob("*.json"):
+            b = json.loads(f.read_text())
             for m in b["specs"] if isinstance(b["specs"], list) else []:
                 code = m["modelCode"].upper()
                 snap = C.Snapshot("sha256:x", C.Ref("samsung-us-monitors", code, "https://www.samsung.com/us/monitors/x/y-sku-%s/" % code.lower()), 200, "2026-12-25T00:00:00Z", "u", {})
@@ -83,6 +86,54 @@ class T(unittest.TestCase):
         self.assertEqual(len(got), 10)
         for code, c in got.items():
             self.assertRegex(c["quote"], r"^(?:(?:Frame Rate|Refresh Rate(?: \(Hz\))?): \d{2,3}Hz(?:; )?)+$", code)
+            self.assertNotRegex(c["quote"], r"(?i)max|oc\b|overclock|up to")
+
+
+def bundle(code, rows, display=True):
+    """Synthetic spec API bundle (invented model code; shape of the /us/gapi Specs response, no fetch metadata)."""
+    groups = {}
+    for g, n, v in (BASE if display else []) + rows:
+        groups.setdefault(g, []).append({"name": n, "value": v})
+    return {"group_id": "0", "specs": [{"modelCode": code, "fullSpecs": [{"groupName": g, "specList": l} for g, l in groups.items()]}]}
+
+
+# (model code, rows, expected res.refresh_native or None). Covers what test_stored_pages asserts over the real store: plain figures under each
+# label read; 'Max' / 'up to' / ranges / split ports / OC / overclock / extra refresh rows / disagreeing rows withheld; non-monitor bundle silent.
+SYNTHETIC = [
+    ("LS24SYN060", [("Display", "Frame Rate", "60Hz")], 60),
+    ("LS27SYN075", [("Display", "Refresh Rate (Hz)", "75 Hz")], 75),
+    ("LS27SYN100", [("Display", "Refresh Rate", "100Hz")], 100),
+    ("LS27SYN144", [("Display", "Frame Rate", "144Hz"), ("Features", "Refresh Rate", "144 Hz")], 144),
+    ("LS27SYN165", [("Display", "Frame Rate", "165Hz"), ("Features", "Refresh Rate Optimizor", "Yes")], 165),
+    ("LS32SYN240", [("Display", "Frame Rate", "240Hz")], 240),
+    ("LS27SYNBR2", [("Display", "Frame Rate", "144Hz<br>165Hz")], None),
+    ("LS27SYNMAX", [("Display", "Frame Rate", "Max 144Hz")], None),
+    ("LS27SYNUPT", [("Display", "Frame Rate", "Up to 180Hz")], None),
+    ("LS27SYNRNG", [("Display", "Frame Rate", "48~144Hz")], None),
+    ("LS27SYNSPL", [("Display", "Frame Rate", "60Hz (DP : Max 120Hz)")], None),
+    ("LS27SYNOC1", [("Display", "Frame Rate", "144Hz (OC 165Hz)")], None),
+    ("LS27SYNOC2", [("Display", "Frame Rate", "144Hz"), ("Features", "Overclock", "Yes")], None),
+    ("LS27SYNXRR", [("Display", "Frame Rate", "144Hz"), ("Features", "Max Refresh Rate", "165Hz")], None),
+    ("LS27SYNDIS", [("Display", "Frame Rate", "60Hz"), ("Features", "Refresh Rate", "75Hz")], None),
+    ("LS27SYNNOR", [("Display", "Response Time", "1ms")], None),
+    ("LS00SYNACC", [("General", "Frame Rate", "60Hz")], None),
+]
+
+
+class SyntheticPages(unittest.TestCase):
+    """CI twin of T.test_stored_pages over hand-written bundles with explicit expectations."""
+
+    def test_expected_native(self):
+        got = {}
+        for code, rows, want in SYNTHETIC:
+            snap = C.Snapshot("sha256:x", C.Ref("samsung-us-monitors", code, "https://www.samsung.com/us/monitors/x/y-sku-%s/" % code.lower()), 200, "2026-12-25T00:00:00Z", "u", {})
+            cs = [c for c in S.parse_bundle(snap, bundle(code, rows, display=not code.startswith("LS00"))).claims if c["key"] == "res.refresh_native"]
+            self.assertEqual([c["value"] for c in cs], [] if want is None else [want], code)
+            if cs:
+                got[code] = cs[0]
+        self.assertEqual(len(got), sum(1 for x in SYNTHETIC if x[2] is not None))
+        for code, c in got.items():
+            self.assertRegex(c["quote"], r"^(?:(?:Frame Rate|Refresh Rate(?: \(Hz\))?): \d{2,3} ?Hz(?:; )?)+$", code)
             self.assertNotRegex(c["quote"], r"(?i)max|oc\b|overclock|up to")
 
 

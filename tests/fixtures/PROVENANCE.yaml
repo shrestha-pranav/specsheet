@@ -1,0 +1,14 @@
+# Provenance of every committed file under tests/fixtures/ (checked by tests/test_fixture_hygiene.py; a file not listed here fails CI).
+# Rule (owner 2026-12-27, team/ROLES.md "Test fixtures"): committed test fixtures never contain verbatim source responses from sources without
+# licence_grant; use synthetic data; real-data checks run on roxy at release (tests/_local_store.py).
+#   origin: synthetic  hand-written, invented model codes, no fetch metadata
+#   origin: licensed   verbatim from `host`, whose data/source-policy.yaml entry has licence_grant: true (the test checks it)
+#   origin: pending    verbatim/derived from a source without licence_grant, committed before the rule; owner ruling open, do not add more
+# Entries are glob patterns relative to tests/fixtures/.
+files:
+  - {glob: "PROVENANCE.yaml", origin: synthetic, note: "this file"}
+  - {glob: "source-policy/*.yaml", origin: synthetic, note: "invented policy docs (data.cert.example)"}
+  - {glob: "synthetic/**", origin: synthetic, note: "CI twins of store-backed tests (2026-12-27)"}
+  - {glob: "pny_sheet/*.txt", origin: pending, host: www.pny.com, note: "pdftotext of PNY sell sheets (r29); licence_grant false; owner ruling open 2026-12-27"}
+  - {glob: "documents/a2667-manual.json", origin: pending, host: www.anker.com, note: "excerpt of Anker A2667 manual (cdn.shopify document host, inherits anker); owner ruling open 2026-12-27"}
+  - {glob: "match_titles*.jsonl", origin: pending, note: "deal-listing titles; may be copied from retail/deal sites; owner ruling open 2026-12-27"}

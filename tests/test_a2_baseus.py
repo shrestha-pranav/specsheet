@@ -4,11 +4,13 @@ skip when raw/ is absent.
 
   python3 -m unittest tests.test_a2_baseus
 """
-import sys, unittest
+import gzip, json, sys, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts")); sys.path.insert(0, str(ROOT / "crawler" / "adapters"))
+sys.path.insert(0, str(ROOT / "tests"))
+from _local_store import local_only  # noqa: E402
 import yaml  # noqa: E402
 import _contract as C  # noqa: E402
 import baseus_store as B  # noqa: E402
@@ -108,6 +110,8 @@ class TitleFigure(unittest.TestCase):
 
 
 class Stored(unittest.TestCase):
+    @local_only(ROOT / "raw" / "baseus-us-chargers" / "snapshots.jsonl", ROOT / "raw" / "baseus-us-powerbanks" / "snapshots.jsonl",
+                why="reads the stored Baseus store pages")
     def test_stored(self):
         for cls in (B.BaseusChargers, B.BaseusPowerbanks):
             ad = cls()
@@ -123,6 +127,55 @@ class Stored(unittest.TestCase):
                 if m:
                     models.setdefault(m[0], []).append(key)
             self.assertTrue(models)
+
+
+class FakeStore:
+    """In-memory BlobReader: snapshot id -> gzipped product JSON (the shape fetch() stores)."""
+    def __init__(self, docs):
+        self.docs = {f"sha256:syn{i}": gzip.compress(json.dumps(d).encode()) for i, d in enumerate(docs)}
+
+    def read(self, snapshot, ext):
+        return self.docs[snapshot]
+
+
+class SyntheticStored(unittest.TestCase):
+    """CI twin of Stored.test_stored: invented product pages through parse(); at most one mfr_model each, the expected model where one is derivable."""
+    def parse_all(self, cls, pages):
+        ad = cls()
+        st = FakeStore([{"product": p} for _, p in pages])
+        out = {}
+        for i, (key, _) in enumerate(pages):
+            sn = C.Snapshot(f"sha256:syn{i}", C.Ref(ad.source_id, key, f"https://www.baseus.example/products/{key}", {"model_suffix": ""}), 200, "2026-12-27T00:00:00Z", "u", {})
+            pr = ad.parse(sn, st, None)
+            out[key] = ([x["value"] for x in pr.identifiers if x["scheme"] == "mfr_model"], pr)
+        return out
+
+    def test_chargers(self):
+        out = self.parse_all(B.BaseusChargers, [
+            ("syn-charger", {"title": "Baseus SynGo AH99 3-Port Fast Charger 100W", "variants": [{"sku": "SYN0010001", "price": "39.99"}]}),
+            ("syn-two-models", {"title": "Baseus SynGo AH98 + CJ97 Fast Charger 65W", "variants": [{"sku": "SYN0020001"}]}),
+            ("syn-sku-only", {"title": "Baseus Syn Wall Charger 30W", "variants": [{"sku": "CCSY030001"}, {"sku": "CCSY030002"}]}),
+            ("syn-empty", {}),
+        ])
+        self.assertEqual(out["syn-charger"][0], ["AH99"])
+        self.assertEqual(out["syn-two-models"][0], [], "two title models: ambiguous, no model")
+        self.assertEqual(out["syn-sku-only"][0], ["CCSY0300"], "one SKU stem falls back to the SKU model")
+        self.assertEqual(out["syn-empty"][0], [])
+        for key, (m, _) in out.items():
+            self.assertLessEqual(len(m), 1, key)
+        self.assertEqual({c["key"]: c["value"] for c in out["syn-charger"][1].claims}["out.max_total_w"], 100.0)
+
+    def test_powerbanks(self):
+        out = self.parse_all(B.BaseusPowerbanks, [
+            ("syn-pb", {"title": "Baseus SynFill FC99 Power Bank 20000mAh 100W", "variants": [{"sku": "SYNPB0001"}]}),
+            ("syn-pb-sku", {"title": "Baseus Syn Power Bank 10000mAh", "variants": [{"sku": "PPSY000214"}]}),
+            ("syn-pb-two", {"title": "Baseus Syn Power Bank", "variants": [{"sku": "CCSY030001"}, {"sku": "CCSZ040102"}]}),
+        ])
+        self.assertEqual(out["syn-pb"][0], ["FC99"])
+        self.assertEqual(out["syn-pb-sku"][0], ["PPSY000214"])
+        self.assertEqual(out["syn-pb-two"][0], [], "two SKU stems: no model")
+        self.assertEqual({c["key"]: c["value"] for c in out["syn-pb"][1].claims}["cap.cell_mah"], 20000)
+        self.assertTrue([m for m, _ in out.values() if m])
 
 
 class Policy(unittest.TestCase):

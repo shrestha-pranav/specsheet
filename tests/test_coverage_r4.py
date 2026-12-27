@@ -8,6 +8,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "crawler" / "adapters"))
+sys.path.insert(0, str(ROOT / "tests"))
+from _local_store import local_only  # noqa: E402
 import _contract as C  # noqa: E402
 import kingston_ssd as K  # noqa: E402
 
@@ -46,10 +48,27 @@ class KingstonTitle(unittest.TestCase):
         self.assertEqual(names[0], "NV2 PCIe 4.0 NVMe SSD")       # model-level name first: import names every configuration after it
         self.assertFalse([n for n in names if URL.search(n)])
 
+    def test_synthetic_titles_never_url(self):
+        """CI twin of test_stored_datasheets: invented datasheet text layers (header placements/spacings of the URL line), expected titles explicit."""
+        cases = [
+            ("SYN-A1", "                         kingston.com/ssd\nSYN Alpha PCIe 4.0 NVMe SSD\nSPECIFICATIONS\n", "SYN Alpha PCIe 4.0 NVMe SSD"),
+            ("SYN-A2", "k i n g s t o n . c o m /s s d\nSYN Beta NVME PCIE\n", "SYN Beta NVME PCIE"),
+            ("SYN-A3", "\n\n  www.kingston.com  \nhttps://www.kingston.com/ssd\nSYN Gamma SATA SSD\n", "SYN Gamma SATA SSD"),
+            ("SYN-A4", "Kingston . com / ssd\nSYN Delta 2.5 SSD\n", "SYN Delta 2.5 SSD"),
+            ("SYN-A5", "SYN Epsilon M.2 SSD\nkingston.com/ssd\n", "SYN Epsilon M.2 SSD"),
+            ("SYN-A6", "  \nwww.kingston.com\n", "SYN-A6"),
+            ("SYN-A7", "", "SYN-A7"),
+            ("SYN-A8", "kingston.com/ssd\nhttps://example.invalid/x\n", "SYN-A8"),
+        ]
+        for key, txt, want in cases:
+            with self.subTest(key=key):
+                t = K.doc_title(txt, key)
+                self.assertEqual(t, want)
+                self.assertFalse(URL.search(t))
+
+    @local_only(ROOT / "raw" / "kingston-us-ssd" / "snapshots.jsonl", why="stored Kingston datasheet PDFs (raw/)")
     def test_stored_datasheets(self):
         log = ROOT / "raw" / "kingston-us-ssd" / "snapshots.jsonl"
-        if not log.exists():
-            self.skipTest("no raw/ store")
         bad = []
         for line in log.read_text().splitlines():
             r = json.loads(line)

@@ -10,6 +10,7 @@ sys.path[:0] = [str(CODE / "scripts"), str(CODE / "crawler"), str(CODE / "crawle
 import _docspec_routerum as UM  # noqa: E402
 import docspec_r3 as R3  # noqa: E402
 from test_docspec_r3 import Attach, doc, kv  # noqa: E402
+from _local_store import local_only  # noqa: E402
 
 TEXT = CODE / "raw" / "_documents" / "text"
 UM770 = TEXT / "c9f482fdfafb4a261b9d8edd5a98624361b6349c4781485370a774f7cec377f5.json"     # GDC/RBE773/RBE771_RBE770_UM.pdf
@@ -43,7 +44,20 @@ def quad(r1, r2):
 
 
 class Extractor(unittest.TestCase):
-    @unittest.skipUnless(UM770.exists() and UM970.exists(), "stored NETGEAR UM text (raw/) is local only")
+    def test_synthetic_um_rates(self):
+        """CI twin of test_stored_manuals: invented UM text (SYN- models, invented rates) for the tri-band and quad-band shapes."""
+        tri = doc("The SYN Tri-Band WiFi 7 Mesh System provides three WiFi radios that operate simultaneously:",
+                  "•   One 2.4 GHz radio that supports IEEE 802.11be for a throughput of 500 Mbps",
+                  "•   One 5 GHz radio that supports IEEE 802.11be for a throughput of 3000 Mbps",
+                  "•   One 6 GHz radio that supports IEEE 802.11be for a throughput of 4000 Mbps",
+                  "The SYN router (model SYN100) connects to your modem. The total WiFi throughput is 7500 Mbps.")
+        got = UM.rates(tri)
+        self.assertEqual(kv(got), {"wifi.rate_24_mbps": 500, "wifi.rate_5_mbps": 3000, "wifi.rate_6_mbps": 4000})
+        self.assertNotIn(7500, [f["value"] for f in got])
+        self.assertEqual(kv(UM.rates(quad("5 GHz-1", "5 GHz-2"))),      # first-listed 5 GHz radio = rate_5 (ruling 2)
+                         {"wifi.rate_24_mbps": 1147, "wifi.rate_5_mbps": 5765, "wifi.rate_5_2_mbps": 8647, "wifi.rate_6_mbps": 11530})
+
+    @local_only(UM770, UM970, why="stored NETGEAR UM text (raw/_documents/text)")
     def test_stored_manuals(self):
         self.assertEqual(kv(UM.rates(load(UM770))), {"wifi.rate_24_mbps": 688, "wifi.rate_5_mbps": 4320, "wifi.rate_6_mbps": 5760})
         self.assertEqual(kv(UM.rates(load(UM970))), {"wifi.rate_24_mbps": 1147, "wifi.rate_5_mbps": 5765, "wifi.rate_5_2_mbps": 8647,

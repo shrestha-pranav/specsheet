@@ -9,6 +9,8 @@ import _contract as C  # noqa: E402
 import _powerstation as PS  # noqa: E402
 import shopify_pwr_r37 as SP  # noqa: E402
 
+sys.path.insert(0, str(ROOT / "tests")); from _local_store import local_only  # noqa: E402
+
 RAW = ROOT / "raw" / "bluetti-us-stations"
 PR100 = {"OUTPUT / AC Output": "1,800W Max., 120V, 50Hz / 60Hz", "INPUT / AC Input (Charging + Bypass)": "1,800W Max.", "INPUT / Voltage": "120VAC",
          "INPUT / DC Input": "1,000W Max., 12V-60V, 20A Max.", "INPUT / AC + DC Charging": "1,200W Max.", "INPUT / AC Charging Time": "45min to 80%, 70min to 100%"}
@@ -55,7 +57,7 @@ class T(unittest.TestCase):
         self.assertEqual(run({"INPUT / AC Input": "2,300W Max.", "INPUT / Max Input": "2,400W, with AC + Solar Input"}), [2300])
         self.assertEqual(run({"INPUT / AC Power Input (Turbo Mode)": "950W Max."}), [950])
 
-    @unittest.skipUnless((RAW / "snapshots.jsonl").exists(), "raw/ is not tracked; real stored fixture needs the local crawl")
+    @local_only(RAW / "snapshots.jsonl", why="real stored BLUETTI Premium 100 V2 page in raw/bluetti-us-stations")
     def test_stored_page(self):
         snaps = {}
         for line in (RAW / "snapshots.jsonl").read_text().splitlines():
@@ -67,6 +69,36 @@ class T(unittest.TestCase):
         pr = SP.BluettiStations().parse(snap, B(), None)
         cl = [c for c in pr.claims if c["key"] == "in.ac_w"]
         self.assertEqual(cl, [], "Charging + Bypass and AC + DC rows are not an AC-only charging figure")
+
+
+# ---- synthetic twin (CI, no store): invented SYN- pages through the full parse() (page HTML -> blocks -> identity -> claims) ----
+def syn_page(rows):
+    out, last = "", None
+    for k, v in rows.items():
+        sec, lab = k.split(" / ", 1)
+        if sec != last:
+            out += f'<h4 class="uk-text-600 uk-h4">{sec}</h4>'; last = sec
+        out += f'<div><span class="uk-h5 uk-text-500 uk-margin-remove">{lab}</span></div><div class="uk-width-expand"><span>{v}</span></div>'
+    return out
+
+
+class SynBlobs:
+    def __init__(self, d): self.d = d
+    def read(self, h, ext): return gzip.compress(json.dumps(self.d).encode())
+
+
+def syn_ac_w(rows):
+    prod = {"title": "SYN Test Portable Power Station", "variants": [{"sku": "SYN9-US-BLK", "title": "Default"}]}
+    snap = C.Snapshot("sha256:x", C.Ref("bluetti-us-stations", "syn-test", "https://www.bluettipower.com/products/syn-test"), 200, "2026-01-01T00:00:00Z", "u", {})
+    pr = SP.BluettiStations().parse(snap, SynBlobs({"page": syn_page(rows), "product": prod}), None)
+    return sorted(c["value"] for c in pr.claims if c["key"] == "in.ac_w")
+
+
+class SyntheticPages(unittest.TestCase):
+    def test_synthetic_pages(self):
+        self.assertEqual(syn_ac_w({"INPUT / AC Input (Charging + Bypass)": "1,800W Max.", "INPUT / AC + DC Charging": "1,200W Max.",
+                                   "INPUT / DC Input": "1,000W Max., 12V-60V, 20A Max."}), [])       # bypass + combined rows: unknown
+        self.assertEqual(syn_ac_w({"INPUT / AC Input": "1,500W Max.", "INPUT / AC + DC Charging": "1,200W Max."}), [1500])    # plain row wins
 
 
 if __name__ == "__main__":

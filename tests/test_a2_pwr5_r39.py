@@ -1,12 +1,14 @@
 """A2-pwr5 r39 (2026-12-25): ecoflow_stations@10 out.ac_outlets from 'AC Output' '<N>A(xM)' socket types.
 Pure parse; rows copied verbatim from stored pages in raw/ecoflow-us-stations (python3 -I tests/test_a2_pwr5_r39.py)."""
-import json, sys, unittest
+import gzip, json, sys, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "crawler" / "adapters"))
 import _contract as C  # noqa: E402
 import shopify_pwr_r39 as SP  # noqa: E402
+
+sys.path.insert(0, str(ROOT / "tests")); from _local_store import local_only  # noqa: E402
 
 RAW = ROOT / "raw" / "ecoflow-us-stations"
 
@@ -61,7 +63,7 @@ class T(unittest.TestCase):
         ad.widen(pr, snap, "M1", {"AC Output": "20A(x4)"})
         self.assertEqual([c["value"] for c in pr.claims], [6])
 
-    @unittest.skipUnless((RAW / "snapshots.jsonl").exists(), "raw/ is not tracked; real stored fixture needs the local crawl")
+    @local_only(RAW / "snapshots.jsonl", why="real stored EcoFlow pages in raw/ecoflow-us-stations")
     def test_stored_pages(self):
         snaps = {}
         for line in (RAW / "snapshots.jsonl").read_text().splitlines():
@@ -78,6 +80,32 @@ class T(unittest.TestCase):
         self.assertEqual(oc("ecoflow-delta-3-ultra-plus-portable-power-station-3072wh"), [5])
         self.assertEqual(oc("delta-3-plus-portable-power-station"), [6])         # unchanged (shared mapper)
         self.assertEqual(oc("delta-3-classic-portable-power-station"), [])
+
+
+# ---- synthetic twin (CI, no store): invented SYN- pages through the full parse() (page HTML -> blocks -> identity -> widen) ----
+def syn_page(rows):
+    return "<h2>Specs</h2>" + "".join(f'<p class="pdp-specs-title">{k}</p><div></div><div class="pdp-specs-content">{v}</div>' for k, v in rows.items()) + "</section>"
+
+
+class SynBlobs:
+    def __init__(self, d): self.d = d
+    def read(self, h, ext): return gzip.compress(json.dumps(self.d).encode())
+
+
+def syn_oc(ac_output):
+    prod = {"title": "SYN Zeta Portable Power Station", "variants": [{"sku": "SYN-ZETA9-US", "title": "Default"}]}
+    snap = C.Snapshot("sha256:x", C.Ref("ecoflow-us-stations", "syn-zeta", "https://us.ecoflow.com/products/syn-zeta"), 200, "2026-01-01T00:00:00Z", "u", {})
+    pr = SP.EcoflowStations().parse(snap, SynBlobs({"page": syn_page({"AC Output": ac_output}), "product": prod}), None)
+    return sorted(c["value"] for c in pr.claims if c["key"] == "out.ac_outlets")
+
+
+class SyntheticPages(unittest.TestCase):
+    def test_synthetic_pages(self):
+        self.assertEqual(syn_oc("120V~60Hz 3000W total (surge 6000W), 20A(x4) Max per port"), [4])                              # single type
+        self.assertEqual(syn_oc("120V~60Hz 3600W total (surge 7200W), 20A(x4) Max per port, 30A(x1) Max per port"), [5])        # two types summed
+        self.assertEqual(syn_oc("120V~60Hz 1800W total, 6 outlets"), [6])                                                         # shared mapper, unchanged
+        self.assertEqual(syn_oc("120V~60Hz 1800W total"), [])                                                                     # no figure read
+        self.assertEqual(syn_oc("20A(x4), 20A(x2)"), [])                                                                          # ambiguous repeated amperage
 
 
 if __name__ == "__main__":

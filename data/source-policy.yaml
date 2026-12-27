@@ -7,6 +7,8 @@
 #   paid           true|false  value may appear in any paid artifact (query/match/changes/bulk with PAYMENTS=on)
 #   licence_grant  true|false  value is offered under OUR ODbL grant (DATA-LICENSE.md). no = shown as a fact with a
 #                             source link; we grant nothing over it and make no claim about the source's terms.
+#                             Also: no = its responses never go verbatim into committed test fixtures (owner rule 2026-12-27;
+#                             synthetic data in CI, real-data checks on roxy at release; team/ROLES.md "Test fixtures").
 #   evidence       level: fetched | search | blocked | none, refs: [urls], checked: date. paid/licence_grant = yes
 #                  REQUIRES level fetched and a ref showing permission; the gate rejects the file otherwise.
 #   withhold_keys  [spec keys]  optional; these keys are withheld for this source in every tier (field-scope takedown)

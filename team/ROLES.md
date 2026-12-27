@@ -19,3 +19,8 @@ Rules for every agent:
 - Never touch `raw/` contents destructively; never commit/push; write a report
   `team/reports/<date>-<role>-<topic>.md` (<= 60 lines, decisions + open questions first).
 - Respect robots.txt, ~1 req/s per host.
+- Test fixtures (owner rule 2026-12-27): committed test fixtures never contain verbatim source responses from sources without
+  licence_grant; use synthetic data (invented model codes, no blob hashes / group_ids / fetch metadata, expected results asserted
+  explicitly); real-data checks run on roxy at release (`tests/_local_store.py` `local_only`: skips in CI / ci-parity, FAILS at release
+  if the store is missing). Declare every fixture in `tests/fixtures/PROVENANCE.yaml`; `tests/test_fixture_hygiene.py` enforces it.
+  Never commit a regen script that copies real stored data into tests/.
