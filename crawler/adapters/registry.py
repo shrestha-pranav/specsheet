@@ -123,6 +123,7 @@ SOURCES = {
     "energystar-freezers": {"brand": "energystar", "brand_name": "ENERGY STAR (cross-brand)", "category": "freezers", "module": "energystar_siblings", "importer": "model"},   # r12 A2-appl2
     "energystar-clothes-washers": {"brand": "energystar", "brand_name": "ENERGY STAR (cross-brand)", "category": "clothes-washers", "module": "energystar_siblings", "importer": "model"},   # r12 A2-appl2
     "energystar-clothes-dryers": {"brand": "energystar", "brand_name": "ENERGY STAR (cross-brand)", "category": "clothes-dryers", "module": "energystar_siblings", "importer": "model"},   # r12 A2-appl2
+    "energystar-water-heaters": {"brand": "energystar", "brand_name": "ENERGY STAR (cross-brand)", "category": "water-heaters", "module": "energystar_waterheaters", "importer": "model"},   # r46b water-heaters pilot
     "energystar-computers": {"brand": "energystar", "brand_name": "ENERGY STAR (cross-brand)", "category": "laptops", "module": "energystar_computers", "importer": "model"},   # r19 A2-escomp
     "energystar-light-bulbs": {"brand": "energystar", "brand_name": "ENERGY STAR (cross-brand)", "category": "light-bulbs", "module": "energystar_bulbs", "importer": "model"},   # r12 A2-bulb
     "zigbee2mqtt-devices": {"brand": "zigbee2mqtt", "brand_name": "Zigbee2MQTT device definitions (cross-brand)", "category": "smart-home", "module": "zigbee2mqtt_devices", "importer": "model"},   # r12 A2-home
