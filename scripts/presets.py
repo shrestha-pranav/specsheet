@@ -113,6 +113,11 @@ def _scope(preset, default_scope):
     return sc.get("sources"), bool(sc.get("include_discontinued")), list(sc.get("by") or []), sc.get("basis") or ""
 
 
+def _brand_scoped(preset):
+    """r45 Q5=A: a preset may opt in (scope.brands_with_data: true; never a default) to a per-key denominator that leaves out brands with zero known values on that key."""
+    return bool((preset.get("scope") or {}).get("brands_with_data"))
+
+
 def measure(preset, category, schema, rows, default_min, default_min_brands=2, default_scope=None):
     """D8 (product/decisions.md): fill per gate key = known / in-scope rows. Unknown always stays in; a key is never scoped by itself."""
     fields = {f["key"]: f for f in schema["fields"]}
@@ -155,12 +160,20 @@ def measure(preset, category, schema, rows, default_min, default_min_brands=2, d
     per_key, pops = [], {}
     for key in gate_keys:
         pop = [r for r in pool if not ruled_out(r, key) and (r.get("s") or {}).get(key) != "not_applicable"]
+        no_data = []
+        if _brand_scoped(preset):
+            has = {r.get("brand") or "" for r in pop if _known(r, key)}
+            no_data = [r for r in pop if (r.get("brand") or "") not in has]
+            pop = [r for r in pop if (r.get("brand") or "") in has]
         pops[key] = pop
         known = sum(1 for r in pop if _known(r, key))
         by_kind = Counter(_prov(r, key) for r in pop if _known(r, key))       # D10: fill counts every kind, broken down on the card
         assert sum(by_kind.values()) == known, "one headline kind per known row: alternatives never add to fill"
         per_key.append({"key": key, "label": fields[key]["label"], "known": known, "total": len(pop), "fill": round(known / len(pop), 4) if pop else 0.0,
                         "by_kind": dict(sorted(by_kind.items()))})
+        if no_data:     # honest coverage: the brands left out of this key's denominator, named with their row counts
+            per_key[-1]["excluded_brands"] = [{"brand": b or "(none)", "rows": n} for b, n in Counter(r.get("brand") or "" for r in no_data).most_common()]
+            per_key[-1]["excluded_rows"] = len(no_data)
     weakest = min(per_key, key=lambda k: k["fill"]) if per_key else None
     fill = weakest["fill"] if weakest else 1.0
     def brand_of(r):
@@ -184,7 +197,7 @@ def measure(preset, category, schema, rows, default_min, default_min_brands=2, d
                    for b, n in brands_all.most_common() if b and b not in covered]
     passes = fill >= min_fill and (not gate_keys or len(covered) >= min_brands)
     gate = {"passes": passes, "min_fill": min_fill, "min_brands": min_brands, "fill": fill, "keys": per_key,
-            "scope": {"basis": basis, "sources": sources, "include_discontinued": incl_disc, "in_scope": len(pool), "category_total": category_total, "covered_brands": covered,
+            "scope": {"basis": basis, "brands_with_data": _brand_scoped(preset), "sources": sources, "include_discontinued": incl_disc, "in_scope": len(pool), "category_total": category_total, "covered_brands": covered,
                       "excluded": {"source_tier": len(no_tier), "discontinued": len(discont), "by": by_count, "recall_only": len(recall_only)}, "not_covered": not_covered[:8]},
             "non_maker_brands": non_maker}
     if weakest:

@@ -41,6 +41,25 @@ class D8(unittest.TestCase):
         self.assertEqual(g["fill"], 1.0); self.assertFalse(g["passes"])
         self.assertTrue(gate(PRE, FULL + [row("Y", {"a": 20, "b": True})], default_min_brands=2)["passes"])
 
+    def test_brands_with_data_scope_is_opt_in_per_key_and_named(self):
+        """r45 Q5=A: scope.brands_with_data drops brands with zero known values on a key from that key's denominator and lists them."""
+        rows = [row("X", {"a": 20, "b": True}), row("X", {"a": 30}), row("Y", {"a": 20, "b": True}), row("Silent", {"a": 20}), row("Silent", {"a": 20})]
+        off = gate(PRE, rows, default_min_brands=1)
+        self.assertEqual([(k["key"], k["known"], k["total"]) for k in off["keys"]], [("a", 5, 5), ("b", 2, 5)])
+        self.assertFalse(off["scope"]["brands_with_data"]); self.assertNotIn("excluded_brands", off["keys"][1])
+        on = gate({**PRE, "scope": {"by": ["a"], "brands_with_data": True}}, rows, default_min_brands=1)
+        self.assertEqual([(k["key"], k["known"], k["total"]) for k in on["keys"]], [("a", 5, 5), ("b", 2, 3)])
+        self.assertEqual(on["keys"][1]["excluded_brands"], [{"brand": "Silent", "rows": 2}])
+        self.assertTrue(on["scope"]["brands_with_data"])
+        self.assertTrue(any(b["brand"] == "Silent" for b in P.measure({"id": "p", **PRE, "scope": {"by": ["a"], "brands_with_data": True}}, CAT, SCHEMA, rows, 0.8, 1)[0]["scope"]["not_covered"]))
+
+    def test_only_light_bulb_presets_use_brands_with_data(self):
+        import json
+        ps = json.loads((P.DOCS / "presets.json").read_text())["presets"]
+        self.assertNotIn("brands_with_data", json.loads((P.DOCS / "presets.json").read_text()).get("default_scope", {}))
+        self.assertEqual({p["category"] for p in ps if (p.get("scope") or {}).get("brands_with_data")}, {"light-bulbs"})
+        self.assertTrue(all((p.get("scope") or {}).get("brands_with_data") for p in ps if p["category"] == "light-bulbs"))
+
     def test_scope_tier_and_lifecycle(self):
         sc = {"scope": {"by": ["a"], "sources": ["manufacturer"]}, "filters": PRE["filters"]}
         rows = FULL + [row("Y", {"a": 20}, t=("regulatory",)), row("Y", {"a": 20}, lc="discontinued"), row("Z", {"a": 20}, lc="unknown")]
