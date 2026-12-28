@@ -1,0 +1,12 @@
+name: Room air conditioners
+description: "US window and through-the-wall room air conditioners by maker model number and by ENERGY STAR certified pattern (one certified basic model whose model string carries wildcards, shown as its own row and flagged): type, cooling capacity in Btu/h, CEER, annual kWh, percent better than the federal standard, voltage, mounting, reverse cycle (heating), inverter, size and weight, refrigerant, connected. Source: ENERGY STAR Certified Room Air Conditioners (U.S. EPA, Version 5.0). Absent from ENERGY STAR = unknown, never 'not certified'. Portable air conditioners are a different category and not covered."
+columns: [config.es_type, capacity.cooling_btu_h, energy.ceer, energy.annual_kwh, elec.voltage, cert.energy_star]
+# r48b: same pattern-entity rules as freezers / water heaters ('*' = one letter, '#' = one digit; dataset metadata 5xn2-dv4h model_number text).
+features: [es_pattern_entities]
+es_patterns: {source: energystar-room-ac, wildcard: strict_letter}
+brand_aliases: {ge_appliances: ge, ge_profile: ge, frigidaire_gallery: frigidaire, noma_iq: noma}
+brand_names: {midea: Midea, tcl: TCL, friedrich: Friedrich, frigidaire: Frigidaire, keystone: Keystone, hisense: Hisense, perfect_aire: Perfect Aire, whirlpool: Whirlpool,
+  ge: GE Appliances (GE / Profile), seasons: Seasons, lg: LG, black_decker: BLACK+DECKER, vissani: Vissani, danby: Danby, comfort_aire: Comfort-Aire, gree: GREE, noma: Noma}
+identity_scope:
+  cross_market_brands: "*"
+  market_scoped_brands: []

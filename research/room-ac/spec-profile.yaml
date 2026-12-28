@@ -1,0 +1,534 @@
+# r48b room-AC pilot (2026-12-28): ENERGY STAR only (5xn2-dv4h, 632 rows live 2026-12-28: 552 window, 80 through-the-wall; 23 rows have '*' / '#' wildcard model
+# numbers; 17 are Canada-only). Dataset metadata: "an asterisk symbol (*) represents a letter, and a number symbol (#) a digit" (the sentence before says
+# 'any letter or digit'); same ambiguity and same strict_letter ruling as freezers / water heaters.
+profile_format: specsheet.category-profile/1
+category: room-ac
+version: 0.1
+label: Room air conditioners
+market: US
+status: draft
+scope: Residential window and through-the-wall room air conditioners sold in the US, certified under ENERGY STAR Version 5.0 and tested under DOE 10 CFR 430 Subpart B Appendix F (CEER). Portable air conditioners
+  and central or mini-split systems are not covered.
+identity:
+  levels:
+  - level: family
+    label: Line
+    meaning: Marketing line (Midea U, Friedrich Kuhl, GE Profile ClearView). Browse only; never passes values down.
+    key_schemes:
+    - mfr_family
+    inherits: false
+  - level: model
+    label: Model number / certified pattern
+    meaning: A concrete maker model or an ENERGY STAR pattern row (one certified basic model with wildcards).
+    key_schemes:
+    - mfr_model
+    - x_energystar_model_pattern
+    inherits: true
+  - level: package
+    label: Trade item / UPC
+    meaning: UPC (filed on 497 of 632 rows, sometimes several per cell); covered-UPC lookup alias on a pattern row, never a merge key.
+    key_schemes:
+    - gtin
+    inherits: true
+  primary_key: Maker model number as filed with ENERGY STAR. ES pattern strings are a separate key scheme. Retail titles and line names are aliases.
+  per_brand:
+    midea: 'Midea files 233 rows plus private-label look-alikes (Keystone, Seasons): never fold on a similar model string.'
+    frigidaire: Frigidaire and Frigidaire Gallery are two brand_name values of one brand; folded by alias.
+    ge: GE Appliances, GE Profile and GE are three filing strings; folded by alias.
+  schemes:
+  - scheme: mfr_family
+    level: family
+  - scheme: mfr_model
+    level: model
+    normalize: upper_strip_spaces
+  - scheme: x_energystar_model_pattern
+    level: model
+    pattern: '[*#/]'
+    normalize: upper_strip_spaces
+  - scheme: x_energystar_pd_id
+    level: model
+  - scheme: gtin
+    issuer: GS1
+    level: package
+    alias_only: true
+  model_defining:
+  - config.es_type
+  - capacity.cooling_btu_h
+  - energy.ceer
+  note: Join rules as freezers / water-heaters identity.note (exact normalised brand + model, additional_model_information tokens, coverage edges only, re-filings latest-date with disagreement = unknown,
+    Canada-only rows dropped).
+  variant_axes: []
+units:
+  system: us_customary
+  custom:
+  - unit: Btu/h
+    base: W
+    factor: 0.29307107
+  - unit: Btu/Wh
+    base: Btu/Wh
+    factor: 1
+  - unit: kWh/yr
+    base: kWh/yr
+    factor: 1
+conditions:
+- id: test_procedure
+  label: DOE test procedure
+  type: enum
+  enum:
+  - appendix_f
+  - maker_unstated
+  description: 'Basis of a CEER, capacity or annual-energy figure: 10 CFR 430 Subpart B Appendix F (CEER). Pre-2014 EER figures and marketing / ASHRAE capacity are a different basis and never mix. ES 5xn2-dv4h
+    rows are current-procedure by construction.'
+groups:
+- id: general
+  label: General & identity
+  order: 0
+- id: config
+  label: Configuration
+  order: 1
+- id: capacity
+  label: Capacity
+  order: 2
+- id: energy
+  label: Energy & certification
+  order: 3
+- id: elec
+  label: Electrical
+  order: 4
+- id: dims
+  label: Size & fit
+  order: 5
+- id: refrigerant
+  label: Refrigerant
+  order: 6
+- id: conn
+  label: Connectivity
+  order: 7
+specs:
+- key: gen.brand
+  label: Brand
+  group: general
+  type: enum
+  level: family
+  enum:
+  - midea
+  - tcl
+  - friedrich
+  - frigidaire
+  - keystone
+  - hisense
+  - perfect_aire
+  - whirlpool
+  - ge
+  - seasons
+  - lg
+  - black_decker
+  - vissani
+  - danby
+  - comfort_aire
+  - gree
+  - noma
+  enum_open: true
+  unit: null
+  tier: core
+  facet:
+    kind: enum
+    column: true
+  why: Filter. Midea files 233 of 632 rows (37%) and private labels (Keystone, Seasons, Comfort-Aire) share Midea-built models.
+  traps:
+  - 'ES brand_name is the filing brand: Frigidaire / Frigidaire Gallery fold to one brand, GE Appliances / GE Profile / GE to one; private labels stay separate.'
+  - 'Some brand strings arrive with broken encoding (K?hl): kept as filed, folded only by explicit alias.'
+  sources:
+  - ES brand_name
+  example: midea
+- key: gen.is_pattern
+  label: Certified pattern (covers several SKUs)
+  group: general
+  type: bool
+  unit: null
+  tier: important
+  facet:
+    kind: bool
+  why: This row is one certified basic model whose model string contains wildcards (23 of 632 rows); the buyer matches their SKU to it.
+  traps:
+  - 'Derived from the model string only (''*'' or ''#''). Strict wildcard: ''*'' = one letter, ''#'' = one digit (dataset metadata); the same metadata sentence says ''any letter or digit'', pilot uses strict_letter
+    like freezers.'
+  sources:
+  - ES model_number
+  example: false
+- key: config.es_type
+  label: Type
+  group: config
+  type: enum
+  enum:
+  - window
+  - through_wall
+  unit: null
+  tier: core
+  facet:
+    kind: enum
+    column: true
+  why: 'Window units (louvered sides) vs through-the-wall / built-in units: decides installability.'
+  traps:
+  - Through-the-wall units have no louvered sides; a window unit must not be slid into a wall sleeve.
+  sources:
+  - ES type
+  example: window
+- key: config.product_class
+  label: DOE product class
+  group: config
+  type: enum
+  enum:
+  - class_1
+  - class_2
+  - class_3
+  - class_4
+  - class_5a
+  - class_5b
+  - class_6
+  - class_7a
+  - class_7b
+  - class_8a
+  - class_8b
+  - class_9
+  - class_10
+  - class_11
+  - class_12
+  - class_13
+  - class_14
+  - class_15
+  - class_16
+  enum_open: true
+  unit: null
+  tier: important
+  facet:
+    kind: enum
+  why: The DOE class (louvered or not, reverse cycle or not, capacity band) that sets the efficiency standard a CEER is judged against.
+  traps:
+  - 'ES text is a long label ("3. Without reverse cycle, with louvered sides, and 8,000 to 13,999 Btu/h"): mapped to the leading class id by regex, raw text kept on the claim.'
+  - 'A CEER is only comparable within a class: percent-better-than-standard uses a class-specific baseline.'
+  sources:
+  - ES product_class
+  example: class_3
+- key: config.mounting
+  label: Window mounting
+  group: config
+  type: enum
+  enum:
+  - no_straddle
+  - straddles_window
+  - straddles_windowsill
+  enum_open: true
+  unit: null
+  tier: important
+  facet:
+    kind: enum
+  why: Whether the unit straddles the window or the sill (affects window fit and sash lock).
+  traps:
+  - Blank on through-the-wall units is unknown, not "no straddle".
+  sources:
+  - ES installation_mounting_type
+  example: no_straddle
+- key: config.support_bracket
+  label: Needs support bracket
+  group: config
+  type: bool
+  unit: null
+  tier: important
+  facet:
+    kind: bool
+  why: Heavy units need an exterior bracket under the sill.
+  sources:
+  - ES support_bracket
+  example: false
+- key: config.reverse_cycle
+  label: Heating (reverse cycle)
+  group: config
+  type: bool
+  unit: null
+  tier: core
+  facet:
+    kind: bool
+    column: true
+  why: Heat-pump models both cool and heat.
+  traps:
+  - ES column heating_mode; DOE product classes 11-16 are reverse-cycle.
+  sources:
+  - ES heating_mode
+  example: false
+- key: config.casement
+  label: Casement window type
+  group: config
+  type: enum
+  enum:
+  - none
+  - casement_only
+  - casement_slider
+  enum_open: true
+  unit: null
+  tier: important
+  facet:
+    kind: enum
+  why: Casement units fit crank windows.
+  traps:
+  - ES value 'None' on every row at 2026-12-28 = not a casement unit; any other value maps to the other enum text.
+  sources:
+  - ES casement_window
+  example: none
+- key: config.inverter
+  label: Variable-speed compressor (inverter)
+  group: config
+  type: bool
+  unit: null
+  tier: important
+  facet:
+    kind: bool
+  why: Variable-speed units run quieter and use less energy.
+  traps:
+  - 'ES lists Yes on all 632 rows at 2026-12-28 (ES v5.0 appears to require it): do not use it to rank within ES data.'
+  sources:
+  - ES variable_speed_compressor
+  example: true
+- key: capacity.cooling_btu_h
+  label: Cooling capacity
+  group: capacity
+  type: number
+  unit: Btu/h
+  tier: core
+  conditions: &id001
+  - test_procedure
+  basis_conditions: *id001
+  facet:
+    kind: range
+    column: true
+  why: The size figure that decides the room it can cool (ES range 5,000-34,100).
+  traps:
+  - DOE-rated Btu/h as filed with ES; retail "8,000 BTU" titles are often ASHRAE ratings and are aliases, not this value.
+  sources:
+  - ES cooling_capacity_btu_hour
+  example: 8000
+- key: energy.ceer
+  label: Combined energy efficiency ratio (CEER)
+  group: energy
+  type: number
+  unit: Btu/Wh
+  tier: core
+  conditions: *id001
+  basis_conditions: *id001
+  facet:
+    kind: range
+    column: true
+  why: The federal efficiency metric (higher is better); ES rows run 12.0-17.6.
+  traps:
+  - Compare only within a DOE product class; test procedure is 10 CFR 430 Subpart B Appendix F. Pre-2014 EER figures are a different scale and never mix.
+  sources:
+  - ES combined_energy_efficiency_ratio_ceer
+  example: 15
+- key: energy.annual_kwh
+  label: Annual energy use
+  group: energy
+  type: number
+  unit: kWh/yr
+  tier: important
+  conditions: *id001
+  basis_conditions: *id001
+  facet:
+    kind: range
+  why: Estimated yearly electricity at the DOE usage assumption.
+  traps:
+  - A model figure under a standard usage assumption, not a bill estimate.
+  sources:
+  - ES annual_energy_use_kwh_yr
+  example: 400
+- key: energy.pct_better_than_federal
+  label: Percent better than federal standard
+  group: energy
+  type: number
+  unit: '%'
+  tier: important
+  conditions: *id001
+  basis_conditions: *id001
+  facet:
+    kind: range
+  why: ES headline for how far above the minimum standard the model is (ES range 19-80%).
+  traps:
+  - 'Baseline is the standard for the unit DOE class: not comparable across classes.'
+  sources:
+  - ES percent_less_energy_use_than_us_federal_standard
+  example: 38
+- key: elec.voltage
+  label: Voltage
+  group: elec
+  type: number
+  unit: V
+  tier: core
+  facet:
+    kind: enum
+    column: true
+  why: 115 V plugs into a normal outlet; 208-230 V units need a dedicated circuit.
+  traps:
+  - 'Not all 115: 113 of 632 rows are 230 V. Values 116 and 120 are filings of the same class of circuit; kept as filed.'
+  sources:
+  - ES voltage_volts
+  example: 115
+- key: dims.height_in
+  label: Height
+  group: dims
+  type: number
+  unit: in
+  tier: important
+  facet:
+    kind: range
+  why: Window opening fit.
+  sources:
+  - ES height_inches
+  example: 13.5
+- key: dims.width_in
+  label: Width
+  group: dims
+  type: number
+  unit: in
+  tier: important
+  facet:
+    kind: range
+  why: Window opening fit.
+  sources:
+  - ES width_inches
+  example: 19.2
+- key: dims.depth_in
+  label: Depth
+  group: dims
+  type: number
+  unit: in
+  tier: important
+  facet:
+    kind: range
+  why: Protrusion into the room and outdoors.
+  sources:
+  - ES depth_inches
+  example: 22
+- key: dims.weight_lb
+  label: Weight
+  group: dims
+  type: number
+  unit: lb
+  tier: important
+  facet:
+    kind: range
+  why: Lifting and sill load (30-160 lb).
+  sources:
+  - ES weight_lbs
+  example: 53.1
+- key: refrigerant.type
+  label: Refrigerant
+  group: refrigerant
+  type: enum
+  enum:
+  - r32
+  - r410a
+  - r290
+  enum_open: true
+  unit: null
+  tier: important
+  facet:
+    kind: enum
+  why: Refrigerant family (R-32 on all 632 rows on 2026-12-28).
+  traps:
+  - Parsed from "R-32 (GWP:675 | Lower GWP)" text by regex; raw text kept.
+  sources:
+  - ES refrigerant_type
+  example: r32
+- key: refrigerant.gwp
+  label: Refrigerant GWP
+  group: refrigerant
+  type: number
+  unit: null
+  tier: important
+  facet: false
+  why: Global warming potential of the refrigerant.
+  traps:
+  - GWP is embedded in the ES refrigerant_with_gwp text and split out; no separate column.
+  sources:
+  - ES refrigerant_with_gwp
+  example: 675
+- key: conn.connected
+  label: Connected capable
+  group: conn
+  type: bool
+  unit: null
+  tier: important
+  facet:
+    kind: bool
+  why: Grid-connected (demand-response) models qualify for some utility programs.
+  traps:
+  - ES connected = demand-response capable, not app control; all 632 rows say No on 2026-12-28.
+  sources:
+  - ES connected_capable
+  example: false
+- key: conn.protocols
+  label: Connection protocols
+  group: conn
+  type: list
+  items: enum
+  enum:
+  - wifi
+  - bluetooth
+  - zigbee
+  - other
+  enum_open: true
+  unit: null
+  tier: important
+  facet: false
+  why: How a connected model talks (blank on all rows now).
+  traps:
+  - Blank = unknown, never "none".
+  sources:
+  - ES connects_using
+  example:
+  - wifi
+- key: cert.energy_star
+  label: ENERGY STAR certified
+  group: energy
+  type: bool
+  absence:
+  - unknown
+  - not_published
+  - conflicted
+  unit: null
+  tier: core
+  facet:
+    kind: bool
+    column: true
+  why: Rebate and efficiency filter.
+  traps:
+  - 'ES lists only certified models: absent from 5xn2-dv4h = UNKNOWN, never false. 17 of 632 rows are Canada-only and dropped.'
+  - 'Wildcard pattern rows: one certified basic model. Transfer list (pattern_keys): cert.*, config.es_type / product_class / reverse_cycle, capacity.cooling_btu_h, energy.ceer / annual_kwh / pct_better_than_federal,
+    refrigerant.type. NOT per SKU: dimensions, weight, voltage, connectivity, UPC, price.'
+  sources:
+  - ES 5xn2-dv4h row, date_certified
+  example: true
+- key: cert.es_most_efficient
+  label: ENERGY STAR Most Efficient
+  group: energy
+  type: bool
+  unit: null
+  tier: important
+  facet:
+    kind: bool
+  why: Top-tier ES recognition (317 of 632 rows).
+  traps:
+  - Flag in the main table; not the separate irdz-jn2s subset.
+  sources:
+  - ES meets_most_efficient_criteria
+  example: true
+- key: cert.es_date
+  label: Certified on
+  group: energy
+  type: date
+  unit: null
+  tier: detail
+  facet: false
+  why: Dates the certification.
+  sources:
+  - ES date_certified
+  example: '2024-01-29'

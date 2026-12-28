@@ -1,0 +1,16 @@
+# r48b room-AC discovery (US), 2026-12-28. ES endpoint read-only (dataset metadata + one full-table page), no maker site contacted, Bright Data not used.
+# status: adapter = built; blocked / human_only = no agent collection (category-survey-r2 s.0, a5-r3 survey); not_probed = later round (robots + terms first).
+cross_brand_sources:
+  energystar:
+    status: adapter            # crawler/adapters/energystar_roomac.py, raw/energystar-room-ac
+    url: https://data.energystar.gov/resource/5xn2-dv4h.json   # Socrata, paged $limit 1000, robots Crawl-delay 1 (we wait 1.5 s); column metadata /api/views/5xn2-dv4h.json
+    rows: "632 rows on 2026-12-28 (552 window, 80 through-the-wall); 17 Canada-only (all window); 23 wildcard model numbers; UPC on 497"
+    note: pattern rows are their own entities (x_energystar_model_pattern); concrete SKUs link via covered_by_certification proposals only
+manufacturers:
+  midea:     {status: blocked, how: 'Midea (233 ES rows, 37% of the dataset, plus private labels) blocks ClaudeBot (a5-r3). No crawl: ES values only for Midea models.'}
+  lg:        {status: human_only, how: 'LG is a human_only candidate: no agent collection. ES values only.'}
+  ge:        {status: human_only, how: 'GE Appliances (GE / GE Profile) is a human_only candidate: no agent collection. ES values only.'}
+  friedrich: {status: not_probed, how: 'friedrich.com (31 ES rows) looked crawlable in a5-r3; re-read robots + terms before any fetch; pilot is ES only.'}
+  tcl:       {status: not_probed, how: 'TCL (38 ES rows) looked crawlable in a5-r3; re-read robots + terms before any fetch; pilot is ES only.'}
+  hisense:   {status: not_probed, how: 'Hisense (22 ES rows), robots Crawl-delay 10 in a5-r3; re-read robots + terms before any fetch; pilot is ES only.'}
+  frigidaire: {status: not_probed, how: 'Frigidaire (27 + 12 Gallery ES rows): no response in a5-r3; not probed this round.'}
