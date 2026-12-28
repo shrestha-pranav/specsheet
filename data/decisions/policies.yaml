@@ -443,6 +443,42 @@ claim_policies:
       energystar-freezers: [capacity.adjusted_ft3, capacity.total_ft3, cert.energy_star, cert.es_date, cert.es_most_efficient, config.built_in, config.compact, config.defrost, config.es_product_class, config.es_type, energy.annual_kwh, energy.federal_standard_kwh, energy.pct_below_federal, gen.is_pattern, refrigerant.type]
       energystar-clothes-washers: [capacity.doe_ft3, cert.energy_star, cert.es_date, cert.es_most_efficient, config.load, config.special_type, energy.annual_kwh, energy.federal_standard_imef, energy.imef, gen.is_pattern, water.annual_gal, water.federal_standard_iwf, water.iwf]
       energystar-clothes-dryers: [capacity.drum_ft3, cert.energy_star, cert.es_date, cert.es_most_efficient, config.es_product_type, config.fuel, config.heat_pump, config.ventless, energy.annual_kwh, energy.cef, energy.cef_max_dry, energy.test_cycle_min, gen.is_pattern, refrigerant.type]
+- id: claim/water-heaters-energystar@1
+  since: '2026-12-28'
+  rationale: 'A2-wh r46b/r47 water-heaters pilot (A5 r3 pick). New cross-brand source energystar-water-heaters (data.energystar.gov pbpq-swnu, ENERGY STAR Certified Water Heaters); adapter crawler/adapters/energystar_waterheaters.py = the energystar_appliances@1 code rebound to the energystar_waterheaters ids (imported unchanged; paged SoQL, crawl.Net, robots + Crawl-delay obeyed, raw pages stored). CONCRETE model rows only (pattern rows: claim/water-heaters-es-pattern@1). US-market rows only, disagreeing re-filings unresolved, cert.energy_star only true (absent = unknown). Value rules: UEF / annual energy / first-hour / flow carry test_procedure appendix_e, and UEF + annual energy carry the draw_pattern condition (a group whose rows disagree on or omit the draw pattern leaves them unknown); gas tankless placeholder storage volume / tank height / diameter (0 or 1) are blanked, not claimed; Btu/hr column is plain Btu/h; lower compressor cut-off above 100 F quarantined (unknown); solar rows carry type / fuel / draw / connected only; parenthesised model alternations (comma inside parentheses) stay one model string.'
+  audit:
+    by: A2-wh r47
+    at: '2026-12-28'
+    evidence: 'team/reports/2026-12-28-A2-wh-r47.md; research/water-heaters/; tests/test_wh_r46b.py, tests/test_wh_r47_discover.py'
+    parsers: {'energystar_waterheaters@1': 'sha256:d2b347cbd14e619dcbf6'}
+  approval: {state: pending}
+  match:
+    extractors: [energystar_waterheaters@1]
+    source_ids: [energystar-water-heaters]
+    kinds: [official]
+    tiers: [regulatory]
+    statuses: [known]
+    require_normalized: true
+    keys:
+      energystar-water-heaters: [capacity.first_hour_gal, capacity.tank_gal, cert.energy_star, cert.es_date, config.draw_pattern, config.es_type, config.fuel, config.hpwh_type, config.vent_type, conn.connected, conn.protocols, dims.depth_in, dims.height_in, dims.tank_diameter_in, dims.tank_height_in, dims.width_in, elec.max_amps, elec.voltage, energy.annual_kwh, energy.annual_propane_gal, energy.annual_therms, energy.input_btu_h, energy.input_kw, energy.recovery_eff_pct, energy.uef, flow.max_gpm, flow.min_gpm, gen.is_pattern, hpwh.compressor_cutoff_high_f, hpwh.compressor_cutoff_low_f, noise.dba, refrigerant.gwp, refrigerant.type]
+- id: claim/water-heaters-es-pattern@1
+  since: '2026-12-28'
+  rationale: 'A2-wh r46b/r47, A1 wildcard ruling applied to water heaters. An ENERGY STAR PATTERN row (* = a letter, # = a digit) is its own entity keyed x_energystar_model_pattern, flagged gen.is_pattern, never merged with or expanded into a SKU. It may assert ONLY the energy-defining / type facts of the basic model: cert.*, config.es_type / hpwh_type / fuel / draw_pattern, capacity.tank_gal / first_hour_gal, flow.max_gpm, energy.uef / annual_kwh / annual_therms (with the draw_pattern condition), refrigerant.type. NOT accepted for a pattern (emitted, preview only): dimensions, voltage, noise, connectivity, compressor cut-off temperatures, vent type, input rate. UPCs on a pattern row are covered_upc lookup aliases. Same value rules as claim/water-heaters-energystar@1.'
+  audit:
+    by: A2-wh r47
+    at: '2026-12-28'
+    evidence: 'team/reports/2026-12-28-A2-wh-r47.md; research/water-heaters/; tests/test_wh_r46b.py, tests/test_wh_r47_discover.py'
+    parsers: {'energystar_waterheaters@1': 'sha256:d2b347cbd14e619dcbf6'}
+  approval: {state: pending}
+  match:
+    extractors: [energystar_waterheaters_pattern@1]
+    source_ids: [energystar-water-heaters]
+    kinds: [official]
+    tiers: [regulatory]
+    statuses: [known]
+    require_normalized: true
+    keys:
+      energystar-water-heaters: [capacity.first_hour_gal, capacity.tank_gal, cert.energy_star, cert.es_date, config.draw_pattern, config.es_type, config.fuel, config.hpwh_type, energy.annual_kwh, energy.annual_therms, energy.uef, flow.max_gpm, gen.is_pattern, refrigerant.type]
 - id: claim/laptops-energystar@1
   since: '2026-12-05'
   rationale: 'A2-escomp r19 (brief coord-2026-12-05-r19-A2-escomp; A5 gap route 1). New cross-brand source energystar-computers (data.energystar.gov
