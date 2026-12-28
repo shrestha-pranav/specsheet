@@ -451,7 +451,7 @@ claim_policies:
     at: '2026-12-28'
     evidence: 'team/reports/2026-12-28-A2-wh-r47.md; research/water-heaters/; tests/test_wh_r46b.py, tests/test_wh_r47_discover.py'
     parsers: {'energystar_waterheaters@1': 'sha256:d2b347cbd14e619dcbf6'}
-  approval: {state: pending}
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-28"}
   match:
     extractors: [energystar_waterheaters@1]
     source_ids: [energystar-water-heaters]
@@ -469,7 +469,7 @@ claim_policies:
     at: '2026-12-28'
     evidence: 'team/reports/2026-12-28-A2-wh-r47.md; research/water-heaters/; tests/test_wh_r46b.py, tests/test_wh_r47_discover.py'
     parsers: {'energystar_waterheaters@1': 'sha256:d2b347cbd14e619dcbf6'}
-  approval: {state: pending}
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-28"}
   match:
     extractors: [energystar_waterheaters_pattern@1]
     source_ids: [energystar-water-heaters]
