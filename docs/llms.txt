@@ -31,6 +31,7 @@
 - smart-home: Smart-home devices (4188 products)
 - ssds: SSDs (812 products)
 - tvs: Televisions (1371 products)
+- water-heaters: Water heaters (1193 products)
 
 ## API and MCP (preview)
 
