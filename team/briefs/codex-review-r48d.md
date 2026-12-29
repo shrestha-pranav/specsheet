@@ -1,0 +1,2 @@
+Review HEAD of ~/projects/specsheet (read-only): `git show HEAD`. research/room-ac/category.yaml brand_names gains khl: Kühl and maw08h1kwt: MAW08H1KWT (display names only; ids unchanged). Check: brand ids 'khl'/'maw08h1kwt' are what scripts/import.py:606-607 derives from the ES filing strings (raw/energystar-room-ac, "K\ufffdhl", "K\ufffdhl+", "MAW08H1KWT"); no id/anchor change; YAML valid; nothing else depends on the old display ("KHL", "Maw08H1Kwt").
+Output: findings P1/P2/P3 with file:line, scenario, fix. Concise. If none at P1/P2, say so.
