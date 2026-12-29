@@ -487,7 +487,7 @@ claim_policies:
     at: '2026-12-29'
     evidence: 'team/reports/2026-12-29-A2-roomac-r48c.md; research/room-ac/; tests/test_roomac_r48b.py'
     parsers: {'energystar_roomac@1': 'sha256:61b69c0b56da384e9c9b'}
-  approval: {state: pending}
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-29"}
   match:
     extractors: [energystar_roomac@1]
     source_ids: [energystar-room-ac]
@@ -505,7 +505,7 @@ claim_policies:
     at: '2026-12-29'
     evidence: 'team/reports/2026-12-29-A2-roomac-r48c.md; research/room-ac/; tests/test_roomac_r48b.py'
     parsers: {'energystar_roomac@1': 'sha256:61b69c0b56da384e9c9b'}
-  approval: {state: pending}
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-29"}
   match:
     extractors: [energystar_roomac_pattern@1]
     source_ids: [energystar-room-ac]
