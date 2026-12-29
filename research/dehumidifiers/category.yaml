@@ -1,0 +1,13 @@
+name: Dehumidifiers
+description: "US portable and whole-home dehumidifiers by maker model number and by ENERGY STAR certified pattern (one certified basic model whose model string carries wildcards, shown as its own row and flagged): type, water removal in pints per day under the current DOE test (Appendix X1), integrated energy factor (L/kWh), annual kWh, refrigerant, connected. Source: ENERGY STAR Certified Dehumidifiers (U.S. EPA, Version 6.0). Older 'pint' marketing figures used a different test and are not comparable. Absent from ENERGY STAR = unknown, never 'not certified'."
+columns: [config.es_type, capacity.pints_per_day, energy.ief, energy.annual_kwh, cert.energy_star]
+# r48e: same pattern-entity rules as freezers / water heaters / room-ac ('*' = one letter, '#' = one digit; dataset metadata mgiu-hu4z model_number text).
+features: [es_pattern_entities]
+es_patterns: {source: energystar-dehumidifiers, wildcard: strict_letter}
+brand_aliases: {ge_appliances: ge, carrier_corporation: carrier, dreo_home: dreo}   # suffix spellings only; KNKA PRO, Honeywell Home stay as filed
+brand_names: {midea: Midea, waykar: Waykar, yoau: Yoau, hisense: Hisense, moiswell: MOISWELL, tcl: TCL, vissani: Vissani, prikod: PRIKOD, ge: GE Appliances,
+  lg: LG, honeywell: Honeywell, pelonis: PELONIS, frigidaire: Frigidaire, black_decker: BLACK+DECKER, homelabs: hOmeLabs, kesnos: KESNOS, garvee: GARVEE, alorair: ALORAIR,
+  santa_fe: Santa Fe, perfect_aire: Perfect Aire, comfort_aire: Comfort-Aire, duracomfort: DuraComfort, amazon_basics: Amazon Basics, carrier: Carrier, dreo: Dreo, knka_pro: KNKA PRO}
+identity_scope:
+  cross_market_brands: "*"
+  market_scoped_brands: []

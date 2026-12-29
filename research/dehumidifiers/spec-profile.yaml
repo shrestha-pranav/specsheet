@@ -1,0 +1,366 @@
+# r48e dehumidifiers (2026-12-29): ENERGY STAR only (mgiu-hu4z, 560 rows live 2026-12-29: 536 portable, 24 whole-home; 31 Canada-only; 15 wildcard model numbers in US rows).
+profile_format: specsheet.category-profile/1
+category: dehumidifiers
+version: 0.1
+label: Dehumidifiers
+market: US
+status: draft
+scope: Portable and whole-home dehumidifiers sold in the US, certified under ENERGY STAR Version 6.0 and rated under DOE 10 CFR 430 Subpart B Appendix X1. Air conditioners and humidifiers are not covered.
+identity:
+  levels:
+  - level: family
+    label: Line
+    meaning: Marketing line. Browse only; never passes values down.
+    key_schemes:
+    - mfr_family
+    inherits: false
+  - level: model
+    label: Model number / certified pattern
+    meaning: A concrete maker model or an ENERGY STAR pattern row (one certified basic model with wildcards).
+    key_schemes:
+    - mfr_model
+    - x_energystar_model_pattern
+    inherits: true
+  - level: package
+    label: Trade item / UPC
+    meaning: UPC (several per cell possible); covered-UPC lookup alias on a pattern row, never a merge key.
+    key_schemes:
+    - gtin
+    inherits: true
+  primary_key: Maker model number as filed with ENERGY STAR. ES pattern strings are a separate key scheme. Retail titles and line names are aliases.
+  per_brand:
+    midea: Never fold private-label look-alikes onto Midea on a similar model string.
+    marketplace: 'Multi-brand filings: first listed brand is the entity brand, the rest are aliases.'
+  schemes:
+  - scheme: mfr_family
+    level: family
+  - scheme: mfr_model
+    level: model
+    normalize: upper_strip_spaces
+  - scheme: x_energystar_model_pattern
+    level: model
+    pattern: '[*#/]'
+    normalize: upper_strip_spaces
+  - scheme: x_energystar_pd_id
+    level: model
+  - scheme: gtin
+    issuer: GS1
+    level: package
+    alias_only: true
+  model_defining:
+  - config.es_type
+  - capacity.pints_per_day
+  - energy.ief
+  note: Join rules as freezers / water-heaters identity.note (exact normalised brand + model, additional_model_information tokens, coverage edges only, re-filings latest-date with disagreement = unknown,
+    Canada-only rows dropped).
+  variant_axes: []
+units:
+  system: us_customary
+  custom:
+  - unit: pint/day
+    base: L/day
+    factor: 0.473176473
+  - unit: L/kWh
+    base: L/kWh
+    factor: 1
+  - unit: kWh/yr
+    base: kWh/yr
+    factor: 1
+  - unit: ft3
+    base: m3
+    factor: 0.028316846592
+conditions:
+- id: test_procedure
+  label: DOE test procedure
+  type: enum
+  enum:
+  - doe_appendix_x1_2019
+  - es_certified_doe
+  - maker_unstated
+  description: Basis of a capacity, IEF or annual-energy figure. doe_appendix_x1_2019 = DOE 10 CFR 430 Subpart B Appendix X1, stated by the source (ES capacity column). es_certified_doe = ENERGY STAR certified
+    rating where the column names no procedure (IEF, annual kWh). Pre-2019 test figures never mix with either.
+groups:
+- id: general
+  label: General & identity
+  order: 0
+- id: config
+  label: Configuration
+  order: 1
+- id: capacity
+  label: Capacity
+  order: 2
+- id: energy
+  label: Energy & certification
+  order: 3
+- id: dims
+  label: Size & fit
+  order: 4
+- id: refrigerant
+  label: Refrigerant
+  order: 5
+- id: conn
+  label: Connectivity
+  order: 6
+specs:
+- key: gen.brand
+  label: Brand
+  group: general
+  type: enum
+  level: family
+  enum:
+  - midea
+  - waykar
+  - yoau
+  - hisense
+  - moiswell
+  - tcl
+  - vissani
+  - airecoler
+  - airzentti
+  - prikod
+  - aeocky
+  - honeywell
+  - frigidaire
+  - ge
+  - lg
+  enum_open: true
+  unit: null
+  tier: core
+  facet:
+    kind: enum
+    column: true
+  why: Filter. Midea files the most rows; many marketplace brands file under several names.
+  traps:
+  - When brand_name lists several brands the first listed is the entity brand; the others are search aliases (identity.md).
+  - Private labels stay separate brands even when the model strings look alike.
+  sources:
+  - ES brand_name
+  example: midea
+- key: gen.is_pattern
+  label: Certified pattern (covers several SKUs)
+  group: general
+  type: bool
+  unit: null
+  tier: important
+  facet:
+    kind: bool
+  why: This row is one certified basic model whose model string contains wildcards; the buyer matches their SKU to it.
+  traps:
+  - Derived from the model string only ('*' = one letter, '#' = one digit; dataset metadata). The same sentence says 'any letter or digit'; strict_letter like freezers.
+  sources:
+  - ES model_number
+  example: false
+- key: config.es_type
+  label: Type
+  group: config
+  type: enum
+  enum:
+  - portable
+  - whole_home
+  unit: null
+  tier: core
+  facet:
+    kind: enum
+    column: true
+  why: Portable units stand in the room; whole-home units are ducted.
+  traps:
+  - Some units can be ducted with a kit; ES files the type as sold (alternate_configuration_type is blank on every row, not mapped).
+  sources:
+  - ES dehumidifier_type
+  example: portable
+- key: capacity.pints_per_day
+  label: Water removal (DOE Appendix X1)
+  group: capacity
+  type: number
+  conditions:
+  - test_procedure
+  basis_conditions:
+  - test_procedure
+  unit: pint/day
+  tier: core
+  facet:
+    kind: range
+    column: true
+  why: How much water it removes per day under the current DOE test.
+  traps:
+  - 'Appendix X1 (2019+) rating only. Older ''pints'' marketing (''70-pint'') used a warmer test and reads much higher (roughly 70 old = 50 new): never merged, never converted.'
+  - A retail title figure with no stated test is an alias, never this value.
+  - A filing below 5 pints/day is quarantined (unknown).
+  sources:
+  - ES dehumidifier_water_removal_capacity_per_appendix_x1_pints_day
+  example: 24
+- key: energy.ief
+  label: Integrated energy factor (IEF)
+  group: energy
+  type: number
+  conditions:
+  - test_procedure
+  basis_conditions:
+  - test_procedure
+  unit: L/kWh
+  tier: core
+  facet:
+    kind: range
+    column: true
+  why: Litres removed per kWh including standby; higher is better.
+  traps:
+  - 'Not the old energy factor (EF). The column metadata names no procedure: basis is ES certification.'
+  - 'Compare portable with portable: the standard differs by type and capacity.'
+  sources:
+  - ES dehumidifier_efficiency_integrated_energy_factor_l_kwh_
+  example: 1.8
+- key: energy.annual_kwh
+  label: Annual energy use
+  group: energy
+  type: number
+  conditions:
+  - test_procedure
+  basis_conditions:
+  - test_procedure
+  unit: kWh/yr
+  tier: important
+  facet:
+    kind: range
+  why: Estimated yearly electricity under typical conditions.
+  traps:
+  - A model figure under a standard usage assumption, not a bill estimate.
+  sources:
+  - ES annual_energy_consumption_kwh_yr
+  example: 285
+- key: dims.case_volume_ft3
+  label: Case volume (whole-home)
+  group: dims
+  type: number
+  unit: ft3
+  tier: detail
+  facet:
+    kind: range
+  why: Space a whole-home unit occupies without duct collars.
+  traps:
+  - Whole-home only; blank on portable units = unknown.
+  sources:
+  - ES whole_home_dehumidifier_case_volume_ft3
+  example: 3.3
+- key: refrigerant.type
+  label: Refrigerant
+  group: refrigerant
+  type: enum
+  enum:
+  - r32
+  - r290
+  - r454b
+  enum_open: true
+  unit: null
+  tier: important
+  facet:
+    kind: enum
+  why: Refrigerant family.
+  traps:
+  - Spellings HFC-32 / R32 / R-32 / 'R290/60g' fold by regex; raw text kept.
+  sources:
+  - ES refrigerant_type
+  example: r32
+- key: refrigerant.gwp
+  label: Refrigerant GWP
+  group: refrigerant
+  type: number
+  unit: null
+  tier: detail
+  facet: false
+  why: Global warming potential of the refrigerant.
+  traps:
+  - Embedded in the text; blank = unknown.
+  sources:
+  - ES refrigerant_with_gwp
+  example: 675
+- key: refrigerant.charge_oz
+  label: Refrigerant charge
+  group: refrigerant
+  type: number
+  unit: oz
+  tier: detail
+  facet: false
+  why: Amount of refrigerant.
+  sources:
+  - ES refrigerant_charge_oz
+  example: 3.9
+- key: conn.connected
+  label: Connected capable
+  group: conn
+  type: bool
+  unit: null
+  tier: important
+  facet:
+    kind: bool
+  why: Network-capable models may qualify for utility programs.
+  traps:
+  - ES connected flag, not a promise of an app.
+  sources:
+  - ES connected_capable
+  example: false
+- key: conn.protocols
+  label: Connection protocols
+  group: conn
+  type: list
+  items: enum
+  enum:
+  - wifi
+  - bluetooth
+  - zigbee
+  - other
+  enum_open: true
+  unit: null
+  tier: important
+  facet: false
+  why: How a connected model talks.
+  traps:
+  - Blank = unknown, never "none".
+  sources:
+  - ES connects_using
+  example:
+  - wifi
+- key: cert.energy_star
+  label: ENERGY STAR certified
+  group: energy
+  type: bool
+  absence:
+  - unknown
+  - not_published
+  - conflicted
+  unit: null
+  tier: core
+  facet:
+    kind: bool
+    column: true
+  why: Rebate and efficiency filter.
+  traps:
+  - 'ES lists only certified models: absent = UNKNOWN, never false. Canada-only rows are dropped.'
+  - 'Pattern rows transfer only cert.*, config.es_type, capacity, IEF, annual kWh and refrigerant type. NOT per SKU: case volume, charge, GWP, connectivity, UPC, price.'
+  sources:
+  - ES mgiu-hu4z row, date_certified
+  example: true
+- key: cert.es_most_efficient
+  label: ENERGY STAR Most Efficient
+  group: energy
+  type: bool
+  unit: null
+  tier: important
+  facet:
+    kind: bool
+  why: Top-tier ES recognition.
+  traps:
+  - Flag in the main table, not the separate Most Efficient subset.
+  sources:
+  - ES meets_most_efficient_criteria
+  example: true
+- key: cert.es_date
+  label: Certified on
+  group: energy
+  type: date
+  unit: null
+  tier: detail
+  facet: false
+  why: Dates the certification.
+  sources:
+  - ES date_certified
+  example: '2025-09-01'

@@ -1,0 +1,15 @@
+# r48e dehumidifier discovery (US), 2026-12-29. ES endpoint read-only (dataset metadata + one full-table page), no maker site contacted, Bright Data not used.
+# status: adapter = built; blocked / human_only = no agent collection (category-survey-r2 s.0, a5-r3 survey); not_probed = later round (robots + terms first).
+cross_brand_sources:
+  energystar:
+    status: adapter            # crawler/adapters/energystar_dehumidifiers.py, raw/energystar-dehumidifiers
+    url: https://data.energystar.gov/resource/mgiu-hu4z.json   # Socrata, paged $limit 1000; column metadata /api/views/mgiu-hu4z.json
+    rows: "560 rows on 2026-12-29 (536 portable, 24 whole-home); 31 Canada-only"
+    note: pattern rows are their own entities (x_energystar_model_pattern); concrete SKUs link via covered_by_certification proposals only
+manufacturers:
+  midea:      {status: blocked, how: 'Midea (largest brand) blocks ClaudeBot (a5-r3). No crawl: ES values only.'}
+  lg:         {status: human_only, how: 'LG is a human_only candidate: no agent collection. ES values only.'}
+  ge:         {status: human_only, how: 'GE Appliances is a human_only candidate: no agent collection. ES values only.'}
+  hisense:    {status: not_probed, how: 'robots Crawl-delay 10 in a5-r3; re-read robots + terms before any fetch; pilot is ES only.'}
+  tcl:        {status: not_probed, how: 'looked crawlable in a5-r3; re-read robots + terms before any fetch; pilot is ES only.'}
+  frigidaire: {status: not_probed, how: 'no response in a5-r3; not probed this round.'}
