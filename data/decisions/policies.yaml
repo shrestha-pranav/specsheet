@@ -515,6 +515,42 @@ claim_policies:
     require_normalized: true
     keys:
       energystar-room-ac: [capacity.cooling_btu_h, cert.energy_star, cert.es_date, cert.es_most_efficient, config.es_type, config.product_class, config.reverse_cycle, energy.annual_kwh, energy.ceer, energy.pct_better_than_federal, gen.is_pattern, refrigerant.type]
+- id: claim/dehumidifiers-energystar@1
+  since: '2026-12-29'
+  rationale: 'A2-dehum r48e dehumidifiers. New cross-brand source energystar-dehumidifiers (data.energystar.gov mgiu-hu4z, ENERGY STAR Certified Dehumidifiers); adapter crawler/adapters/energystar_dehumidifiers.py = the energystar_appliances@1 code rebound to the energystar_dehumidifiers ids (imported unchanged; paged SoQL, crawl.Net, robots + Crawl-delay obeyed, raw pages stored). CONCRETE model rows only (pattern rows: claim/dehumidifiers-es-pattern@1). US-market rows only, disagreeing re-filings unresolved, cert.energy_star only true (absent = unknown). Value rules: capacity carries test_procedure doe_appendix_x1_2019 (pre-2019 pint figures never mix); IEF / annual kWh es_certified_doe; capacity under 5 pints/day quarantined; entity brand = first listed brand of a multi-brand filing; only UPCs with a valid GS1 check digit are used.'
+  audit:
+    by: A2-dehum r48e
+    at: '2026-12-29'
+    evidence: 'team/reports/2026-12-29-A2-dehum-r48e.md; research/dehumidifiers/; tests/test_dehum_r48e.py'
+    parsers: {'energystar_dehumidifiers@1': 'sha256:165a4bf05352756acdd1'}
+  approval: {state: pending}
+  match:
+    extractors: [energystar_dehumidifiers@1]
+    source_ids: [energystar-dehumidifiers]
+    kinds: [official]
+    tiers: [regulatory]
+    statuses: [known]
+    require_normalized: true
+    keys:
+      energystar-dehumidifiers: [capacity.pints_per_day, cert.energy_star, cert.es_date, cert.es_most_efficient, config.es_type, conn.connected, conn.protocols, dims.case_volume_ft3, energy.annual_kwh, energy.ief, gen.is_pattern, refrigerant.charge_oz, refrigerant.gwp, refrigerant.type]
+- id: claim/dehumidifiers-es-pattern@1
+  since: '2026-12-29'
+  rationale: 'A2-dehum r48e, A1 wildcard ruling applied to dehumidifiers. An ENERGY STAR PATTERN row (* = a letter, # = a digit) is its own entity keyed x_energystar_model_pattern, flagged gen.is_pattern, never merged with or expanded into a SKU. It may assert ONLY the energy-defining / type facts of the basic model: cert.*, config.es_type, capacity.pints_per_day, energy.ief / annual_kwh, refrigerant.type. NOT accepted for a pattern (emitted, preview only): case volume, refrigerant GWP / charge, connectivity. UPCs on a pattern row are covered_upc lookup aliases. Same value rules as claim/dehumidifiers-energystar@1.'
+  audit:
+    by: A2-dehum r48e
+    at: '2026-12-29'
+    evidence: 'team/reports/2026-12-29-A2-dehum-r48e.md; research/dehumidifiers/; tests/test_dehum_r48e.py'
+    parsers: {'energystar_dehumidifiers@1': 'sha256:165a4bf05352756acdd1'}
+  approval: {state: pending}
+  match:
+    extractors: [energystar_dehumidifiers_pattern@1]
+    source_ids: [energystar-dehumidifiers]
+    kinds: [official]
+    tiers: [regulatory]
+    statuses: [known]
+    require_normalized: true
+    keys:
+      energystar-dehumidifiers: [capacity.pints_per_day, cert.energy_star, cert.es_date, cert.es_most_efficient, config.es_type, energy.annual_kwh, energy.ief, gen.is_pattern, refrigerant.type]
 - id: claim/laptops-energystar@1
   since: '2026-12-05'
   rationale: 'A2-escomp r19 (brief coord-2026-12-05-r19-A2-escomp; A5 gap route 1). New cross-brand source energystar-computers (data.energystar.gov
