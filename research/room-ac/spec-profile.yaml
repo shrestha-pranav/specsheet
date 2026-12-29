@@ -33,8 +33,8 @@ identity:
   primary_key: Maker model number as filed with ENERGY STAR. ES pattern strings are a separate key scheme. Retail titles and line names are aliases.
   per_brand:
     midea: 'Midea files 233 rows plus private-label look-alikes (Keystone, Seasons): never fold on a similar model string.'
-    frigidaire: Frigidaire and Frigidaire Gallery are two brand_name values of one brand; folded by alias.
-    ge: GE Appliances, GE Profile and GE are three filing strings; folded by alias.
+    frigidaire: Frigidaire and Frigidaire Gallery stay separate brands, as filed (r48c ruling; see category.yaml / identity.md).
+    ge: GE Appliances and GE fold by alias; GE Profile stays a separate brand, as filed (r48c ruling).
   schemes:
   - scheme: mfr_family
     level: family
@@ -138,7 +138,7 @@ specs:
     column: true
   why: Filter. Midea files 233 of 632 rows (37%) and private labels (Keystone, Seasons, Comfort-Aire) share Midea-built models.
   traps:
-  - 'ES brand_name is the filing brand: Frigidaire / Frigidaire Gallery fold to one brand, GE Appliances / GE Profile / GE to one; private labels stay separate.'
+  - 'ES brand_name is the filing brand: Frigidaire Gallery and GE Profile stay separate from Frigidaire / GE (r48c); private labels stay separate.'
   - 'Some brand strings arrive with broken encoding (K?hl): kept as filed, folded only by explicit alias.'
   sources:
   - ES brand_name
