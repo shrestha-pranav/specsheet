@@ -6,7 +6,7 @@ features: [es_pattern_entities]
 es_patterns: {source: energystar-room-ac, wildcard: strict_letter}
 brand_aliases: {ge_appliances: ge, noma_iq: noma}   # GE Profile / Frigidaire Gallery stay separate, as filed (coordinator, r48c)
 brand_names: {midea: Midea, tcl: TCL, friedrich: Friedrich, frigidaire: Frigidaire, keystone: Keystone, hisense: Hisense, perfect_aire: Perfect Aire, whirlpool: Whirlpool,
-  ge: GE Appliances, ge_profile: GE Profile, frigidaire_gallery: Frigidaire Gallery, seasons: Seasons, lg: LG, black_decker: BLACK+DECKER, vissani: Vissani, danby: Danby, comfort_aire: Comfort-Aire, gree: GREE, noma: Noma}
+  ge: GE Appliances, ge_profile: GE Profile, frigidaire_gallery: Frigidaire Gallery, seasons: Seasons, lg: LG, black_decker: BLACK+DECKER, vissani: Vissani, danby: Danby, comfort_aire: Comfort-Aire, gree: GREE, noma: Noma, khl: Kühl, maw08h1kwt: MAW08H1KWT}   # khl = ES filing "K\ufffdhl"/"K\ufffdhl+" (Friedrich Kühl, mojibake in the source); maw08h1kwt = model number filed as brand, kept as filed (840296 UPC prefix is shared by Midea and Vissani: no inference)
 identity_scope:
   cross_market_brands: "*"
   market_scoped_brands: []
