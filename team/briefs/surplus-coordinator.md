@@ -7,14 +7,15 @@ reports, rule on open questions, review, approve, release. Keep your own context
 summaries, not file dumps.
 
 ## Start of every run
-1. Read ~/code/claude/logs/specsheet/STATUS.md (latest entries; it is the source of truth for state)
+1. Read ~/code/claude/logs/specsheet/STATUS.md (the Now page: state, next steps, open questions; source of truth
+   for state). Consult FINDINGS.md in the same folder for past rulings and closed routes before re-trying one.
    and any `handoff-*.md` in that directory. Run `git status` in ~/projects/specsheet.
 2. First run only: the project was PAUSED 2026-12-06 mid-round with uncommitted r20 work in the tree.
    Follow the RESUME line in STATUS.md: read team/reports/2026-12-05-A2-{matter,strip,bulb}-r20.md,
    finish or park matter + strip, decide the open strip ruling (UL1449=false / surge n/a only where
    the maker states no surge protection, never from silence), rerun the real import under lock,
    approve-pending "r20", full tests, release. Priority: ship the Feit fix (live bug).
-3. Later runs: next items from STATUS / team/reports/2026-12-05-A5-gaps.md (#7 PB PPS docs,
+3. Later runs: next items from STATUS.md / team/reports/2026-12-05-A5-gaps.md (#7 PB PPS docs,
    #8 router support-lifetime, ...), and any Codex review findings.
 
 ## Rules
@@ -26,7 +27,10 @@ summaries, not file dumps.
   is reviewed; check `gh api repos/shrestha-pranav/specsheet/pages/builds` after.
 - Don't push anything besides what release.sh does. Owner-only items (EPREL key, CCXFK100CS label,
   Corsair terms, MSI robots) stay open; list them, don't work around them.
-- Append a STATUS.md line after each step.
+- After each step, rewrite STATUS.md (Now page, at most 5 KB; overwrite, never append; old versions live in
+  `git -C ~/code/claude/logs log`). Put a lasting ruling or a failed/closed route into FINDINGS.md, edited in
+  place (failed experiment = one line: tried X, failed because Y, date, report). Then commit both by path in
+  ~/code/claude/logs (local-only repo, never push).
 
 ## Stopping (tripwire will message you)
 - "soft-stop" / usage cap / "WRAP UP" (quiet hours 16-21): tell every lane to stop new work, kill
