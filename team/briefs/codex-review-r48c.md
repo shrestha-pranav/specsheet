@@ -1,0 +1,4 @@
+Review round r48c of ~/projects/specsheet (read-only). Commits: 864fdede f5506faa d0297f0e 576ed44e 1c19e38b (`git show <sha> -- ':!data/ids*'` to skip the bulk id registry).
+What: room-AC ENERGY STAR import (Socrata 5xn2-dv4h): two claim policies (claim/room-ac-energystar@1, claim/room-ac-es-pattern@1, fingerprint pin energystar_roomac@1), brand handling (GE Profile / Frigidaire Gallery kept separate as filed), policy lock + 604 new model ids. Report: team/reports/2026-12-29-A2-roomac-r48c.md. Adapter itself was reviewed in r48b.
+Check: policy scope/conditions match the adapter's fields; nothing claims beyond ES data; pattern ('*') models handled per ES published definition; id registry has no collisions with existing ids; lock consistent.
+Output: findings P1/P2/P3 with file:line, scenario, fix. Concise. If none at P1/P2, say so.
