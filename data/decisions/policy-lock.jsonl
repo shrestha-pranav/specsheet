@@ -264,3 +264,5 @@
 {"at": "2026-12-26T14:50:52Z", "id": "claim/document-spec-r3@4", "sha256": "sha256:0e3e007678c07fdfb6b04bacd4fe7d0c225516ac88c3a9e74103f6ebe632918d"}
 {"at": "2026-12-28T17:38:35Z", "id": "claim/water-heaters-energystar@1", "sha256": "sha256:ebc46ba0e6ded3732072b210dd8a39f59744a2808cc120498ff7babc8e48641e"}
 {"at": "2026-12-28T17:38:35Z", "id": "claim/water-heaters-es-pattern@1", "sha256": "sha256:24ff04ccf66f743e4e56409f840be4cb6526c13ae1a929015dd9e32617c924a0"}
+{"at": "2026-12-29T13:19:20Z", "id": "claim/room-ac-energystar@1", "sha256": "sha256:fdb7e0015d4d97f23988574493d82ad877fc2691a5e57822b54bd869e3819983"}
+{"at": "2026-12-29T13:19:20Z", "id": "claim/room-ac-es-pattern@1", "sha256": "sha256:88da0b51e0b37f18bf1a5e794ffeabc9f14583f42f8a15908cbcb0542df908ee"}
