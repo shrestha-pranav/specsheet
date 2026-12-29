@@ -29,7 +29,9 @@ ID, VERSION = "energystar_roomac", 1
 ADAPTER = f"{ID}@{VERSION}"
 PATTERN_EXTRACTOR = f"{ID}_pattern@{VERSION}"
 clean, num, yesno, enum_of = E.clean, E.num, E.yesno, E.enum_of
-TP = {"test_procedure": "appendix_f"}
+# ES v5 4.B accepts the DOE procedure (App. F) or a DOE-approved waiver, and the dataset does not say which: the condition records the
+# certification basis, never a specific procedure (Codex r48b P2).
+TP = {"test_procedure": "es_certified_doe"}
 
 
 def _rebind(fn):

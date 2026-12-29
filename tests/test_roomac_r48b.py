@@ -55,7 +55,7 @@ class RoomAC(unittest.TestCase):
         c = claims(pr)
         self.assertEqual((c["config.es_type"]["value"], c["config.product_class"]["value"], c["config.mounting"]["value"]), ("window", "class_3", "straddles_window"))
         self.assertEqual((c["capacity.cooling_btu_h"]["value"], c["energy.ceer"]["value"], c["energy.annual_kwh"]["value"]), (8000, 15, 400))
-        self.assertEqual(c["energy.ceer"]["conditions"], {"test_procedure": "appendix_f"})
+        self.assertEqual(c["energy.ceer"]["conditions"], {"test_procedure": "es_certified_doe"})
         self.assertEqual((c["elec.voltage"]["value"], c["dims.weight_lb"]["value"], c["energy.pct_better_than_federal"]["value"]), (115, 44.1, 38))
         self.assertEqual((c["refrigerant.type"]["value"], c["refrigerant.gwp"]["value"]), ("r32", 675))
         self.assertEqual((c["config.casement"]["value"], c["config.reverse_cycle"]["value"], c["config.support_bracket"]["value"]), ("none", False, True))
@@ -101,7 +101,7 @@ class RoomAC(unittest.TestCase):
         self.assertLessEqual(set(A.PATTERN_KEYS), emitted)
         for k in ("elec.voltage", "dims.height_in", "dims.weight_lb", "conn.connected"):
             self.assertNotIn(k, A.PATTERN_KEYS)
-        self.assertIn("appendix_f", next(c for c in prof["conditions"] if c["id"] == "test_procedure")["enum"])
+        self.assertIn("es_certified_doe", next(c for c in prof["conditions"] if c["id"] == "test_procedure")["enum"])
         for s in prof["specs"]:
             self.assertEqual(bool(s.get("conditions")), "basis_conditions" in s, s["key"])
         meta = yaml.safe_load((CODE / "research" / "room-ac" / "category.yaml").read_text())

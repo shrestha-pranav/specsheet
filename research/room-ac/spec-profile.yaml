@@ -76,9 +76,11 @@ conditions:
   type: enum
   enum:
   - appendix_f
+  - es_certified_doe
   - maker_unstated
-  description: 'Basis of a CEER, capacity or annual-energy figure: 10 CFR 430 Subpart B Appendix F (CEER). Pre-2014 EER figures and marketing / ASHRAE capacity are a different basis and never mix. ES 5xn2-dv4h
-    rows are current-procedure by construction.'
+  description: 'Basis of a CEER, capacity or annual-energy figure. appendix_f = 10 CFR 430 Subpart B Appendix F stated by the source. es_certified_doe = ENERGY STAR
+    certified rating: DOE procedure (Appendix F) or a DOE-approved waiver, which one not stated (ES v5 4.B); ES 5xn2-dv4h rows carry this. Pre-2014 EER figures
+    and capacities with no stated rating basis never mix with either.'
 groups:
 - id: general
   label: General & identity
@@ -303,7 +305,7 @@ specs:
     column: true
   why: The size figure that decides the room it can cool (ES range 5,000-34,100).
   traps:
-  - DOE-rated Btu/h as filed with ES; retail "8,000 BTU" titles are often ASHRAE ratings and are aliases, not this value.
+  - DOE-rated Btu/h as filed with ES (Appendix F incorporates ANSI/ASHRAE 16, so an ASHRAE-labelled figure is not necessarily different); a retail "8,000 BTU" title with no stated rating basis is an alias, never this value.
   sources:
   - ES cooling_capacity_btu_hour
   example: 8000
