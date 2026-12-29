@@ -18,3 +18,6 @@ api-worker/.wrangler/
 api-worker/.dev.vars
 .venv-browser/
 .browsers/
+
+# agent worktrees (release.sh stages with git add -A; never ship a gitlink)
+.claude/worktrees/
