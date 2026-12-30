@@ -558,7 +558,7 @@ claim_policies:
     by: A2-evse r49
     at: '2026-12-30'
     evidence: 'team/reports/2026-12-30-A2-evse-r49.md; research/ev-chargers/; tests/test_evse_r49.py'
-    parsers: {'energystar_evse@1': 'sha256:b1217d428440ea50701f'}
+    parsers: {'energystar_evse@1': 'sha256:92d20e6e6fdb4ea08b3a'}
   approval: {state: pending}
   match:
     extractors: [energystar_evse@1]
@@ -576,7 +576,7 @@ claim_policies:
     by: A2-evse r49
     at: '2026-12-30'
     evidence: 'team/reports/2026-12-30-A2-evse-r49.md; research/ev-chargers/; tests/test_evse_r49.py'
-    parsers: {'energystar_evse@1': 'sha256:b1217d428440ea50701f'}
+    parsers: {'energystar_evse@1': 'sha256:92d20e6e6fdb4ea08b3a'}
   approval: {state: pending}
   match:
     extractors: [energystar_evse_pattern@1]

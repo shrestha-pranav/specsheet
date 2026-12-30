@@ -90,6 +90,23 @@ class Evse(unittest.TestCase):
         pr = parse([dict(UNIT, brand_name="Zorvex; Quillon")])
         self.assertEqual([a["text"] for a in pr.aliases], ["Quillon ZV9-48"])
 
+    def test_multi_model_cell_rating_unknown(self):
+        cell = "ZM-19K, ZM-11K, ZM-09K"
+        for model in ("ZM-19K", "ZM-11K"):
+            c = claims(parse([dict(UNIT, model_number=cell)], model))
+            for k in ("evse.max_current_a", "evse.max_power_kw"):
+                self.assertEqual((c[k]["status"], "value" in c[k]), ("unknown", False), k)
+            self.assertEqual(c["evse.level"]["value"], "level_2")
+        base = claims(parse([dict(UNIT, model_number="ZIO28 (ZIO28-32, ZIO28-40)")], "ZIO28-32"))
+        self.assertEqual(base["evse.max_current_a"]["status"], "unknown")
+        own = dict(UNIT, pd_id="9600009", model_number="ZM-19K")
+        self.assertEqual(claims(parse([dict(UNIT, model_number=cell), own], "ZM-19K"))["evse.max_current_a"]["value"], 48, "a row of its own attributes it")
+
+    def test_wildcard_documentation_is_not_a_model_list(self):
+        for cell in ("ZV9 (x = a-z, 0-9, blank)", "ZV9 (* = A-Z, 0-9 or blank).", "ZV9 (# = 0-9, blank)"):
+            self.assertEqual(A.model_cells(cell), [("ZV9", True)], cell)
+        self.assertEqual(A.model_cells("ZV9-**, ZV7-** (x = a-z, 0-9)"), [("ZV9-**", True), ("ZV7-**", True)])
+
     def test_pattern_transfer_dc_and_canada(self):
         pr = parse([PAT], pattern=True)
         self.assertEqual([i for i in pr.identifiers if i["scheme"] == "gtin"], [])

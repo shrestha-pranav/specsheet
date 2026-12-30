@@ -15,8 +15,9 @@ Dataset facts (live 2026-12-30, 490 rows: 448 Level 2, 36 Level 1/2 dual input, 
     category.yaml does not claim strict_letter.
   - Numerics: 0 W power, 0 outputs, cord length 0 (= no cord supplied at test) and its gauge 0 are not values. input_voltage 2.08 / 0.17 kW is a
     typing error (quarantined). Cord gauge 14 AWG or thinner on a >= 32 A charger is quarantined. '8/9' and '2x9' gauges = unknown.
-  - A model string that names its own amps ('-50A-') and disagrees with the row's filed amps (one row lists 50 A and 80 A variants): amps and
-    kW unknown for that model.
+  - A row listing several models files one amps / kW figure for all (some lists mix ratings): a model with no row of its own has amps and kW
+    unknown. Also unknown when the model string names other amps ('-50A-') than filed. Ratings are never derived from model codes.
+  - A parenthesised '(x = ...)' wildcard note is removed before any list expansion and keeps the pattern flag.
   - Feature flags (RFID, revenue meter, ISO 15118 board, display, OCPP) are positive evidence only: a blank or unlisted cell = no claim.
   - product_type naming DC is dropped (none on 2026-12-30).
 Pattern rows transfer only level, input voltage, standby power and cert facts: a wildcard may stand for the current rating ('## = 32, 40, 48,
@@ -36,6 +37,7 @@ PATTERN_EXTRACTOR = f"{ID}_pattern@{VERSION}"
 clean, num, yesno, enum_of = E.clean, E.num, E.yesno, E.enum_of
 TP = {"test_procedure": "es_certified_evse"}
 BRAND_SPLIT = re.compile(r"[;,]|\s+or\s+", re.I)
+DOC_GROUP = re.compile(r"\s*\([^()]*=[^()]*\)")    # '(x = a-z, 0-9, blank)': wildcard documentation, never a model list
 LEGAL_SUFFIX = {"llc", "inc", "ltd", "uab", "co", "corp", "lp"}
 
 
@@ -60,11 +62,14 @@ def model_cells(raw):
     t = clean(raw).strip(' "')
     if " followed by" in t:                  # 'TB80USMJX followed by1, 2, ...': a filing note = a pattern, kept whole as filed
         return [(t, True)] if len(t) <= 60 else []
+    t, documented = DOC_GROUP.subn("", t)                 # before any list expansion; the string it documents is a pattern
     t = re.sub(r"\(([^()]*,[^()]*)\)", r", \1", t)        # 'BASE (A, B, C)'
     out = []
     for p in re.split(r"[;,]", t):
         for c in _space_list(p.strip(' ."')):
-            out += [x for x in E.model_cells(c) if x not in out]
+            for m, pat in E.model_cells(c):
+                if (m, pat or bool(documented)) not in out:
+                    out.append((m, pat or bool(documented)))
     return out
 
 
@@ -162,6 +167,14 @@ def prepare(r):
     return r
 
 
+def rating_unattributed(model, rows):
+    """-> reason when the filed amps / kW cannot be tied to this model, else None. A row whose cell lists several models files ONE rating
+    for all of them, so at least one row must name the model alone."""
+    if all(len(model_cells(r.get("model_number"))) > 1 for r in rows):
+        return "listed only among several models sharing one filed rating"
+    return "model string names other amps than the filing" if model_amps_conflict(model, rows) else None
+
+
 def model_amps_conflict(model, rows):
     named = {float(x) for x in re.findall(r"-(\d{2,3})A(?![A-Za-z0-9])", model)}
     return bool(named) and any(num(r.get("max_nameplate_output_current_a")) not in named for r in rows)
@@ -186,10 +199,13 @@ class EnergyStarEvse(E._EnergyStarAppliance):
                 pr.absences[0]["reason"] = "DC charger row (out of scope)"
             return pr
         us = [r for r in ac if "united states" in (r.get("markets") or "").lower()]
-        if model_amps_conflict(h["model"], us):
+        why = rating_unattributed(h["model"], us)
+        if why:
             for c in pr.claims:
                 if c["key"] in ("evse.max_current_a", "evse.max_power_kw"):
-                    c.update(value=None, status="unknown")
+                    c.pop("value", None)
+                    c.update(status="unknown", raw=f"{c['raw']} [{why}; quarantined]"[:300])
+                    c["quote"] = c["raw"]
         seen = {h["brand"]}
         for r in us:
             for name in filed_brands(r.get("brand_name")):
