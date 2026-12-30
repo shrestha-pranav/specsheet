@@ -17,6 +17,7 @@
 - chargers: USB chargers (203 products)
 - clothes-dryers: Clothes dryers (554 products)
 - clothes-washers: Clothes washers (404 products)
+- dehumidifiers: Dehumidifiers (514 products)
 - dishwashers: Dishwashers (699 products)
 - freezers: Freezers (615 products)
 - laptops: Laptops (3954 products)
