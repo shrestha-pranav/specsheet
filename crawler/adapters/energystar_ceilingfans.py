@@ -13,7 +13,8 @@ Dataset facts (live 2026-12-30, 1,501 rows; /api/views/2te3-nmxp.json):
     low-mount HSSD = weighted high speed + standby. They get separate keys and are never mixed.
   - The metadata documents NO wildcard alphabet (rows carry their own notes), so category.yaml does not claim strict_letter. Model strings
     with '*', '#', 'XX', 'YYY', 'ZZZ', '/' alternations or a '(* = ...)' note are patterns.
-  - A row listing several models files one set of figures: a model with no row of its own has its numbers unknown.
+  - A row listing several models files one set of figures: measured fields come only from a model's own rows (a blank there stays blank),
+    and a model with no row of its own has them unknown.
   - Standby 0 W is not a value (pull-chain zero and blank cannot be told apart). High-speed power over 200 W is quarantined (4425 W typo).
   - Indoor / outdoor is the filed use; 'outdoor' says nothing about damp or wet rating.
   - Smart / sensor flags are positive evidence only.
@@ -49,15 +50,20 @@ def primary_brand_id(raw):
     return E.brand_id(parts[0] if parts else raw)
 
 
+def is_pattern(m):
+    return E.is_pattern(m) or bool(WILD.search(str(m or "")))
+
+
 def model_cells(raw):
     """model_number cell -> [(model string, is_pattern)]: wildcard notes are removed first and keep the pattern flag."""
     t, documented = DOC_GROUP.subn("", clean(raw))
-    return [(m, pat or bool(documented) or bool(WILD.search(m))) for m, pat in E.model_cells(t)]
+    return [(m, pat or bool(documented) or is_pattern(m)) for m, pat in E.model_cells(t)]
 
 
 def _rebind(fn):
-    """Same code object as the shared method, this module's parser ids, brand rule and model-cell rule."""
-    g = dict(E.__dict__, ADAPTER=ADAPTER, PATTERN_EXTRACTOR=PATTERN_EXTRACTOR, brand_id=primary_brand_id, model_cells=model_cells)
+    """Same code object as the shared method, this module's parser ids, brand, model-cell and pattern rules."""
+    g = dict(E.__dict__, ADAPTER=ADAPTER, PATTERN_EXTRACTOR=PATTERN_EXTRACTOR, brand_id=primary_brand_id, model_cells=model_cells,
+             is_pattern=is_pattern)
     return types.FunctionType(fn.__code__, g, fn.__name__, fn.__defaults__, fn.__closure__)
 
 
@@ -127,6 +133,7 @@ FIELDS = [
 PATTERN_KEYS = ("cert.energy_star", "cert.es_date", "cert.es_most_efficient", "gen.is_pattern", "fan.mount", "fan.light_kit", "fan.location")
 # Keys that a model listed only in multi-model cells cannot be given.
 NUMERIC_KEYS = tuple(k for _, k, unit, conv, _ in FIELDS if conv in (positive, cct))
+NUMERIC_COLS = tuple(c for c, _, _, conv, _ in FIELDS if conv in (positive, cct))
 
 
 def prepare(r):
@@ -163,16 +170,20 @@ class EnergyStarCeilingFans(E._EnergyStarAppliance):
     _shared_parse_rows = _rebind(E._EnergyStarAppliance.parse_rows)
 
     def parse_rows(self, snap, h, rows):
-        pr = self._shared_parse_rows(snap, h, [prepare(r) for r in rows])
+        us = [r for r in rows if "united states" in (r.get("markets") or "").lower()]
+        own = any(len(model_cells(r.get("model_number"))) == 1 for r in us)
+        ready = [prepare(r) for r in rows]
+        if own:             # measured fields come from model-specific rows only: a shared filing never adds to or fills them
+            ready = [dict(r, **dict.fromkeys(NUMERIC_COLS, "")) if len(model_cells(r.get("model_number"))) > 1 else r for r in ready]
+        pr = self._shared_parse_rows(snap, h, ready)
         if not pr.claims:
             return pr
-        us = [r for r in rows if "united states" in (r.get("markets") or "").lower()]
         kinds = [clean(r.get("product_type")) for r in us]
         if len({light_kit(k) for k in kinds}) > 1:      # fan-only and light-kit filings share the string: light figures are not the model's
             pr.claims = [c for c in pr.claims if not c["key"].startswith("light.")]
         if len({mount(k) for k in kinds}) > 1:          # two efficiency metrics cannot both describe one model
             pr.claims = [c for c in pr.claims if not c["key"].startswith("energy.cfm_per_w")]
-        if all(len(model_cells(r.get("model_number"))) > 1 for r in us):
+        if not own:
             for c in pr.claims:
                 if c["key"] in NUMERIC_KEYS:
                     c.pop("value", None)

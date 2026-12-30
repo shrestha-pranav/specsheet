@@ -100,6 +100,23 @@ class Fans(unittest.TestCase):
         own = dict(UNIT, pd_id="9100010", model_number="27999")
         self.assertEqual(claims(parse([dict(UNIT, model_number=cell), own], "27999"))["fan.blade_span_in"]["value"], 52)
 
+    def test_shared_filing_never_fills_a_blank(self):
+        own = dict(UNIT, fan_power_consumption_high_speed_w="", light_output_lumens="")
+        shared = dict(UNIT, pd_id="9100011", model_number="ZF52-7;ZF60-8", fan_power_consumption_high_speed_w="75.0",
+                      ceiling_fan_size_diameters_in_inches="60.0")
+        for rows in ([own, shared], [shared, own]):
+            c = claims(parse(rows, "ZF52-7"))
+            self.assertNotIn("power.high_speed_w", c)
+            self.assertNotIn("light.output_lm", c)
+            self.assertEqual(c["fan.blade_span_in"]["value"], 52)
+        canada = dict(own, pd_id="9100012", markets="Canada")
+        self.assertEqual(claims(parse([canada, shared], "ZF52-7"))["power.high_speed_w"]["status"], "unknown", "no US row of its own")
+
+    def test_additional_model_pattern_aliases(self):
+        pr = parse([dict(UNIT, additional_model_information="ZF52XX, ZF52YYY, ZF52-BN/SL, ZF52-9")])
+        kinds = {a["text"]: a["kind"] for a in pr.aliases}
+        self.assertEqual([kinds[t] for t in ("ZF52XX", "ZF52YYY", "ZF52-BN/SL", "ZF52-9")], ["model_pattern"] * 3 + ["model_variant"])
+
     def test_pattern_transfer_and_canada(self):
         pr = parse([PAT], "VX60***", True)
         self.assertEqual([i for i in pr.identifiers if i["scheme"] == "gtin"], [])

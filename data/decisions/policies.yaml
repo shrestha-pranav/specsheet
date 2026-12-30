@@ -594,7 +594,7 @@ claim_policies:
     by: A2-fans r51
     at: '2026-12-30'
     evidence: 'team/reports/2026-12-30-A2-fans-r51.md; research/ceiling-fans/; tests/test_ceilingfans_r51.py'
-    parsers: {'energystar_ceilingfans@1': 'sha256:b45021417e6068fb90e7'}
+    parsers: {'energystar_ceilingfans@1': 'sha256:a8a5b062d52e9c4a1611'}
   approval: {state: pending}
   match:
     extractors: [energystar_ceilingfans@1]
@@ -612,7 +612,7 @@ claim_policies:
     by: A2-fans r51
     at: '2026-12-30'
     evidence: 'team/reports/2026-12-30-A2-fans-r51.md; research/ceiling-fans/; tests/test_ceilingfans_r51.py'
-    parsers: {'energystar_ceilingfans@1': 'sha256:b45021417e6068fb90e7'}
+    parsers: {'energystar_ceilingfans@1': 'sha256:a8a5b062d52e9c4a1611'}
   approval: {state: pending}
   match:
     extractors: [energystar_ceilingfans_pattern@1]
