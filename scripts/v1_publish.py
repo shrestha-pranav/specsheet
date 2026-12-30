@@ -3,7 +3,7 @@
 Reads state/specsheet.sqlite (a projection of raw/ + data/decisions + data/_ids, written by scripts/import.py) and emits two
 clearly separated datasets per category:
 
-TRUSTED  <cat>/schema.json  <cat>/index.json|index-N.json  <cat>/facets.json  <cat>/products/<id>.json  (detail/1 encoded, detail_codec.py)
+TRUSTED  <cat>/schema.json  <cat>/index.json|index-N.json  <cat>/facets.json  <cat>/products/<id>.json  (detail/2 encoded, detail_codec.py)
          Only claims with review_state=accepted (a human ledger line or a versioned policy; review P0-1), only APPROVED relations,
          inheritance over the approved parent graph in topological order with field-level rules from the profile, and inherited
          provenance re-pointed at the ancestor's real source (review P1-4). Facets and identifier lookup cover trusted rows only.
@@ -13,7 +13,7 @@ PREVIEW  preview/<cat>/index.json  preview/<cat>/products/<id>.json
          entity has no trusted record).
 Across categories: manifest.json (+ release: accepted digest, policy ids, coverage), lookup/identifiers.json, redirects.json.
 """
-import collections, json, re, sqlite3
+import collections, hashlib, json, re, sqlite3
 from pathlib import Path
 
 import jsonschema
@@ -56,12 +56,19 @@ def lifecycle_of(lifecycle, extra_json):
 
 
 def encode_detail(d):
-    """On-disk form of a published detail (scripts/detail_codec.py, detail/1): documented defaults omitted. Fails the build unless the
+    """On-disk form of a published detail (scripts/detail_codec.py, detail/2): documented defaults and spec claim ids omitted. Fails the build unless the
     reader's expansion gives back exactly the validated record."""
     c = DC.compact(d)
-    if DC.expand(c) != d:
+    if DC.expand(c) != DC.strip_claims(d):
         raise SystemExit(f"{d['id']}: detail encoding is not lossless")
     return c
+
+
+def write_detail(path, d, claim_map):
+    """Write one static detail file and record the claim ids it omits, bound to the file's bytes (build_r2.py checks the hash)."""
+    dump(path, encode_detail(d), compact=True)
+    claim_map[path.relative_to(path.parents[2]).as_posix()] = {
+        "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "claims": {k: s["claims"] for k, s in d["specs"].items() if "claims" in s}}
 
 
 def validate_details(cat, details):
@@ -249,6 +256,7 @@ def publish(api: Path, build_stats: dict, gate_out: dict | None = None):
         raise SystemExit("state/specsheet.sqlite is a partial (--source) import; refusing to publish it over the full release")
     manifest_cats, categories, lookup = [], [], collections.defaultdict(set)
     cats = [r[0] for r in con.execute("SELECT DISTINCT category FROM entities ORDER BY 1")]
+    claim_map = {}
     for cat in cats:
         cfg = catmeta.load(cat)
         p = cfg["profile"]
@@ -533,7 +541,7 @@ def publish(api: Path, build_stats: dict, gate_out: dict | None = None):
         dump(folder / "schema.json", sch)
         (folder / "products").mkdir(parents=True, exist_ok=True)    # a category with zero trusted rows still has an (empty) products dir
         for eid, d in details.items():
-            dump(folder / "products" / f"{eid}.json", encode_detail(d), compact=True)
+            write_detail(folder / "products" / f"{eid}.json", d, claim_map)
         paths = write_shards(folder, out_rows)
         dump(folder / "facets.json", build_facets(fields, [r for r in out_rows if r["kind"] != "revision"]), compact=True)
         pfolder = api / "preview" / cat
@@ -563,6 +571,7 @@ def publish(api: Path, build_stats: dict, gate_out: dict | None = None):
                             "preview_rows": len(prev_rows), "preview_only": prev_entry["only_preview"], "parent_cycles": len(cyc), "spec_status": dict(stats),
                             "kinds": dict(collections.Counter(r["kind"] for r in out_rows)), "certonly_rows": len(cert_rows),
                             "withheld_by_policy": withheld, "omitted_by_policy": len(gone)}
+    dump(DB.parent / DC.SIDECAR, claim_map, compact=True)     # local only (state/ is gitignored), never under docs/
     dump(api / "lookup" / "identifiers.json", {k: sorted(v) for k, v in sorted(lookup.items())}, compact=True)
     tomb = ROOT / "data" / "_ids" / "tombstones.jsonl"
     red = {}

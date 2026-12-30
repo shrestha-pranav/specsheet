@@ -150,11 +150,15 @@
     })().catch(error => { indexCache.delete(key); throw error; }));
     return indexCache.get(key);
   };
-  // Detail files are written in the detail/1 encoding (scripts/detail_codec.py, manifest.detail_defaults): spec fields equal to their default
+  // Detail files are written in the detail/2 encoding (scripts/detail_codec.py, manifest.detail_defaults; detail/1 still read; claim ids stay absent): spec fields equal to their default
   // and a trusted record's standard notes / identity caveat are omitted on disk. Decode first so everything below sees full records.
   const DETAIL_DEFAULTS = {'detail/1': {spec:{status:'known',kind:'official',unit:null,confidence:null,source_scope:'field'},
     record:{notes:'Values are manufacturer-published claims accepted by a recorded decision (data/decisions: ledger or versioned policy).',
-      identity_caveat:'Identity from manufacturer identifiers; links shown are approved (source-stated or human-reviewed).'}}};
+      identity_caveat:'Identity from manufacturer identifiers; links shown are approved (source-stated or human-reviewed).'}},
+  'detail/2': {spec:{status:'known',kind:'official',unit:null,confidence:null,source_scope:'field'},
+    record:{notes:'Values are manufacturer-published claims accepted by a recorded decision (data/decisions: ledger or versioned policy).',
+      identity_caveat:'Identity from manufacturer identifiers; links shown are approved (source-stated or human-reviewed).'},
+    omitted:{claims:'claims omitted in static files; available in export'}}};
   const expandDetail = record => {
     if (!record || typeof record !== 'object' || !Object.hasOwn(record, 'defaults')) return record;
     const table = DETAIL_DEFAULTS[record.defaults];

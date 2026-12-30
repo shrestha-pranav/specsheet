@@ -30,13 +30,14 @@ assert.equal(manifest.record_format, 'specsheet.record/1');
 const lookup = await parse(join(root, 'lookup', 'identifiers.json'));
 await parse(join(root, 'redirects.json'));
 const allPublished = new Set();
-// detail/1 (scripts/detail_codec.py): profile-category detail files omit spec fields equal to the defaults published in
+// detail/2 (scripts/detail_codec.py): profile-category detail files omit spec claim ids, and spec fields equal to the defaults published in
 // manifest.detail_defaults (and a trusted record's standard notes / caveat). Decode with the PUBLISHED table, as an outside client would.
-assert(manifest.detail_defaults?.['detail/1']?.spec && manifest.detail_defaults['detail/1'].record, 'manifest.detail_defaults missing');
+assert(manifest.detail_defaults?.['detail/2']?.spec && manifest.detail_defaults['detail/2'].record, 'manifest.detail_defaults missing');
 let encodedDetails = 0;
 const parseDetail = async path => {
   const d = await parse(path);
-  assert.equal(d.defaults, 'detail/1', `${path}: profile-category detail must be detail/1 encoded`);
+  assert.equal(d.defaults, 'detail/2', `${path}: profile-category detail must be detail/2 encoded`);
+  for (const [k, sp] of Object.entries(d.specs || {})) assert(!Object.hasOwn(sp, 'claims'), `${path}/${k}: claim ids in a static file`);
   encodedDetails++;
   const t = manifest.detail_defaults[d.defaults];
   for (const [k, v] of Object.entries(t.record)) if (d.review_scope === 'trusted' && Object.hasOwn(d, k)) assert.notDeepEqual(d[k], v, `${path}: ${k} equals its default but was written`);
@@ -292,4 +293,4 @@ assert.equal(total, categories.reduce((sum, category) => sum + category.count, 0
     if (!p.gate.passes) assert(p.gate.label && p.gate.known <= p.gate.total, `preset ${p.id}: failing preset names its missing field`);
   }
 }
-console.log(`Static dataset smoke passed: ${total} products across ${categories.length} categories; ${parsedJsonFiles} JSON files parsed; ${encodedDetails} detail/1 details decoded`);
+console.log(`Static dataset smoke passed: ${total} products across ${categories.length} categories; ${parsedJsonFiles} JSON files parsed; ${encodedDetails} detail/2 details decoded`);

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A3-slim r13: detail/1 encoding of published details (scripts/detail_codec.py) is lossless, fails closed, and the three decoders agree."""
+"""A3-slim r13: detail/2 (and detail/1) encoding of published details (scripts/detail_codec.py) is lossless, fails closed, and the three decoders agree."""
 import json, re, shutil, subprocess, sys, unittest
 from pathlib import Path
 
@@ -30,11 +30,11 @@ class Codec(unittest.TestCase):
         d = rec(**{"a.b": spec(), "c.d": spec(value=None, status="unknown", kind=None, unit="W", source_scope="none", confidence="low")})
         c = DC.compact(d)
         self.assertEqual(c["defaults"], DC.ID)
-        self.assertEqual(c["specs"]["a.b"], {"value": 1, "sources": ["s1"], "claims": ["c_1"]})
-        self.assertEqual(c["specs"]["c.d"], {"value": None, "unit": "W", "status": "unknown", "sources": ["s1"], "claims": ["c_1"], "kind": None,
+        self.assertEqual(c["specs"]["a.b"], {"value": 1, "sources": ["s1"]})
+        self.assertEqual(c["specs"]["c.d"], {"value": None, "unit": "W", "status": "unknown", "sources": ["s1"], "kind": None,
                                              "confidence": "low", "source_scope": "none"})
         self.assertNotIn("notes", c); self.assertNotIn("identity_caveat", c)
-        self.assertEqual(DC.expand(c), d)
+        self.assertEqual(DC.expand(c), DC.strip_claims(d))
         self.assertEqual(d["specs"]["a.b"]["status"], "known", "compact() must not mutate its input")
 
     def test_preview_keeps_record_fields(self):
@@ -42,7 +42,7 @@ class Codec(unittest.TestCase):
         c = DC.compact(d)
         self.assertEqual(c["notes"], "PREVIEW")
         self.assertNotIn("identity_caveat", DC.expand(c))
-        self.assertEqual(DC.expand(c), d)
+        self.assertEqual(DC.expand(c), DC.strip_claims(d))
 
     def test_fails_closed(self):
         s = spec(); del s["unit"]
@@ -60,7 +60,26 @@ class Codec(unittest.TestCase):
         d = rec(**{"a.b": spec(confidence=False, unit="")})       # falsy non-defaults stay
         self.assertEqual(DC.compact(d)["specs"]["a.b"]["confidence"], False)
         self.assertEqual(DC.compact(d)["specs"]["a.b"]["unit"], "")
-        self.assertEqual(DC.expand(DC.compact(d)), d)
+        self.assertEqual(DC.expand(DC.compact(d)), DC.strip_claims(d))
+
+    def test_detail1_still_read(self):
+        old = {"defaults": "detail/1", "review_scope": "preview", "specs": {"a": {"value": 1, "claims": ["c_1"]}}}
+        self.assertEqual(DC.expand(old)["specs"]["a"]["claims"], ["c_1"])
+
+    def test_static_file_drops_claims_pack_keeps_them(self):
+        import tempfile
+        import build_r2 as B2
+        import v1_publish as P
+        with tempfile.TemporaryDirectory() as t:
+            path = Path(t) / "cat" / "products" / "x-1.json"
+            d, claim_map = rec(), {}
+            P.write_detail(path, d, claim_map)
+            self.assertNotIn("claims", json.loads(path.read_text())["specs"]["a.b"])
+            self.assertEqual(B2.load_detail(t, str(path), claim_map), d)
+            self.assertEqual(d["specs"]["a.b"]["claims"], ["c_1"], "input not mutated")
+            for bad in ({}, {"cat/products/x-1.json": {"sha256": "0", "claims": {}}}):
+                with self.assertRaises(SystemExit):
+                    B2.load_detail(t, str(path), bad)
 
     def test_unencoded_passthrough(self):
         legacy = {"id": "demo", "specs": {"a": {"value": 1, "sources": []}}}
@@ -79,14 +98,16 @@ class Codec(unittest.TestCase):
         man = API / "manifest.json"
         if not man.exists() or "detail_defaults" not in json.loads(man.read_text()):
             self.skipTest("docs/api/v1 not built with detail/1")
-        self.assertEqual(json.loads(man.read_text())["detail_defaults"], DC.TABLE)
+        for k, v in json.loads(man.read_text())["detail_defaults"].items():     # a tree built before r50 lists detail/1 only
+            self.assertEqual(v, DC.TABLE[k])
         n = 0
         for p in sorted(API.glob("*/products/*.json"))[:3000]:
             d = json.loads(p.read_text())
             if p.parts[-3] == "power-strips-demo":
                 self.assertNotIn("defaults", d); continue
-            self.assertEqual(d.get("defaults"), DC.ID, p)
-            self.assertEqual(DC.compact(DC.expand(d)), d, f"{p}: not canonical")
+            self.assertIn(d.get("defaults"), DC.TABLE, p)
+            if d["defaults"] == DC.ID:
+                self.assertEqual(DC.compact(DC.expand(d)), d, f"{p}: not canonical")
             n += 1
         self.assertGreater(n, 0)
 

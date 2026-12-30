@@ -7,7 +7,7 @@
 - [Manifest](https://shrestha-pranav.github.io/specsheet/api/v1/manifest.json): categories, schema versions, index shards, release id
 - [Categories](https://shrestha-pranav.github.io/specsheet/api/v1/categories.json): category list with counts
 - [Identifier lookup](https://shrestha-pranav.github.io/specsheet/api/v1/lookup/identifiers.json): GTIN / model number to product id
-- Per category: `https://shrestha-pranav.github.io/specsheet/api/v1/<category>/index-N.json` (rows), `facets.json`, `schema.json`, `products/<id>.json` (full record with per-value sources; `"defaults": "detail/1"` = spec fields equal to manifest.json `detail_defaults` are omitted)
+- Per category: `https://shrestha-pranav.github.io/specsheet/api/v1/<category>/index-N.json` (rows), `facets.json`, `schema.json`, `products/<id>.json` (full record with per-value sources; `"defaults": "detail/2"` = spec fields equal to manifest.json `detail_defaults` are omitted, as are per-spec claim ids)
 - [Data contract](https://shrestha-pranav.github.io/specsheet/api/v1/README.md)
 - [Killer-query presets](https://shrestha-pranav.github.io/specsheet/api/v1/presets.json): ready-made questions (filters and columns as data), each with its measured fill and a pass/fail gate; a failing preset is a data gap, not an empty answer
 

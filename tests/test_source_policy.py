@@ -114,7 +114,8 @@ class Fixture(unittest.TestCase):
         code = ("import sys, json; sys.path.insert(0, %r); import v1_publish as P, build as B; from pathlib import Path; api = Path(sys.argv[1]); g = {}; "
                 "cats, man, rel = P.publish(api, {}, g); pol, cov, stamp = B.policy_outputs(api, g, 'specsheet'); "
                 "B.dump(api / 'categories.json', cats); B.dump(api / 'manifest.json', dict(stamp, categories=man, release=rel)); "
-                "pol.check_unlisted(release=False); print(json.dumps(cats))") % str(CODE / "scripts")
+                "pol.check_unlisted(release=False); import shutil; shutil.copy(P.DB.parent / P.DC.SIDECAR, str(api) + '.claims.json'); "
+                "print(json.dumps(cats))") % str(CODE / "scripts")
         r = run(["-c", code, cls.api], dict(env, SPECSHEET_SOURCE_POLICY=str(FX / "policy.yaml")))
         cls.cats = json.loads(r.stdout.splitlines()[-1])
         cls.build_err = r.stderr
@@ -122,12 +123,12 @@ class Fixture(unittest.TestCase):
         cls.pack, cls.paid, cls.snap = t / "pack", t / "paid", t / "snap"
         r2 = CODE / "scripts" / "build_r2.py"
         cls.r2 = r2
-        cls.pack_err = run([r2, "--tier", "free", "--docs", cls.api, "--out", cls.pack, "--snapshots", t / "snap-free", "--releases", t / "rel",
+        cls.pack_err = run([r2, "--tier", "free", "--docs", cls.api, "--claims", f"{cls.api}.claims.json", "--out", cls.pack, "--snapshots", t / "snap-free", "--releases", t / "rel",
                             "--policy", FX / "policy.yaml", "--release", "20261124T000000Z-a"]).stderr
-        run([r2, "--tier", "paid", "--docs", cls.api, "--out", cls.paid, "--snapshots", t / "snap-paid", "--releases", t / "rel",
+        run([r2, "--tier", "paid", "--docs", cls.api, "--claims", f"{cls.api}.claims.json", "--out", cls.paid, "--snapshots", t / "snap-paid", "--releases", t / "rel",
              "--policy", FX / "policy.yaml", "--release", "20261124T000000Z-a"])
         # F10: a second release built with policy v2 (gen.kind withheld for www.maker.example), same free-pack history
-        run([r2, "--tier", "free", "--docs", cls.api2, "--out", cls.pack, "--snapshots", t / "snap-free", "--releases", t / "rel",
+        run([r2, "--tier", "free", "--docs", cls.api2, "--claims", f"{cls.api2}.claims.json", "--out", cls.pack, "--snapshots", t / "snap-free", "--releases", t / "rel",
              "--policy", FX / "policy-v2.yaml", "--release", "20261124T010000Z-b"])
 
     @classmethod
@@ -208,7 +209,7 @@ class Fixture(unittest.TestCase):
         self.assertIn("unknown.example", self.pack_err)
         self.assertEqual(self.rows(self.api)["widgetco-w-400"]["v"]["gen.size"], 40)
         self.assertNotIn("widgetco-w-400", self.bulk(self.paid))
-        r = run([self.r2, "--tier", "free", "--docs", self.api, "--out", self.tmp / "pack-rel", "--snapshots", self.tmp / "snap-rel",
+        r = run([self.r2, "--tier", "free", "--docs", self.api, "--claims", f"{self.api}.claims.json", "--out", self.tmp / "pack-rel", "--snapshots", self.tmp / "snap-rel",
                  "--releases", self.tmp / "rel", "--policy", FX / "policy.yaml", "--release", "20261124T020000Z-c"], {"RELEASE": "1"}, ok=False)
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("unknown.example", r.stderr.splitlines()[-1])

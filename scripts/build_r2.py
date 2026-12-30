@@ -87,10 +87,27 @@ def withheld_keys(rec, pol):
     return sorted(k for k, sp in rec["specs"].items() if sp.get("status") == pol.withheld_status)
 
 
-def build_category(cat, docs, pol, tier, out, shard_hex=2):
+def load_detail(docs, path, claim_map):
+    """One static detail, decoded to the FULL record: detail/2 files omit spec claim ids, restored from the publisher's sidecar. Fails
+    closed when the sidecar has no entry for exactly these bytes (stale or missing: the pack would silently lose its provenance ids)."""
+    with open(path, "rb") as f:
+        data = f.read()
+    d = json.loads(data)
+    rec = detail_codec.expand(d)
+    if d.get("defaults") != detail_codec.ID:
+        return rec
+    e = claim_map.get(os.path.relpath(path, docs).replace(os.sep, "/"))
+    if e is None or e["sha256"] != hashlib.sha256(data).hexdigest():
+        raise SystemExit(f"{path}: no matching claim ids in {detail_codec.SIDECAR}: rebuild with scripts/build.py first")
+    for k, ids in e["claims"].items():
+        rec["specs"][k]["claims"] = ids
+    return rec
+
+
+def build_category(cat, docs, pol, tier, out, shard_hex=2, claim_map=None):
     prods, cov = {}, {"free": [0, 0], "granted": [0, 0], "paid": [0, 0]}
     for f in sorted(glob.glob(os.path.join(docs, cat["id"], "products", "*.json"))):
-        raw = detail_codec.expand(jload(f))     # docs details are detail/1-encoded; the pack and bulk keep the full record
+        raw = load_detail(docs, f, claim_map or {})     # docs details are detail/2-encoded; the pack and bulk keep the full record
         rec = pol.gate(raw, tier)
         if rec is not None:
             prods[rec["id"]] = rec
@@ -260,6 +277,7 @@ def main():
     ap.add_argument("--out", default="", help="default api-worker/pack (free) | api-worker/r2-data (paid)")
     ap.add_argument("--policy", default="", help="default data/source-policy.yaml")
     ap.add_argument("--snapshots", default="", help="default state/r2-snapshots/<tier>")
+    ap.add_argument("--claims", default="", help="claim-id sidecar written by the publisher (default <data root>/state/detail-claims.json)")
     ap.add_argument("--categories", default="", help="comma list (dev seeding); default all trusted categories")
     ap.add_argument("--release", default="", help="override release id (tests)")
     ap.add_argument("--shard-hex", type=int, default=2, choices=(2, 3), help="record shard width in hex chars (the Worker pack uses 3: "
@@ -269,6 +287,8 @@ def main():
     a.out = a.out or os.path.join(ROOT, "api-worker/pack" if a.tier == "free" else "api-worker/r2-data")
     a.snapshots = a.snapshots or os.path.join(ROOT, "state/r2-snapshots", a.tier)
     pol = source_policy.load(a.policy or None)
+    a.claims = a.claims or os.path.join(os.environ.get("SPECSHEET_ROOT") or ROOT, "state", detail_codec.SIDECAR)
+    claim_map = jload(a.claims) if os.path.exists(a.claims) else {}
     man = jload(os.path.join(a.docs, "manifest.json"))
     if man.get("policy_sha256") and man["policy_sha256"] != pol.sha256:
         raise SystemExit(f"{a.docs} was built with source policy {man.get('policy_version')} ({man['policy_sha256'][:12]}), not "
@@ -281,7 +301,7 @@ def main():
     metas, snap, wsnap, covs = [], {}, {}, {}
     csnap = {}
     for c in cats:
-        rows, (withheld, crowd), cov, meta = build_category(c, a.docs, pol, a.tier, a.out, a.shard_hex)
+        rows, (withheld, crowd), cov, meta = build_category(c, a.docs, pol, a.tier, a.out, a.shard_hex, claim_map)
         csnap[c["id"]] = crowd
         metas.append(meta)
         covs[c["id"]] = cov

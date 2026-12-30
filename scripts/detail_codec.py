@@ -8,7 +8,10 @@ A profile-driven detail (docs/api/v1/<cat>/products/<id>.json and preview/<cat>/
     written in full.
   - in a TRUSTED record (review_scope "trusted"), a missing top-level RECORD key has its default text (the standard notes / identity
     caveat). Preview deltas carry their own notes and no caveat, so the record table does not apply to them.
-expand(compact(d)) == d for every record the publisher emits (compact() refuses a spec that lacks a defaultable key, so an absent key can
+detail/2 (r50, current) = detail/1 plus: static files omit the claim ids of every top-level specs[key]. That is NOT a default: decoders leave
+`claims` absent. The publisher keeps the ids in a local sidecar (not published) from which build_r2.py restores them for the pack / export.
+
+expand(compact(d)) == strip_claims(d) for every record the publisher emits (compact() refuses a spec that lacks a defaultable key, so an absent key can
 never be confused with a default). Readers: expand() here (build_r2.py, corrections.py, tests); docs/app.js + scripts/smoke.mjs carry the
 same table (keep the three in step; tests/test_detail_codec.py checks them against this one).
 External local reader: ~/projects/bf-deals/specs.py imports this module to decode (an encoding change it cannot read must raise, not
@@ -18,13 +21,22 @@ The 2026-11-27 size cut: these five spec fields were ~35 MiB of the 173.5 MiB li
 """
 import json
 
-ID = "detail/1"
+ID = "detail/2"
 SPEC = {"status": "known", "kind": "official", "unit": None, "confidence": None, "source_scope": "field"}
 RECORD = {
     "notes": "Values are manufacturer-published claims accepted by a recorded decision (data/decisions: ledger or versioned policy).",
     "identity_caveat": "Identity from manufacturer identifiers; links shown are approved (source-stated or human-reviewed).",
 }
-TABLE = {ID: {"spec": SPEC, "record": RECORD}}
+OMITTED = {"claims": "claims omitted in static files; available in export"}
+SIDECAR = "detail-claims.json"     # beside the store (state/): {"<cat>/products/<id>.json": {sha256, claims: {key: [ids]}}}
+TABLE = {"detail/1": {"spec": SPEC, "record": RECORD}, ID: {"spec": SPEC, "record": RECORD, "omitted": OMITTED}}
+
+
+def strip_claims(d):
+    """Full detail without the top-level specs' claim ids (input untouched): what a static detail/2 file decodes to."""
+    if not isinstance(d.get("specs"), dict):
+        return d
+    return dict(d, specs={k: {f: x for f, x in s.items() if f != "claims"} for k, s in d["specs"].items()})
 
 
 def _same(a, b):
@@ -46,7 +58,7 @@ def compact(d):
                 miss = [f for f in SPEC if f not in s]
                 if miss:
                     raise ValueError(f"{d.get('id')}/{key}: spec lacks {miss}; an absent key would decode as its default")
-                sp[key] = {f: x for f, x in s.items() if not (f in SPEC and _same(x, SPEC[f]))}
+                sp[key] = {f: x for f, x in s.items() if f not in OMITTED and not (f in SPEC and _same(x, SPEC[f]))}
             v = sp
         out[k] = v
     missing = [k for k in rec if k not in d]

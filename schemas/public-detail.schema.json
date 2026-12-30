@@ -22,8 +22,8 @@
       "const": "specsheet.record/1"
     },
     "defaults": {
-      "const": "detail/1",
-      "description": "On-disk encoding (2026-11-27, size budget). detail/1: every specs[key] missing status/kind/unit/confidence/source_scope has status=known, kind=official, unit=null, confidence=null, source_scope=field; a trusted record missing notes/identity_caveat has the standard text. Only the top-level specs map is encoded. The table is published in manifest.json detail_defaults; decoders drop this key. Absent = already decoded."
+      "enum": ["detail/1", "detail/2"],
+      "description": "On-disk encoding (2026-11-27, size budget). detail/1: every specs[key] missing status/kind/unit/confidence/source_scope has status=known, kind=official, unit=null, confidence=null, source_scope=field; a trusted record missing notes/identity_caveat has the standard text. Only the top-level specs map is encoded. The table is published in manifest.json detail_defaults; decoders drop this key. detail/2 is detail/1 plus: claims omitted in static files (available in export); decoders leave them absent. Absent = already decoded."
     },
     "review_scope": {
       "enum": [
