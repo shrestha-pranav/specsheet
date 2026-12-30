@@ -630,7 +630,7 @@ claim_policies:
     by: A2-ups r52
     at: '2026-12-30'
     evidence: 'team/reports/2026-12-30-A2-ups-r52.md; research/ups/; tests/test_ups_r52.py'
-    parsers: {'energystar_ups@1': 'sha256:448005225e82ac77ef66'}
+    parsers: {'energystar_ups@1': 'sha256:829d956015fad47f9bee'}
   approval: {state: pending}
   match:
     extractors: [energystar_ups@1]
@@ -648,7 +648,7 @@ claim_policies:
     by: A2-ups r52
     at: '2026-12-30'
     evidence: 'team/reports/2026-12-30-A2-ups-r52.md; research/ups/; tests/test_ups_r52.py'
-    parsers: {'energystar_ups@1': 'sha256:448005225e82ac77ef66'}
+    parsers: {'energystar_ups@1': 'sha256:829d956015fad47f9bee'}
   approval: {state: pending}
   match:
     extractors: [energystar_ups_pattern@1]

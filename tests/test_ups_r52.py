@@ -192,6 +192,22 @@ class DiscoverPath(unittest.TestCase):
                          "disagreeing re-filing")
         self.assertEqual(out["ZK-C1"].claims, [])
 
+    def test_uppercase_placeholders_stay_patterns_through_discover_and_parse(self):
+        patterns = ["Z900(C1)(D1)A(F)", "Z900(c1)(d1)a(f)Q", "Z910XXX", "Z920xxx", "Z930(X)", "ZED 940 SERIES"]
+        concrete = ["Z950UXL", "Z960 (ZZ602R2)"]
+        rows = [dict(UNIT, pd_id=str(9500000 + i), model_number=m) for i, m in enumerate(patterns + concrete)]
+        with mock.patch.object(sys.modules[__name__], "ROWS", rows):
+            d = self.a.discover(None, None)
+            out = {r.hints["model"]: self.a.parse(self.a.fetch(r, None, None), self.a.store, None) for r in d.refs}
+        self.assertEqual(sorted(out), sorted(patterns + concrete))
+        for m in patterns:
+            pr = out[m]
+            self.assertEqual({c["method"]["extractor"] for c in pr.claims}, {A.PATTERN_EXTRACTOR}, m)
+            self.assertFalse([i for i in pr.identifiers if i["scheme"] in ("gtin", "mfr_model")], m)
+            self.assertIn("output.active_w", pr.fingerprints["non_transfer_keys"], m)
+        for m in concrete:
+            self.assertIn("mfr_model", [i["scheme"] for i in out[m].identifiers], m)
+
 
 if __name__ == "__main__":
     unittest.main()

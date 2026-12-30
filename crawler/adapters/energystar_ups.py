@@ -19,7 +19,7 @@ Dataset facts (live 2026-12-30, 875 rows; /api/views/ifxy-2uty.json):
     efficiency, 0 % load or runtime is given to the model. Maximum-configuration columns are never used.
   - A weighted figure whose per-load inputs are impossible (9.9 %, 100 %) is unknown; inverted runtimes (100 % load longer than 50 %)
     and outlet counts that do not add up are unknown.
-  - Model strings with '*', '[a|b]', '(c1)'-style placeholders, '/' or 'Series' are patterns. The metadata says both "any letter or
+  - Model strings with '*', '[a|b]', '(c1)'-style placeholders, '/', a trailing 'xxx' or 'Series' (any letter case) are patterns. The metadata says both "any letter or
     digit" and "* = letter, # = digit", and filings use their own bracket notation, so category.yaml claims no strict_letter.
   - Network port and protocol lists are positive evidence only.
 Pattern rows transfer only cert facts, topology, output type, application and rack mounting: no rating, measured number or UPC.
@@ -44,7 +44,7 @@ BRAND_ALIASES = {"apc_by_schneider_electric": "apc", "tripp_lite": "tripplite", 
                  "eaton_brand_ups": "eaton", "minuteman_power_technologies": "minuteman", "vertiv_liebert": "vertiv",
                  "amazonbasics": "amazon_basics", "amazoncommerical": "amazon_commercial", "ablerex_electronics_co": "ablerex"}
 VOLTAGE_NOTE = re.compile(r"\s*\(\s*\d{3}\s*-\s*\d{3}\s*V\s*\)", re.I)
-WILD = re.compile(r"[*\[]|/|\([a-z]\d?\)|\b[Ss][Ee][Rr][Ii][Ee][Ss]\b")
+WILD = re.compile(r"[*\[]|/|\([a-z]\d?\)|x{3,}$|\bseries\b", re.I)     # either case: '(C1)' / 'XXX' as '(c1)' / 'xxx'
 RATING_TOKEN = re.compile(r"\d+(?:\.\d+)?(?:k?va|k?w|v|hz|awg|u)?|.*(?:\d{2,3}V(?:ac)?$|\+).*", re.I)
 PER_LOAD = "efficiency_at_{}_load_min_config_{}_dependency_ac"
 
