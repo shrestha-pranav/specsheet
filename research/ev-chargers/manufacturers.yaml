@@ -1,0 +1,12 @@
+# r49 EV charger discovery (US), 2026-12-30. ES endpoint read-only (dataset metadata + one full-table page), no maker site contacted, Bright Data not used.
+# status: adapter = built; not_probed = later round (robots + terms first).
+cross_brand_sources:
+  energystar:
+    status: adapter            # crawler/adapters/energystar_evse.py, raw/energystar-evse
+    url: https://data.energystar.gov/resource/5jwe-c8xm.json   # Socrata, paged $limit 1000; column metadata /api/views/5jwe-c8xm.json
+    rows: "490 rows on 2026-12-30 (448 Level 2, 36 dual input, 6 Level 1); 1 Canada-only"
+    note: AC output only; the DC dataset t3a6-mkxz is out of scope
+manufacturers:
+  chargepoint: {status: not_probed, how: 'candidate for a later maker round (connector, UL listing); read robots + terms before any fetch.'}
+  leviton:     {status: not_probed, how: 'candidate for a later maker round; read robots + terms before any fetch.'}
+  autel:       {status: not_probed, how: 'largest brand by rows; not probed.'}

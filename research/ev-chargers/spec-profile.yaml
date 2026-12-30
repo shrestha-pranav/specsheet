@@ -1,0 +1,449 @@
+# r49 EV chargers (2026-12-30): ENERGY STAR AC-output only (5jwe-c8xm, 490 rows: 448 Level 2, 36 dual input, 6 Level 1; 1 Canada-only). No connector / UL listing in source.
+profile_format: specsheet.category-profile/1
+category: ev-chargers
+version: 0.1
+label: EV chargers
+market: US
+status: draft
+scope: Level 1 and Level 2 AC-output electric-vehicle chargers (EVSE) sold in the US and certified under ENERGY STAR EVSE Version 1.0 to 1.2. DC fast chargers, adapters and vehicles are not covered. Plug
+  connector and safety listing are not in the source.
+identity:
+  levels:
+  - level: family
+    label: Line
+    meaning: Marketing line. Browse only; never passes values down.
+    key_schemes:
+    - mfr_family
+    inherits: false
+  - level: model
+    label: Model number / certified pattern
+    meaning: A concrete maker model or an ENERGY STAR pattern row.
+    key_schemes:
+    - mfr_model
+    - x_energystar_model_pattern
+    inherits: true
+  - level: package
+    label: Trade item / UPC
+    meaning: UPC (several per cell possible); covered-UPC lookup alias on a pattern row, never a merge key.
+    key_schemes:
+    - gtin
+    inherits: true
+  primary_key: Maker model number as filed with ENERGY STAR. ES pattern strings are a separate key scheme. Retail titles and line names are aliases.
+  per_brand:
+    marketplace: 'Multi-brand filings: first listed brand is the entity brand, the rest are aliases.'
+  schemes:
+  - scheme: mfr_family
+    level: family
+  - scheme: mfr_model
+    level: model
+    normalize: upper_strip_spaces
+  - scheme: x_energystar_model_pattern
+    level: model
+    pattern: '[*#/]'
+    normalize: upper_strip_spaces
+  - scheme: x_energystar_pd_id
+    level: model
+  - scheme: gtin
+    issuer: GS1
+    level: package
+    alias_only: true
+  model_defining:
+  - evse.level
+  - evse.max_current_a
+  note: Join rules as dehumidifiers (research/dehumidifiers/identity.md); connector and cord variants sharing one model string are not split.
+  variant_axes: []
+units:
+  system: us_customary
+  custom:
+  - unit: AWG
+    base: AWG
+    factor: 1
+conditions:
+- id: test_procedure
+  label: Test method
+  type: enum
+  enum:
+  - es_certified_evse
+  - maker_unstated
+  description: Basis of a standby-power figure. es_certified_evse = ENERGY STAR EVSE certified test result (versions 1.0-1.2 not distinguished by the dataset).
+groups:
+- id: general
+  label: General & identity
+  order: 0
+- id: config
+  label: Configuration
+  order: 1
+- id: charging
+  label: Charging
+  order: 2
+- id: cable
+  label: Cable
+  order: 3
+- id: energy
+  label: Energy & certification
+  order: 4
+- id: conn
+  label: Connectivity
+  order: 5
+- id: features
+  label: Features
+  order: 6
+specs:
+- key: gen.brand
+  label: Brand
+  group: general
+  type: enum
+  level: family
+  enum:
+  - autel
+  - chargepoint
+  - hbe
+  - lectron
+  - leviton
+  unit: null
+  tier: core
+  facet:
+    kind: enum
+    column: true
+  why: Filter.
+  traps:
+  - When brand_name lists several brands the first listed is the entity brand (identity.md).
+  sources:
+  - ES brand_name
+  example: autel
+  enum_open: true
+- key: gen.is_pattern
+  label: Certified pattern (covers several SKUs)
+  group: general
+  type: bool
+  unit: null
+  tier: important
+  facet:
+    kind: bool
+  why: One certified basic model with wildcards; match your SKU to it.
+  traps:
+  - Derived from the model string only; the dataset documents no wildcard alphabet, and a wildcard may stand for the current rating.
+  sources:
+  - ES model_number
+  example: false
+- key: evse.level
+  label: Charging level
+  group: config
+  type: enum
+  enum:
+  - level_1
+  - level_2
+  - level_1_2
+  unit: null
+  tier: core
+  facet:
+    kind: enum
+    column: true
+  why: Level 1 plugs into 120 V; Level 2 needs 208/240 V and charges several times faster.
+  traps:
+  - level_1_2 = dual-input unit; its filed amps / kW need not apply to both inputs.
+  sources:
+  - ES product_type
+  example: level_2
+- key: evse.max_current_a
+  label: Maximum output current
+  group: charging
+  type: number
+  unit: A
+  tier: core
+  facet: &id001
+    kind: range
+    column: true
+  why: Sets charging speed and the circuit breaker needed (125% of this).
+  traps:
+  - Maximum nameplate figure; the car's onboard charger may take less.
+  - Dual-output units may file the total of both outputs.
+  - Unknown when a model string names other amps than the row files.
+  sources:
+  - ES max_nameplate_output_current_a
+  example: 48
+- key: evse.max_power_kw
+  label: Maximum output power
+  group: charging
+  type: number
+  unit: kW
+  tier: core
+  facet: *id001
+  why: Charging speed at the filed voltage.
+  traps:
+  - At the filed input voltage; on 208 V supplies it is lower.
+  sources:
+  - ES maximum_output_power_kw
+  example: 11.52
+- key: evse.input_voltage_v
+  label: Input voltage
+  group: charging
+  type: number
+  unit: V
+  tier: important
+  facet:
+    kind: range
+  why: Supply the unit was rated on.
+  traps:
+  - As filed (120 / 240 / 280); not the full accepted range.
+  sources:
+  - ES input_voltage_v
+  example: 240
+- key: evse.output_count
+  label: Number of outputs
+  group: config
+  type: number
+  unit: null
+  tier: important
+  facet:
+    kind: enum
+  why: Two outputs charge two cars from one unit.
+  sources:
+  - ES number_of_outputs
+  example: 1
+- key: evse.cable_length_ft
+  label: Cable length
+  group: cable
+  type: number
+  unit: ft
+  tier: core
+  facet: *id001
+  why: Whether the plug reaches the car's inlet.
+  traps:
+  - Mean length on multi-output units. 0 in the dataset = none supplied at test (unknown here).
+  sources:
+  - ES output_cord_length_ft
+  example: 25
+- key: evse.cable_awg
+  label: Cable wire gauge
+  group: cable
+  type: number
+  unit: AWG
+  tier: detail
+  facet: false
+  why: Thicker wire (lower number) runs cooler.
+  traps:
+  - Gauge of the cord used for test. Mixed gauges and implausibly thin ones are unknown.
+  sources:
+  - ES output_cord_gauge_awg
+  example: 8
+- key: power.idle_w
+  label: Idle power
+  group: energy
+  type: number
+  conditions:
+  - test_procedure
+  basis_conditions:
+  - test_procedure
+  unit: W
+  tier: important
+  facet:
+    kind: range
+  why: Draw while plugged into a car but not charging.
+  sources:
+  - ES idle_mode_input_power_w
+  example: 6.5
+- key: power.no_vehicle_w
+  label: Power with no vehicle
+  group: energy
+  type: number
+  conditions:
+  - test_procedure
+  basis_conditions:
+  - test_procedure
+  unit: W
+  tier: important
+  facet:
+    kind: range
+  why: Draw while unplugged, most of the day.
+  sources:
+  - ES no_vehicle_mode_input_power_w
+  example: 3.5
+- key: power.partial_on_w
+  label: Partial-on power
+  group: energy
+  type: number
+  conditions:
+  - test_procedure
+  basis_conditions:
+  - test_procedure
+  unit: W
+  tier: detail
+  facet: false
+  why: Draw while plugged in, before charging starts.
+  sources:
+  - ES partial_on_mode_input_power_w
+  example: 3.5
+- key: conn.network_capable
+  label: Network capable
+  group: conn
+  type: bool
+  unit: null
+  tier: important
+  facet:
+    kind: bool
+  why: Needed for apps, scheduling, billing.
+  sources:
+  - ES network_capability
+  example: true
+- key: conn.network_types
+  label: Network connection types
+  group: conn
+  type: list
+  enum:
+  - wifi_or_ethernet
+  - cellular
+  - other_lan
+  unit: null
+  tier: important
+  facet: false
+  why: How it can reach the network.
+  traps:
+  - 'ES files Wi-Fi and gigabit Ethernet as one option: do not read it as Wi-Fi.'
+  sources:
+  - ES network_protocol_with_wake_capability
+  example:
+  - wifi_or_ethernet
+- key: conn.protocols
+  label: Connects using
+  group: conn
+  type: list
+  enum:
+  - wifi
+  - ethernet
+  - cellular
+  unit: null
+  tier: important
+  facet: false
+  why: Media used for messages.
+  traps:
+  - Filed for connected models only; blank = unknown. Free-text remarks are ignored.
+  sources:
+  - ES communication_standard_network_layer
+  example:
+  - wifi
+- key: conn.dr_protocols
+  label: Demand-response protocol
+  group: conn
+  type: list
+  enum:
+  - ocpp
+  - openadr
+  unit: null
+  tier: important
+  facet: false
+  why: Utility programs may require OpenADR or OCPP.
+  sources:
+  - ES communication_standard_application_layer
+  example:
+  - ocpp
+- key: conn.ocpp
+  label: OCPP
+  group: conn
+  type: bool
+  unit: null
+  tier: important
+  facet:
+    kind: bool
+  why: Lets a third-party network or own server manage the charger.
+  traps:
+  - Positive evidence only; no version claimed. Blank = unknown.
+  sources:
+  - ES communication_standard_application_layer, protocols_used_to_support_smart_charging
+  example: true
+- key: conn.connected
+  label: ES connected criteria
+  group: conn
+  type: bool
+  unit: null
+  tier: important
+  facet:
+    kind: bool
+  why: Meets ENERGY STAR's optional connected (grid / scheduling) criteria.
+  sources:
+  - ES connected_functionality
+  example: true
+- key: features.rfid
+  label: RFID
+  group: features
+  type: bool
+  unit: null
+  tier: important
+  facet:
+    kind: bool
+  why: Card access control.
+  traps:
+  - Positive evidence only.
+  sources:
+  - ES auxiliary_product_features
+  example: true
+- key: features.revenue_meter
+  label: Revenue-grade meter
+  group: features
+  type: bool
+  unit: null
+  tier: important
+  facet: false
+  why: Needed to bill for energy.
+  traps:
+  - Positive evidence only.
+  sources:
+  - ES auxiliary_product_features
+  example: true
+- key: features.iso15118_hardware
+  label: ISO 15118 hardware
+  group: features
+  type: bool
+  unit: null
+  tier: important
+  facet: false
+  why: Hardware for plug-and-charge / smart charging.
+  traps:
+  - A PLC board is hardware only, not a claim that plug-and-charge works. Positive evidence only.
+  sources:
+  - ES auxiliary_product_features
+  example: true
+- key: features.hires_display
+  label: High-resolution display
+  group: features
+  type: bool
+  unit: null
+  tier: important
+  facet: false
+  why: On-unit screen.
+  traps:
+  - Positive evidence only.
+  sources:
+  - ES auxiliary_product_features
+  example: true
+- key: cert.energy_star
+  label: ENERGY STAR certified
+  group: energy
+  type: bool
+  absence:
+  - unknown
+  - not_published
+  - conflicted
+  unit: null
+  tier: core
+  facet:
+    kind: bool
+    column: true
+  why: Rebate and efficiency filter.
+  traps:
+  - 'ES lists only certified models: absent = UNKNOWN, never false. Canada-only rows are dropped.'
+  - Pattern rows transfer only cert.*, level, input voltage and standby power.
+  sources:
+  - ES 5jwe-c8xm row, date_qualified
+  example: true
+- key: cert.es_date
+  label: Certified on
+  group: energy
+  type: date
+  unit: null
+  tier: detail
+  facet: false
+  why: Dates the certification.
+  sources:
+  - ES date_qualified
+  example: '2025-03-24'
