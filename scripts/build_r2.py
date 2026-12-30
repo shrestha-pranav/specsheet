@@ -96,6 +96,8 @@ def load_detail(docs, path, claim_map):
     rec = detail_codec.expand(d)
     if d.get("defaults") != detail_codec.ID:
         return rec
+    if claim_map is None:
+        raise SystemExit(f"{path}: detail/2 file but no verified {detail_codec.SIDECAR} (manifest release.claims_sha256 missing)")
     e = claim_map.get(os.path.relpath(path, docs).replace(os.sep, "/"))
     if e is None or e["sha256"] != hashlib.sha256(data).hexdigest():
         raise SystemExit(f"{path}: no matching claim ids in {detail_codec.SIDECAR}: rebuild with scripts/build.py first")
@@ -104,10 +106,22 @@ def load_detail(docs, path, claim_map):
     return rec
 
 
+def verified_claims(man, claim_map, where="sidecar"):
+    """The sidecar only if it is the one the publish run committed to in manifest.json release.claims_sha256 (Codex r50 P2: a per-file hash
+    alone passes a stale sidecar whose records differ only in claim ids, or an entry with its claims emptied). No digest = pre-detail/2
+    manifest: None, so a detail/2 file then fails closed in load_detail."""
+    want = (man.get("release") or {}).get("claims_sha256")
+    if want is None:
+        return None
+    if detail_codec.claims_digest(claim_map) != want:
+        raise SystemExit(f"{where} does not match manifest.json release.claims_sha256 (stale or edited sidecar): rerun scripts/build.py")
+    return claim_map
+
+
 def build_category(cat, docs, pol, tier, out, shard_hex=2, claim_map=None):
     prods, cov = {}, {"free": [0, 0], "granted": [0, 0], "paid": [0, 0]}
     for f in sorted(glob.glob(os.path.join(docs, cat["id"], "products", "*.json"))):
-        raw = load_detail(docs, f, claim_map or {})     # docs details are detail/2-encoded; the pack and bulk keep the full record
+        raw = load_detail(docs, f, claim_map)     # docs details are detail/2-encoded; the pack and bulk keep the full record
         rec = pol.gate(raw, tier)
         if rec is not None:
             prods[rec["id"]] = rec
@@ -290,6 +304,7 @@ def main():
     a.claims = a.claims or os.path.join(os.environ.get("SPECSHEET_ROOT") or ROOT, "state", detail_codec.SIDECAR)
     claim_map = jload(a.claims) if os.path.exists(a.claims) else {}
     man = jload(os.path.join(a.docs, "manifest.json"))
+    claim_map = verified_claims(man, claim_map, a.claims)
     if man.get("policy_sha256") and man["policy_sha256"] != pol.sha256:
         raise SystemExit(f"{a.docs} was built with source policy {man.get('policy_version')} ({man['policy_sha256'][:12]}), not "
                          f"{pol.version} ({pol.sha256[:12]}): rebuild with scripts/build.py first")

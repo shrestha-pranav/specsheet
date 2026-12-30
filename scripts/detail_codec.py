@@ -19,7 +19,7 @@ read every value as unknown: 2026-12-01 the unreleased r13 tree silently emptied
 manifest.json `detail_defaults` and schemas/public-detail.schema.json.
 The 2026-11-27 size cut: these five spec fields were ~35 MiB of the 173.5 MiB live API (454k specs x ~80 bytes).
 """
-import json
+import hashlib, json
 
 ID = "detail/2"
 SPEC = {"status": "known", "kind": "official", "unit": None, "confidence": None, "source_scope": "field"}
@@ -30,6 +30,13 @@ RECORD = {
 OMITTED = {"claims": "claims omitted in static files; available in export"}
 SIDECAR = "detail-claims.json"     # beside the store (state/): {"<cat>/products/<id>.json": {sha256, claims: {key: [ids]}}}
 TABLE = {"detail/1": {"spec": SPEC, "record": RECORD}, ID: {"spec": SPEC, "record": RECORD, "omitted": OMITTED}}
+
+
+def claims_digest(claim_map):
+    """Commitment to the whole sidecar (every file hash + every omitted claim id), published as manifest.json release.claims_sha256 by the
+    same run that writes the sidecar: build_r2.py refuses a sidecar from another run or with edited/emptied claims even where the static
+    bytes are identical (Codex r50 P2)."""
+    return hashlib.sha256(json.dumps(claim_map, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
 def strip_claims(d):

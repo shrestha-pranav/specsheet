@@ -584,7 +584,8 @@ def publish(api: Path, build_stats: dict, gate_out: dict | None = None):
     for r in con.execute("SELECT * FROM coverage"):
         cov[r["source_id"]][r["k"]] = r["v"]
     release = {"accepted_digest": meta.get("accepted_digest"), "policies": json.loads(meta.get("policies") or "[]"), "ledger_lines": int(meta.get("ledger_lines") or 0),
-               "profiles": json.loads(meta.get("profiles") or "{}"), "coverage": cov}
+               "profiles": json.loads(meta.get("profiles") or "{}"), "coverage": cov,
+               "claims_sha256": DC.claims_digest(claim_map)}
     if gate_out is not None:
         gate_out.update(policy=pol, coverage=SP.coverage_table(coverage), omitted=gone_all)
     return categories, manifest_cats, release

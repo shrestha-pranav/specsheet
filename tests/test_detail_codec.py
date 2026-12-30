@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """A3-slim r13: detail/2 (and detail/1) encoding of published details (scripts/detail_codec.py) is lossless, fails closed, and the three decoders agree."""
-import json, re, shutil, subprocess, sys, unittest
+import json, tempfile, re, shutil, subprocess, sys, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -80,6 +80,24 @@ class Codec(unittest.TestCase):
             for bad in ({}, {"cat/products/x-1.json": {"sha256": "0", "claims": {}}}):
                 with self.assertRaises(SystemExit):
                     B2.load_detail(t, str(path), bad)
+
+    def test_sidecar_bound_to_manifest_digest(self):
+        """Codex r50 P2: same static bytes, different claim ids (stale run) or emptied claims must fail; the digest catches both."""
+        import build_r2 as B2
+        good = {"cat/products/x-1.json": {"sha256": "ab", "claims": {"a.b": ["c_1"]}}}
+        man = {"release": {"claims_sha256": DC.claims_digest(good)}}
+        self.assertIs(B2.verified_claims(man, good), good)
+        for bad in ({"cat/products/x-1.json": {"sha256": "ab", "claims": {"a.b": ["c_2"]}}},
+                    {"cat/products/x-1.json": {"sha256": "ab", "claims": {}}}, {}):
+            with self.assertRaises(SystemExit):
+                B2.verified_claims(man, bad)
+        self.assertIsNone(B2.verified_claims({"release": {}}, good))
+        with tempfile.TemporaryDirectory() as t:
+            path = Path(t) / "cat" / "products" / "x-1.json"
+            import v1_publish as P
+            P.write_detail(path, rec(), {})
+            with self.assertRaises(SystemExit):
+                B2.load_detail(t, str(path), None)
 
     def test_unencoded_passthrough(self):
         legacy = {"id": "demo", "specs": {"a": {"value": 1, "sources": []}}}
