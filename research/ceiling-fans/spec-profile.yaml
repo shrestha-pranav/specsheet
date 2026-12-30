@@ -1,0 +1,439 @@
+# r51 ceiling fans (2026-12-30): ENERGY STAR 2te3-nmxp (1,501 rows; 1 Canada-only). No CFM, motor type, speeds or damp / wet rating in source.
+profile_format: specsheet.category-profile/1
+category: ceiling-fans
+version: 0.1
+label: Ceiling fans
+market: US
+status: draft
+scope: Ceiling fans (standard, hugger, low-mount HSSD) certified under ENERGY STAR Ceiling Fans Version 4.0 and listed for the US market. Ventilating fans, portable fans and light kits sold alone are not
+  covered.
+identity:
+  levels:
+  - level: family
+    label: Line
+    meaning: Marketing line. Browse only; never passes values down.
+    key_schemes:
+    - mfr_family
+    inherits: false
+  - level: model
+    label: Model number / certified pattern
+    meaning: A concrete maker model or an ENERGY STAR pattern row.
+    key_schemes:
+    - mfr_model
+    - x_energystar_model_pattern
+    inherits: true
+  - level: package
+    label: Trade item / UPC
+    meaning: UPC (several per cell possible); covered-UPC lookup alias on a pattern row, never a merge key.
+    key_schemes:
+    - gtin
+    inherits: true
+  primary_key: Maker model number as filed with ENERGY STAR. ES pattern strings are a separate key scheme. Retail titles and line names are aliases.
+  per_brand:
+    marketplace: 'Multi-brand filings: first listed brand is the entity brand, the rest are aliases.'
+  schemes:
+  - scheme: mfr_family
+    level: family
+  - scheme: mfr_model
+    level: model
+    normalize: upper_strip_spaces
+  - scheme: x_energystar_model_pattern
+    level: model
+    pattern: '[*#/]'
+    normalize: upper_strip_spaces
+  - scheme: x_energystar_pd_id
+    level: model
+  - scheme: gtin
+    issuer: GS1
+    level: package
+    alias_only: true
+  model_defining:
+  - fan.blade_span_in
+  - fan.mount
+  note: Join rules as dehumidifiers (research/dehumidifiers/identity.md); light-kit and finish variants sharing one model string are not split.
+  variant_axes: []
+units:
+  system: us_customary
+  custom:
+  - unit: CFM/W
+    base: CFM/W
+    factor: 1
+conditions:
+- id: test_procedure
+  label: Test method
+  type: enum
+  enum:
+  - es_ceiling_fans_v4
+  - maker_unstated
+  description: Basis of an efficiency or power figure. es_ceiling_fans_v4 = ENERGY STAR V4.0 certified filing (the dataset states no DOE test-procedure edition per row).
+groups:
+- id: general
+  label: General & identity
+  order: 0
+- id: config
+  label: Configuration
+  order: 1
+- id: energy
+  label: Energy & certification
+  order: 2
+- id: light
+  label: Light kit
+  order: 3
+- id: conn
+  label: Connectivity
+  order: 4
+- id: features
+  label: Features
+  order: 5
+specs:
+- key: gen.brand
+  label: Brand
+  group: general
+  type: enum
+  level: family
+  enum:
+  - hunter
+  - visual_comfort
+  - monte_carlo
+  - modern_forms
+  - wac
+  unit: null
+  tier: core
+  facet:
+    kind: enum
+    column: true
+  why: Filter.
+  traps:
+  - When brand_name lists several brands the first listed is the entity brand (identity.md).
+  sources:
+  - ES brand_name
+  example: hunter
+  enum_open: true
+- key: gen.is_pattern
+  label: Certified pattern (covers several SKUs)
+  group: general
+  type: bool
+  unit: null
+  tier: important
+  facet: &id004
+    kind: bool
+  why: One filing with wildcards; match your SKU to it.
+  traps:
+  - Derived from the model string only; the dataset documents no wildcard alphabet.
+  sources:
+  - ES model_number
+  example: false
+- key: fan.blade_span_in
+  label: Blade span (diameter)
+  group: config
+  type: number
+  unit: in
+  tier: core
+  facet: &id002
+    kind: range
+    column: true
+  why: Room size fit.
+  sources:
+  - ES ceiling_fan_size_diameters_in_inches
+  example: 52
+- key: fan.mount
+  label: Mount type
+  group: config
+  type: enum
+  enum:
+  - standard
+  - hugger
+  - low_mount_hssd
+  unit: null
+  tier: core
+  facet: &id001
+    kind: enum
+    column: true
+  why: Huggers hang 10 in or less from the ceiling.
+  traps:
+  - low_mount_hssd = high-speed small-diameter fan, a different class from hugger.
+  sources:
+  - ES product_type
+  example: standard
+- key: fan.light_kit
+  label: Light kit included
+  group: config
+  type: bool
+  unit: null
+  tier: core
+  facet:
+    kind: bool
+    column: true
+  why: With or without a light.
+  traps:
+  - Unknown when one model string is filed both ways.
+  sources:
+  - ES product_type
+  example: true
+- key: fan.location
+  label: Indoor / outdoor use
+  group: config
+  type: enum
+  enum:
+  - indoor
+  - outdoor
+  - indoor_outdoor
+  unit: null
+  tier: core
+  facet: *id001
+  why: Porch and patio use.
+  traps:
+  - Outdoor does not mean damp or wet rated; neither rating is in the source.
+  sources:
+  - ES indoor_outdoor
+  example: indoor_outdoor
+- key: energy.cfm_per_w_weighted
+  label: Efficiency (weighted, standard / hugger)
+  group: energy
+  type: number
+  conditions:
+  - test_procedure
+  basis_conditions:
+  - test_procedure
+  unit: CFM/W
+  tier: core
+  facet: *id002
+  why: Airflow per watt.
+  traps:
+  - Two different metrics; never compare the weighted (standard / hugger) figure with the HSSD one.
+  - Airflow (CFM) is not in the source and is never derived from this ratio.
+  - Weighted across low speed, high speed and standby.
+  sources:
+  - ES ceiling_fan_efficiency_cfm_w
+  example: 194.6
+- key: energy.cfm_per_w_high_speed_standby
+  label: Efficiency (high speed + standby, HSSD)
+  group: energy
+  type: number
+  conditions:
+  - test_procedure
+  basis_conditions:
+  - test_procedure
+  unit: CFM/W
+  tier: important
+  facet: &id003
+    kind: range
+  why: Airflow per watt for HSSD fans.
+  traps:
+  - Two different metrics; never compare the weighted (standard / hugger) figure with the HSSD one.
+  - Airflow (CFM) is not in the source and is never derived from this ratio.
+  sources:
+  - ES ceiling_fan_efficiency_cfm_w
+  example: 80.5
+- key: power.low_speed_w
+  label: Fan power, low speed
+  group: energy
+  type: number
+  conditions:
+  - test_procedure
+  basis_conditions:
+  - test_procedure
+  unit: W
+  tier: important
+  facet: *id003
+  why: Running cost.
+  traps:
+  - Fan motor only, light excluded.
+  sources:
+  - ES fan_power_consumption_low_speed_w
+  example: 3.5
+- key: power.high_speed_w
+  label: Fan power, high speed
+  group: energy
+  type: number
+  conditions:
+  - test_procedure
+  basis_conditions:
+  - test_procedure
+  unit: W
+  tier: core
+  facet: *id003
+  why: Running cost.
+  traps:
+  - Over 200 W is a filing error (unknown here).
+  sources:
+  - ES fan_power_consumption_high_speed_w
+  example: 28.2
+- key: power.standby_w
+  label: Standby power
+  group: energy
+  type: number
+  conditions:
+  - test_procedure
+  basis_conditions:
+  - test_procedure
+  unit: W
+  tier: important
+  facet: *id003
+  why: Draw while off (remote receiver).
+  traps:
+  - A filed 0 is left unknown.
+  sources:
+  - ES fan_power_consumption_standby_w
+  example: 0.7
+- key: light.output_lm
+  label: Light output
+  group: light
+  type: number
+  unit: lm
+  tier: core
+  facet: *id003
+  why: Brightness of the light kit.
+  sources:
+  - ES light_output_lumens
+  example: 1500
+- key: light.input_w
+  label: Light kit power
+  group: light
+  type: number
+  unit: W
+  tier: important
+  facet: *id003
+  why: Light energy use.
+  sources:
+  - ES total_input_power_watts
+  example: 20
+- key: light.cri
+  label: Colour rendering index
+  group: light
+  type: number
+  unit: null
+  tier: important
+  facet: *id003
+  why: Colour quality.
+  sources:
+  - ES color_quality_cri
+  example: 93
+- key: light.cct_options
+  label: Colour temperatures
+  group: light
+  type: list
+  unit: null
+  tier: important
+  facet: false
+  why: Warm vs cool light.
+  traps:
+  - Several values = as filed; a selectable switch is not claimed.
+  sources:
+  - ES correlated_color_temperature_kelvin
+  example:
+  - 3000K
+- key: light.dimmable
+  label: Dimmable light kit
+  group: light
+  type: bool
+  unit: null
+  tier: important
+  facet: *id004
+  why: Dimming.
+  traps:
+  - Positive evidence only; blank = unknown.
+  sources:
+  - ES light_kit_dimmability
+  example: true
+- key: conn.connected
+  label: ES connected criteria
+  group: conn
+  type: bool
+  unit: null
+  tier: important
+  facet: *id004
+  why: Smart control meeting the optional ENERGY STAR criteria.
+  traps:
+  - Positive evidence only; blank = unknown.
+  sources:
+  - ES connected_functionality
+  example: true
+- key: conn.protocols
+  label: Connects using
+  group: conn
+  type: list
+  enum:
+  - wifi
+  - bluetooth
+  - ethernet
+  unit: null
+  tier: important
+  facet: false
+  why: Network needed.
+  traps:
+  - Positive evidence only; blank = unknown.
+  sources:
+  - ES communication_standard_media_network_layer
+  example:
+  - wifi
+- key: features.occupancy_sensor
+  label: Occupancy sensor
+  group: features
+  type: bool
+  unit: null
+  tier: important
+  facet: *id004
+  why: Turns off when the room is empty.
+  traps:
+  - Positive evidence only; blank = unknown.
+  sources:
+  - ES ceiling_fan_features
+  example: true
+- key: features.humidity_sensor
+  label: Humidity sensor
+  group: features
+  type: bool
+  unit: null
+  tier: important
+  facet: false
+  why: Humidity-based control.
+  traps:
+  - Positive evidence only; blank = unknown.
+  sources:
+  - ES ceiling_fan_features
+  example: true
+- key: cert.es_most_efficient
+  label: ENERGY STAR Most Efficient
+  group: energy
+  type: bool
+  unit: null
+  tier: important
+  facet: *id004
+  why: Top tier.
+  traps:
+  - Criteria year 2025 per the column name.
+  sources:
+  - ES meets_most_efficient_criteria
+  example: false
+- key: cert.energy_star
+  label: ENERGY STAR certified
+  group: energy
+  type: bool
+  absence:
+  - unknown
+  - not_published
+  - conflicted
+  unit: null
+  tier: core
+  facet:
+    kind: bool
+    column: true
+  why: Rebate and efficiency filter.
+  traps:
+  - 'ES lists only certified models: absent = UNKNOWN, never false. Canada-only rows are dropped.'
+  - Pattern rows transfer only cert.*, mount, light kit and indoor / outdoor.
+  sources:
+  - ES 2te3-nmxp row, date_qualified
+  example: true
+- key: cert.es_date
+  label: Certified on
+  group: energy
+  type: date
+  unit: null
+  tier: detail
+  facet: false
+  why: Dates the certification.
+  sources:
+  - ES date_qualified
+  example: '2024-01-17'

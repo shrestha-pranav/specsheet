@@ -1,0 +1,12 @@
+# r51 ceiling-fan discovery (US), 2026-12-30. data.energystar.gov only (catalog, metadata, two rows pages); no maker site contacted, Bright Data not used.
+# status: adapter = built; not_probed = later round (robots + terms first).
+cross_brand_sources:
+  energystar:
+    status: adapter            # crawler/adapters/energystar_ceilingfans.py, raw/energystar-ceiling-fans
+    url: https://data.energystar.gov/resource/2te3-nmxp.json   # Socrata, paged $limit 1000; column metadata /api/views/2te3-nmxp.json
+    rows: "1,501 rows on 2026-12-30; 1 Canada-only"
+    note: the Most Efficient (ufj6-xsix) and Connected (a8vq-hx7n) datasets are not used; 2te3-nmxp carries both flags
+manufacturers:
+  hunter:         {status: not_probed, how: 'largest brand; candidate for a later maker round (airflow CFM, motor type, damp / wet rating).'}
+  visual_comfort: {status: not_probed, how: 'includes Monte Carlo filings; read robots + terms before any fetch.'}
+  modern_forms:   {status: not_probed, how: 'read robots + terms before any fetch.'}
