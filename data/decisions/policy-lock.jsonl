@@ -272,3 +272,5 @@
 {"at": "2026-12-30T09:20:28Z", "id": "claim/ev-chargers-es-pattern@1", "sha256": "sha256:a04d202281a304127ced4bcc5403de0fb3fb14c5f1d5d4eeb93a2652f5f2ed2f"}
 {"at": "2026-12-30T15:38:09Z", "id": "claim/ceiling-fans-energystar@1", "sha256": "sha256:bc4d153a3e7d228faecfc8a5a9c93d19d51443959d82927e3b33cc692a03520c"}
 {"at": "2026-12-30T15:38:09Z", "id": "claim/ceiling-fans-es-pattern@1", "sha256": "sha256:91eb119ac75488440e98acfd928313d218896b8d72c8b37c376937b0a6037974"}
+{"at": "2026-12-30T19:23:42Z", "id": "claim/ups-energystar@1", "sha256": "sha256:5a1493cec569ff17c2fa3116bad83e18f8decd2b62336db2e2b73faaf3ec7488"}
+{"at": "2026-12-30T19:23:42Z", "id": "claim/ups-es-pattern@1", "sha256": "sha256:4ec8a7b7eec8528ef8909064781bc02a8f06302c8151a524d4e0f464a490be4f"}
