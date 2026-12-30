@@ -523,7 +523,7 @@ claim_policies:
     at: '2026-12-29'
     evidence: 'team/reports/2026-12-29-A2-dehum-r48e.md; research/dehumidifiers/; tests/test_dehum_r48e.py'
     parsers: {'energystar_dehumidifiers@1': 'sha256:165a4bf05352756acdd1'}
-  approval: {state: pending}
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-29"}
   match:
     extractors: [energystar_dehumidifiers@1]
     source_ids: [energystar-dehumidifiers]
@@ -541,7 +541,7 @@ claim_policies:
     at: '2026-12-29'
     evidence: 'team/reports/2026-12-29-A2-dehum-r48e.md; research/dehumidifiers/; tests/test_dehum_r48e.py'
     parsers: {'energystar_dehumidifiers@1': 'sha256:165a4bf05352756acdd1'}
-  approval: {state: pending}
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-29"}
   match:
     extractors: [energystar_dehumidifiers_pattern@1]
     source_ids: [energystar-dehumidifiers]
