@@ -270,3 +270,5 @@
 {"at": "2026-12-30T05:00:55Z", "id": "claim/dehumidifiers-es-pattern@1", "sha256": "sha256:35a657fe23b8e80c3268b3721aaddad892043228e29d61627bc4444b656f1a31"}
 {"at": "2026-12-30T09:20:28Z", "id": "claim/ev-chargers-energystar@1", "sha256": "sha256:eca2488ad75008577e4f15dc0eda076d3368d018503f9fa6e4cb6dc4bb89bb02"}
 {"at": "2026-12-30T09:20:28Z", "id": "claim/ev-chargers-es-pattern@1", "sha256": "sha256:a04d202281a304127ced4bcc5403de0fb3fb14c5f1d5d4eeb93a2652f5f2ed2f"}
+{"at": "2026-12-30T15:38:09Z", "id": "claim/ceiling-fans-energystar@1", "sha256": "sha256:bc4d153a3e7d228faecfc8a5a9c93d19d51443959d82927e3b33cc692a03520c"}
+{"at": "2026-12-30T15:38:09Z", "id": "claim/ceiling-fans-es-pattern@1", "sha256": "sha256:91eb119ac75488440e98acfd928313d218896b8d72c8b37c376937b0a6037974"}

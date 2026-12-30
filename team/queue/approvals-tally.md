@@ -90,3 +90,5 @@ Still held (licensing-driven, not a data gap): claim/mfr-monitor-aoc@3 (www.aoc.
 | 2026-12-29 | claim/dehumidifiers-es-pattern@1 | see report | r48e |
 | 2026-12-30 | claim/ev-chargers-energystar@1 | see report | r49 |
 | 2026-12-30 | claim/ev-chargers-es-pattern@1 | see report | r49 |
+| 2026-12-30 | claim/ceiling-fans-energystar@1 | see report | r51 |
+| 2026-12-30 | claim/ceiling-fans-es-pattern@1 | see report | r51 |
