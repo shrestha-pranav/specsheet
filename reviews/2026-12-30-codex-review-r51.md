@@ -1,0 +1,7 @@
+No P1 findings. One P2 and one P3:
+
+- **P2 — Shared filings can still supply unattributed numbers.** [energystar_ceilingfans.py:175](</home/pranavsh/projects/specsheet/.claude/worktrees/agent-a03054e22d2e01f39/crawler/adapters/energystar_ceilingfans.py:175>). Synthetic reproduction: `ZF52-7` has a standalone filing with blank high-speed power; another filing lists `ZF52-7;ZF60-8` with 75 W. The adapter emits **75 W, known** for `ZF52-7` because any standalone row bypasses quarantine. This leaves a variant of r49’s attribution issue. **Fix:** resolve measured fields using model-specific rows; shared rows must not fill their blanks.
+
+- **P3 — Additional-model aliases miss the extended pattern rules.** [energystar_ceilingfans.py:60](</home/pranavsh/projects/specsheet/.claude/worktrees/agent-a03054e22d2e01f39/crawler/adapters/energystar_ceilingfans.py:60>). `_rebind` replaces `model_cells` but retains the shared `is_pattern`. Consequently, additional-model tokens such as `ZF52XX`, `ZF52YYY`, and `ZF52-BN/SL` become `model_variant` aliases despite being patterns under this adapter’s rules. **Fix:** use the ceiling-fan pattern predicate for alias classification too, with regression coverage.
+
+The r49 wildcard-documentation reproduction is handled correctly. Other requested safeguards checked out; fixtures are synthetic. **13 tests passed**, including policy allowlists and fingerprint pin verification. Repository unchanged.
