@@ -33686,3 +33686,517 @@
 {"anchors": ["v2|room-ac|model|x_energystar_model_pattern|ge_profile|PWDV10W**#|"], "at": "2026-12-29T13:32:34Z", "category": "room-ac", "id": "ge-profile-pwdv10w-es-pattern", "kind": "model"}
 {"anchors": ["v2|room-ac|model|x_energystar_model_pattern|ge_profile|PWDV12W**#|"], "at": "2026-12-29T13:32:34Z", "category": "room-ac", "id": "ge-profile-pwdv12w-es-pattern", "kind": "model"}
 {"anchors": ["v2|room-ac|model|x_energystar_model_pattern|ge_profile|PWDV14W**#|"], "at": "2026-12-29T13:32:34Z", "category": "room-ac", "id": "ge-profile-pwdv14w-es-pattern", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|tcl|W25D93|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "tcl-w25d93", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|tcl|W32D93|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "tcl-w32d93", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|andte|PD50K|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "andte-pd50k", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|andte|PD80K|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "andte-pd80k", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|aux|ADT22V1|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "aux-adt22v1", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|aux|ADT35V1|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "aux-adt35v1", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|aux|ADT50V1|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "aux-adt50v1", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|tcl|H25D44W|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "tcl-h25d44w", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|tcl|H32D44W|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "tcl-h32d44w", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|tcl|H50D44W|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "tcl-h50d44w", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|tcl|H50D46W|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "tcl-h50d46w", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|tcl|T25DC3S|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "tcl-t25dc3s", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|tcl|T25DC9R|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "tcl-t25dc9r", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|tcl|T32DC3S|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "tcl-t32dc3s", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|tcl|T32DC9R|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "tcl-t32dc9r", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|tcl|T50DC3S|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "tcl-t50dc3s", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|tcl|T50DC9R|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "tcl-t50dc9r", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|tcl|W50D9P3|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "tcl-w50d9p3", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|avahum|AM160|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "avahum-am160", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|avylo|ADC018|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "avylo-adc018", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|deye|DYD-A10|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "deye-dyd-a10", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|deye|DYD-P30|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "deye-dyd-p30", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|lg|DT251BWR0|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "lg-dt251bwr0", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|lg|DT351BWR0|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "lg-dt351bwr0", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|lg|DT501BKR0|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "lg-dt501bkr0", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|nypeak|D076A|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "nypeak-d076a", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|tcl|T50DC3SP|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "tcl-t50dc3sp", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|asahwo|PD22SA|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "asahwo-pd22sa", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|avahum|AM150P|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "avahum-am150p", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|avahum|AM160P|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "avahum-am160p", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|dreame|CVF39A|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "dreame-cvf39a", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|eoadg|CSJ155P|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "eoadg-csj155p", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|fehom|AHR1.5D|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "fehom-ahr1-5d", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|hbn|PD21MB-20|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "hbn-pd21mb-20", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|kesnos|CTH30B|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "kesnos-cth30b", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|kesnos|CTH30E|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "kesnos-cth30e", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|mora|MNDH50TP|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "mora-mndh50tp", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|tcl|T50DC9SPB|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "tcl-t50dc9spb", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|tcl|W50D9P3-B|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "tcl-w50d9p3-b", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|ukoke|UDH0125|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "ukoke-udh0125", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|CTH30A|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-cth30a", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|CTH30D|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-cth30d", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|CTH80A|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-cth80a", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|CTH80B|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-cth80b", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|CTH80D|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-cth80d", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|PD160B|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-pd160b", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|TDW80A|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-tdw80a", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|TDW80B|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-tdw80b", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|YDA-80|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-yda-80", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|YDG-80|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-ydg-80", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|YDW-80|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-ydw-80", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|YDY-80|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-ydy-80", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|YDZ-80|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-ydz-80", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|yoau|SDZ1-80P|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "yoau-sdz1-80p", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|yoau|UDZ1-80P|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "yoau-udz1-80p", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|aeric|AERD501P|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "aeric-aerd501p", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|aprilaire|E080|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "aprilaire-e080", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|aprilaire|E100|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "aprilaire-e100", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|aprilaire|E130|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "aprilaire-e130", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|bosch|DRY 2000|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "bosch-dry-2000", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|bosch|DRY 4000|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "bosch-dry-4000", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|glowells|PD12A|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "glowells-pd12a", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|glowells|PD82A|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "glowells-pd82a", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|hisense|AZHD50|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "hisense-azhd50", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|hisense|HD3526|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "hisense-hd3526", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|jack_rose|DH02|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "jack-rose-dh02", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|kesnos|AKE1.5D|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "kesnos-ake1-5d", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|knka|PD30MA-20|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "knka-pd30ma-20", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|prikod|DH-70SI|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "prikod-dh-70si", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|prikod|DH-70SV|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "prikod-dh-70sv", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|uthfy|HY9DE003|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "uthfy-hy9de003", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|AFD1.5D|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-afd1-5d", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|CHWA80A|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-chwa80a", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|CHWA80B|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-chwa80b", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|CPG130A|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-cpg130a", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|CTH120A|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-cth120a", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|CTH120B|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-cth120b", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|CTH120D|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-cth120d", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|CTH150A|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-cth150a", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|CTH150B|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-cth150b", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|CTH150D|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-cth150d", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|YDA-120|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-yda-120", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|YDA-150|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-yda-150", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|YDA-32A|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-yda-32a", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|YDA-32B|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-yda-32b", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|YDG-120|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-ydg-120", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|YDG-150|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-ydg-150", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|YDW-120|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-ydw-120", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|YDW-150|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-ydw-150", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|YDY-120|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-ydy-120", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|YDY-150|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-ydy-150", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|YDY-32A|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-ydy-32a", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|YDY-32B|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-ydy-32b", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|YDZ-120|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-ydz-120", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|YDZ-150|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-ydz-150", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|YDZ-32A|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-ydz-32a", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|YDZ-32B|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-ydz-32b", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|wellsle|PD21MA|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "wellsle-pd21ma", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|wellsle|YDL12P|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "wellsle-ydl12p", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|wellsle|YDL24P|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "wellsle-ydl24p", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|yaufey|AYD1.5D|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "yaufey-ayd1-5d", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|yoau|SDZ1-120P|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "yoau-sdz1-120p", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|yoau|SDZ1-150P|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "yoau-sdz1-150p", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|yoau|UDZ1-120P|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "yoau-udz1-120p", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|yoau|UDZ1-150P|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "yoau-udz1-150p", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|yoau|YDL-24P/6|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "yoau-ydl-24p-6", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|yoau|YDL-25P/6|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "yoau-ydl-25p-6", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|yoau|YDN-24P/6|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "yoau-ydn-24p-6", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|yoau|YDN-25P/6|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "yoau-ydn-25p-6", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|yoau|YDN-35P/6|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "yoau-ydn-35p-6", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|yoau|YDN-50P/6|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "yoau-ydn-50p-6", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|aeric|AERD501PF|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "aeric-aerd501pf", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|aeronova|ADC018|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "aeronova-adc018", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|amana|AMND501BW|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "amana-amnd501bw", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|brothers|301090|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "brothers-301090", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|dreo|DR-HDH003S|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "dreo-dr-hdh003s", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|dreo|DR-HDH004S|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "dreo-dr-hdh004s", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|fehom|JD025L-80|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "fehom-jd025l-80", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|garvee|G-AD22PT|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "garvee-g-ad22pt", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|garvee|G-AD35PT|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "garvee-g-ad35pt", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|garvee|G-AD50PT|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "garvee-g-ad50pt", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|glowells|PD120A|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "glowells-pd120a", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|hisense|OSD2526|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "hisense-osd2526", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|hisense|OSD3526|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "hisense-osd3526", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|hisense|OSD5026|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "hisense-osd5026", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|hisense|WHD3527|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "hisense-whd3527", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|jhs|D025B-25PT3|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "jhs-d025b-25pt3", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|prikod|DH-70SII|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "prikod-dh-70sii", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|prikod|DH-70SIV|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "prikod-dh-70siv", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|prikod|DH-70SPI|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "prikod-dh-70spi", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|prikod|DH-70SPV|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "prikod-dh-70spv", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|quilo|QLDAD50WK|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "quilo-qldad50wk", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|seasons|SD22CA1|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "seasons-sd22ca1", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|seasons|SD35CB1|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "seasons-sd35cb1", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|seasons|SD50CP1|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "seasons-sd50cp1", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|CHWA120A|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-chwa120a", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|CHWA120B|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-chwa120b", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|CHWA150A|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-chwa150a", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|CHWA150B|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-chwa150b", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|CTH150PA|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-cth150pa", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|CTH150PB|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-cth150pb", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|CTH150PD|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-cth150pd", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|PD160B-A|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-pd160b-a", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|PD160B-B|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-pd160b-b", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|PD160B-G|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-pd160b-g", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|yoau|YDA-24P/S6|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "yoau-yda-24p-s6", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|yoau|YDA-25P/S6|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "yoau-yda-25p-s6", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|yoau|YDA-35P/S6|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "yoau-yda-35p-s6", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|yoau|YDA-50P/S6|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "yoau-yda-50p-s6", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|yoau|YDN-50P/6P|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "yoau-ydn-50p-6p", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|yoau|YDZ-24P/S6|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "yoau-ydz-24p-s6", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|yoau|YDZ-25P/S6|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "yoau-ydz-25p-s6", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|yoau|YDZ-35P/S6|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "yoau-ydz-35p-s6", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|yoau|YDZ-50P/S6|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "yoau-ydz-50p-s6", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|yoau|YDZ1-24P/6|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "yoau-ydz1-24p-6", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|yoau|YDZ1-25P/6|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "yoau-ydz1-25p-6", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|yoau|YDZ1-35P/6|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "yoau-ydz1-35p-6", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|yoau|YDZ1-50P/6|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "yoau-ydz1-50p-6", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|amana|AMND501PBW|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "amana-amnd501pbw", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|behome|PD21MB-20|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "behome-pd21mb-20", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|fehom|JD025L-120|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "fehom-jd025l-120", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|friedrich|D35C1A|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "friedrich-d35c1a", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|hisense|ADH25K26|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "hisense-adh25k26", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|hisense|ADH35K26|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "hisense-adh35k26", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|hisense|ADH50K26|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "hisense-adh50k26", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|hisense|DHMA3526|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "hisense-dhma3526", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|hisense|DHMA5026|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "hisense-dhma5026", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|hisense|DHPA5026|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "hisense-dhpa5026", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|hisense|OSD5026P|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "hisense-osd5026p", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|hisense|WHD5027P|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "hisense-whd5027p", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|homelabs|HME0088|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "homelabs-hme0088", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|homelabs|HME0089|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "homelabs-hme0089", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|homelabs|HME1004|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "homelabs-hme1004", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|kesnos|JD025N-80|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "kesnos-jd025n-80", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MAD20S1QWT|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mad20s1qwt", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MAD22C1AWS|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mad22c1aws", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MAD22C3WMT|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mad22c3wmt", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MAD22S1WWT|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mad22s1wwt", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|prikod|DH-70SIII|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "prikod-dh-70siii", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|prikod|DH-70SPII|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "prikod-dh-70spii", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|prikod|DH-70SPIV|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "prikod-dh-70spiv", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|quilo|QLDAD50PWK|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "quilo-qldad50pwk", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|santa_fe|4046180|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "santa-fe-4046180", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|santa_fe|4047100|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "santa-fe-4047100", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|santa_fe|4047200|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "santa-fe-4047200", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|santa_fe|4047300|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "santa-fe-4047300", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|shinco|YDZ-12P/3|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "shinco-ydz-12p-3", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|uthfy|HY9DE003-W|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "uthfy-hy9de003-w", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|vissani|VDHTL50P|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "vissani-vdhtl50p", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|CHWA150PA|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-chwa150pa", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|CHWA150PB|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-chwa150pb", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|YDA-150PM|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-yda-150pm", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|YDG-150PM|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-ydg-150pm", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|YDW-150PM|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-ydw-150pm", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|YDY-150PM|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-ydy-150pm", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|YDZ-150PM|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-ydz-150pm", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|yaufey|JD025Q-80|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "yaufey-jd025q-80", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|yoau|SDZ1-150P/P|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "yoau-sdz1-150p-p", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|yoau|UDZ1-150P/P|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "yoau-udz1-150p-p", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|yoau|YDA-50P/S6P|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "yoau-yda-50p-s6p", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|yoau|YDN1-24P/S6|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "yoau-ydn1-24p-s6", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|yoau|YDN1-25P/S6|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "yoau-ydn1-25p-s6", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|yoau|YDN1-35P/S6|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "yoau-ydn1-35p-s6", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|yoau|YDZ-50P/S6P|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "yoau-ydz-50p-s6p", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|yoau|YDZ1-50P/6P|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "yoau-ydz1-50p-6p", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|arecovas|AR-DF001|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "arecovas-ar-df001", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|arecovas|AR-DF002|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "arecovas-ar-df002", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|arecovas|AR-DF005|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "arecovas-ar-df005", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|arecovas|AR-DF006|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "arecovas-ar-df006", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|danby|DDR022BSWDB|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "danby-ddr022bswdb", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|duracomfort|DH25F|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "duracomfort-dh25f", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|duracomfort|DH25L|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "duracomfort-dh25l", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|goovi|D025A-25PT3|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "goovi-d025a-25pt3", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|hisense|ADH50KP26|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "hisense-adh50kp26", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|hisense|AZHDTL50P|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "hisense-azhdtl50p", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|hisense|DH2526K1W|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "hisense-dh2526k1w", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|hisense|DH3526K1W|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "hisense-dh3526k1w", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|hisense|DH5026K1W|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "hisense-dh5026k1w", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|hisense|HD5026TLP|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "hisense-hd5026tlp", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|kesnos|JD025N-120|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "kesnos-jd025n-120", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MAD22S1AWWT|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mad22s1awwt", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MAD22S1BWWT|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mad22s1bwwt", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MAD22S1CWWT|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mad22s1cwwt", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MAD22S1DWWT|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mad22s1dwwt", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MAD35S1BWWT|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mad35s1bwwt", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MAD35S1CWWT|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mad35s1cwwt", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MAD35S1DWWT|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mad35s1dwwt", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|newair|NDH035WH00|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "newair-ndh035wh00", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|newair|NDH050WH00|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "newair-ndh050wh00", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|onson|D025A-25PT3|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "onson-d025a-25pt3", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|prikod|DH-70SPIII|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "prikod-dh-70spiii", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|JD025CE-80|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-jd025ce-80", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|PD160B-PRO|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-pd160b-pro", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|yaufey|JD025Q-120|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "yaufey-jd025q-120", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|aeroid|TDP070-G100|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "aeroid-tdp070-g100", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|aeroid|TDP070-G200|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "aeroid-tdp070-g200", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|aeroid|TDP070-W100|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "aeroid-tdp070-w100", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|aeroid|TDP070-W200|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "aeroid-tdp070-w200", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|aircyan|GF20C-20RW|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "aircyan-gf20c-20rw", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|alorair|HELIOS D35|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "alorair-helios-d35", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|boglvr|D025A-25PT3|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "boglvr-d025a-25pt3", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|cadpxs|REMOIS XP70|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "cadpxs-remois-xp70", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|danby|DDR020BJ2WDB|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "danby-ddr020bj2wdb", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|danby|DDR050BL3BDB|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "danby-ddr050bl3bdb", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|dr_prepare|DDH12LA|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "dr-prepare-ddh12la", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|dr_prepare|DDH20LF|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "dr-prepare-ddh20lf", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|duracomfort|DH50PB|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "duracomfort-dh50pb", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|duracomfort|DH50PH|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "duracomfort-dh50ph", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|duracomfort|DH50PL|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "duracomfort-dh50pl", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|duracomfort|DH50PV|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "duracomfort-dh50pv", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|hisense|ALDH50KP26|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "hisense-aldh50kp26", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|hisense|DH5026KP1G|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "hisense-dh5026kp1g", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|innovative|IW-25-6|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "innovative-iw-25-6", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|kegian|KE-HY9DE003|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "kegian-ke-hy9de003", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|keystone|KSTAD224F|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "keystone-kstad224f", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|keystone|KSTAD354G|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "keystone-kstad354g", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|keystone|KSTAD504G|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "keystone-kstad504g", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|knka_pro|PD30MA-20|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "knka-pro-pd30ma-20", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|ludatido|PD10C2-25|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "ludatido-pd10c2-25", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MAD22C1TWS-A|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mad22c1tws-a", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MAD35C1AWS-A|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mad35c1aws-a", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MAD35C1TWS-A|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mad35c1tws-a", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MAD35S1QGR-A|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mad35s1qgr-a", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MAD35S1QWT-A|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mad35s1qwt-a", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MAD35W1QWT-A|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mad35w1qwt-a", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MAD50C1AWS-A|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mad50c1aws-a", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MAD50C1TWS-A|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mad50c1tws-a", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MAD50P1AWS-A|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mad50p1aws-a", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MAD50P1TWS-A|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mad50p1tws-a", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MAD50PS1BQGR|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mad50ps1bqgr", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MAD50PS1BWBL|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mad50ps1bwbl", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MAD50PS1CWBL|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mad50ps1cwbl", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MAD50PS1DWBL|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mad50ps1dwbl", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MAD50S1OWWCM|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mad50s1owwcm", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MAD50S1QWT-A|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mad50s1qwt-a", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MAD50W1QWT-A|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mad50w1qwt-a", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MDA22C4BWWCM|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mda22c4bwwcm", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MDA50C4AWWCM|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mda50c4awwcm", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|ogacfo|YOLFHM079WH|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "ogacfo-yolfhm079wh", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|pauvoern|ZY24P-01A|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "pauvoern-zy24p-01a", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|pelonis|PAD22C1DWT|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "pelonis-pad22c1dwt", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|JD025CE-120|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-jd025ce-120", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|zafro|D026W-50PT3M|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "zafro-d026w-50pt3m", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|airecoler|ATLAS T70|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "airecoler-atlas-t70", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|deverse|D025H-25PT3|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "deverse-d025h-25pt3", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|duracomfort|DH50PWB|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "duracomfort-dh50pwb", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|duracomfort|DH50PWM|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "duracomfort-dh50pwm", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|folanzy|WTE80P-025T|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "folanzy-wte80p-025t", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|hisense|LDH5026KP1W|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "hisense-ldh5026kp1w", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|honeywell|TPFIT25WK|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "honeywell-tpfit25wk", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|honeywell|TPFIT32WK|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "honeywell-tpfit32wk", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|honeywell|TPFIT50WK|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "honeywell-tpfit50wk", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|humilabs|OL12-D023F|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "humilabs-ol12-d023f", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|humilabs|OL20-D068Q|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "humilabs-ol20-d068q", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|humilabs|OL22-D076K|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "humilabs-ol22-d076k", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|insignia|NS-DH35WH7|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "insignia-ns-dh35wh7", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|insignia|NS-DH50WH7|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "insignia-ns-dh50wh7", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|keystone|KSTAD506PG|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "keystone-kstad506pg", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MAD50PE1AWT-B|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mad50pe1awt-b", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MAD50PE1QWT-B|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mad50pe1qwt-b", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MAD50PE1QWT-S|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mad50pe1qwt-s", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MAD50PS1AWT-S|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mad50ps1awt-s", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MAD50PS1BWT-C|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mad50ps1bwt-c", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MAD50PS1QWT-A|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mad50ps1qwt-a", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MAD50PS1TWT-C|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mad50ps1twt-c", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MAD50PW1QWT-A|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mad50pw1qwt-a", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MC20MSWBA3RCM|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mc20mswba3rcm", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MC35MSKBA3RCM|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mc35mskba3rcm", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|moiswell|AEGIS H110|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "moiswell-aegis-h110", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|moiswell|AEGIS H150|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "moiswell-aegis-h150", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|nepsam|NS1415DH50WT|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "nepsam-ns1415dh50wt", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|pelonis|PAD22C1DWTS|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "pelonis-pad22c1dwts", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|pelonis|PAD35C1DWTS|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "pelonis-pad35c1dwts", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|pelonis|PAD35C1EWTS|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "pelonis-pad35c1ewts", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|pelonis|PAD40C1AWTS|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "pelonis-pad40c1awts", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|pelonis|PAD40C1DWTS|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "pelonis-pad40c1dwts", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|pelonis|PAD50P1ABLS|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "pelonis-pad50p1abls", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|perfect_aire|3PFD22|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "perfect-aire-3pfd22", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|perfect_aire|4PFD35|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "perfect-aire-4pfd35", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|perfect_aire|4PFD50|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "perfect-aire-4pfd50", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|sahauhy|WTE80A-025T|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "sahauhy-wte80a-025t", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|teendow|D025A-25PT3|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "teendow-d025a-25pt3", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|upstreman|UPDEH-80A|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "upstreman-updeh-80a", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|vissani|VAD25S1AWTS|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "vissani-vad25s1awts", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|vissani|VAD25S1BWTS|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "vissani-vad25s1bwts", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|vissani|VAD35S1AWTS|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "vissani-vad35s1awts", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|vissani|VAD35S1BWTS|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "vissani-vad35s1bwts", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|vissani|VAD50S1AWTS|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "vissani-vad50s1awts", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|vissani|VAD50S1BWTS|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "vissani-vad50s1bwts", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|vissani|VADA22A4HWT|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "vissani-vada22a4hwt", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|vissani|VADA22A5HWT|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "vissani-vada22a5hwt", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|vissani|VADA50A5HWT|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "vissani-vada50a5hwt", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|vissani|VADA50P5HWT|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "vissani-vada50p5hwt", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|PD160B-PRO-A|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-pd160b-pro-a", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|PD160B-PRO-B|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-pd160b-pro-b", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|waykar|PD160B-PRO-G|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "waykar-pd160b-pro-g", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|whirlpool|WHAD251AW|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "whirlpool-whad251aw", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|whirlpool|WHAD321AW|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "whirlpool-whad321aw", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|whirlpool|WHHD501AW|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "whirlpool-whhd501aw", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|airecoler|ATLAS TP70|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "airecoler-atlas-tp70", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|baseaire|AIRWERX 55S|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "baseaire-airwerx-55s", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|black_decker|BDT08TW|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "black-decker-bdt08tw", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|comfort_aire|BHD-22B|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "comfort-aire-bhd-22b", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|comfort_aire|BHD-35C|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "comfort-aire-bhd-35c", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|costway|ES10328US-WH|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "costway-es10328us-wh", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|costway|ES10429US-WH|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "costway-es10429us-wh", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|costway|ES10810US-WH|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "costway-es10810us-wh", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|folanzy|WTE120P-035T|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "folanzy-wte120p-035t", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|gasbye|DRYPRIME-50-B|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "gasbye-dryprime-50-b", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|gasbye|DRYPRIME-50-W|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "gasbye-dryprime-50-w", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|gridr|D026B-50PT3M-P|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "gridr-d026b-50pt3m-p", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|honeywell|TPFIT25AWK|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "honeywell-tpfit25awk", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|honeywell|TPFIT32AWK|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "honeywell-tpfit32awk", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|honeywell|TPFIT50AWK|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "honeywell-tpfit50awk", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|honeywell|TPFIT50PWK|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "honeywell-tpfit50pwk", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|kegian|KE-HY9DE003-W|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "kegian-ke-hy9de003-w", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|levoit|LDH-H251S-WUS|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "levoit-ldh-h251s-wus", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|moiswell|AEGIS HP110|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "moiswell-aegis-hp110", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|moiswell|AEGIS HP150|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "moiswell-aegis-hp150", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|mountman|MM-HY9DE003|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "mountman-mm-hy9de003", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|perfect_aire|4PFDP50|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "perfect-aire-4pfdp50", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|sahauhy|WTE120A-035T|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "sahauhy-wte120a-035t", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|sahauhy|WTE120P-035P|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "sahauhy-wte120p-035p", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|tehanld|TH1415DH50WT|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "tehanld-th1415dh50wt", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|vissani|VAD50PS1AWTS|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "vissani-vad50ps1awts", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|vissani|VAD50PS1BWTS|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "vissani-vad50ps1bwts", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|whirlpool|WHHD501PAW|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "whirlpool-whhd501paw", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|airecoler|STELLAR S10|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "airecoler-stellar-s10", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|frigidaire|FHDD2233Y1|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "frigidaire-fhdd2233y1", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|frigidaire|FHDD2234W1|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "frigidaire-fhdd2234w1", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|frigidaire|FHDD3534Y1|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "frigidaire-fhdd3534y1", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|frigidaire|FHDD5033Y1|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "frigidaire-fhdd5033y1", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|frigidaire|FHDD5034Y1|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "frigidaire-fhdd5034y1", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|frigidaire|FHDP5033Y1|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "frigidaire-fhdp5033y1", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|gasbye|DRYPRIME-35-BP|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "gasbye-dryprime-35-bp", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|greenlite|GL-DEH50R32|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "greenlite-gl-deh50r32", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|haoyunduo|D025A-25PT3|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "haoyunduo-d025a-25pt3", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|honeywell|TPFIT50APWK|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "honeywell-tpfit50apwk", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|moiswell|ADMIRAL W160|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "moiswell-admiral-w160", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|moiswell|DEFENDER M70|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "moiswell-defender-m70", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|moiswell|DEFENDER M7R|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "moiswell-defender-m7r", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|moiswell|DEFENDER S60|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "moiswell-defender-s60", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|tabyik|D025F-25PT3M-P|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "tabyik-d025f-25pt3m-p", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|woeleligt|D025A-25PT3|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "woeleligt-d025a-25pt3", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|airecoler|SAILING P155|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "airecoler-sailing-p155", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|airecoler|SAILING S155|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "airecoler-sailing-s155", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|airecoler|STELLAR S10H|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "airecoler-stellar-s10h", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|airecoler|STELLAR SP10|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "airecoler-stellar-sp10", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|alorair|SENTINEL HD55S|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "alorair-sentinel-hd55s", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|avylo|DH-YS018US25-A00|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "avylo-dh-ys018us25-a00", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|black_decker|BDM22WCDA|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "black-decker-bdm22wcda", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|black_decker|BDM36WCDA|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "black-decker-bdm36wcda", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|black_decker|BDM50WCDA|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "black-decker-bdm50wcda", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|hisense|DH-50KP1RJUE61|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "hisense-dh-50kp1rjue61", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|kinetheme|KT1415DH50WT|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "kinetheme-kt1415dh50wt", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|megalight|PD-HPC750-WT|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "megalight-pd-hpc750-wt", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|megalight|PD-MPC720-WT|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "megalight-pd-mpc720-wt", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MDUDA-22AEN8-BA7|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mduda-22aen8-ba7", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MDUDA-40AEN8-BB0|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mduda-40aen8-bb0", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MDUDP-22AEN8-BA7|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mdudp-22aen8-ba7", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MDUDP-35AEN8-BB0|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mdudp-35aen8-bb0", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MDUDP-40AEN8-BB0|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mdudp-40aen8-bb0", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MDUDP-50AEN8-BB0|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mdudp-50aen8-bb0", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|moiswell|ADMIRAL WP160|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "moiswell-admiral-wp160", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|moiswell|DEFENDER H150|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "moiswell-defender-h150", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|moiswell|DEFENDER M145|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "moiswell-defender-m145", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|moiswell|DEFENDER ME-7|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "moiswell-defender-me-7", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|moiswell|DEFENDER MP70|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "moiswell-defender-mp70", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|moiswell|DEFENDER MS7R|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "moiswell-defender-ms7r", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|moiswell|DEFENDER S60R|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "moiswell-defender-s60r", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|moiswell|DEFENDER SP60|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "moiswell-defender-sp60", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|moiswell|DIRECTOR W160|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "moiswell-director-w160", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|moiswell|MARSHAL WD160|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "moiswell-marshal-wd160", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|moiswell|MARSHAL WP160|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "moiswell-marshal-wp160", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|mountman|MM-HY9DE003-W|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "mountman-mm-hy9de003-w", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|urbansync|US1415DH50WT|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "urbansync-us1415dh50wt", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|abestorm|GUARDIAN SN55S|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "abestorm-guardian-sn55s", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|airecoler|SAILING P120A|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "airecoler-sailing-p120a", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|airecoler|SAILING P155A|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "airecoler-sailing-p155a", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|airecoler|SAILING S120A|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "airecoler-sailing-s120a", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|airecoler|SAILING S155A|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "airecoler-sailing-s155a", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|airecoler|STELLAR SP10H|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "airecoler-stellar-sp10h", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|airzentti|ACD070P-NG100|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "airzentti-acd070p-ng100", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|airzentti|ACD070P-NG200|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "airzentti-acd070p-ng200", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|airzentti|ACD070P-PG100|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "airzentti-acd070p-pg100", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|airzentti|ACD070P-PG200|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "airzentti-acd070p-pg200", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|airzentti|ACD155P-PG100|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "airzentti-acd155p-pg100", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|airzentti|ACDOSOP-NG100|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "airzentti-acdosop-ng100", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|airzentti|ACDOSOP-NG200|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "airzentti-acdosop-ng200", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|airzentti|ACDOSOP-PG100|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "airzentti-acdosop-pg100", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|airzentti|ACDOSOP-PG200|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "airzentti-acdosop-pg200", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|alorair|SENTINEL HD35PS|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "alorair-sentinel-hd35ps", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|alorair|SENTINEL PRO35X|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "alorair-sentinel-pro35x", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|black_decker|BDM50PWCDA|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "black-decker-bdm50pwcda", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|doghly|FDD20-5272V1R5-E|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "doghly-fdd20-5272v1r5-e", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MDUDA-22AEN8-BA7N|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mduda-22aen8-ba7n", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MDUDA-25AEN8-BB0F|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mduda-25aen8-bb0f", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MDUDA-35AEN8-BB0F|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mduda-35aen8-bb0f", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MDUDA-50AEN8-BB0F|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mduda-50aen8-bb0f", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MDUDMA-20AEN8-BA7|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mdudma-20aen8-ba7", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MDUDP-50AEN8-BB0B|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mdudp-50aen8-bb0b", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MDUDPA-35AEN8-BB0|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mdudpa-35aen8-bb0", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MDUDT-22AEN8-BA7F|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mdudt-22aen8-ba7f", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MDUDT-35AEN8-BB0F|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mdudt-35aen8-bb0f", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MDUDT-50AEN8-BB0F|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mdudt-50aen8-bb0f", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|moiswell|DEFENDER HP150|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "moiswell-defender-hp150", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|moiswell|DEFENDER ME-7S|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "moiswell-defender-me-7s", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|moiswell|DEFENDER MP145|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "moiswell-defender-mp145", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|moiswell|DEFENDER SP60R|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "moiswell-defender-sp60r", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|moiswell|DIRECTOR WP160|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "moiswell-director-wp160", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|patiosunny|PS1415DH50WT|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "patiosunny-ps1415dh50wt", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|aeocky|LEO-RCS25(Y)-N4-3|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "aeocky-leo-rcs25-y-n4-3", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|amazon_basics|B0GR2L3R49|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "amazon-basics-b0gr2l3r49", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|amazon_basics|B0GR2TN8YX|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "amazon-basics-b0gr2tn8yx", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|amazon_basics|B0GR2TS1X4|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "amazon-basics-b0gr2ts1x4", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|argendon|SANDIDRY PRO35C|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "argendon-sandidry-pro35c", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|erivess|FDD20-5272V1R5-E|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "erivess-fdd20-5272v1r5-e", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MDUDA-50AEN8-BB0BF|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mduda-50aen8-bb0bf", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MDUDMB-35AEN8-BB0F|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mdudmb-35aen8-bb0f", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MDUDMB-50AEN8-BB0F|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mdudmb-50aen8-bb0f", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MDUDT-50AEN8-BB0BF|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mdudt-50aen8-bb0bf", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|stopsad|FDD20-5272V1R5-E|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "stopsad-fdd20-5272v1r5-e", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|winfire|FDD20-5272V1R5-E|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "winfire-fdd20-5272v1r5-e", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|aeocky|RHEA-RCS32(Y)-N4-3|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "aeocky-rhea-rcs32-y-n4-3", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|aeocky|RHEA-RCS35(Y)-N4-3|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "aeocky-rhea-rcs35-y-n4-3", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|aeronova|DH-YS018US25-A00|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "aeronova-dh-ys018us25-a00", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|eczwxz|OL22-D076FFN3B1/FE|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "eczwxz-ol22-d076ffn3b1-fe", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|humsure|FDD20-5270ZV1R5-E|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "humsure-fdd20-5270zv1r5-e", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|manastin|T-DH26-1415-50WT|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "manastin-t-dh26-1415-50wt", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MDUDA-25AEN8-BB0F-J|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mduda-25aen8-bb0f-j", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MDUDA-35AEN8-BB0F-J|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mduda-35aen8-bb0f-j", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|midea|MDUDMB-50AEN8-BB0BF|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "midea-mdudmb-50aen8-bb0bf", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|airzentti|ACD155P-PG100(B)|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "airzentti-acd155p-pg100-b", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|boglvr|LIBRA-RCS25(Y)-N4-3|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "boglvr-libra-rcs25-y-n4-3", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|bufanli|OL22-D076FFN3B1/FE|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "bufanli-ol22-d076ffn3b1-fe", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|deciuu|LIBRA-RCS25(Y)-N4-3|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "deciuu-libra-rcs25-y-n4-3", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|deciuu|LIBRA-RCS32(Y)-N4-3|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "deciuu-libra-rcs32-y-n4-3", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|honeywell_home|DHM090R4000|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "honeywell-home-dhm090r4000", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|keepglad|FDD20-5270ZV1R5-E|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "keepglad-fdd20-5270zv1r5-e", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|ludatido|FDD20-527BZV1R5-E|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "ludatido-fdd20-527bzv1r5-e", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|uidyggd|OL22-D076FFN3B1/FE|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "uidyggd-ol22-d076ffn3b1-fe", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|aeocky|LEO-RCS32(Y)-N4-3(B)|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "aeocky-leo-rcs32-y-n4-3-b", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|dollardash|FDD20-5272V1R5-E|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "dollardash-fdd20-5272v1r5-e", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|garvee|SAYRAM-RCS32(Y)-N4-3|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "garvee-sayram-rcs32-y-n4-3", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|manastin|OL16-D068FFN2B1/FE|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "manastin-ol16-d068ffn2b1-fe", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|aeocky|RHEA-RCS25(Y)-N4-3-25|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "aeocky-rhea-rcs25-y-n4-3-25", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|honeywell_home|DHM065R4000/U|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "honeywell-home-dhm065r4000-u", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|honeywell_home|DHM120R4000/U|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "honeywell-home-dhm120r4000-u", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|vellgoo|TAURUS-RCS25(Y)-N4-3|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "vellgoo-taurus-rcs25-y-n4-3", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|vellgoo|TAURUS-RCS32(Y)-N4-3|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "vellgoo-taurus-rcs32-y-n4-3", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|deciuu|LIBRA-RCS32(Y)-N4-3(B)|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "deciuu-libra-rcs32-y-n4-3-b", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|aeocky|LEO-RCS25(Y)-N4-3(B)-25|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "aeocky-leo-rcs25-y-n4-3-b-25", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|easykey|AQUA-RCS25 (Y)-N4-3-25|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "easykey-aqua-rcs25-y-n4-3-25", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|garvee|SAYRAM-RCS25(Y)-N4-3-25|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "garvee-sayram-rcs25-y-n4-3-25", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|x_energystar_model_pattern|ge|ADSE25B**#|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "ge-adse25b-es-pattern", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|x_energystar_model_pattern|ge|ADSE25W**#|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "ge-adse25w-es-pattern", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|x_energystar_model_pattern|ge|ADSE35B**#|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "ge-adse35b-es-pattern", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|x_energystar_model_pattern|ge|ADSE35W**#|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "ge-adse35w-es-pattern", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|x_energystar_model_pattern|ge|ADSE50P**#|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "ge-adse50p-es-pattern", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|x_energystar_model_pattern|ge|ADSE50W**#|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "ge-adse50w-es-pattern", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|x_energystar_model_pattern|ge|ADSE50X**#|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "ge-adse50x-es-pattern", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|vellgoo|TAURUS-RCS25(Y)-N4-3-25|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "vellgoo-taurus-rcs25-y-n4-3-25", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|vellgoo|TAURUS-RCS32(Y)-N4-3(B)|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "vellgoo-taurus-rcs32-y-n4-3-b", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|aeocky|CS25YA8N7F3(HUMMIGO-25US)|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "aeocky-cs25ya8n7f3-hummigo-25us", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|aeocky|RHEA PRO-RCS50(Y)-N4-3-25|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "aeocky-rhea-pro-rcs50-y-n4-3-25", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|deciuu|LIBRA-RCS25(Y)-N4-3(B)-25|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "deciuu-libra-rcs25-y-n4-3-b-25", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|aeocky|LEO PRO-RCS50(Y)-N4-3(B)-25|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "aeocky-leo-pro-rcs50-y-n4-3-b-25", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|mfr_model|vellgoo|TAURUS PRO-RCS50(Y)-N4-3-25|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "vellgoo-taurus-pro-rcs50-y-n4-3-25", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|x_energystar_model_pattern|carrier|DEHXXCDA1080*|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "carrier-dehxxcda1080-es-pattern", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|x_energystar_model_pattern|carrier|DEHXXCDA1100*|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "carrier-dehxxcda1100-es-pattern", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|x_energystar_model_pattern|multistar|MDHP5079US*|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "multistar-mdhp5079us-es-pattern", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|x_energystar_model_pattern|healthy_climate|HCWHD#-080|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "healthy-climate-hcwhd-080-es-pattern", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|x_energystar_model_pattern|healthy_climate|HCWHD#-100|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "healthy-climate-hcwhd-100-es-pattern", "kind": "model"}
+{"anchors": ["v2|dehumidifiers|model|x_energystar_model_pattern|healthy_climate|HCWHD#-130|"], "at": "2026-12-30T05:14:29Z", "category": "dehumidifiers", "id": "healthy-climate-hcwhd-130-es-pattern", "kind": "model"}
