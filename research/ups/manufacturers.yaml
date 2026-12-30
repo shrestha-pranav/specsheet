@@ -1,0 +1,12 @@
+# r52 UPS discovery (US), 2026-12-30. data.energystar.gov only (catalog, metadata, two rows pages); no maker site contacted, Bright Data not used.
+# status: adapter = built; human_only / blocked = do not fetch (survey r3 row 5).
+cross_brand_sources:
+  energystar:
+    status: adapter            # crawler/adapters/energystar_ups.py, raw/energystar-ups
+    url: https://data.energystar.gov/resource/ifxy-2uty.json   # Socrata, paged $limit 1000; column metadata /api/views/ifxy-2uty.json
+    rows: "875 rows on 2026-12-30; all list the United States"
+manufacturers:
+  cyberpower:         {status: human_only, how: 'WAF; ES is the only source.'}
+  eaton:              {status: human_only, how: 'includes Tripp Lite; ES is the only source.'}
+  vertiv:             {status: blocked, how: 'home page 403; includes Liebert.'}
+  apc:                {status: blocked, how: 'APC / se.com terms (no-hyperlink, non-commercial clause); policy flag to clear first.'}

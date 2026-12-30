@@ -1,0 +1,11 @@
+name: UPS (battery backup)
+description: "US uninterruptible power supplies certified under ENERGY STAR UPS Version 2.0, by maker model number and by certified pattern (one filing whose model string carries wildcards, shown as its own row and flagged): topology, input dependency class, application (consumer / commercial / data center), rated VA and W, average efficiency, power at 0% load, outlets, tested battery runtime, battery chemistry, management ports. Source: ENERGY STAR Certified Uninterruptible Power Supplies (U.S. EPA). Waveform, battery Wh, transfer time and price are not in the source: unknown here. Absent from ENERGY STAR = unknown, never 'not certified'."
+columns: [config.topology, config.applications, output.apparent_va, output.active_w, outlets.battery_backup_count, runtime.half_load_min, cert.energy_star]
+# r52: pattern rows are their own entities; the ifxy-2uty wildcard wording is self-contradictory and filings use their own bracket notation: no strict_letter.
+features: [es_pattern_entities]
+es_patterns: {source: energystar-ups}
+brand_aliases: {apc_by_schneider_electric: "apc", tripp_lite: "tripplite"}   # spelling variants only; the adapter applies the same ones
+brand_names: {apc: "APC", vertiv: "Vertiv", cyberpower: "CyberPower", tripplite: "Tripp Lite", liebert: "Liebert", eaton: "Eaton", schneider_electric: "Schneider Electric", minuteman: "Minuteman", delta: "Delta", ablerex: "Ablerex", panduit: "PANDUIT", w_box: "W BOX", ultratech: "UltraTech", amazon_basics: "Amazon Basics", middle_atlantic: "Middle Atlantic", emerson: "Emerson", exr_series: "EXR Series", v7: "V7", emerson_solahd: "Emerson / SolaHD", neuropower: "NEUROPOWER", n1c: "N1C", amazon_commercial: "Amazon Commercial", para_systems: "Para Systems", legrand_av: "Legrand AV", koss: "KOSS", mitsubishi: "Mitsubishi", fuji_electric: "Fuji Electric", upsonic: "UPSONIC", right_power: "Right Power"}
+identity_scope:
+  cross_market_brands: "*"
+  market_scoped_brands: []
