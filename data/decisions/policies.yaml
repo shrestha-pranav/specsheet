@@ -551,6 +551,42 @@ claim_policies:
     require_normalized: true
     keys:
       energystar-dehumidifiers: [capacity.pints_per_day, cert.energy_star, cert.es_date, cert.es_most_efficient, config.es_type, energy.annual_kwh, energy.ief, gen.is_pattern, refrigerant.type]
+- id: claim/ev-chargers-energystar@1
+  since: '2026-12-30'
+  rationale: 'A2-evse r49 EV chargers. New cross-brand source energystar-evse (data.energystar.gov 5jwe-c8xm, ENERGY STAR Certified EVSE AC-Output); adapter crawler/adapters/energystar_evse.py = the energystar_appliances@1 code rebound to the energystar_evse ids (imported unchanged; paged SoQL, crawl.Net, robots + Crawl-delay obeyed, raw pages stored). CONCRETE model rows only (pattern rows: claim/ev-chargers-es-pattern@1). US-market rows only, disagreeing re-filings unresolved, cert.energy_star only true (absent = unknown). No connector or safety listing is asserted. Value rules: 0 power / outputs / cord placeholders dropped; implausible voltage, power and cord gauge quarantined; amps / kW unknown when the model string names other amps; feature flags positive only; only UPCs with a valid GS1 check digit are used.'
+  audit:
+    by: A2-evse r49
+    at: '2026-12-30'
+    evidence: 'team/reports/2026-12-30-A2-evse-r49.md; research/ev-chargers/; tests/test_evse_r49.py'
+    parsers: {'energystar_evse@1': 'sha256:b1217d428440ea50701f'}
+  approval: {state: pending}
+  match:
+    extractors: [energystar_evse@1]
+    source_ids: [energystar-evse]
+    kinds: [official]
+    tiers: [regulatory]
+    statuses: [known]
+    require_normalized: true
+    keys:
+      energystar-evse: [cert.energy_star, cert.es_date, conn.connected, conn.dr_protocols, conn.network_capable, conn.network_types, conn.ocpp, conn.protocols, evse.cable_awg, evse.cable_length_ft, evse.input_voltage_v, evse.level, evse.max_current_a, evse.max_power_kw, evse.output_count, features.hires_display, features.iso15118_hardware, features.revenue_meter, features.rfid, gen.is_pattern, power.idle_w, power.no_vehicle_w, power.partial_on_w]
+- id: claim/ev-chargers-es-pattern@1
+  since: '2026-12-30'
+  rationale: 'A2-evse r49, A1 wildcard ruling applied to EV chargers. An ENERGY STAR PATTERN row is its own entity keyed x_energystar_model_pattern, flagged gen.is_pattern, never merged with or expanded into a SKU. It may assert ONLY cert.*, evse.level, evse.input_voltage_v and standby power. NOT accepted for a pattern (emitted, preview only): max current / power (a wildcard may encode the current rating), outputs, cord, connectivity, features. UPCs on a pattern row are covered_upc lookup aliases. Same value rules as claim/ev-chargers-energystar@1.'
+  audit:
+    by: A2-evse r49
+    at: '2026-12-30'
+    evidence: 'team/reports/2026-12-30-A2-evse-r49.md; research/ev-chargers/; tests/test_evse_r49.py'
+    parsers: {'energystar_evse@1': 'sha256:b1217d428440ea50701f'}
+  approval: {state: pending}
+  match:
+    extractors: [energystar_evse_pattern@1]
+    source_ids: [energystar-evse]
+    kinds: [official]
+    tiers: [regulatory]
+    statuses: [known]
+    require_normalized: true
+    keys:
+      energystar-evse: [cert.energy_star, cert.es_date, evse.input_voltage_v, evse.level, gen.is_pattern, power.idle_w, power.no_vehicle_w, power.partial_on_w]
 - id: claim/laptops-energystar@1
   since: '2026-12-05'
   rationale: 'A2-escomp r19 (brief coord-2026-12-05-r19-A2-escomp; A5 gap route 1). New cross-brand source energystar-computers (data.energystar.gov
