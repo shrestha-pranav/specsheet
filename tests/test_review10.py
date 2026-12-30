@@ -226,7 +226,7 @@ class EndToEnd(unittest.TestCase):
         api = t / "api"
         code = ("import sys, json; sys.path.insert(0, %r); import v1_publish as P, presets; from pathlib import Path; api = Path(%r); "
                 "c, m, rel = P.publish(api, {}); (api / 'categories.json').write_text(json.dumps(c)); "
-                "json.dump({'categories': m, 'generated_at': '2026-11-26T00:00:00Z'}, open(api / 'manifest.json', 'w')); "
+                "json.dump({'categories': m, 'release': rel, 'generated_at': '2026-11-26T00:00:00Z'}, open(api / 'manifest.json', 'w')); "
                 "src = json.loads(open(%r).read()); src['presets'] = [p for p in src['presets'] if p['category'] == 'laptops']; "
                 "(api / 'presets.json').write_text(json.dumps(presets.build(api, c, source=src)))"
                 % (str(ROOT / "scripts"), str(api), str(ROOT / "docs" / "presets.json")))
