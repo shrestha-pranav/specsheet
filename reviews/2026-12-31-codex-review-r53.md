@@ -1,0 +1,5 @@
+No P1 findings. One P2:
+
+- **P2 — Rejected siblings bypass shared-filing quarantine.** [energystar_printers.py:191](/home/pranavsh/projects/specsheet/.claude/worktrees/agent-a67148809d3926b5f/crawler/adapters/energystar_printers.py:191). Synthetic cell `ZK700; Zed 800 Printer with External 900 Print Server and Finishing Unit` retains only `ZK700` because the sibling exceeds 60 characters. The adapter consequently treats the filing as model-specific, emitting all five numeric fields as **known** and assigning its UPCs. **Fix:** track multi-model attribution before rejecting individual tokens; use that flag for measurement quarantine and UPC suppression.
+
+All eight printer tests passed using in-memory storage. Prior r51/r52 reproductions passed; policy allowlists and fingerprint pins matched. Fixtures are synthetic. Repository unchanged.
