@@ -128,6 +128,7 @@ SOURCES = {
     "energystar-dehumidifiers": {"brand": "energystar", "brand_name": "ENERGY STAR (cross-brand)", "category": "dehumidifiers", "module": "energystar_dehumidifiers", "importer": "model"},   # r48e dehumidifiers
     "energystar-evse": {"brand": "energystar", "brand_name": "ENERGY STAR (cross-brand)", "category": "ev-chargers", "module": "energystar_evse", "importer": "model"},   # r49 ev-chargers
     "energystar-ceiling-fans": {"brand": "energystar", "brand_name": "ENERGY STAR (cross-brand)", "category": "ceiling-fans", "module": "energystar_ceilingfans", "importer": "model"},   # r51 ceiling-fans
+    "energystar-ups": {"brand": "energystar", "brand_name": "ENERGY STAR (cross-brand)", "category": "ups", "module": "energystar_ups", "importer": "model"},   # r52 ups
     "energystar-computers": {"brand": "energystar", "brand_name": "ENERGY STAR (cross-brand)", "category": "laptops", "module": "energystar_computers", "importer": "model"},   # r19 A2-escomp
     "energystar-light-bulbs": {"brand": "energystar", "brand_name": "ENERGY STAR (cross-brand)", "category": "light-bulbs", "module": "energystar_bulbs", "importer": "model"},   # r12 A2-bulb
     "zigbee2mqtt-devices": {"brand": "zigbee2mqtt", "brand_name": "Zigbee2MQTT device definitions (cross-brand)", "category": "smart-home", "module": "zigbee2mqtt_devices", "importer": "model"},   # r12 A2-home

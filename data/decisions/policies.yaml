@@ -623,6 +623,42 @@ claim_policies:
     require_normalized: true
     keys:
       energystar-ceiling-fans: [cert.energy_star, cert.es_date, cert.es_most_efficient, fan.light_kit, fan.location, fan.mount, gen.is_pattern]
+- id: claim/ups-energystar@1
+  since: '2026-12-30'
+  rationale: 'A2-ups r52. New cross-brand source energystar-ups (data.energystar.gov ifxy-2uty, ENERGY STAR Certified Uninterruptible Power Supplies); adapter crawler/adapters/energystar_ups.py = the energystar_appliances@1 code rebound to the energystar_ups ids (imported unchanged; paged SoQL, crawl.Net, robots + Crawl-delay obeyed, raw pages stored). CONCRETE model rows only (pattern rows: claim/ups-es-pattern@1). US-market rows only, disagreeing re-filings unresolved, cert.energy_star only true (absent = unknown). Value rules: the two input-dependency modes are separate keys; the dataset efficiency column is unused; modular units get no rating, efficiency, idle power or runtime; 0 idle power and 0 total outlets dropped; impossible per-load inputs, inverted runtimes, inconsistent outlet counts and W above VA are unknown; numbers unknown for a model named only in multi-model cells; ports and protocols positive only; only UPCs with a valid GS1 check digit are used.'
+  audit:
+    by: A2-ups r52
+    at: '2026-12-30'
+    evidence: 'team/reports/2026-12-30-A2-ups-r52.md; research/ups/; tests/test_ups_r52.py'
+    parsers: {'energystar_ups@1': 'sha256:829d956015fad47f9bee'}
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-30"}
+  match:
+    extractors: [energystar_ups@1]
+    source_ids: [energystar-ups]
+    kinds: [official]
+    tiers: [regulatory]
+    statuses: [known]
+    require_normalized: true
+    keys:
+      energystar-ups: [battery.chemistry, cert.energy_star, cert.es_date, config.applications, config.default_input_dependency, config.input_dependency, config.output_type, config.rack_mountable, config.rack_units, config.topology, conn.ports, conn.protocols, energy.efficiency_avg_highest_dependency_pct, energy.efficiency_avg_lowest_dependency_pct, gen.is_pattern, outlets.battery_backup_count, outlets.count, outlets.surge_only_count, output.active_w, output.apparent_va, output.voltage_v, power.no_load_highest_dependency_w, power.no_load_lowest_dependency_w, runtime.full_load_min, runtime.half_load_min]
+- id: claim/ups-es-pattern@1
+  since: '2026-12-30'
+  rationale: 'A2-ups r52, A1 wildcard ruling applied to UPS. An ENERGY STAR PATTERN row is its own entity keyed x_energystar_model_pattern, flagged gen.is_pattern, never merged with or expanded into a SKU. It may assert ONLY cert.*, gen.is_pattern, config.output_type, config.topology, config.applications and config.rack_mountable. NOT accepted for a pattern (emitted, preview only): ratings, voltage, efficiency, idle power, outlets, runtime, battery, ports, protocols. UPCs on a pattern row are covered_upc lookup aliases. Same value rules as claim/ups-energystar@1.'
+  audit:
+    by: A2-ups r52
+    at: '2026-12-30'
+    evidence: 'team/reports/2026-12-30-A2-ups-r52.md; research/ups/; tests/test_ups_r52.py'
+    parsers: {'energystar_ups@1': 'sha256:829d956015fad47f9bee'}
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-30"}
+  match:
+    extractors: [energystar_ups_pattern@1]
+    source_ids: [energystar-ups]
+    kinds: [official]
+    tiers: [regulatory]
+    statuses: [known]
+    require_normalized: true
+    keys:
+      energystar-ups: [cert.energy_star, cert.es_date, config.applications, config.output_type, config.rack_mountable, config.topology, gen.is_pattern]
 - id: claim/laptops-energystar@1
   since: '2026-12-05'
   rationale: 'A2-escomp r19 (brief coord-2026-12-05-r19-A2-escomp; A5 gap route 1). New cross-brand source energystar-computers (data.energystar.gov

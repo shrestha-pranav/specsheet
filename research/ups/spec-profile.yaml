@@ -1,0 +1,499 @@
+# r52 UPS (2026-12-30): ENERGY STAR ifxy-2uty (875 rows, all US). No waveform, battery Wh, transfer time or price in source.
+profile_format: specsheet.category-profile/1
+category: ups
+version: '0.1'
+label: UPS (battery backup)
+market: US
+status: draft
+scope: Uninterruptible power supplies certified under ENERGY STAR UPS Version 2.0 and listed for the US market, consumer through data center. Portable power stations and power banks are not covered.
+identity:
+  levels:
+  - level: family
+    label: Series
+    meaning: Marketing series. Browse only; never passes values down.
+    key_schemes:
+    - mfr_family
+    inherits: false
+  - level: model
+    label: Model number / certified pattern
+    meaning: A concrete maker model or an ENERGY STAR pattern row.
+    key_schemes:
+    - mfr_model
+    - x_energystar_model_pattern
+    inherits: true
+  - level: package
+    label: Trade item / UPC
+    meaning: UPC; never a merge key.
+    key_schemes:
+    - gtin
+    inherits: true
+  primary_key: Maker model number as filed with ENERGY STAR. ES pattern strings are a separate key scheme. Retail titles and series names are aliases.
+  per_brand:
+    marketplace: 'Multi-brand filings: first listed brand is the entity brand, the rest are aliases. Rebrands filed under another brand stay separate.'
+  schemes:
+  - scheme: mfr_family
+    level: family
+  - scheme: mfr_model
+    level: model
+    normalize: upper_strip_spaces
+  - scheme: x_energystar_model_pattern
+    level: model
+    pattern: '[*#\[/]|X{3,}$|\([A-Z]\d?\)|SERIES'
+    normalize: upper_strip_spaces
+  - scheme: x_energystar_pd_id
+    level: model
+  - scheme: gtin
+    issuer: GS1
+    level: package
+    alias_only: true
+  model_defining:
+  - output.apparent_va
+  - config.topology
+  note: Join rules in research/ups/identity.md.
+  variant_axes: []
+units:
+  system: us_customary
+  custom:
+  - unit: VA
+    base: VA
+    factor: 1
+  - unit: min
+    base: min
+    factor: 1
+  - unit: U
+    base: U
+    factor: 1
+conditions:
+- id: test_procedure
+  label: Test method
+  type: enum
+  enum:
+  - es_ups_v2
+  - maker_unstated
+  description: Basis of an efficiency or idle-power figure. es_ups_v2 = ENERGY STAR UPS V2.0 certified filing.
+groups:
+- id: general
+  label: General & identity
+  order: 0
+- id: config
+  label: Type
+  order: 1
+- id: output
+  label: Output
+  order: 2
+- id: outlets
+  label: Outlets
+  order: 3
+- id: battery
+  label: Battery & runtime
+  order: 4
+- id: energy
+  label: Energy & certification
+  order: 5
+- id: conn
+  label: Management
+  order: 6
+specs:
+- key: gen.brand
+  label: Brand
+  group: general
+  type: enum
+  unit: null
+  tier: core
+  facet:
+    kind: enum
+    column: true
+  why: Filter.
+  sources:
+  - ES brand_name
+  example: apc
+  level: family
+  enum:
+  - apc
+  - cyberpower
+  - tripplite
+  - eaton
+  - vertiv
+  - liebert
+  - schneider_electric
+  enum_open: true
+  traps:
+  - When brand_name lists several brands the first listed is the entity brand (identity.md).
+- key: gen.is_pattern
+  label: Certified pattern (covers several SKUs)
+  group: general
+  type: bool
+  unit: null
+  tier: important
+  facet: &id001
+    kind: bool
+  why: One filing with wildcards; match your SKU to it.
+  sources:
+  - ES model_number
+  example: false
+  traps:
+  - Derived from the model string only.
+- key: config.topology
+  label: Topology
+  group: config
+  type: enum
+  unit: null
+  tier: core
+  facet:
+    kind: enum
+    column: true
+  why: How the unit protects the load.
+  sources:
+  - ES topology_ac
+  example: line_interactive
+  enum:
+  - standby
+  - line_interactive
+  - double_conversion
+  - multi_mode_line_interactive
+  - multi_mode_double_conversion
+  - other
+  traps:
+  - standby = ES 'Passive Standby'.
+  - Multi-mode units also run in an economy mode; see input dependency.
+- key: config.input_dependency
+  label: Input dependency classes (IEC 62040-3)
+  group: config
+  type: list
+  unit: null
+  tier: important
+  facet: &id006
+    kind: multi
+  why: VFI is the strongest isolation from mains, VFD the weakest.
+  sources:
+  - ES normal_mode_s_input_dependency_characteristic_ac
+  example:
+  - vfi
+  enum:
+  - vfd
+  - vi
+  - vfi
+- key: config.default_input_dependency
+  label: Default mode as shipped
+  group: config
+  type: enum
+  unit: null
+  tier: detail
+  facet: false
+  why: The mode the unit runs in out of the box.
+  sources:
+  - ES default_normal_mode_ac
+  example: vi
+  enum:
+  - vfd
+  - vi
+  - vfi
+- key: config.applications
+  label: Intended application
+  group: config
+  type: list
+  unit: null
+  tier: core
+  facet:
+    kind: multi
+    column: true
+  why: Home / office vs rack and data center.
+  sources:
+  - ES application
+  example:
+  - consumer
+  enum:
+  - consumer
+  - commercial
+  - data_center
+  traps:
+  - 'A filed multi-select: a unit listed for consumer use may also be listed for data center use.'
+- key: config.output_type
+  label: Output type
+  group: config
+  type: enum
+  unit: null
+  tier: detail
+  facet: false
+  why: AC or DC output.
+  sources:
+  - ES product_type
+  example: ac
+  enum:
+  - ac
+  - dc
+- key: config.rack_mountable
+  label: Rack mountable
+  group: config
+  type: bool
+  unit: null
+  tier: important
+  facet: *id001
+  why: Fits a server rack.
+  sources:
+  - ES rack_mountable
+  example: false
+- key: config.rack_units
+  label: Rack height
+  group: config
+  type: number
+  unit: U
+  tier: detail
+  facet: &id003
+    kind: range
+  why: Space in a rack.
+  sources:
+  - ES rack_mount_height_u
+  example: 2
+- key: output.apparent_va
+  label: Rated output (VA)
+  group: output
+  type: number
+  unit: VA
+  tier: core
+  facet: &id002
+    kind: range
+    column: true
+  why: Capacity class.
+  sources:
+  - ES apparent_output_power_rating_minimum_configuration_va
+  example: 1500
+  traps:
+  - Unknown for modular units (the source rates only the smallest tested build).
+- key: output.active_w
+  label: Rated output (W)
+  group: output
+  type: number
+  unit: W
+  tier: core
+  facet: *id002
+  why: The real load limit.
+  sources:
+  - ES active_output_power_rating_minimum_configuration_w
+  example: 900
+  traps:
+  - Unknown for modular units.
+  - Never derived from VA.
+- key: output.voltage_v
+  label: Rated output voltage
+  group: output
+  type: text
+  unit: null
+  tier: important
+  facet: false
+  why: 120 V home use vs 208 / 230 V.
+  sources:
+  - ES rated_output_voltage_v
+  example: '120'
+- key: energy.efficiency_avg_lowest_dependency_pct
+  label: Average efficiency (lowest-dependency mode)
+  group: energy
+  type: number
+  unit: '%'
+  tier: important
+  facet: *id003
+  why: Losses while on mains.
+  sources:
+  - ES weighted_efficiency_calc_min_config_lowest_dependency
+  example: 97.5
+  traps:
+  - ES V2.0 load-weighted average at 25 / 50 / 75 / 100 % load; not comparable with a peak or full-load efficiency.
+  - The two modes are separate keys; never mix them. Single-mode units file only the lowest-dependency one.
+  conditions: &id004
+  - test_procedure
+  basis_conditions: &id005
+  - test_procedure
+- key: energy.efficiency_avg_highest_dependency_pct
+  label: Average efficiency (highest-dependency / economy mode)
+  group: energy
+  type: number
+  unit: '%'
+  tier: important
+  facet: *id003
+  why: Losses while on mains.
+  sources:
+  - ES weighted_efficiency_calc_min_config_highest_dependency
+  example: 98.8
+  traps:
+  - ES V2.0 load-weighted average at 25 / 50 / 75 / 100 % load; not comparable with a peak or full-load efficiency.
+  - The two modes are separate keys; never mix them. Single-mode units file only the lowest-dependency one.
+  conditions: *id004
+  basis_conditions: *id005
+- key: power.no_load_lowest_dependency_w
+  label: Power at 0 % load (lowest-dependency mode)
+  group: energy
+  type: number
+  unit: W
+  tier: important
+  facet: *id003
+  why: Idle running cost.
+  sources:
+  - ES total_input_power_in_w_at_0_load_min_config_lowest_dependency_ac
+  example: 12.5
+  traps:
+  - Total input power with nothing plugged in. A filed 0 is left unknown.
+  conditions: *id004
+  basis_conditions: *id005
+- key: power.no_load_highest_dependency_w
+  label: Power at 0 % load (highest-dependency / economy mode)
+  group: energy
+  type: number
+  unit: W
+  tier: important
+  facet: *id003
+  why: Idle running cost.
+  sources:
+  - ES total_input_power_in_w_at_0_load_min_config_highest_dependency_ac
+  example: 8.0
+  traps:
+  - Total input power with nothing plugged in. A filed 0 is left unknown.
+  conditions: *id004
+  basis_conditions: *id005
+- key: outlets.count
+  label: Outlets, total
+  group: outlets
+  type: number
+  unit: null
+  tier: important
+  facet: *id003
+  why: Devices you can plug in.
+  sources:
+  - ES total_number_of_outlets
+  example: 8
+  traps:
+  - A filed 0 is unknown (hard-wired or not filled in).
+- key: outlets.battery_backup_count
+  label: Battery backup + surge outlets
+  group: outlets
+  type: number
+  unit: null
+  tier: core
+  facet: *id002
+  why: Outlets that stay on in an outage.
+  sources:
+  - ES number_of_battery_backup_and_surge_protected_outlets
+  example: 6
+- key: outlets.surge_only_count
+  label: Surge-only outlets
+  group: outlets
+  type: number
+  unit: null
+  tier: important
+  facet: *id003
+  why: No battery behind these.
+  sources:
+  - ES number_of_surge_protected_only_outlets
+  example: 2
+- key: runtime.half_load_min
+  label: Runtime at 50 % load
+  group: battery
+  type: number
+  unit: min
+  tier: core
+  facet: *id002
+  why: How long it lasts.
+  sources:
+  - ES energy_storage_system_runtime_at_50_load_min
+  example: 10
+  traps:
+  - Resistive load on the battery tested with the model; whole minutes as filed.
+- key: runtime.full_load_min
+  label: Runtime at 100 % load
+  group: battery
+  type: number
+  unit: min
+  tier: important
+  facet: *id003
+  why: How long it lasts at the limit.
+  sources:
+  - ES energy_storage_system_runtime_at_100_load_min
+  example: 3
+  traps:
+  - Resistive load on the tested battery.
+- key: battery.chemistry
+  label: Battery chemistry
+  group: battery
+  type: enum
+  unit: null
+  tier: important
+  facet:
+    kind: enum
+  why: Life and weight.
+  sources:
+  - ES energy_storage_system_technology
+  example: vrla
+  enum:
+  - vrla
+  - vented_lead_acid
+  - li_ion
+  - flywheel
+  - other
+- key: conn.ports
+  label: Management ports
+  group: conn
+  type: list
+  unit: null
+  tier: important
+  facet: *id006
+  why: USB shutdown signalling or network management.
+  sources:
+  - ES network_connections_available
+  example:
+  - usb
+  enum:
+  - usb
+  - serial
+  - ethernet
+  traps:
+  - Positive evidence only; blank = unknown.
+- key: conn.protocols
+  label: Management protocols
+  group: conn
+  type: list
+  unit: null
+  tier: detail
+  facet: *id006
+  why: Works with your monitoring.
+  sources:
+  - ES communication_protocols
+  example:
+  - snmp
+  enum:
+  - snmp
+  - http
+  - https
+  - modbus_tcp
+  - modbus_rtu
+  traps:
+  - Positive evidence only; vendor protocols filed as 'Other' are not listed.
+- key: cert.energy_star
+  label: ENERGY STAR certified
+  group: energy
+  type: bool
+  unit: null
+  tier: core
+  facet:
+    kind: bool
+    column: true
+  why: Rebate and efficiency filter.
+  sources:
+  - ES ifxy-2uty row, date_qualified
+  example: true
+  absence:
+  - unknown
+  - not_published
+  - conflicted
+  traps:
+  - 'ES lists only certified models: absent = UNKNOWN, never false.'
+  - Pattern rows transfer only cert.*, topology, output type, application and rack mounting.
+- key: cert.es_date
+  label: Certified on
+  group: energy
+  type: date
+  unit: null
+  tier: detail
+  facet: false
+  why: Dates the certification.
+  sources:
+  - ES date_qualified
+  example: '2024-01-17'
