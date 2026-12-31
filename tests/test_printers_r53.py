@@ -94,6 +94,15 @@ class Printers(unittest.TestCase):
             self.assertNotIn("power.sleep_w", c)
             self.assertEqual(c["print.speed_mono_ipm"]["value"], 37)
 
+    def test_rejected_sibling_still_shared(self):
+        # Codex r53 P2: a sibling over the 60-char limit is dropped from model_cells, but the filing still names two models
+        cell = "ZK700; Zed 800 Printer with External 900 Print Server and Finishing Unit"
+        self.assertEqual([m for m, _ in A.model_cells(cell)], ["ZK700"])
+        pr = parse([dict(UNIT, model_number=cell)], "ZK700")
+        c = claims(pr)
+        self.assertEqual([(c[k]["status"], "value" in c[k]) for k in NUMBERS], [("unknown", False)] * 5)
+        self.assertEqual([i for i in pr.identifiers if i["scheme"] == "gtin"], [], "UPCs on a shared filing name none of its models")
+
     def test_pattern_transfer_canada_and_scope(self):
         pr = parse([PAT], "VX9##2", True)
         self.assertEqual([i for i in pr.identifiers if i["scheme"] in ("gtin", "mfr_model")], [])

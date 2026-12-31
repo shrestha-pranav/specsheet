@@ -666,7 +666,7 @@ claim_policies:
     by: A2-printers r53
     at: '2026-12-31'
     evidence: 'team/reports/2026-12-31-A2-printers-r53.md; research/printers/; tests/test_printers_r53.py'
-    parsers: {'energystar_printers@1': 'sha256:2eb922796bf3d429471b'}
+    parsers: {'energystar_printers@1': 'sha256:71513f977558e282b91f'}
   approval: {state: pending}
   match:
     extractors: [energystar_printers@1]
@@ -684,7 +684,7 @@ claim_policies:
     by: A2-printers r53
     at: '2026-12-31'
     evidence: 'team/reports/2026-12-31-A2-printers-r53.md; research/printers/; tests/test_printers_r53.py'
-    parsers: {'energystar_printers@1': 'sha256:2eb922796bf3d429471b'}
+    parsers: {'energystar_printers@1': 'sha256:71513f977558e282b91f'}
   approval: {state: pending}
   match:
     extractors: [energystar_printers_pattern@1]

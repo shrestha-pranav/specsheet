@@ -81,6 +81,16 @@ def model_cells(raw):
     return [(m, doc or pat or is_pattern(m)) for m, pat in E.model_cells(t)]
 
 
+def filed_count(raw):
+    """How many strings the model_number cell lists, before any is rejected: a rejected sibling still makes the filing shared."""
+    t = WILD_NOTE.sub("", clean(raw))
+    return len([x for x in re.split(r"[;,]", t) if clean(x)]) if re.search(r"[;,]", t) else 1
+
+
+def shared(r):
+    return max(filed_count(r.get("model_number")), len(model_cells(r.get("model_number")))) > 1
+
+
 def _rebind(fn):
     """Same code object as the shared method, this module's parser ids, brand, model-cell and pattern rules."""
     g = dict(E.__dict__, ADAPTER=ADAPTER, PATTERN_EXTRACTOR=PATTERN_EXTRACTOR, brand_id=primary_brand_id, model_cells=model_cells,
@@ -188,10 +198,11 @@ class EnergyStarPrinters(E._EnergyStarAppliance):
     def parse_rows(self, snap, h, rows):
         rows = [r for r in rows if in_scope(r)]
         us = [r for r in rows if "united states" in (r.get("markets") or "").lower()]
-        own = any(len(model_cells(r.get("model_number"))) == 1 for r in us)
-        ready = [prepare(r) for r in rows]
+        own = any(len(model_cells(r.get("model_number"))) == 1 and not shared(r) for r in us)
+        # a UPC on a shared filing names none of its models, even when only one sibling survived the model-cell checks
+        ready = [dict(prepare(r), upc="") if shared(r) else prepare(r) for r in rows]
         if own:             # measured fields come from model-specific rows only: a shared filing never adds to or fills them
-            ready = [dict(r, **dict.fromkeys(MEASURED_COLS, "")) if len(model_cells(r.get("model_number"))) > 1 else r for r in ready]
+            ready = [dict(r, **dict.fromkeys(MEASURED_COLS, "")) if shared(r) else r for r in ready]
         pr = self._shared_parse_rows(snap, h, ready)
         if not pr.claims:
             return pr
