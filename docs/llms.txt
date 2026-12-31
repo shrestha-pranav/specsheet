@@ -14,6 +14,7 @@
 ## Categories
 
 - air-purifiers: Air purifiers (217 products)
+- ceiling-fans: Ceiling fans (1352 products)
 - chargers: USB chargers (203 products)
 - clothes-dryers: Clothes dryers (554 products)
 - clothes-washers: Clothes washers (404 products)
@@ -34,6 +35,7 @@
 - smart-home: Smart-home devices (4188 products)
 - ssds: SSDs (812 products)
 - tvs: Televisions (1371 products)
+- ups: UPS (battery backup) (856 products)
 - water-heaters: Water heaters (1193 products)
 
 ## API and MCP (preview)
