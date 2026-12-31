@@ -1,0 +1,352 @@
+# r53 printers (2026-12-31): ENERGY STAR t2v6-g4nf. No resolution, paper capacity, connectivity, color speed or price in source.
+profile_format: specsheet.category-profile/1
+category: printers
+version: '0.1'
+label: Printers
+market: US
+status: draft
+scope: Printers, multifunction devices and digital duplicators certified under ENERGY STAR Imaging Equipment and listed for the US market, from
+  label and receipt printers to production presses. Scanners and mailing machines are not covered.
+identity:
+  levels:
+  - level: family
+    label: Series
+    meaning: Marketing series. Browse only; never passes values down.
+    key_schemes:
+    - mfr_family
+    inherits: false
+  - level: model
+    label: Model number / certified pattern
+    meaning: A concrete maker model or an ENERGY STAR pattern row.
+    key_schemes:
+    - mfr_model
+    - x_energystar_model_pattern
+    inherits: true
+  - level: package
+    label: Trade item / UPC
+    meaning: UPC; never a merge key.
+    key_schemes:
+    - gtin
+    inherits: true
+  primary_key: Maker model number (often the order SKU) as filed with ENERGY STAR. ES pattern strings are a separate key scheme. Retail titles
+    and marketing names are aliases.
+  per_brand:
+    marketplace: 'Multi-brand filings: first listed brand is the entity brand, the rest are aliases. Rebrands filed under another brand stay separate.'
+  schemes:
+  - scheme: mfr_family
+    level: family
+  - scheme: mfr_model
+    level: model
+    normalize: upper_strip_spaces
+  - scheme: x_energystar_model_pattern
+    level: model
+    pattern: '[*#\[/]|X{2,}|\([A-Z]\d?\)|SERIES'
+    normalize: upper_strip_spaces
+  - scheme: x_energystar_pd_id
+    level: model
+  - scheme: gtin
+    issuer: GS1
+    level: package
+    alias_only: true
+  model_defining:
+  - config.device_type
+  - print.technology
+  note: Join rules in research/printers/identity.md.
+  variant_axes: []
+units:
+  system: us_customary
+  custom:
+  - unit: ipm
+    base: ipm
+    factor: 1
+  - unit: kWh/wk
+    base: kWh/wk
+    factor: 1
+  - unit: min
+    base: min
+    factor: 1
+conditions:
+- id: test_procedure
+  label: Test method
+  type: enum
+  enum:
+  - es_imaging_v3
+  - maker_unstated
+  description: Basis of an energy or power figure. es_imaging_v3 = ENERGY STAR Imaging Equipment V3.x certified filing.
+groups:
+- id: general
+  label: General & identity
+  order: 0
+- id: config
+  label: Type
+  order: 1
+- id: print
+  label: Printing
+  order: 2
+- id: energy
+  label: Energy & certification
+  order: 3
+specs:
+- key: gen.brand
+  label: Brand
+  group: general
+  type: enum
+  unit: null
+  tier: core
+  facet:
+    kind: enum
+    column: true
+  why: Filter.
+  sources:
+  - ES brand_name
+  example: epson
+  level: family
+  enum:
+  - epson
+  - hp
+  - canon
+  - brother
+  - ricoh
+  - xerox
+  - lexmark
+  enum_open: true
+  traps:
+  - When brand_name lists several brands the first listed is the entity brand (identity.md).
+- key: gen.is_pattern
+  label: Certified pattern (covers several SKUs)
+  group: general
+  type: bool
+  unit: null
+  tier: important
+  facet:
+    kind: bool
+  why: One filing with wildcards; match your SKU to it.
+  sources:
+  - ES model_number
+  example: false
+  traps:
+  - Derived from the model string only.
+- key: config.device_type
+  label: Device type
+  group: config
+  type: enum
+  unit: null
+  tier: core
+  facet:
+    kind: enum
+    column: true
+  why: Print only vs print, scan and copy.
+  sources:
+  - ES product_type
+  example: mfd
+  enum:
+  - printer
+  - mfd
+  - duplicator
+  traps:
+  - '''Printers Upgradable to MFDs'' is a printer. Scanners and mailing machines are not in this category.'
+- key: print.technology
+  label: Marking technology
+  group: print
+  type: enum
+  unit: null
+  tier: core
+  facet:
+    kind: enum
+    column: true
+  why: Running cost and output type.
+  sources:
+  - ES marking_technology
+  example: laser
+  enum:
+  - laser
+  - inkjet
+  - inkjet_high_performance
+  - solid_ink
+  - direct_thermal
+  - thermal_transfer
+  - dye_sublimation
+  - impact
+  - stencil
+  traps:
+  - laser = ES 'Electro-photographic (EP)' (laser and LED engines).
+- key: print.color
+  label: Color output
+  group: print
+  type: enum
+  unit: null
+  tier: core
+  facet:
+    kind: enum
+    column: true
+  why: Color vs black and white.
+  sources:
+  - ES color_capability
+  example: color
+  enum:
+  - color
+  - monochrome
+  traps:
+  - Blank in the source = unknown.
+- key: print.size_format
+  label: Page format class
+  group: print
+  type: enum
+  unit: null
+  tier: important
+  facet:
+    kind: enum
+  why: Largest media class.
+  sources:
+  - ES size_format
+  example: standard
+  enum:
+  - small
+  - standard
+  - large
+  traps:
+  - 'ES class: large = A2 and wider, standard = 210 to 406 mm wide, small = narrower (labels, receipts, photo).'
+- key: print.speed_mono_ipm
+  label: Print speed, monochrome
+  group: print
+  type: number
+  unit: ipm
+  tier: core
+  facet:
+    kind: range
+    column: true
+  why: Throughput.
+  sources:
+  - ES monochrome_product_speed_ipm_or_mppm
+  example: 35
+  traps:
+  - Maximum claimed speed. Unknown for small-format, thermal, impact and dye-sublimation units (their filed figures are not pages per minute).
+  - A filed value of 1 or less is unknown.
+- key: print.auto_duplex
+  label: Automatic two-sided output
+  group: print
+  type: enum
+  unit: null
+  tier: important
+  facet:
+    kind: enum
+  why: Saves paper and handling.
+  sources:
+  - ES automatic_duplex_output_capable
+  example: included
+  enum:
+  - included
+  - optional
+  - not_included
+  traps:
+  - ES counts duplex only when every needed accessory ships in the box.
+- key: config.professional
+  label: Professional imaging product
+  group: config
+  type: bool
+  unit: null
+  tier: detail
+  facet: false
+  why: Production-press class.
+  sources:
+  - ES professional_imaging_product
+  example: false
+- key: energy.tec_kwh_week
+  label: Typical electricity consumption (TEC)
+  group: energy
+  type: number
+  unit: kWh/wk
+  tier: important
+  facet:
+    kind: range
+  why: Running energy.
+  sources:
+  - ES typical_electricity_consumption_tec_kwh_wk
+  example: 0.35
+  traps:
+  - ES TEC weekly duty cycle, mostly laser class. A comparison figure, not a household's use. A filed 0 is unknown.
+  conditions:
+  - test_procedure
+  basis_conditions:
+  - test_procedure
+- key: power.sleep_w
+  label: Power in sleep
+  group: energy
+  type: number
+  unit: W
+  tier: important
+  facet:
+    kind: range
+  why: Idle draw.
+  sources:
+  - ES power_in_sleep_w
+  example: 1.1
+  traps:
+  - A filed 0 is unknown.
+  conditions:
+  - test_procedure
+  basis_conditions:
+  - test_procedure
+- key: power.off_w
+  label: Power when off
+  group: energy
+  type: number
+  unit: W
+  tier: detail
+  facet:
+    kind: range
+  why: Draw while switched off but plugged in.
+  sources:
+  - ES power_in_standby_w
+  example: 0.08
+  traps:
+  - The ES column name says standby; its label is Power in Off. A filed 0 is unknown.
+  conditions:
+  - test_procedure
+  basis_conditions:
+  - test_procedure
+- key: power.sleep_delay_min
+  label: Default delay to sleep
+  group: energy
+  type: number
+  unit: min
+  tier: detail
+  facet:
+    kind: range
+  why: How soon it powers down as shipped.
+  sources:
+  - ES default_delay_time_to_sleep_minutes
+  example: 5
+  traps:
+  - A filed 0 is unknown.
+- key: cert.energy_star
+  label: ENERGY STAR certified
+  group: energy
+  type: bool
+  unit: null
+  tier: core
+  facet:
+    kind: bool
+    column: true
+  why: Rebate and efficiency filter.
+  sources:
+  - ES t2v6-g4nf row, date_qualified
+  example: true
+  absence:
+  - unknown
+  - not_published
+  - conflicted
+  traps:
+  - 'ES lists only certified models: absent = UNKNOWN, never false.'
+  - Pattern rows transfer only cert.*, device type, technology, color and format class.
+- key: cert.es_date
+  label: Certified on
+  group: energy
+  type: date
+  unit: null
+  tier: detail
+  facet: false
+  why: Dates the certification.
+  sources:
+  - ES date_qualified
+  example: '2024-01-17'
