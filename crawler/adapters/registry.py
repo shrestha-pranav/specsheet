@@ -127,6 +127,7 @@ SOURCES = {
     "energystar-room-ac": {"brand": "energystar", "brand_name": "ENERGY STAR (cross-brand)", "category": "room-ac", "module": "energystar_roomac", "importer": "model"},   # r48b room-ac
     "energystar-dehumidifiers": {"brand": "energystar", "brand_name": "ENERGY STAR (cross-brand)", "category": "dehumidifiers", "module": "energystar_dehumidifiers", "importer": "model"},   # r48e dehumidifiers
     "energystar-evse": {"brand": "energystar", "brand_name": "ENERGY STAR (cross-brand)", "category": "ev-chargers", "module": "energystar_evse", "importer": "model"},   # r49 ev-chargers
+    "leviton-evse": {"brand": "leviton", "brand_name": "Leviton", "category": "ev-chargers", "module": "leviton_evse", "importer": "model"},   # r55 maker overlay
     "energystar-ceiling-fans": {"brand": "energystar", "brand_name": "ENERGY STAR (cross-brand)", "category": "ceiling-fans", "module": "energystar_ceilingfans", "importer": "model"},   # r51 ceiling-fans
     "energystar-ups": {"brand": "energystar", "brand_name": "ENERGY STAR (cross-brand)", "category": "ups", "module": "energystar_ups", "importer": "model"},   # r52 ups
     "energystar-printers": {"brand": "energystar", "brand_name": "ENERGY STAR (cross-brand)", "category": "printers", "module": "energystar_printers", "importer": "model"},   # r53 printers

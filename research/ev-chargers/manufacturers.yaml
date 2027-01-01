@@ -8,7 +8,7 @@ cross_brand_sources:
     note: AC output only; the DC dataset t3a6-mkxz is out of scope
 manufacturers:
   chargepoint: {status: probed, host: www.chargepoint.com, how: 'r54: connector, cord, UL, Wi-Fi, plug on server-rendered pages. Weak model match: Home Flex page prints no CPH50 string, CP6000 specs page names only the family (1 of 34 ES strings seen).'}
-  leviton:     {status: probed, host: leviton.com, how: 'r54: best source. /products/<model> from sitemap-products.xml (slow, about 1 min); 12 of 14 ES models have a URL. EV48S: J1772, 18 ft, NEMA 3R, cETLus, hardwired.'}
+  leviton:     {status: adapter, host: leviton.com, how: 'r55: crawler/adapters/leviton_evse.py (raw/leviton-evse). r54: best source. /products/<model> from sitemap-products.xml (slow, about 1 min); 12 of 14 ES models have a URL. EV48S: J1772, 18 ft, NEMA 3R, cETLus, hardwired.'}
   autel:       {status: human_only, host: autelenergy.us, how: 'r54: residential spec PDF (cdn.shopify.com) lists maker model numbers, 4 of 36 ES strings; J1772, 25 ft, NEMA 4, plug. Open: agents.md Web Bot Auth. autelenergy.com says NEMA 4X (conflict), no policy entry.'}
   emporia:     {status: human_only, host: shop.emporiaenergy.com, how: 'r54: ES EMEVSE1 (1 of 1) matches SKU family EMEVSE1-*; suffixes carry plug / connector variants. Open: agents.md Web Bot Auth.'}
   grizzl_e:    {status: probed, host: grizzl-e.com, how: 'r54: product pages print SKU / model number, connector, cord, UL Type 4, UL file, Wi-Fi, plug; 3 of 8 ES strings seen on 2 pages.'}

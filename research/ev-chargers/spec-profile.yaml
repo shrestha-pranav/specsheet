@@ -1,7 +1,7 @@
 # r49 EV chargers (2026-12-30): ENERGY STAR AC-output only (5jwe-c8xm, 490 rows: 448 Level 2, 36 dual input, 6 Level 1; 1 Canada-only). No connector / UL listing in source.
 profile_format: specsheet.category-profile/1
 category: ev-chargers
-version: 0.1
+version: 0.2
 label: EV chargers
 market: US
 status: draft
@@ -447,10 +447,110 @@ specs:
   sources:
   - ES date_qualified
   example: '2025-03-24'
-# PROPOSED (r54 maker-overlay probe; not active until an adapter ships them). Maker pages only; never inferred from ES or model codes.
-#   evse.connector          list of j1772 | nacs            per sold variant; an 'Omni Port' / 'J1772 or NACS' order choice is not one unit with both
-#   evse.enclosure_rating   string as printed               'NEMA 3R', 'UL Type 4'; NEMA 4 and 4X differ; conflicting maker pages = conflicted
-#   cert.safety_mark        list of ul | cul | etl | cetl   the listing mark only; 'UL 2594' as a test standard is not a UL mark
-#   evse.installation       list of hardwired | plug_in
-#   evse.input_plug         list of nema_14_50 | nema_6_50  the charger's own plug, not the accepted receptacle of another variant
-# Existing keys a maker may fill: evse.cable_length_ft, conn.protocols (wifi; printed Wi-Fi only).
+# r55: maker-page keys (crawler/adapters/leviton_evse.py). Maker pages only; never inferred from ES or model codes; silence = unknown.
+- key: evse.connector
+  label: Plug connector
+  group: cable
+  type: list
+  enum:
+  - j1772
+  - nacs
+  unit: null
+  tier: core
+  facet:
+    kind: enum
+    column: true
+  why: Must match the car's inlet (or need an adapter).
+  traps:
+  - Per sold variant; an order choice 'J1772 or NACS' is not one unit with both.
+  sources:
+  - maker product page
+  example:
+  - j1772
+- key: evse.enclosure_rating
+  label: Enclosure rating
+  group: features
+  type: text
+  unit: null
+  tier: important
+  facet: false
+  why: Weather protection for outdoor mounting.
+  traps:
+  - As printed; NEMA 4 and 4X differ; conflicting maker pages = conflicted.
+  sources:
+  - maker product page
+  example: NEMA Type 3R
+- key: cert.safety_mark
+  label: Safety listing mark
+  group: energy
+  type: list
+  enum:
+  - ul
+  - cul
+  - etl
+  - cetl
+  unit: null
+  tier: important
+  facet:
+    kind: enum
+  why: Independent electrical safety listing; some rebates and permits require it.
+  traps:
+  - The listing mark only; 'UL 2594' named as a test standard is not a UL mark.
+  sources:
+  - maker product page
+  example:
+  - etl
+  - cetl
+- key: evse.supply_voltage
+  label: Supply voltage
+  group: charging
+  type: list
+  enum:
+  - 120v
+  - 208v
+  - 240v
+  unit: null
+  tier: important
+  facet: false
+  why: Supplies the maker says the unit accepts.
+  traps:
+  - Distinct from evse.input_voltage_v, the single figure filed with ENERGY STAR.
+  sources:
+  - maker product page
+  example:
+  - 208v
+  - 240v
+- key: evse.installation
+  label: Installation
+  group: config
+  type: list
+  enum:
+  - hardwired
+  - plug_in
+  unit: null
+  tier: core
+  facet:
+    kind: enum
+  why: Hardwired needs an electrician; plug-in uses an existing receptacle.
+  sources:
+  - maker product page
+  example:
+  - hardwired
+- key: evse.input_plug
+  label: Supply plug
+  group: config
+  type: list
+  enum:
+  - nema_14_50
+  - nema_6_50
+  unit: null
+  tier: important
+  facet:
+    kind: enum
+  why: Receptacle needed.
+  traps:
+  - The charger's own plug, not the accepted receptacle of another variant.
+  sources:
+  - maker product page
+  example:
+  - nema_14_50
