@@ -1,5 +1,5 @@
 # r49 EV charger discovery (US), 2026-12-30. ES endpoint read-only (dataset metadata + one full-table page), no maker site contacted, Bright Data not used.
-# status: adapter = built; not_probed = later round (robots + terms first).
+# status: adapter = built; probed = r54 maker-overlay probe (no adapter yet); not_probed = later round (robots + terms first).
 cross_brand_sources:
   energystar:
     status: adapter            # crawler/adapters/energystar_evse.py, raw/energystar-evse
@@ -7,6 +7,8 @@ cross_brand_sources:
     rows: "490 rows on 2026-12-30 (448 Level 2, 36 dual input, 6 Level 1); 1 Canada-only"
     note: AC output only; the DC dataset t3a6-mkxz is out of scope
 manufacturers:
-  chargepoint: {status: not_probed, how: 'candidate for a later maker round (connector, UL listing); read robots + terms before any fetch.'}
-  leviton:     {status: not_probed, how: 'candidate for a later maker round; read robots + terms before any fetch.'}
-  autel:       {status: not_probed, how: 'largest brand by rows; not probed.'}
+  chargepoint: {status: probed, host: www.chargepoint.com, how: 'r54: connector, cord, UL, Wi-Fi, plug on server-rendered pages. Weak model match: Home Flex page prints no CPH50 string, CP6000 specs page names only the family (1 of 34 ES strings seen).'}
+  leviton:     {status: probed, host: leviton.com, how: 'r54: best source. /products/<model> from sitemap-products.xml (slow, about 1 min); 12 of 14 ES models have a URL. EV48S: J1772, 18 ft, NEMA 3R, cETLus, hardwired.'}
+  autel:       {status: human_only, host: autelenergy.us, how: 'r54: residential spec PDF (cdn.shopify.com) lists maker model numbers, 4 of 36 ES strings; J1772, 25 ft, NEMA 4, plug. Open: agents.md Web Bot Auth. autelenergy.com says NEMA 4X (conflict), no policy entry.'}
+  emporia:     {status: human_only, host: shop.emporiaenergy.com, how: 'r54: ES EMEVSE1 (1 of 1) matches SKU family EMEVSE1-*; suffixes carry plug / connector variants. Open: agents.md Web Bot Auth.'}
+  grizzl_e:    {status: probed, host: grizzl-e.com, how: 'r54: product pages print SKU / model number, connector, cord, UL Type 4, UL file, Wi-Fi, plug; 3 of 8 ES strings seen on 2 pages.'}

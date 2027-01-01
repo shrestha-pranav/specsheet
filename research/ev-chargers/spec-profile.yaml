@@ -447,3 +447,10 @@ specs:
   sources:
   - ES date_qualified
   example: '2025-03-24'
+# PROPOSED (r54 maker-overlay probe; not active until an adapter ships them). Maker pages only; never inferred from ES or model codes.
+#   evse.connector          list of j1772 | nacs            per sold variant; an 'Omni Port' / 'J1772 or NACS' order choice is not one unit with both
+#   evse.enclosure_rating   string as printed               'NEMA 3R', 'UL Type 4'; NEMA 4 and 4X differ; conflicting maker pages = conflicted
+#   cert.safety_mark        list of ul | cul | etl | cetl   the listing mark only; 'UL 2594' as a test standard is not a UL mark
+#   evse.installation       list of hardwired | plug_in
+#   evse.input_plug         list of nema_14_50 | nema_6_50  the charger's own plug, not the accepted receptacle of another variant
+# Existing keys a maker may fill: evse.cable_length_ft, conn.protocols (wifi; printed Wi-Fi only).
