@@ -1,0 +1,7 @@
+No P1 findings. Two P2 findings:
+
+- **P2 — Header qualifiers and additional models are ignored:** [modernforms_fans.py:139](/home/pranavsh/projects/specsheet/.claude/worktrees/agent-a13f3265babe98439/crawler/adapters/modernforms_fans.py:139). Only the first three header lines are checked. Adding `(optional)` or another model immediately after the size still emits all seven claims. Using `TEMPLATE_GHOST` as the primary model with the actual model on the next line also emits claims under the ghost. **Fix:** validate the complete header and reject qualifiers or competing model labels; bind identity independently of the ghost exception.
+
+- **P2 — Optional remote can still emit “included”:** [modernforms_fans.py:172](/home/pranavsh/projects/specsheet/.claude/worktrees/agent-a13f3265babe98439/crawler/adapters/modernforms_fans.py:172). FEATURES containing both `Includes BT remote control` and `Optional remote control sold separately` emits `fan.remote_included=true`. **Fix:** reject contradictory remote statements before emitting claims; add a regression test.
+
+Both reproduced in memory. Seven parser/wiring tests passed; 30 ordinary read-block qualifier cases correctly dropped claims. Cached results reproduce the reported 105 claims, and the fingerprint pin matches. No files changed.
