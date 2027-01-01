@@ -7,12 +7,13 @@ discover : Leviton concrete model numbers of the stored ENERGY STAR discovery (r
            intersected with /sitemap-products.xml (1 GET, about 1 minute, so a long timeout). Exact model = URL slug; no prefix/variant match.
 fetch    : the product page HTML, stored as-is.
 parse    : pure. Only for a page whose breadcrumb is 'EV Chargers' and whose printed SKU equals the ref key; otherwise nothing.
-           Sources on the page: the 'Technical Information' list, and this product's own description (JSON-LD IndividualProduct; the
-           related-product cards repeat OTHER chargers' descriptions and are never read).
+           Sources on the page: the 'Technical Information' list, and this product's own description (the JSON-LD IndividualProduct
+           whose product URL is exactly this model's; the related-product cards repeat OTHER chargers' descriptions and are never read).
 Values   : connector 'SAE J1772' / 'NACS' (any other wording = nothing); cable length '18 ft. (5.5 m)' ('x2' = per output); enclosure as printed;
            safety mark from the 'Listing Mark' row only (a UL standards list is not a mark); supply voltage as printed ('208/240 VAC', its own
            key: ENERGY STAR's evse.input_voltage_v is the single rated figure); hardwired from 'HARDWIRED ONLY'; plug from a 'Nema' row /
-           'NEMA 14-50P Plug'. A page stating both hardwired and a plug gives neither. Positive evidence only: silence = unknown.
+           'pre-attached ... cable with NEMA 14-50P Plug'. Optional, negated or order-choice wording gives nothing (every mention is read).
+           A page stating both hardwired and a plug gives neither. Positive evidence only: silence = unknown.
 """
 import html, json, re, sys
 from pathlib import Path
@@ -42,17 +43,48 @@ CABLE = re.compile(r"(\d{1,3}(?:\.\d+)?) ?ft\.?(?: \([\d.]+ ?m\))?(?: x ?2)?", r
 ENCLOSURE = re.compile(r"(?:NEMA|UL)(?: Type)? ?\d[A-Z0-9]?", re.I)
 
 
-def own_description(page):
-    """This product's JSON-LD IndividualProduct description ('' when absent or when two disagree)."""
-    found = set()
+def own_description(page, model):
+    """The description of the JSON-LD IndividualProduct whose product URL (additionalType / url) names exactly this model; '' when there is
+    none or two disagree. A block naming another model (a suffix variant too) or no product URL is not read."""
+    found, want = set(), (LS.BASE + model).lower()
     for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S):
         try:
             d = json.loads(block)
         except ValueError:
             continue
-        if isinstance(d, dict) and d.get("@type") == "IndividualProduct" and d.get("description"):
+        if not isinstance(d, dict) or d.get("@type") != "IndividualProduct" or not d.get("description"):
+            continue
+        urls = {u.strip().rstrip("/").lower() for u in (d.get("additionalType"), d.get("url")) if isinstance(u, str) and "/products/" in u}
+        if urls == {want}:
             found.add(re.sub(r"\s+", " ", html.unescape(str(d["description"]))).strip())
     return found.pop() if len(found) == 1 else ""
+
+
+# optional, negated and order-choice wording
+HEDGE = re.compile(r"\b(?:option(?:al|ally|s)?|available|not|no|non|without|excludes?|excluding|or|choice|choose|select|separately|adapter)\b|n't\b", re.I)
+AFTER = re.compile(r"\s*(?:$|[,.;](?!\s*(?:or|sold|not|optional(?:ly)?\s*(?:$|[,.;])|available|if)\b))", re.I)
+PLUG_MENTION = re.compile(r"\bNEMA[ -]?\d{1,2}-\d{2}[PR]?\b", re.I)
+SUPPLIED = re.compile(r"\b(?:pre-?attached|includes|included)\b[^,;]*?\b(?:cable|cord) with (?:an? )?(NEMA (14-50|6-50)P Plug)\b", re.I)
+
+
+def supplied_plugs(d):
+    """-> [(plug, matched text)] only when EVERY NEMA receptacle/plug mention is an affirmative 'pre-attached ... cable with NEMA x Plug'
+    statement; one optional / negated / order-choice mention gives []."""
+    good = {}
+    for m in SUPPLIED.finditer(d):
+        sentence = re.split(r"[.;!?](?:\s|$)", d[:m.start(1)])[-1]
+        if not HEDGE.search(sentence) and AFTER.match(d, m.end(1)):
+            good[m.start(1)] = (m.group(2), m.group(1))
+    if any(m.start() not in good for m in PLUG_MENTION.finditer(d)):
+        return []
+    return [("nema_" + v.replace("-", "_"), text) for v, text in good.values()]
+
+
+def hardwired_only(d):
+    """-> the first 'HARDWIRED ONLY' match when every such statement is affirmative, else None."""
+    found = list(re.finditer(r"\bHARDWIRED ONLY\b", d, re.I))
+    ok = all(not HEDGE.search(re.split(r"[,.;!?](?:\s|$)", d[:m.start()])[-1]) and AFTER.match(d, m.end()) for m in found)
+    return found[0] if found and ok else None
 
 
 def connectors(raw):
@@ -116,14 +148,16 @@ def parse_text(snap, page, observed=None):
     m = re.fullmatch(r"(120|208|240)(?:/(208|240))? ?V(?:AC)?", raw)
     if m:
         put("evse.supply_voltage", [f"{v}v" for v in m.groups() if v], None, raw, loc); mapped.add(loc["label"])
-    d = own_description(page)
-    hard = re.search(r"\bHARDWIRED ONLY\b", d, re.I)
+    d = own_description(page, model)
+    hard = hardwired_only(d)
     nema, nloc = row("Nema")
     tab = re.fullmatch(r"(14-50|6-50)P", nema)
-    txt = re.search(r"\bNEMA (14-50|6-50)P? Plug\b", d, re.I)
-    plugs = sorted({"nema_" + x.group(1).replace("-", "_") for x in (tab, txt) if x})
-    if plugs and not hard and len(plugs) == 1:
-        where, raw, quote = (nloc, nema, nema) if tab else ({"description": True}, txt.group(0), d)
+    said = supplied_plugs(d)
+    # a description that mentions a plug without affirming it (optional, a choice, sold separately) also withholds the table row
+    hedged = bool(PLUG_MENTION.search(d)) and not said
+    plugs = sorted({p for p, _ in said} | ({"nema_" + tab.group(1).replace("-", "_")} if tab else set()))
+    if len(plugs) == 1 and not hard and not hedged:
+        where, raw, quote = (nloc, nema, nema) if tab else ({"description": True}, said[0][1], d)
         put("evse.installation", ["plug_in"], None, raw, where, quote)
         put("evse.input_plug", plugs, None, raw, where, quote)
         if tab:

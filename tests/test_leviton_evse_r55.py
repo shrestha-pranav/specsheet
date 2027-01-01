@@ -22,9 +22,12 @@ ROWS = [("Electrical Specifications", [("Voltage", "208/240 VAC")]),
 OTHER = '<div class="leviton-product-description related-product-description">Other charger, NEMA 14-50P Plug, HARDWIRED ONLY</div>'
 
 
-def page(sku="ZQ100", rows=ROWS, desc="Invented charger, HARDWIRED ONLY", crumb="EV Chargers"):
+SUPPLIED = "Invented charger, Includes bracket and pre-attached input cable with NEMA 14-50P Plug, Optional card control"
+
+
+def page(sku="ZQ100", rows=ROWS, desc="Invented charger, HARDWIRED ONLY", crumb="EV Chargers", ld_url="https://leviton.com/products/zq100"):
     lis = "".join("<li><p>%s</p>%s</li>" % (s, "".join("<p>%s : %s</p>" % kv for kv in r)) for s, r in rows)
-    ld = json.dumps({"@type": "IndividualProduct", "name": "Charger", "description": desc})
+    ld = json.dumps({"@type": "IndividualProduct", "name": "Charger", "description": desc, "additionalType": ld_url})
     return ('<script type="application/ld+json">%s</script><a class="cmp-breadcrumb__item-link" href="https://leviton.com/x">%s</a>'
             '<h1 class="cmp-title__text">Level 2 Charger</h1><div class="leviton-pd-skuid"><h2 class="cmp-title__text">%s</h2></div>'
             '<ul class="leviton-product-tech-specs">%s</ul>%s' % (ld, crumb, sku, lis, OTHER))
@@ -53,13 +56,35 @@ class Parse(unittest.TestCase):
 
     def test_plug_variant_and_upc(self):
         rows = ROWS + [("General Information", [("Nema", "14-50P"), ("UPC", "810000000012")])]
-        pr = parse(page(rows=rows, desc="Invented charger, cable with NEMA 14-50P Plug"))
+        pr = parse(page(rows=rows, desc=SUPPLIED))
         v = values(pr)
         self.assertEqual((v["evse.installation"], v["evse.input_plug"]), (["plug_in"], ["nema_14_50"]))
         self.assertEqual([i["value"] for i in pr.identifiers if i["scheme"] == "gtin"], ["00810000000012"])
-        both = values(parse(page(rows=rows)))          # 'HARDWIRED ONLY' and a plug: contradiction = neither
+        both = values(parse(page(rows=rows, desc=SUPPLIED + ". HARDWIRED ONLY")))  # 'HARDWIRED ONLY' and a plug: contradiction = neither
         self.assertNotIn("evse.installation", both)
         self.assertNotIn("evse.input_plug", both)
+
+    def test_description_bound_to_exact_model(self):
+        for url in ("https://leviton.com/products/zq100-2", "https://leviton.com/products/zq10", None):
+            for desc in ("Invented charger, HARDWIRED ONLY", SUPPLIED):
+                v = values(parse(page(desc=desc, ld_url=url)))
+                self.assertNotIn("evse.installation", v, url)
+                self.assertNotIn("evse.input_plug", v, url)
+
+    def test_only_an_affirmative_supplied_plug(self):
+        self.assertEqual(values(parse(page(desc=SUPPLIED)))["evse.input_plug"], ["nema_14_50"])
+        table = ROWS + [("General Information", [("Nema", "14-50P")])]
+        for desc in ("Available with NEMA 14-50P Plug or NEMA 6-50P Plug", "Optional NEMA 14-50P Plug adapter sold separately",
+                     "Does not include a pre-attached input cable with NEMA 14-50P Plug", "Optional pre-attached cable with NEMA 14-50P Plug",
+                     "Includes input cable with NEMA 14-50P Plug or NEMA 6-50P Plug", "Includes cable with NEMA 14-50P Plug, sold separately",
+                     "Includes cable with NEMA 14-50P Plug adapter", SUPPLIED + ". Also available with NEMA 6-50P Plug",
+                     SUPPLIED + ". Includes a second cord with NEMA 6-50P Plug"):
+            for rows in (ROWS, table):
+                v = values(parse(page(desc=desc, rows=rows)))
+                self.assertNotIn("evse.installation", v, desc)
+                self.assertNotIn("evse.input_plug", v, desc)
+        for desc in ("Not HARDWIRED ONLY", "Optionally HARDWIRED ONLY", "HARDWIRED ONLY or plug", "HARDWIRED ONLY. Not HARDWIRED ONLY"):
+            self.assertNotIn("evse.installation", values(parse(page(desc=desc))), desc)
 
     def test_silence_is_unknown(self):
         v = values(parse(page(desc="Invented charger", rows=[ROWS[0]])))

@@ -2444,14 +2444,14 @@ claim_policies:
   rationale: 'A2-leviton-evse r55. New source leviton-evse (leviton.com product pages), maker overlay on the ENERGY STAR EV charger records; adapter
     crawler/adapters/leviton_evse.py. Only Leviton model numbers filed with ENERGY STAR whose exact URL slug is in the products sitemap, on a page
     under EV Chargers printing that SKU. Connector (SAE J1772 / NACS wording only), cable length, enclosure rating as printed, safety mark from the
-    Listing Mark row only, supply voltage as printed (evse.supply_voltage, not the ES evse.input_voltage_v), hardwired from this product''s own
+    Listing Mark row only, supply voltage as printed (evse.supply_voltage, not the ES evse.input_voltage_v), hardwired from this product''s own (JSON-LD bound to the model''s URL; optional, negated or order-choice wording gives nothing)
     ''HARDWIRED ONLY'', plug-in from its NEMA row / ''NEMA 14-50P Plug''. Related-product cards are never read. Silence = unknown. A cable length
     that differs from the ENERGY STAR filing stays a conflict.'
   audit:
     by: A2-leviton-evse r55
     at: '2026-12-31'
     evidence: 'team/reports/2026-12-31-A2-leviton-evse-r55.md; tests/test_leviton_evse_r55.py'
-    parsers: {'leviton_evse@1': 'sha256:20840300bf4fd69b0e31'}
+    parsers: {'leviton_evse@1': 'sha256:cf67dec9d5260e243202'}
   approval: {state: pending}
   match:
     extractors: [leviton_evse@1]
