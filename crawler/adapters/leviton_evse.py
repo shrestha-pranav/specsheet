@@ -12,7 +12,7 @@ parse    : pure. Only for a page whose breadcrumb is 'EV Chargers' and whose pri
 Values   : connector 'SAE J1772' / 'NACS' (any other wording = nothing); cable length '18 ft. (5.5 m)' ('x2' = per output); enclosure as printed;
            safety mark from the 'Listing Mark' row only (a UL standards list is not a mark); supply voltage as printed ('208/240 VAC', its own
            key: ENERGY STAR's evse.input_voltage_v is the single rated figure); hardwired from 'HARDWIRED ONLY'; plug from a 'Nema' row /
-           'pre-attached ... cable with NEMA 14-50P Plug'. Optional, negated or order-choice wording gives nothing (every mention is read).
+           'pre-attached ... cable with NEMA 14-50P Plug'. Any hedge word anywhere in the description (optional, or, separately, adapter, not ...) gives nothing.
            A page stating both hardwired and a plug gives neither. Positive evidence only: silence = unknown.
 """
 import html, json, re, sys
@@ -60,47 +60,20 @@ def own_description(page, model):
     return found.pop() if len(found) == 1 else ""
 
 
-# optional, negated and order-choice wording
-HEDGE = re.compile(r"\b(?:option(?:al|ally|s)?|available|not|no|non|without|excludes?|excluding|or|choice|choose|select|separately|adapter|accessor(?:y|ies)|purchased?)\b|n't\b", re.I)
-AFTER = re.compile(r"\s*(?:$|[,.;](?!\s*(?:or|sold|not|optional(?:ly)?\s*(?:$|[,.;])|available|if)\b))", re.I)
-# the one optional feature the pages list beside the plug; every other hedge word in the same sentence counts, before or after the mention
-OTHER_OPTION = re.compile(r"\boptional RFID control\b(?=\s*(?:$|[,.;]))", re.I)
-FOLLOWING = re.compile(r"[.;!?\s]*\(?\s*(?:sold|not|optional|available|requires?|purchased?)\b", re.I)
+# optional, negated and order-choice wording. ONE such word anywhere in the description vetoes every plug / installation claim (coordinator
+# ruling, codex r55 re-reviews): no clause or sentence scoping, no exempt phrase. Unknown is the safe result.
+HEDGE = re.compile(r"\b(?:option(?:al|ally|s)?|available|not|no|non|without|excludes?|excluding|or|either|choice|choose|select|separately|adapters?|"
+                   r"accessor(?:y|ies)|purchased?)\b|n't\b", re.I)
 PLUG_MENTION = re.compile(r"\bNEMA[ -]?\d{1,2}-\d{2}[PR]?\b", re.I)
 SUPPLIED = re.compile(r"\b(?:pre-?attached|includes|included)\b[^,;]*?\b(?:cable|cord) with (?:an? )?(NEMA (14-50|6-50)P Plug)\b", re.I)
 
 
-def unabbreviated(d):
-    return re.sub(r"\b(ft|in|incl)\.", r"\1", d, flags=re.I)      # '3 ft. cable' is not a sentence end
-
-
-def unhedged(d, start, end):
-    """No optional / negated / order-choice wording in the whole sentence around d[start:end], nor opening the next one."""
-    ends = [m.end() for m in re.finditer(r"[.;!?](?=\s|$)", d)]
-    a = max([e for e in ends if e <= start], default=0)
-    b = min([e for e in ends if e >= end], default=len(d))
-    return not HEDGE.search(OTHER_OPTION.sub("", d[a:b])) and not FOLLOWING.match(d, b)
-
-
 def supplied_plugs(d):
-    """-> [(plug, matched text)] only when EVERY NEMA receptacle/plug mention is an affirmative 'pre-attached ... cable with NEMA x Plug'
-    statement; one optional / negated / order-choice mention gives []."""
-    d = unabbreviated(d)
-    good = {}
-    for m in SUPPLIED.finditer(d):
-        if unhedged(d, m.start(1), m.end(1)) and AFTER.match(d, m.end(1)):
-            good[m.start(1)] = (m.group(2), m.group(1))
+    """-> [(plug, matched text)] only when EVERY NEMA receptacle/plug mention is a 'pre-attached ... cable with NEMA x Plug' statement."""
+    good = {m.start(1): (m.group(2), m.group(1)) for m in SUPPLIED.finditer(d)}
     if any(m.start() not in good for m in PLUG_MENTION.finditer(d)):
         return []
     return [("nema_" + v.replace("-", "_"), text) for v, text in good.values()]
-
-
-def hardwired_only(d):
-    """-> the first 'HARDWIRED ONLY' match when every such statement is affirmative, else None."""
-    d = unabbreviated(d)
-    found = list(re.finditer(r"\bHARDWIRED ONLY\b", d, re.I))
-    ok = all(unhedged(d, m.start(), m.end()) and AFTER.match(d, m.end()) for m in found)
-    return found[0] if found and ok else None
 
 
 def connectors(raw):
@@ -165,21 +138,21 @@ def parse_text(snap, page, observed=None):
     if m:
         put("evse.supply_voltage", [f"{v}v" for v in m.groups() if v], None, raw, loc); mapped.add(loc["label"])
     d = own_description(page, model)
-    hard = hardwired_only(d)
+    vetoed = not d or bool(HEDGE.search(d))      # no bound description = nothing to check the table row against
+    hard = None if vetoed else re.search(r"\bHARDWIRED ONLY\b", d, re.I)
     nema, nloc = row("Nema")
-    tab = re.fullmatch(r"(14-50|6-50)P", nema)
-    said = supplied_plugs(d)
-    # a description that mentions a plug without affirming it (optional, a choice, sold separately) also withholds the table row
-    hedged = bool(PLUG_MENTION.search(d)) and not said
+    tab = None if vetoed else re.fullmatch(r"(14-50|6-50)P", nema)
+    said = [] if vetoed else supplied_plugs(d)
+    unsaid = not vetoed and bool(PLUG_MENTION.search(d)) and not said      # a plug named in other wording also withholds the table row
     plugs = sorted({p for p, _ in said} | ({"nema_" + tab.group(1).replace("-", "_")} if tab else set()))
-    if len(plugs) == 1 and not hard and not hedged:
+    if len(plugs) == 1 and not hard and not unsaid:
         where, raw, quote = (nloc, nema, nema) if tab else ({"description": True}, said[0][1], d)
         put("evse.installation", ["plug_in"], None, raw, where, quote)
         put("evse.input_plug", plugs, None, raw, where, quote)
         if tab:
             mapped.add("Nema")
     elif hard and not plugs:
-        put("evse.installation", ["hardwired"], None, hard.group(0), {"description": True}, hard.string[max(0, hard.start() - 200):hard.end()])
+        put("evse.installation", ["hardwired"], None, hard.group(0), {"description": True}, d[max(0, hard.start() - 200):hard.end()])
     pr.fingerprints = {"raw": snap.snapshot, "model": model, "unmapped": {k: v for k, (_, v) in flat.items() if k not in mapped},
                        "status": "DISCONTINUED" if f["discontinued"] else "CURRENT", "title": f["title"]}
     if not f["tech"]:

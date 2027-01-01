@@ -22,7 +22,7 @@ ROWS = [("Electrical Specifications", [("Voltage", "208/240 VAC")]),
 OTHER = '<div class="leviton-product-description related-product-description">Other charger, NEMA 14-50P Plug, HARDWIRED ONLY</div>'
 
 
-SUPPLIED = "Invented charger, Includes bracket and pre-attached input cable with NEMA 14-50P Plug, Optional RFID Control"
+SUPPLIED = "Invented charger, Includes bracket and pre-attached input cable with NEMA 14-50P Plug"
 
 
 def page(sku="ZQ100", rows=ROWS, desc="Invented charger, HARDWIRED ONLY", crumb="EV Chargers", ld_url="https://leviton.com/products/zq100"):
@@ -87,6 +87,8 @@ class Parse(unittest.TestCase):
         for desc in (cable + ", optional accessory sold separately", "Includes cable with NEMA 6-50P plug (optional)",
                      "Includes cable with NEMA 14-50P plug not included", "NEMA 6-50P plug (optional)", "NEMA 14-50P plug not included",
                      cable + ", Wi-Fi, sold separately", cable + " (sold separately)", cable + ". Sold separately",
+                     cable + "; cable sold separately", cable + ", Optional RFID Control; cable sold separately",
+                     SUPPLIED + ", Optional RFID Control", SUPPLIED + ". Choose either",
                      cable + ", Optional RFID Control sold separately", "Does not include a 3 ft. input cable with NEMA 14-50P Plug"):
             for rows in (ROWS, table):
                 v = values(parse(page(desc=desc, rows=rows)))
@@ -94,6 +96,9 @@ class Parse(unittest.TestCase):
                 self.assertNotIn("evse.input_plug", v, desc)
         for desc in ("Not HARDWIRED ONLY", "Optionally HARDWIRED ONLY", "HARDWIRED ONLY or plug", "HARDWIRED ONLY. Not HARDWIRED ONLY"):
             self.assertNotIn("evse.installation", values(parse(page(desc=desc))), desc)
+
+    def test_any_hedge_vetoes_hardwired_too(self):
+        self.assertNotIn("evse.installation", values(parse(page(desc="Optional card control. HARDWIRED ONLY"))))
 
     def test_silence_is_unknown(self):
         v = values(parse(page(desc="Invented charger", rows=[ROWS[0]])))
