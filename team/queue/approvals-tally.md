@@ -98,3 +98,4 @@ Still held (licensing-driven, not a data gap): claim/mfr-monitor-aoc@3 (www.aoc.
 | 2026-12-31 | claim/printers-es-pattern@1 | see report | r53 |
 | 2026-12-31 | claim/mfr-evse-leviton@1 | see report | r55 |
 | 2026-12-31 | claim/mfr-evse-grizzle@1 | see report | r56 |
+| 2027-01-01 | claim/mfr-evse-wallbox@1 | see report | r58 |

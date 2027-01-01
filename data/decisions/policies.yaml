@@ -2497,7 +2497,7 @@ claim_policies:
     at: '2027-01-01'
     evidence: 'team/reports/2027-01-01-A2-wallbox-evse-r58.md; tests/test_wallbox_evse_r58.py'
     parsers: {'wallbox_evse@1': 'sha256:fce0f605ade50841a6de'}
-  approval: {state: pending}
+  approval: {state: approved, by: coordinator-delegated, at: "2027-01-01"}
   match:
     extractors: [wallbox_evse@1]
     source_ids: [wallbox-evse]
