@@ -24,19 +24,27 @@ GENERAL = {"Product": "Pulsar Plus", "Model": "ZQB", "Cable Length": "25ft",
 ELECTRICAL = {"Charging Power": ("9.6 kW", "11.5 kW"), "Connection type": ("NEMA 14-50 or hardwired", "Hardwired"),
               "Connector type": ("SAE J1772 Type 1 and NACS",), "Electrical safety": ("UL Certification (NRTL) UL 2594 - UL 2231",)}
 LEGEND = """     Part Number Structure
+
           PN: ZQX-U-X-X-N-XX2
+
      A    Model          ZQA / ZQB     Pulsar Plus North America
+
      B    Output         U             25ft
+
                          1             Type 1
      C    EVC
                          T             NACS
+
                          5             9.6 kW
      D    Power
                          6             11.5 kW
+
                          C             Hardwired
      E    Version
                          N             NEMA 14-50P
+
      F    Custom         XX            Custom
+
      G    Color          2             Black
 """
 
@@ -44,7 +52,7 @@ LEGEND = """     Part Number Structure
 def cols(general=(), electrical=(), legend=LEGEND):
     g, e = dict(GENERAL, **dict(general)), dict(ELECTRICAL, **dict(electrical))
     return ("".join(f"{k}      {v}\n\n" for k, v in g.items() if v),
-            "".join(f"   {k}      {'      '.join(v)}\n" for k, v in e.items() if v), legend)
+            "".join(f"   {k}      {'      '.join(v)}\n\n" for k, v in e.items() if v), legend)
 
 
 def parse(c=None, key=KEY, page=PAGE):
@@ -75,10 +83,36 @@ class Decode(unittest.TestCase):
         self.assertIsNone(A.part_table(LEGEND.replace("PN: ZQX-U-X-X-N-XX2", "")))
         self.assertIsNone(A.part_table(LEGEND.replace("ZQX-U-X-X-N-XX2", "ZQX-U-X-X-XX2")))
         self.assertIsNone(A.part_table(""))
-        twice = A.part_table(LEGEND + "                         1             NACS\n")
-        self.assertIsNone(A.decode(KEY, twice))
         pr = parse(cols(legend=LEGEND.replace("PN: ", "")))
         self.assertEqual((pr.claims, pr.identifiers, pr.sources), ([], [], []))
+
+
+    def test_ambiguous_code_drops_the_model(self):
+        one = "                         1             Type 1\n"
+        for other in ("NACS", "Type 2"):
+            legend = LEGEND.replace(one, one + one.replace("Type 1", other))
+            self.assertIsNone(A.decode(KEY, A.part_table(legend)), other)
+            pr = parse(cols(legend=legend))
+            self.assertEqual((pr.claims, pr.identifiers), ([], []), other)
+        self.assertEqual(parse(cols(legend=LEGEND.replace("Type 1", "Type 2"))).claims, [], "unsupported meaning")
+        self.assertIsNone(A.part_table(LEGEND + "\n" + one), "a code in no labelled block")
+
+    def test_wrapped_qualifier_is_part_of_the_cell(self):
+        row = "                         C             Hardwired\n     E    Version\n"
+        note = " " * 39 + "(optional)\n"
+        for legend in (LEGEND.replace(row, row.replace("Hardwired\n", "Hardwired\n" + note)),
+                       LEGEND.replace(row, row.replace("Hardwired\n", "Hardwired\n\n" + note))):
+            self.assertNotIn("evse.installation", values(parse(cols(legend=legend))), legend)
+        g, e, legend = cols()
+        line = "   Connection type      NEMA 14-50 or hardwired      Hardwired\n"
+        self.assertIn(line, e)
+        for gap in ("", "\n"):
+            wrapped = e.replace(line, line + gap + " " * 40 + "(optional)\n")
+            self.assertNotIn("evse.installation", values(parse((g, wrapped, legend))))
+            safety = "UL Certification (NRTL) UL 2594 - UL 2231\n"
+            self.assertNotIn("cert.safety_mark", values(parse((g, e.replace(safety, safety + gap + " " * 25 + "pending\n"), legend))))
+            wifi = "WiFi, Bluetooth\n"
+            self.assertNotIn("conn.wifi", values(parse((g.replace(wifi, wifi + gap + "        (optional)\n"), e, legend))))
 
 
 class Parse(unittest.TestCase):

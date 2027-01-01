@@ -38,6 +38,11 @@ VERSIONS = {"Hardwired": "hardwired", "NEMA 14-50P": "nema_14_50"}
 CONNECTION = {"NEMA 14-50 or hardwired": {"hardwired", "nema_14_50"}, "Hardwired": {"hardwired"}, "NEMA 14-50": {"nema_14_50"}}
 ENCLOSURE = re.compile(r"(?:Indoor & Outdoor: )?(NEMA Type \d[A-Z]?)(?: per UL 50E)?")
 UL_SAID = re.compile(r"UL Certification \(NRTL\) UL 2594 - UL 2231")
+SEGMENTS = {"Model": "model", "Output": "output", "EVC": "connector", "Power": "power", "Version": "version", "Custom": "custom",
+            "Color": "color"}
+VOCAB = {seg: re.compile(x) for seg, x in (      # in part number order
+    ("model", r"Pulsar [A-Za-z]+ North America"), ("output", r"\d+ft"), ("connector", "|".join(CONNECTORS)),
+    ("power", r"\d+(?:\.\d+)? kW"), ("version", "|".join(VERSIONS)), ("color", "Black"))}
 
 
 def es_models(path):
@@ -53,13 +58,31 @@ def columns(path):
 
 
 def rows(text):
-    """'Label    value' lines -> {label lower: [cells]}; a label printed twice with different cells is dropped."""
-    out = {}
+    """'Label    value' rows -> {label lower: [cells]}. A line indented past the label is a wrapped continuation: joined to a one-value row,
+    otherwise (which column?) the row is rejected, as is a row whose label wraps. A label with a rejected or differing row is dropped."""
+    found, cur, adjacent = [], None, False
     for line in text.splitlines():
-        cells = re.split(r"\s{2,}", line.strip())
-        if len(cells) >= 2:
-            out.setdefault(cells[0].lower(), set()).add(tuple(cells[1:]))
-    return {k: list(v.pop()) for k, v in out.items() if len(v) == 1}
+        if not line.strip():
+            adjacent = False
+            continue
+        indent, cells = len(line) - len(line.lstrip()), re.split(r"\s{2,}", line.strip())
+        if cur and indent > cur[0] + 1:
+            if len(cur[1]) == 2:
+                cur[1][1] += " " + " ".join(cells)
+            else:
+                cur[2] = False
+        elif len(cells) >= 2:
+            cur = [indent, cells, True]
+            found.append(cur)
+        else:
+            if cur and adjacent:
+                cur[2] = False
+            cur = None
+        adjacent = True
+    out = {}
+    for _, cells, ok in found:
+        out.setdefault(cells[0].lower(), set()).add(tuple(cells[1:]) if ok else None)
+    return {k: list(next(iter(v))) for k, v in out.items() if len(v) == 1 and None not in v}
 
 
 def one(table, label):
@@ -68,39 +91,54 @@ def one(table, label):
 
 
 def part_table(text):
-    """The 'Part Number Structure' legend -> per-segment code maps, or None unless the printed 'PN:' sample has six segments."""
+    """The 'Part Number Structure' legend -> {segment: {code: every meaning printed}}. Each blank-line-separated block must carry exactly one
+    segment label ('C  EVC'), which its codes are bound to. Wrapped lines are joined to the meaning above, so it no longer matches. None
+    unless the printed 'PN:' sample has six segments, every code block is labelled and every segment has a code."""
     if not re.search(r"^\s*PN: [A-Z0-9]+(?:-[A-Z0-9]+){5}\s*$", text, re.M):
         return None
-    found = {k: {} for k in ("model", "output", "connector", "power", "version", "color")}
-    for line in text.splitlines():
-        cells = re.split(r"\s{2,}", line.strip())
-        if len(cells) == 4 and re.fullmatch(r"[A-G]", cells[0]):      # 'B  Output  U  25ft'
-            cells = cells[2:]
-        if len(cells) != 2:
-            continue
-        code, meaning = cells
-        if re.fullmatch(r"Pulsar [A-Za-z]+ North America", meaning):
-            seg, codes = "model", code.split(" / ")
-        else:
-            seg = ("connector" if meaning in CONNECTORS else "version" if meaning in VERSIONS else "color" if meaning == "Black"
-                   else "output" if re.fullmatch(r"\d+ft", meaning) else "power" if re.fullmatch(r"\d+(?:\.\d+)? kW", meaning) else None)
-            codes = [code]
-        for c in codes if seg else []:
-            found[seg].setdefault(c, set()).add(meaning)
-    out = {seg: {c: next(iter(m)) for c, m in codes.items() if len(m) == 1} for seg, codes in found.items()}
-    return out if all(out.values()) else None
+    blocks, last, column = [], None, 0
+    for block in re.split(r"\n[ \t]*\n", text):
+        labels, pairs = [], []
+        for line in block.splitlines():
+            if not line.strip():
+                continue
+            indent, cells = len(line) - len(line.lstrip()), re.split(r"\s{2,}", line.strip())
+            if len(cells) in (2, 4) and re.fullmatch(r"[A-G]", cells[0]) and cells[1] in SEGMENTS:      # 'B  Output  U  25ft'
+                labels.append(SEGMENTS[cells[1]])
+                cells = cells[2:]
+                if not cells:
+                    continue
+            if len(cells) == 2:
+                last = cells
+                column = line.find(cells[0] + "  ")
+                pairs.append(last)
+            elif last and (pairs or indent >= column):
+                last[1] += " " + " ".join(cells)
+        blocks.append((labels, pairs))
+    found = {k: {} for k in VOCAB}
+    for labels, pairs in blocks:
+        if pairs and len(labels) != 1:
+            return None
+        for code, meaning in pairs:
+            if labels[0] in found:
+                for c in code.split(" / ") if labels[0] == "model" else [code]:
+                    found[labels[0]].setdefault(c, set()).add(meaning)
+    return found if all(found.values()) else None
 
 
 def decode(model, table):
-    """PUPn-output-connector-power-version-(2 custom)(color) -> the legend's meaning per segment; None unless every segment is listed."""
+    """PUPn-output-connector-power-version-(2 custom)(color) -> the legend's meaning per segment; None unless every selected code has
+    exactly one meaning and it is one this adapter knows."""
     parts = model.split("-")
     if not table or len(parts) != 6 or not re.fullmatch(r"[0-9A-Z]{3}", parts[5]):
         return None
-    segs = ("model", "output", "connector", "power", "version", "color")
-    codes = parts[:5] + [parts[5][2]]
-    if any(c not in table[s] for s, c in zip(segs, codes)):
-        return None
-    return {s: (c, table[s][c]) for s, c in zip(segs, codes)}
+    out = {}
+    for seg, code in zip(VOCAB, parts[:5] + [parts[5][2]]):
+        said = table[seg].get(code) or set()
+        if len(said) != 1 or not VOCAB[seg].fullmatch(next(iter(said))):
+            return None
+        out[seg] = (code, next(iter(said)))
+    return out
 
 
 def parse_text(snap, cols, observed=None):
