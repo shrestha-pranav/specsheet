@@ -2474,7 +2474,7 @@ claim_policies:
     at: '2026-12-31'
     evidence: 'team/reports/2026-12-31-A2-grizzle-evse-r56.md; tests/test_grizzle_evse_r56.py'
     parsers: {'grizzle_evse@1': 'sha256:c3ed98a29cf612eeb9e2'}
-  approval: {state: pending}
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-31"}
   match:
     extractors: [grizzle_evse@1]
     source_ids: [grizzl-e-evse]
