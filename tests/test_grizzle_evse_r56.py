@@ -23,7 +23,10 @@ def variant(model="ZQ-100", options=("J1772", "Black"), title="Invented Black", 
     return {"sku": sku, "title": title, "metadata": {"model_number": model}, "options": [{"value": o} for o in options]}
 
 
-def page(rows=ROWS, variants=None, desc="Invented charger.", handle="grizzl-e-zq", extra=""):
+UL = " UL Tested and Certified."     # the wording found on the live Classic page
+
+
+def page(rows=ROWS, variants=None, desc="Invented charger." + UL, handle="grizzl-e-zq", extra=""):
     prod = {"id": "prod_X", "handle": handle, "title": "Invented 40", "description": desc,
             "variants": variants if variants is not None else [variant()]}
     flight = json.dumps('9:["$",{"product":%s}]' % json.dumps(prod, separators=(",", ":")))
@@ -41,7 +44,7 @@ def values(pr):
     return {c["key"]: c["value"] for c in pr.claims}
 
 
-def plug_page(desc="Invented charger.", options=("NEMA 14-50",), plug="NEMA 14-50, NEMA 6-50", title="Invented"):
+def plug_page(desc="Invented charger." + UL, options=("NEMA 14-50",), plug="NEMA 14-50, NEMA 6-50", title="Invented"):
     return page(rows=dict(ROWS, **{"Plug type": plug}), variants=[variant(options=options, title=title)], desc=desc)
 
 
@@ -51,7 +54,14 @@ class Parse(unittest.TestCase):
         self.assertEqual(values(pr), {"evse.connector": ["j1772"], "evse.cable_length_ft": 25, "evse.enclosure_rating": "UL Type 4",
                                       "cert.safety_mark": ["ul"], "conn.wifi": True, "evse.installation": ["hardwired"]})
         self.assertEqual([(i["scheme"], i["value"], i["issuer"]) for i in pr.identifiers], [("mfr_model", "ZQ-100", "grizzl_e")])
-        self.assertEqual(values(parse(page(rows=dict(ROWS, Certifications="UL/cUL E000000, Energy Star"))))["cert.safety_mark"], ["cul", "ul"])
+
+    def test_ul_mark_needs_stated_wording(self):
+        for said, want in (("UL Tested and Certified.", ["ul"]), ("UL Listed.", ["ul"]), ("Certified by UL.", ["ul"]),
+                           ("This charger is UL/cUL certified.", ["cul", "ul"])):
+            self.assertEqual(values(parse(page(desc="Invented charger. " + said)))["cert.safety_mark"], want, said)
+        for said in ("", "UL E000000.", "Not UL Listed.", "UL Listed cable.", "UL certification pending.", "Optional UL Listed adapter."):
+            rows = dict(ROWS, Certifications="UL/cUL E000000, Energy Star")
+            self.assertNotIn("cert.safety_mark", values(parse(page(desc="Invented charger. " + said, rows=rows))), said)
 
     def test_joins_on_model_number_not_sku(self):
         for v in (variant(model="ZQ-100X"), variant(model="OTHER", sku="ZQ-100"), variant(model="ZQ-10")):
@@ -87,12 +97,12 @@ class Parse(unittest.TestCase):
         self.assertNotIn("evse.installation", values(parse(page(desc="Works with a NEMA 14-50 outlet."))), "hardwired vs a plug mention")
 
     def test_silence_is_unknown(self):
-        self.assertEqual(values(parse(page(rows={}, variants=[variant(options=())]))), {})
+        self.assertEqual(values(parse(page(rows={}, variants=[variant(options=())], desc="Invented charger."))), {})
         rows = {"Protection": "Rugged Type", "Certifications": "UL 2594", "Smart function": "No Internet Connection",
                 "Output cable length": "18-25ft", "Plug type": "Hardwire available"}
-        self.assertEqual(values(parse(page(rows=rows, variants=[variant(options=())]))), {})
+        self.assertEqual(values(parse(page(rows=rows, variants=[variant(options=())], desc="Invented charger."))), {})
         card = '<a>Other charger, UL Type 4, Wi-Fi, NEMA 14-50</a>'
-        self.assertEqual(values(parse(page(rows={}, variants=[variant(options=())], extra=card))), {})
+        self.assertEqual(values(parse(page(rows={}, variants=[variant(options=())], desc="Invented charger.", extra=card))), {})
 
 
 class Discover(unittest.TestCase):

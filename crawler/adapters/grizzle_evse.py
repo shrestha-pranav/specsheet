@@ -9,7 +9,8 @@ fetch    : the product page HTML, stored as-is.
 parse    : pure. The page's one product object (Next.js payload, handle = URL slug) gives the variants and description; the rendered spec
            rows give the product-level values. Related-product cards are never read.
 Values   : connector from the matched variant (option / metadata), else a single-connector 'Connector' row; cable length '25ft (7.6m)';
-           enclosure 'UL Type 4'; safety mark only from 'UL E<file>' / 'UL/cUL E<file>'; Wi-Fi (positive only); hardwired from 'Hardwire Only';
+           enclosure 'UL Type 4'; safety mark only from a whole description sentence stating UL listing / certification
+           (a file number alone is not one); Wi-Fi (positive only); hardwired from 'Hardwire Only';
            plug from the variant's NEMA option (or a single-plug row). Any hedge word anywhere in the description, subtitle or variant
            titles (leviton_evse.HEDGE) gives no plug / installation claim. Silence = unknown.
 """
@@ -31,10 +32,10 @@ DELAY = 5.0
 MAX_SITEMAPS, MAX_PAGES = 15, 15
 
 CONNECTORS = {"j1772": "j1772", "nacs": "nacs", "type 1 (sae j1772)": "j1772"}
-MARKS = {"UL": ["ul"], "UL/cUL": ["cul", "ul"]}
 CABLE = re.compile(r"(\d{1,3}(?:\.\d+)?) ?ft\.?(?: \([\d.]+ ?m\))?", re.I)
 ENCLOSURE = re.compile(r"((?:UL )?Type \d[A-Z0-9]?)(?: Indoor/Outdoor Rating)?")
-MARK = re.compile(r"(UL(?:/cUL)?) E\d{6}(?=$|,)")
+# a whole sentence stating the UL listing / certification of the unit; a file number ('UL E510712') or a part's listing is not one
+UL_SAID = re.compile(r"(?:(?:It|The charger|This charger) is )?(?:(UL(?:/cUL)?) (?:Listed|Certified|Tested and Certified)|(?:Listed|Certified) by UL)[.!]?", re.I)
 WIFI = re.compile(r"Wi-?Fi(?: \([\d.]+ ?GHz\))?(?:; Mobile Application)?", re.I)
 NEMA = re.compile(r"NEMA (14-50|6-50)")
 
@@ -119,16 +120,16 @@ def parse_text(snap, page, observed=None):
     m = ENCLOSURE.fullmatch(raw)
     if m:
         put("evse.enclosure_rating", m.group(1), None, raw, loc)
-    raw, loc = row("Certifications")
-    m = MARK.match(raw)
-    if m:
-        put("cert.safety_mark", MARKS[m.group(1)], None, raw, loc)
     raw, loc = row("Smart function")
     if WIFI.fullmatch(raw):
         put("conn.wifi", True, None, raw, loc)
 
     d = str(p.get("description") or "").strip()
     text = "\n".join([d, str(p.get("subtitle") or "")] + [str(v.get("title") or "") for v in variants])
+    said_ul = [m for s in re.split(r"(?<=[.!?])\s+|\n", "\n".join([d, str(p.get("subtitle") or "")])) for m in [UL_SAID.fullmatch(s.strip())] if m]
+    if said_ul:
+        marks = ["cul", "ul"] if any("/" in (m.group(1) or "") for m in said_ul) else ["ul"]
+        put("cert.safety_mark", marks, None, said_ul[0].group(0), {"description": True})
     raw, loc = row("Plug type")
     if d and raw and not LE.HEDGE.search(text):
         mentioned = {"nema_" + m.replace("-", "_") for m in re.findall(r"\bNEMA[ -]?(\d{1,2}-\d{2})", text, re.I)}
