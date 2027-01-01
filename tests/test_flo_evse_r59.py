@@ -22,16 +22,24 @@ URLS = {"x6": BASE + "flo-home-x6-specsheet-en-zz.pdf", "x8": BASE + "flo-home-x
 GUIDE_URL = BASE + "FLO_FLO_Home_X6_and_X8_Installation_Guide_zz.pdf"
 X6, X8 = "HOX6Z9Q1Q1", "HOX8Z9Q1Q1"
 MODELS = {"x6": X6, "x8": X8}
+NOTE = "NOTE: The X's are synthetic configuration variables that do not\naffect the instructions.\n"
 GUIDE = """      Model Name                                Part Number
                                                 HOX6Z9XXXX
       FLO Home X6
                                                 HOX6Z8XXXX
                                                 HOX8Z9XXXX
       FLO Home X8
+                                                HOX8Z6XXXX
 
-NOTE: The X's in the table above represent configuration variables that do not
-affect the instructions.
+""" + NOTE + """
+Responsible Party - U.S. Contact Information
 """
+
+
+def setUpModule():
+    p = mock.patch.object(A, "NOTE_HASH", A.line_hash(" ".join(NOTE.split())))
+    p.start()
+    unittest.addModuleCleanup(p.stop)
 
 
 def sheet(kind, change=None, extra=(), title=None):
@@ -109,16 +117,29 @@ class Parse(unittest.TestCase):
 class Join(unittest.TestCase):
     def test_guide_patterns(self):
         p = A.patterns(GUIDE)
-        self.assertEqual(p, ["HOX6Z9", "HOX6Z8", "HOX8Z9"])
+        self.assertEqual(p, {"HOX6Z9": "x6", "HOX6Z8": "x6", "HOX8Z9": "x8", "HOX8Z6": "x8"})
         self.assertEqual([A.kind_of(m, p) for m in (X6, X8, "HOX8Z8Q1Q1", "HOX6Z9Q1Q", "HOX6Z9Q1Q1X", "CoRe+", "CoRe+ Max")],
                          ["x6", "x8", None, None, None, None, None])
         self.assertIsNone(A.kind_of(X6, None))
 
     def test_unreadable_guide_table(self):
         for bad in (GUIDE.replace("HOX6Z8XXXX", "HOX6Z8XXXX (optional)"), GUIDE.replace("      FLO Home X8\n", ""),
-                    GUIDE.replace("NOTE: The X's", "NOTE: Some X's"), GUIDE.replace("HOX6Z8XXXX", "HOX6Z9XXXX"),
-                    GUIDE.split("NOTE:")[0], GUIDE + GUIDE):
+                    GUIDE.replace("HOX6Z8XXXX", "HOX6Z9XXXX"), GUIDE.split("NOTE:")[0], GUIDE + GUIDE):
             self.assertIsNone(A.patterns(bad), bad)
+
+    def test_names_are_bound_to_their_own_patterns(self):
+        swapped = GUIDE.replace("Home X6", "Home X0").replace("Home X8", "Home X6").replace("Home X0", "Home X8")
+        for bad in (swapped, GUIDE.replace("HOX6Z8", "HOX8Z8"),                       # mismatched generation inside a group
+                    GUIDE.replace("                                                HOX8Z6XXXX\n", ""),       # off-centre grouping
+                    GUIDE.replace("      FLO Home X8", "      FLO Home X6")):
+            self.assertIsNone(A.patterns(bad), bad)
+
+    def test_note_must_be_complete_and_exact(self):
+        for extra in (" only for suffix Z9Z9", "\nonly for suffix Z9Z9", "\n\nonly for suffix Z9Z9"):
+            bad = GUIDE.replace("the instructions.\n", f"the instructions.{extra}\n")
+            self.assertNotEqual(bad, GUIDE)
+            self.assertIsNone(A.patterns(bad), extra)
+        self.assertIsNone(A.patterns(GUIDE.replace("Responsible Party", "Other Party")))
 
 
 class Discover(unittest.TestCase):

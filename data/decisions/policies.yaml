@@ -2518,7 +2518,7 @@ claim_policies:
     by: A2-flo-evse r59
     at: '2027-01-01'
     evidence: 'team/reports/2027-01-01-A2-flo-evse-r59.md; tests/test_flo_evse_r59.py'
-    parsers: {'flo_evse@1': 'sha256:b44b47060d48923ad7b2'}
+    parsers: {'flo_evse@1': 'sha256:b522a3bccd0fecd6227f'}
   approval: {state: pending}
   match:
     extractors: [flo_evse@1]

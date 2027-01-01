@@ -78,6 +78,10 @@ SHEETS = {
 # the Home sheets' cellular footnote under the electrical table, by sha256 of the exact line (prose is not copied into the code)
 FOOTNOTES = {'f5a620cfc00d2fe1', 'ef653951398b3c38', '0b215476b37ca56e'}
 
+# the guide's configuration note, whole (continuation lines joined), by the same hash; it ends at the next heading
+NOTE_HASH = "fb95e209220d67cd"
+NOTE_END = "Responsible Party - U.S. Contact Information"
+
 # a qualifier in a row the adapter does not read still says the sheet is not what was recorded
 HEDGE = re.compile(r"[*\u2020\u2021]|\b(optional|may|select|available|sold separately|coming|planned|pending|in development|varies|only)\b", re.I)
 
@@ -125,36 +129,44 @@ def table(text, kind):
 
 
 def patterns(text):
-    """The guide's 'Model Name / Part Number' table -> the '<prefix>XXXX' prefixes, or None. Between the header and the NOTE every line must
-    be a Home model name and / or one part number pattern, every pattern's generation digit must have its model name in the table, and the
-    note must say the X's are configuration variables."""
+    """The guide's 'Model Name / Part Number' table -> {'<prefix>' of '<prefix>XXXX': sheet kind}, or None. Between the header and the NOTE
+    every line must be a Home model name and / or one part number pattern. A name is centred on its group: as many patterns follow it as
+    stand before it (plus one on its own line, if any), and each of them must carry the name's generation digit; each name and pattern once,
+    none left over. The NOTE, up to the next heading, must be exactly the recorded text (NOTE_HASH), so any added qualification drops all."""
     lines = [line.strip() for line in clean(text).split("\n") if line.strip()]
     heads = [i for i, line in enumerate(lines) if re.fullmatch(r"Model Name\s+Part Number", line)]
     if len(heads) != 1:
         return None
-    names, found = set(), []
+    out, before, group, after = {}, [], None, 0      # group = the name whose trailing patterns are still due
     for i, line in enumerate(lines[heads[0] + 1:], heads[0] + 1):
         if line.startswith("NOTE:"):
-            if not line.startswith("NOTE: The X's in the table above represent configuration variables"):
-                return None
-            ok = found and len(set(found)) == len(found) and {p[3] for p in found} == names
-            return found if ok else None
+            end = next((j for j in range(i, len(lines)) if lines[j] == NOTE_END), None)
+            note = " ".join(" ".join(lines[i:end]).split())
+            return out if out and not before and not after and end is not None and line_hash(note) == NOTE_HASH else None
         m = re.fullmatch(r"(?:FLO Home X([68]))?\s*(?:(HOX\d[A-Z]\d)XXXX)?", line)
         if not m:
             return None
-        if m.group(1):
-            names.add(m.group(1))
-        if m.group(2):
-            found.append(m.group(2))
+        name, prefix = m.groups()
+        if name:
+            if after or f"x{name}" in out.values() or not (before or prefix):
+                return None
+            group, after = name, len(before)
+            members, before = before + ([prefix] if prefix else []), []
+        elif after:
+            members, after = [prefix], after - 1
+        else:
+            before.append(prefix)
+            continue
+        for p in members:
+            if p[3] != group or p in out:
+                return None
+            out[p] = f"x{group}"
     return None
 
 
 def kind_of(model, prefixes):
-    """ENERGY STAR model number -> sheet kind, or None."""
-    m = HOX.fullmatch(model)
-    if m and sum(model[:-4] == p for p in prefixes or ()) == 1:
-        return f"x{m.group(1)}"
-    return None
+    """ENERGY STAR model number -> the sheet kind of the name its guide pattern is grouped under, or None."""
+    return (prefixes or {}).get(model[:-4]) if HOX.fullmatch(model) else None
 
 
 def es_models(path):
