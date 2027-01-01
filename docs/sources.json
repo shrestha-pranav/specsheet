@@ -1,7 +1,7 @@
 {
  "generated_from": "data/source-policy.yaml",
- "policy_version": "2026-12-20.1",
- "policy_sha256": "aa3a0cddd847cb67a44149a1c4c587f7dedb17817f50888fa6ef37b0365f7ee4",
+ "policy_version": "2026-12-31.1",
+ "policy_sha256": "67b256ad9e841fed07891bd11e528dec5bb757acd019759750fa46f40eece5dc",
  "license_scope": "compilation + values whose sources[] include licence_grant:true; other values are facts with links, not licensed by us",
  "granted": [
   {
@@ -1763,7 +1763,8 @@
    "kind": "maker",
    "credit": "Leviton official specification pages",
    "categories": [
-    "power-strips"
+    "power-strips",
+    "ev-chargers"
    ]
   },
   {
@@ -1772,7 +1773,8 @@
    "kind": "maker",
    "credit": "Leviton official specification pages (301 to leviton.com)",
    "categories": [
-    "power-strips"
+    "power-strips",
+    "ev-chargers"
    ]
   },
   {
@@ -1800,6 +1802,44 @@
    "credit": "Kensington official specification pages",
    "categories": [
     "power-strips"
+   ]
+  },
+  {
+   "domain": "www.chargepoint.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "ChargePoint official product pages",
+   "categories": [
+    "ev-chargers"
+   ]
+  },
+  {
+   "domain": "autelenergy.us",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "Autel Energy US official store",
+   "crawl": "human_only",
+   "categories": [
+    "ev-chargers"
+   ]
+  },
+  {
+   "domain": "shop.emporiaenergy.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "Emporia Energy official store",
+   "crawl": "human_only",
+   "categories": [
+    "ev-chargers"
+   ]
+  },
+  {
+   "domain": "grizzl-e.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "Grizzl-E (United Chargers) official product pages",
+   "categories": [
+    "ev-chargers"
    ]
   }
  ]
