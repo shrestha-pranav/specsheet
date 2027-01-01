@@ -16,4 +16,4 @@ manufacturers:
   evocharge:   {status: not_probed, host: evocharge.com, how: 'r57: authoritative DNS gave no answer (SERVFAIL, EDE 22 No Reachable Authority) on 2027-01-01; robots.txt not read, nothing fetched. Retry.'}
   flo:         {status: probed, host: www.flo.com, how: 'r57: 4 of 6 ES rows (HOX6F2 / HOX8F2 part patterns in the X6/X8 install guide; CoRe+ and CoRe+ Max by name). Spec sheets: J1772 / NACS, 25 ft, type 4X, UL (Home), Wi-Fi, plug. Crawl-delay 10.'}
   lectron:     {status: human_only, host: ev-lectron.com, how: 'r57: agents.md Web Bot Auth clause (r54 ruling). Only robots.txt and agents.md fetched.'}
-  wallbox:     {status: probed, host: wallbox.com, how: 'r57: best of r57. Pulsar Plus / Pro datasheet PDFs print the PN structure covering all 3 ES rows: J1772 / NACS, 25 ft, NEMA 4, UL, Wi-Fi, plug per variant.'}
+  wallbox:     {status: adapter, host: wallbox.com, how: 'r58 wallbox_evse@1: Pulsar NA datasheet PDFs, part number table decodes PUP1 / PUP2 (J1772, hardwired). PUP3 ES row is a wildcard pattern: not decoded.'}

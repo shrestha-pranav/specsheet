@@ -2484,6 +2484,29 @@ claim_policies:
     require_normalized: true
     keys:
       grizzl-e-evse: [cert.safety_mark, conn.wifi, evse.cable_length_ft, evse.connector, evse.enclosure_rating, evse.input_plug, evse.installation]
+- id: claim/mfr-evse-wallbox@1
+  since: '2027-01-01'
+  rationale: 'A2-wallbox-evse r58. New source wallbox-evse (Pulsar North America datasheet PDFs linked from wallbox.com en_us product pages),
+    maker overlay on the ENERGY STAR EV charger records; adapter crawler/adapters/wallbox_evse.py. Only concrete ENERGY STAR Wallbox model
+    numbers that the sheet''s Part Number Structure table decodes segment by segment; pattern rows are not decoded. Connector, cable length
+    and hardwired / NEMA 14-50 from the part number codes (installation only when the Connection type row for that power states the same).
+    Enclosure NEMA Type 4, UL safety mark (stated UL certification) and Wi-Fi (Pulsar Plus only, positive) only for the model prefix the
+    sheet''s Model row names. Cells match exactly, so a hedged cell gives nothing. Facts only, no prose. Silence = unknown.'
+  audit:
+    by: A2-wallbox-evse r58
+    at: '2027-01-01'
+    evidence: 'team/reports/2027-01-01-A2-wallbox-evse-r58.md; tests/test_wallbox_evse_r58.py'
+    parsers: {'wallbox_evse@1': 'sha256:0a97b85a22e2f8d238fa'}
+  approval: {state: pending}
+  match:
+    extractors: [wallbox_evse@1]
+    source_ids: [wallbox-evse]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    require_normalized: true
+    keys:
+      wallbox-evse: [cert.safety_mark, conn.wifi, evse.cable_length_ft, evse.connector, evse.enclosure_rating, evse.input_plug, evse.installation]
 relation_policies:
 - id: rel/appliances-siblings-es-pattern-coverage@1
   since: '2026-11-27'
