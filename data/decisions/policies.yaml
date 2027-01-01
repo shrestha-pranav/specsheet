@@ -659,6 +659,42 @@ claim_policies:
     require_normalized: true
     keys:
       energystar-ups: [cert.energy_star, cert.es_date, config.applications, config.output_type, config.rack_mountable, config.topology, gen.is_pattern]
+- id: claim/printers-energystar@1
+  since: '2026-12-31'
+  rationale: 'A2-printers r53. New cross-brand source energystar-printers (data.energystar.gov t2v6-g4nf, ENERGY STAR Certified Imaging Equipment); adapter crawler/adapters/energystar_printers.py = the energystar_appliances@1 code rebound to the energystar_printers ids (imported unchanged; paged SoQL, crawl.Net, robots + Crawl-delay obeyed, raw pages stored). CONCRETE model rows only (pattern rows: claim/printers-es-pattern@1). Printers, MFDs and digital duplicators only; US-market rows only, disagreeing re-filings unresolved, cert.energy_star only true (absent = unknown). Value rules: monochrome speed only for standard or large page printers, above 1; 0 TEC, sleep, off and delay dropped; numbers unknown for a model named only in multi-model cells; only UPCs with a valid GS1 check digit (11-digit cells zero-padded, codes ending 000000 dropped).'
+  audit:
+    by: A2-printers r53
+    at: '2026-12-31'
+    evidence: 'team/reports/2026-12-31-A2-printers-r53.md; research/printers/; tests/test_printers_r53.py'
+    parsers: {'energystar_printers@1': 'sha256:71513f977558e282b91f'}
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-31"}
+  match:
+    extractors: [energystar_printers@1]
+    source_ids: [energystar-printers]
+    kinds: [official]
+    tiers: [regulatory]
+    statuses: [known]
+    require_normalized: true
+    keys:
+      energystar-printers: [cert.energy_star, cert.es_date, config.device_type, config.professional, energy.tec_kwh_week, gen.is_pattern, power.off_w, power.sleep_delay_min, power.sleep_w, print.auto_duplex, print.color, print.size_format, print.speed_mono_ipm, print.technology]
+- id: claim/printers-es-pattern@1
+  since: '2026-12-31'
+  rationale: 'A2-printers r53, A1 wildcard ruling applied to printers. An ENERGY STAR PATTERN row is its own entity keyed x_energystar_model_pattern, flagged gen.is_pattern, never merged with or expanded into a SKU. It may assert ONLY cert.*, gen.is_pattern, config.device_type, print.technology, print.color and print.size_format. NOT accepted for a pattern (emitted, preview only): speed, duplex, professional flag, energy and power figures, delay. UPCs on a pattern row are covered_upc lookup aliases. Same value rules as claim/printers-energystar@1.'
+  audit:
+    by: A2-printers r53
+    at: '2026-12-31'
+    evidence: 'team/reports/2026-12-31-A2-printers-r53.md; research/printers/; tests/test_printers_r53.py'
+    parsers: {'energystar_printers@1': 'sha256:71513f977558e282b91f'}
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-31"}
+  match:
+    extractors: [energystar_printers_pattern@1]
+    source_ids: [energystar-printers]
+    kinds: [official]
+    tiers: [regulatory]
+    statuses: [known]
+    require_normalized: true
+    keys:
+      energystar-printers: [cert.energy_star, cert.es_date, config.device_type, gen.is_pattern, print.color, print.size_format, print.technology]
 - id: claim/laptops-energystar@1
   since: '2026-12-05'
   rationale: 'A2-escomp r19 (brief coord-2026-12-05-r19-A2-escomp; A5 gap route 1). New cross-brand source energystar-computers (data.energystar.gov

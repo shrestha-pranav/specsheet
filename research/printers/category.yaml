@@ -1,0 +1,11 @@
+name: Printers
+description: "US printers, multifunction devices and digital duplicators certified under ENERGY STAR Imaging Equipment, by maker model number (often the order SKU) and by certified pattern (one filing whose model string carries wildcards, shown as its own row and flagged): device type, marking technology, color, page format class, monochrome speed (page printers), automatic duplex, typical electricity consumption, sleep and off power. Source: ENERGY STAR Certified Imaging Equipment (U.S. EPA). Resolution, color speed, paper capacity, connectivity and price are not in the source: unknown here. Absent from ENERGY STAR = unknown, never 'not certified'."
+columns: [config.device_type, print.technology, print.color, print.speed_mono_ipm, print.auto_duplex, print.size_format, cert.energy_star]
+# r53: pattern rows are their own entities; filings carry their own wildcard notes ('#=A-Z,0-9'), so no strict_letter.
+features: [es_pattern_entities]
+es_patterns: {source: energystar-printers}
+brand_aliases: {hp_inc: "hp"}   # spelling variants only; the adapter applies the same ones
+brand_names: {epson: "Epson", hp: "HP", canon: "Canon", ricoh: "Ricoh", brother: "Brother", konica_minolta: "Konica Minolta", toshiba: "Toshiba", tsc: "TSC", sharp: "Sharp", kyocera: "KYOCERA", xerox: "Xerox", lexmark: "Lexmark", bixolon: "BIXOLON", fujifilm: "FUJIFILM", atp: "ATP", riso: "RISO", citizen: "CITIZEN", lanier: "Lanier", savin: "Savin", honeywell: "Honeywell", mimaki: "Mimaki", zebra: "Zebra", pantum: "Pantum", godex: "GoDEX", avision: "Avision", dymo: "DYMO", sewoo: "SEWOO", star_micronics: "Star Micronics", katun: "KATUN", rowe: "ROWE", snbc: "SNBC", kip: "KIP", sato: "SATO", source_technologies: "Source Technologies", duplo: "DUPLO", fujitsu_isotec_limited: "Fujitsu Isotec", posbank: "POSBANK", oce: "Oce", muratec: "Muratec", visioneer: "Visioneer", zenpert: "zenpert", custom: "CUSTOM", printronix: "Printronix", g_g: "G&G", idprt: "iDPRT", partner: "PARTNER", sii: "SII", wasp: "WASP", avery_dennison: "Avery Dennison", boca: "BOCA", brady: "Brady", diebold_nixdorf: "Diebold Nixdorf", hpi: "HPI", hprt: "HPRT", nanosonics: "nanosonics", pointman: "POINTMAN", postek: "POSTEK", woosim_systems: "Woosim Systems"}
+identity_scope:
+  cross_market_brands: "*"
+  market_scoped_brands: []

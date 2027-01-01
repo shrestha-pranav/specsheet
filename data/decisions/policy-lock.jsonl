@@ -274,3 +274,5 @@
 {"at": "2026-12-30T15:38:09Z", "id": "claim/ceiling-fans-es-pattern@1", "sha256": "sha256:91eb119ac75488440e98acfd928313d218896b8d72c8b37c376937b0a6037974"}
 {"at": "2026-12-30T19:23:42Z", "id": "claim/ups-energystar@1", "sha256": "sha256:5a1493cec569ff17c2fa3116bad83e18f8decd2b62336db2e2b73faaf3ec7488"}
 {"at": "2026-12-30T19:23:42Z", "id": "claim/ups-es-pattern@1", "sha256": "sha256:4ec8a7b7eec8528ef8909064781bc02a8f06302c8151a524d4e0f464a490be4f"}
+{"at": "2027-01-01T06:20:57Z", "id": "claim/printers-energystar@1", "sha256": "sha256:7b31fb635dcf35457033999f9d58de0380a2b9ab8ce77e4219c1ea939c37bf34"}
+{"at": "2027-01-01T06:20:57Z", "id": "claim/printers-es-pattern@1", "sha256": "sha256:5c534254b89b525c9cfa77b17ce680ff4c70a67fae184703a42b44a76554c528"}

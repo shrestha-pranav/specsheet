@@ -1,0 +1,15 @@
+# r53 printer discovery (US), 2026-12-31. data.energystar.gov only (catalog, metadata, rows, discover pages); no maker site contacted, Bright Data not used.
+# status: adapter = built; not_assessed = robots / terms not checked, do not fetch before an assessment (default deny, data/source-policy.yaml).
+cross_brand_sources:
+  energystar:
+    status: adapter            # crawler/adapters/energystar_printers.py, raw/energystar-printers
+    url: https://data.energystar.gov/resource/t2v6-g4nf.json   # Socrata, paged $limit 1000; column metadata /api/views/t2v6-g4nf.json
+    rows: "2845 rows on 2026-12-31; 2339 in scope (475 scanners and 31 mailing machines dropped)"
+manufacturers:
+  epson:    {status: not_assessed, how: 'ES is the only source.'}
+  hp:       {status: not_assessed, how: 'ES is the only source.'}
+  canon:    {status: not_assessed, how: 'ES is the only source.'}
+  brother:  {status: not_assessed, how: 'ES is the only source.'}
+  ricoh:    {status: not_assessed, how: 'ES is the only source; includes Lanier and Savin filings.'}
+  xerox:    {status: not_assessed, how: 'ES is the only source.'}
+  lexmark:  {status: not_assessed, how: 'ES is the only source.'}
