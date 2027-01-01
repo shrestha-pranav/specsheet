@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """FLO EV charger adapter v1 (contract ARCHITECTURE 15.5), category ev-chargers: maker overlay on the ENERGY STAR EVSE records. r59,
 modelled on wallbox_evse (r58).
-Source = the US spec sheet PDFs that www.flo.com's FLO Home and CoRe+ product pages link (data/source-policy.yaml `www.flo.com` maker agent;
+Source = the US spec sheet PDFs that www.flo.com's FLO Home product page links (data/source-policy.yaml `www.flo.com` maker agent;
 Crawl-delay 10). Terms bar page-scraping (ToS-only, owner 2026-12-01): facts only, no prose.
-discover : the two product pages -> X6 / X8 / CoRe+ / CoRe+ MAX sheets and the X6/X8 installation guide, each downloaded once here. A ref per
-           ENERGY STAR FLO model number (raw/energystar-evse: run that discover + fetch first) that is either a product name one sheet is titled
-           with (CoRe+, CoRe+ Max) or a HOX part number that exactly one '<prefix>XXXX' pattern of the guide's 'Model Name / Part Number'
-           table decodes. Every other model is skipped.
+discover : the FLO Home product page -> X6 / X8 sheets and the X6/X8 installation guide, each downloaded once here. A ref per ENERGY STAR
+           FLO model (raw/energystar-evse discovery.json: run that first) that is a HOX part number exactly one '<prefix>XXXX' pattern of the
+           guide's 'Model Name / Part Number' table decodes. A maker overlay never creates a maker-only record: a model the ENERGY STAR adapter
+           keys no entity for (CoRe+, CoRe+ Max) gets nothing; other models are skipped.
 fetch    : reuses the PDF discover stored (no second download).
 parse    : pure over `pdftotext -layout` of the sheet's specification pages.
 Fail-closed: every non-blank line of those pages must be the sheet title, a known header / footnote, or a row of a known label (wrapped lines
@@ -25,11 +25,10 @@ ID, VERSION, SOURCE = "flo_evse", 1, "flo-evse"
 CATEGORIES = {"ev-chargers"}
 ADAPTER = f"{ID}@{VERSION}"
 ES_SOURCE = "energystar-evse"
-PAGES = ("https://www.flo.com/products/hardware/flo-home/", "https://www.flo.com/products/hardware/core-plus/")
+PAGE = "https://www.flo.com/products/hardware/flo-home/"
 DELAY = 10.0          # robots.txt Crawl-delay
 PDF_BASE = r"https://www\.flo\.com/wp-content/uploads/\d{4}/\d{2}/"
 GUIDE = re.compile(PDF_BASE + r"FLO_FLO_Home_X6_and_X8_Installation_Guide_[A-Za-z0-9_.-]*\.pdf")
-NAMES = {"core+": "core", "core+ max": "coremax"}          # ENERGY STAR model number -> the sheet titled with that product name
 HOX = re.compile(r"HOX([68])[A-Z]\d[0-9A-Z]{4}")
 
 X_WRAPS = {
@@ -54,13 +53,6 @@ X_READ = {
 PLUG_WORDS = ("with embedded heat sensor",)
 J1772 = ("SAE J1772 designed to withstand 10,000+ charging cycles",) + PLUG_WORDS
 NACS = ("NACS designed to withstand 10,000+ charging cycles",) + PLUG_WORDS
-CORE_HEADERS = {"HARDWARE", "ELECTRICAL", "INTERFACE", "CONNECTIVITY", "CERTIFICATIONS AND COMPLIANCE"}
-CORE_LABELS = {"Operating and storage temperature", "Operating and Storage Temperature", "Humidity", "Weight", "Electrical load",
-               "Charging Power", "Output Current", "Integrated GFCI", "Frequency", "Card reader", "RFID User Authentification",
-               "Communication Interface", "Cellular Communication", "ENERGY STAR", "EMC Compliance", "Metering Accuracy", "Input Rating",
-               "Max Output Power", "Max Output Current", "Metering Certifications", "Accessibility"}
-UL_CELL = ("CSA- C22.2 No. 280, UL 2594, CSA C22.2 No 281.1 and 281.2,", "UL 2231-1 and 2231-2, UL Listed")
-
 # kind -> what its specification pages look like. facts: (claim key, value, unit, sheet row it comes from)
 SHEETS = {
     "x6": {"url": re.compile(PDF_BASE + r"flo-home-x6-specsheet-en-[A-Za-z0-9_.-]*\.pdf"), "title": "FLO Home X6", "pages": (2, 3),
@@ -81,27 +73,11 @@ SHEETS = {
            "facts": (("evse.connector", ["j1772"], None, "Charging connector"), ("evse.cable_length_ft", 25, "ft", "Cable length"),
                      ("evse.enclosure_rating", "Type 4X", None, "Elements protection"), ("cert.safety_mark", ["ul"], None, "Certifications"),
                      ("conn.wifi", True, None, "Connection"), ("evse.installation", ["hardwired"], None, "AC input connection"))},
-    "core": {"url": re.compile(PDF_BASE + r"flo-core-specsheet-[A-Za-z0-9_.-]*\.pdf"), "title": "CoRe+", "pages": (3, 3),
-             "headers": CORE_HEADERS, "labels": CORE_LABELS,
-             "read": {"Enclosure": ("Aluminum Type 4X",), "Charging Connector": ("SAE J1772",), "Cable Length": ("6.4 m / 21 ft",),
-                      "Cable Management System (optional)": ("6.4 m / 21 ft - Calibrated suspended weight",),
-                      "EMI Compliance": UL_CELL + ("CAN - ICES-003 (A); ADA Compliant",)},
-             "wraps": {"Weight": ("Charging station: 9.5 kg / 21 lbs", "Pedestal: 14.5 kg / 32 lbs", "CMS: 6.8 kg / 15 lbs")},
-             "facts": (("evse.connector", ["j1772"], None, "Charging Connector"), ("evse.cable_length_ft", 21, "ft", "Cable Length"),
-                       ("evse.enclosure_rating", "Type 4X", None, "Enclosure"), ("cert.safety_mark", ["ul"], None, "EMI Compliance"))},
-    "coremax": {"url": re.compile(PDF_BASE + r"flo-coremax-specsheet-[A-Za-z0-9_.-]*\.pdf"), "title": "CoRe+ MAX", "pages": (3, 3),
-                "headers": CORE_HEADERS, "labels": CORE_LABELS,
-                "read": {"Enclosure": ("Aluminum Type 3R",), "Charging Connectors": ("SAE J1772",), "Standard Cable Length": ("7.62 m / 25 ft",),
-                         "Cable Management System (optional)": ("Calibrated suspended weight (optional)",),
-                         "Cable Length with CMS": ("5.79 m / 19 ft",), "Certifications": UL_CELL},
-                "wraps": {"Weight": ("Charging station: 9.5 kg / 21 lb", "Pedestal: 14.5 kg / 32 lb", "Cable management system: 10.9 kg / 24 lbs")},
-                "facts": (("evse.connector", ["j1772"], None, "Charging Connectors"),
-                          ("evse.cable_length_ft", 25, "ft", "Standard Cable Length"), ("evse.enclosure_rating", "Type 3R", None, "Enclosure"),
-                          ("cert.safety_mark", ["ul"], None, "Certifications"))},
 }
-PAGE_KINDS = {PAGES[0]: ("x6", "x8"), PAGES[1]: ("core", "coremax")}
+
 # the Home sheets' cellular footnote under the electrical table, by sha256 of the exact line (prose is not copied into the code)
 FOOTNOTES = {'f5a620cfc00d2fe1', 'ef653951398b3c38', '0b215476b37ca56e'}
+
 # a qualifier in a row the adapter does not read still says the sheet is not what was recorded
 HEDGE = re.compile(r"[*\u2020\u2021]|\b(optional|may|select|available|sold separately|coming|planned|pending|in development|varies|only)\b", re.I)
 
@@ -175,25 +151,17 @@ def patterns(text):
 
 def kind_of(model, prefixes):
     """ENERGY STAR model number -> sheet kind, or None."""
-    if model.casefold() in NAMES:
-        return NAMES[model.casefold()]
     m = HOX.fullmatch(model)
     if m and sum(model[:-4] == p for p in prefixes or ()) == 1:
         return f"x{m.group(1)}"
     return None
 
 
-def es_models(store_dir):
-    """ENERGY STAR raw store -> every still-listed FLO model number of the filed rows (read from the row pages, not from the refs: the ES
-    adapter makes no ref for a model number without a digit, e.g. CoRe+)."""
-    refs = [r.get("hints") or {} for r in json.loads((store_dir / "discovery.json").read_text())["refs"]]
-    gone = {h.get("model") for h in refs if h.get("listing") == "delisted"}
-    pages = sorted({p for h in refs if h.get("listing") != "delisted" for p in h.get("pages") or []})
-    blobs, out = C.BlobStore(ES_SOURCE), set()
-    for sha in pages:
-        rows = json.loads(blobs.path(sha, ".json").read_text())
-        out |= {str(r.get("model_number") or "").strip() for r in rows if str(r.get("brand_name") or "").strip().upper() == "FLO"}
-    return sorted(out - gone - {""})
+def es_models(path):
+    """ENERGY STAR discovery.json -> the concrete, still listed FLO models the ES adapter keys an entity for (value as it writes it)."""
+    refs = json.loads(path.read_text())["refs"]
+    return sorted({h["model"] for h in (r.get("hints") or {} for r in refs)
+                   if h.get("brand") == "flo" and not h.get("pattern") and h.get("listing") != "delisted"})
 
 
 def pdf_text(path, first=None, last=None):
@@ -206,8 +174,7 @@ def parse_text(snap, text, observed=None):
     observed = observed or snap.fetched_at
     model, kind, page = snap.ref.key, snap.ref.hints.get("kind"), snap.ref.hints.get("page")
     m = HOX.fullmatch(model)
-    named = NAMES.get(model.casefold()) == kind or (m is not None and f"x{m.group(1)}" == kind)
-    t = table(text, kind) if kind in SHEETS and named and page else None
+    t = table(text, kind) if m and kind == f"x{m.group(1)}" and page else None
     if t is None:
         pr.fingerprints = {"raw": snap.snapshot, "skipped": "sheet does not fit the model, or a table line or cell is not exactly as recorded",
                            "model": model}
@@ -216,7 +183,7 @@ def parse_text(snap, text, observed=None):
     pr.sources = [{"id": "s1", "url": snap.ref.url, "label": "FLO spec sheet", "source_id": SOURCE, "tier": "manufacturer",
                    "retrieved_at": observed, "snapshot": snap.snapshot, "linked_from": page}]
     pr.identifiers.append({"scheme": "mfr_model", "value": model, "value_raw": model, "issuer": "flo", "market": "US"})
-    pr.aliases.append({"text": f"{model} {sheet['title']}" if m else f"FLO {model}", "kind": "marketing_name", "source": "s1",
+    pr.aliases.append({"text": f"{model} {sheet['title']}", "kind": "marketing_name", "source": "s1",
                        "observed_at": observed})
     for key, value, unit, label in sheet["facts"]:
         raw = " / ".join(t[label])
@@ -233,8 +200,8 @@ class FloEvse:
         self.store = C.BlobStore(SOURCE)
 
     def discover(self, checkpoint, net):
-        es = C.ROOT / "raw" / ES_SOURCE
-        if not (es / "discovery.json").exists():
+        es = C.ROOT / "raw" / ES_SOURCE / "discovery.json"
+        if not es.exists():
             return C.Discovery([], False, "no ENERGY STAR discovery (run energystar_evse discover first)", {})
         models = es_models(es)
         errors = []
@@ -258,18 +225,15 @@ class FloEvse:
             return urls[0]
 
         sheets, guide = {}, None
-        for page, kinds in PAGE_KINDS.items():
-            r = get(page)
-            if not r:
-                continue
-            for kind in kinds:
+        r = get(PAGE)
+        if r:
+            for kind in SHEETS:
                 url = only(SHEETS[kind]["url"], r.text, kind)
                 got = keep(url) if url else None
                 if got:
-                    sheets[kind] = (url, page, *got)
-            if "x6" in kinds:
-                url = only(GUIDE, r.text, "guide")
-                guide = keep(url) if url else None
+                    sheets[kind] = (url, *got)
+            url = only(GUIDE, r.text, "guide")
+            guide = keep(url) if url else None
         prefixes = patterns(self.text(self.store.path(guide[0], ".pdf"))) if guide else None
         if guide and not prefixes:
             errors.append("guide: no readable part number table")
@@ -277,10 +241,8 @@ class FloEvse:
         for model in models:
             kind = kind_of(model, prefixes)
             if kind in sheets:
-                url, page, sha, at = sheets[kind]
-                hints = {"kind": kind, "page": page, "blob": sha, "downloaded_at": at}
-                if HOX.fullmatch(model):
-                    hints["guide"] = guide[0]
+                url, sha, at = sheets[kind]
+                hints = {"kind": kind, "page": PAGE, "blob": sha, "downloaded_at": at, "guide": guide[0]}
                 refs.append(C.Ref(SOURCE, model, url, hints))
         return C.Discovery(refs, not errors, "; ".join(errors)[:200] or None,
                            {"es_models": len(models), "matched": len(refs), "missing": [m for m in models if m not in {x.key for x in refs}]})

@@ -16,13 +16,12 @@ import normalize as N  # noqa: E402
 import registry as R  # noqa: E402
 import source_policy as SP  # noqa: E402
 
-HOME, CORE = A.PAGES
+HOME = A.PAGE
 BASE = "https://www.flo.com/wp-content/uploads/2000/01/"
-URLS = {"x6": BASE + "flo-home-x6-specsheet-en-zz.pdf", "x8": BASE + "flo-home-x8-specsheet-en-zz.pdf",
-        "core": BASE + "flo-core-specsheet-zz.pdf", "coremax": BASE + "flo-coremax-specsheet-zz.pdf"}
+URLS = {"x6": BASE + "flo-home-x6-specsheet-en-zz.pdf", "x8": BASE + "flo-home-x8-specsheet-en-zz.pdf"}
 GUIDE_URL = BASE + "FLO_FLO_Home_X6_and_X8_Installation_Guide_zz.pdf"
 X6, X8 = "HOX6Z9Q1Q1", "HOX8Z9Q1Q1"
-MODELS = {"x6": X6, "x8": X8, "core": "CoRe+", "coremax": "CoRe+ Max"}
+MODELS = {"x6": X6, "x8": X8}
 GUIDE = """      Model Name                                Part Number
                                                 HOX6Z9XXXX
       FLO Home X6
@@ -49,7 +48,7 @@ def sheet(kind, change=None, extra=(), title=None):
 
 
 def parse(kind, text=None, key=None, page="default", hint=None):
-    page = (HOME if kind in ("x6", "x8") else CORE) if page == "default" else page
+    page = HOME if page == "default" else page
     ref = C.Ref(A.SOURCE, key or MODELS[kind], URLS[kind], {"kind": hint or kind, "page": page})
     return A.parse_text(C.Snapshot("sha256:x", ref, 200, "2027-01-01T00:00:00Z", URLS[kind], {}), text or sheet(kind))
 
@@ -60,10 +59,7 @@ def values(pr):
 
 HOME_COMMON = {"evse.cable_length_ft": 25, "evse.enclosure_rating": "Type 4X", "cert.safety_mark": ["ul"], "conn.wifi": True}
 EXPECT = {"x6": HOME_COMMON,
-          "x8": dict(HOME_COMMON, **{"evse.connector": ["j1772"], "evse.installation": ["hardwired"]}),
-          "core": {"evse.connector": ["j1772"], "evse.cable_length_ft": 21, "evse.enclosure_rating": "Type 4X", "cert.safety_mark": ["ul"]},
-          "coremax": {"evse.connector": ["j1772"], "evse.cable_length_ft": 25, "evse.enclosure_rating": "Type 3R",
-                      "cert.safety_mark": ["ul"]}}
+          "x8": dict(HOME_COMMON, **{"evse.connector": ["j1772"], "evse.installation": ["hardwired"]})}
 
 
 class Parse(unittest.TestCase):
@@ -75,13 +71,13 @@ class Parse(unittest.TestCase):
 
     def test_model_kind_and_page_must_agree(self):
         self.assertEqual(parse("x8", key=X6).claims, [])
-        self.assertEqual(parse("core", key="CoRe+ Max").claims, [])
-        self.assertEqual(parse("core", key="CoRe+V2PS").claims, [])
         self.assertEqual(parse("x6", page=None).claims, [])
-        # the MAX sheet is not the CoRe+ sheet and the X8 sheet is not the X6 sheet
-        self.assertEqual(parse("core", sheet("coremax")).claims, [])
+        for name in ("CoRe+", "CoRe+ Max", "Core+V2PS"):
+            self.assertEqual(parse("x8", key=name).claims, [])
+        # the X8 sheet is not the X6 sheet
         self.assertEqual(parse("x6", sheet("x8")).claims, [])
-        self.assertEqual(parse("core", sheet("core", title="CoRe+ MAX")).claims, [])
+        self.assertEqual(parse("x8", sheet("x8", title="FLO Home X6")).claims, [])
+
 
     def test_any_changed_or_missing_read_cell_drops_the_sheet(self):
         for kind, s in A.SHEETS.items():
@@ -114,8 +110,8 @@ class Join(unittest.TestCase):
     def test_guide_patterns(self):
         p = A.patterns(GUIDE)
         self.assertEqual(p, ["HOX6Z9", "HOX6Z8", "HOX8Z9"])
-        self.assertEqual([A.kind_of(m, p) for m in (X6, X8, "HOX8Z8Q1Q1", "HOX6Z9Q1Q", "HOX6Z9Q1Q1X", "CoRe+", "CoRe+ Max", "Core+V2PS")],
-                         ["x6", "x8", None, None, None, "core", "coremax", None])
+        self.assertEqual([A.kind_of(m, p) for m in (X6, X8, "HOX8Z8Q1Q1", "HOX6Z9Q1Q", "HOX6Z9Q1Q1X", "CoRe+", "CoRe+ Max")],
+                         ["x6", "x8", None, None, None, None, None])
         self.assertIsNone(A.kind_of(X6, None))
 
     def test_unreadable_guide_table(self):
@@ -126,16 +122,15 @@ class Join(unittest.TestCase):
 
 
 class Discover(unittest.TestCase):
-    def test_refs_from_es_rows_and_one_download(self):
+    def test_only_es_keyed_models_and_one_download(self):
         tmp = tempfile.TemporaryDirectory(); self.addCleanup(tmp.cleanup)
         p = mock.patch.object(C, "ROOT", Path(tmp.name)); p.start(); self.addCleanup(p.stop)
-        es = C.BlobStore(A.ES_SOURCE)
-        rows = [{"brand_name": "FLO", "model_number": m} for m in (X6, X8, "CoRe+", "CoRe+ Max", "Core+V2PS", "HOX8Z7Q1Q1")]
-        rows.append({"brand_name": "Zorvex", "model_number": "HOX6Z9Z9Z9"})
-        sha = es.put(json.dumps(rows).encode(), ".json")
-        (es.dir / "discovery.json").write_text(json.dumps({"refs": [{"key": X6, "hints": {"model": X6, "pages": [sha]}}]}))
-        pages = {HOME: "".join(f'<a href="{u}">x</a>' for u in (URLS["x6"], URLS["x8"], GUIDE_URL)),
-                 CORE: "".join(f'<a href="{u}">x</a>' for u in (URLS["core"], URLS["coremax"]))}
+        d = Path(tmp.name) / "raw" / A.ES_SOURCE; d.mkdir(parents=True)
+        # CoRe+ and CoRe+ Max are filed rows the ES adapter makes no ref (no entity) for: they must get no record from the maker side
+        hints = [{"brand": "flo", "model": m, "pattern": False} for m in (X6, X8, "Core+V2PS", "HOX8Z7Q1Q1")]
+        hints += [{"brand": "zorvex", "model": "HOX6Z9Z9Z9", "pattern": False}]
+        (d / "discovery.json").write_text(json.dumps({"refs": [{"key": h["model"], "hints": h} for h in hints]}))
+        pages = {HOME: "".join(f'<a href="{u}">x</a>' for u in (URLS["x6"], URLS["x8"], GUIDE_URL))}
         bodies = {u: f"%PDF {k}" for k, u in URLS.items()}
         bodies[GUIDE_URL] = "%PDF guide"
         net = mock.Mock()
@@ -149,7 +144,7 @@ class Discover(unittest.TestCase):
         ad.text = text
         out = ad.discover(None, net)
         self.assertEqual({r.key: r.url for r in out.refs},
-                         {X6: URLS["x6"], X8: URLS["x8"], "CoRe+": URLS["core"], "CoRe+ Max": URLS["coremax"]})
+                         {X6: URLS["x6"], X8: URLS["x8"]})
         self.assertEqual((out.complete, out.checkpoint["missing"]), (True, ["Core+V2PS", "HOX8Z7Q1Q1"]))
         for ref in out.refs:
             self.assertEqual(values(ad.parse(ad.fetch(ref, None, net), ad.store, None)), EXPECT[ref.hints["kind"]], ref.key)
