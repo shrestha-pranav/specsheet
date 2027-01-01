@@ -2507,6 +2507,29 @@ claim_policies:
     require_normalized: true
     keys:
       wallbox-evse: [cert.safety_mark, conn.wifi, evse.cable_length_ft, evse.connector, evse.enclosure_rating, evse.input_plug, evse.installation]
+- id: claim/mfr-evse-flo@1
+  since: '2027-01-01'
+  rationale: 'A2-flo-evse r59. New source flo-evse (US spec sheet PDFs linked from the www.flo.com FLO Home and CoRe+ product pages), maker
+    overlay on the ENERGY STAR EV charger records; adapter crawler/adapters/flo_evse.py. Models: CoRe+ and CoRe+ Max by exact product name
+    against the ENERGY STAR model number; HOX part numbers only when exactly one pattern of the X6/X8 installation guide decodes them. Connector,
+    cable length, enclosure type, UL safety mark (stated UL listing), Wi-Fi (positive only) and hardwired (X8 only), each from its own sheet.
+    Every spec-table line must be recognised and every read cell exact, else the whole sheet gives nothing. Facts only, no prose.
+    Silence = unknown.'
+  audit:
+    by: A2-flo-evse r59
+    at: '2027-01-01'
+    evidence: 'team/reports/2027-01-01-A2-flo-evse-r59.md; tests/test_flo_evse_r59.py'
+    parsers: {'flo_evse@1': 'sha256:5923bb76562f53d33d2d'}
+  approval: {state: pending}
+  match:
+    extractors: [flo_evse@1]
+    source_ids: [flo-evse]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    require_normalized: true
+    keys:
+      flo-evse: [cert.safety_mark, conn.wifi, evse.cable_length_ft, evse.connector, evse.enclosure_rating, evse.installation]
 relation_policies:
 - id: rel/appliances-siblings-es-pattern-coverage@1
   since: '2026-11-27'

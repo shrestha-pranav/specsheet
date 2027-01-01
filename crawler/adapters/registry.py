@@ -130,6 +130,7 @@ SOURCES = {
     "leviton-evse": {"brand": "leviton", "brand_name": "Leviton", "category": "ev-chargers", "module": "leviton_evse", "importer": "model"},   # r55 maker overlay
     "grizzl-e-evse": {"brand": "grizzl_e", "brand_name": "Grizzl-E", "category": "ev-chargers", "module": "grizzle_evse", "importer": "model"},   # r56 maker overlay
     "wallbox-evse": {"brand": "wallbox", "brand_name": "Wallbox", "category": "ev-chargers", "module": "wallbox_evse", "importer": "model"},   # r58 maker overlay
+    "flo-evse": {"brand": "flo", "brand_name": "FLO", "category": "ev-chargers", "module": "flo_evse", "importer": "model"},   # r59 maker overlay
     "energystar-ceiling-fans": {"brand": "energystar", "brand_name": "ENERGY STAR (cross-brand)", "category": "ceiling-fans", "module": "energystar_ceilingfans", "importer": "model"},   # r51 ceiling-fans
     "energystar-ups": {"brand": "energystar", "brand_name": "ENERGY STAR (cross-brand)", "category": "ups", "module": "energystar_ups", "importer": "model"},   # r52 ups
     "energystar-printers": {"brand": "energystar", "brand_name": "ENERGY STAR (cross-brand)", "category": "printers", "module": "energystar_printers", "importer": "model"},   # r53 printers
