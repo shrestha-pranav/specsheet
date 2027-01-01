@@ -40,6 +40,7 @@ ENCLOSURE = re.compile(r"(?:Indoor & Outdoor: )?(NEMA Type \d[A-Z]?)(?: per UL 5
 UL_SAID = re.compile(r"UL Certification \(NRTL\) UL 2594 - UL 2231")
 SEGMENTS = {"Model": "model", "Output": "output", "EVC": "connector", "Power": "power", "Version": "version", "Custom": "custom",
             "Color": "color"}
+CODE = re.compile(r"[0-9A-Z]{1,4}(?: / [0-9A-Z]{1,4})*")
 VOCAB = {seg: re.compile(x) for seg, x in (      # in part number order
     ("model", r"Pulsar [A-Za-z]+ North America"), ("output", r"\d+ft"), ("connector", "|".join(CONNECTORS)),
     ("power", r"\d+(?:\.\d+)? kW"), ("version", "|".join(VERSIONS)), ("color", "Black"))}
@@ -92,11 +93,12 @@ def one(table, label):
 
 def part_table(text):
     """The 'Part Number Structure' legend -> {segment: {code: every meaning printed}}. Each blank-line-separated block must carry exactly one
-    segment label ('C  EVC'), which its codes are bound to. Wrapped lines are joined to the meaning above, so it no longer matches. None
+    segment label ('C  EVC'), which its codes are bound to. A code row starts in the code column of the labelled rows ('A  Model  <code>');
+    any other line is a wrapped line and is joined to the meaning above, so that no longer matches. None
     unless the printed 'PN:' sample has six segments, every code block is labelled and every segment has a code."""
     if not re.search(r"^\s*PN: [A-Z0-9]+(?:-[A-Z0-9]+){5}\s*$", text, re.M):
         return None
-    blocks, last, column = [], None, 0
+    blocks, last, column = [], None, None
     for block in re.split(r"\n[ \t]*\n", text):
         labels, pairs = [], []
         for line in block.splitlines():
@@ -105,12 +107,13 @@ def part_table(text):
             indent, cells = len(line) - len(line.lstrip()), re.split(r"\s{2,}", line.strip())
             if len(cells) in (2, 4) and re.fullmatch(r"[A-G]", cells[0]) and cells[1] in SEGMENTS:      # 'B  Output  U  25ft'
                 labels.append(SEGMENTS[cells[1]])
-                cells = cells[2:]
-                if not cells:
+                if len(cells) == 2:
                     continue
-            if len(cells) == 2:
+                indent = column = re.match(r"\s*[A-G]\s+\S+\s+", line).end()
+                cells = cells[2:]
+            # position first: a two-cell line outside the code column ('(optional)   [1]') is not a code row
+            if len(cells) == 2 and column is not None and abs(indent - column) <= 2 and CODE.fullmatch(cells[0]):
                 last = cells
-                column = line.find(cells[0] + "  ")
                 pairs.append(last)
             elif last and (pairs or indent >= column):
                 last[1] += " " + " ".join(cells)

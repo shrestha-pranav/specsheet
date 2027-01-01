@@ -2496,7 +2496,7 @@ claim_policies:
     by: A2-wallbox-evse r58
     at: '2027-01-01'
     evidence: 'team/reports/2027-01-01-A2-wallbox-evse-r58.md; tests/test_wallbox_evse_r58.py'
-    parsers: {'wallbox_evse@1': 'sha256:8cb7a5876697da51000f'}
+    parsers: {'wallbox_evse@1': 'sha256:eff787ed8dbeba0a7db3'}
   approval: {state: pending}
   match:
     extractors: [wallbox_evse@1]

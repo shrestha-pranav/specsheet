@@ -103,6 +103,12 @@ class Decode(unittest.TestCase):
         for legend in (LEGEND.replace(row, row.replace("Hardwired\n", "Hardwired\n" + note)),
                        LEGEND.replace(row, row.replace("Hardwired\n", "Hardwired\n\n" + note))):
             self.assertNotIn("evse.installation", values(parse(cols(legend=legend))), legend)
+        for at in (39, 25):       # two cells: never a new code / meaning pair, wherever it starts
+            for gap in ("", "\n"):
+                two = gap + " " * at + "(optional)      [1]\n"
+                legend = LEGEND.replace(row, row.replace("Hardwired\n", "Hardwired\n" + two))
+                self.assertNotEqual(legend, LEGEND)
+                self.assertNotIn("evse.installation", values(parse(cols(legend=legend))), (at, gap))
         g, e, legend = cols()
         line = "   Connection type      NEMA 14-50 or hardwired      Hardwired\n"
         self.assertIn(line, e)

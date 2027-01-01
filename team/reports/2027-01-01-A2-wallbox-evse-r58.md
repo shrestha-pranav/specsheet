@@ -6,6 +6,7 @@
 ## Codex review (team/briefs/codex-review-r58.out.md): 2 P2, both fixed, each with a synthetic test
 - Legend codes are bound to their block's segment label and keep every meaning; a conflicting or unsupported selected code drops the model.
 - Wrapped lines are joined into their cell before exact matching; multi-column rows with a continuation and wrapped labels are rejected.
+Re-review (codex-re-review-r58.out.md): 1 P2, fixed with a test: a legend code row is accepted only in the code column, else it is a wrapped line.
 Parser fingerprint re-pinned in the pending policy; the real sheets parse to the same claims as before.
 ## Done
 Adapter, registry entry, 13 tests, manufacturers.yaml status, pending policy claim/mfr-evse-wallbox@1. No new spec keys.
