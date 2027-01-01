@@ -1,0 +1,7 @@
+No P1 findings. Two P2 findings, reproduced with synthetic inputs; the 12 stored pages do not currently trigger them.
+
+- **P2 — Description identity unchecked:** [leviton_evse.py:53](/home/pranavsh/projects/specsheet/.claude/worktrees/agent-a40978b18fd3f687e/crawler/adapters/leviton_evse.py:53). A page printing model `ZQ100` accepts an `IndividualProduct` description whose `additionalType` URL names `ZQ100-2`, borrowing its installation/plug values. **Fix:** bind JSON-LD to the exact ref/model using its product URL (present in all stored pages); reject mismatches. Add a synthetic suffix-variant regression.
+
+- **P2 — Plug mention treated as supplied equipment:** [leviton_evse.py:123](/home/pranavsh/projects/specsheet/.claude/worktrees/agent-a40978b18fd3f687e/crawler/adapters/leviton_evse.py:123). Both “Available with NEMA 14-50P Plug or NEMA 6-50P Plug” and “Optional NEMA 14-50P Plug adapter sold separately” emit definite `plug_in`/`nema_14_50` claims. `re.search` also hides subsequent alternatives. **Fix:** require an affirmative statement about the supplied plug; reject optional, negated, and order-choice wording, and inspect all matches.
+
+Verified: 18-ft versus 25-ft resolves to `conflicted`, with both alternatives retained. Parser fingerprint matches the pending policy; parser/profile and fixture-hygiene checks pass. No files changed.
