@@ -554,3 +554,17 @@ specs:
   - maker product page
   example:
   - nema_14_50
+- key: conn.wifi
+  label: Wi-Fi
+  group: conn
+  type: bool
+  unit: null
+  tier: important
+  facet:
+    kind: bool
+  why: App control and scheduling.
+  traps:
+  - Maker page wording only; positive evidence only (ES files Wi-Fi and Ethernet as one option).
+  sources:
+  - maker product page
+  example: true
