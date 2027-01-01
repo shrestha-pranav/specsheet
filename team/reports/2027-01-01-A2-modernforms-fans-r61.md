@@ -6,6 +6,7 @@
 - Whole header block validated (series, model, one size, drawing figures only); the template label is never a model and is skipped once.
 - A second, qualified or sold-separately remote line cancels the remote claim.
 - Real claims unchanged: 15 models, 105 claims. New parser fingerprint pinned in the policy.
+- Re-review (codex-re-review-r61.out.md), 1 P2 fixed: the title line must equal one of 11 recorded series titles. Claims unchanged (105).
 ## Open notes
 - FH-W1803-44L and FR-W1803-44L sheets carry the 52L drawing label: dropped.
 - Deviation: category pages (and their /page/N/, which repeat page 1) were read once to find fan pages; the adapter itself uses product-sitemap
@@ -15,11 +16,11 @@ Adapter, registry entry, 6 new spec-profile keys (fan.blade_span_in existed), ma
 claim/mfr-fan-modernforms@1, tests/test_modernforms_fans_r61.py (11, synthetic).
 Join: page-1 model line equals a concrete ES model string, in exactly one sheet. Wildcard ES rows not decoded. Fail-closed on header, FEATURES,
 AIRFLOW and SPECIFICATIONS blocks. Light-kit facts not read. ETL/cETL gives no UL rating; weighted > high CFM gives no CFM.
-## Models: 19 refs of 40 concrete ES Modern Forms models; 15 with claims (105 claims)
+## Models: 18 refs of 40 concrete ES Modern Forms models; 15 with claims (105 claims)
 All 7 fields (fan.blade_span_in, airflow_cfm_weighted, airflow_cfm_high, motor_type dc, speed_count 6, remote_included, location_rating wet):
 FH-W1803-52L, FH-W2004-44L, FH-W2004-52L, FH-W2203-44L, FH-W2203-52L, FR-W1801-52L, FR-W1801-60L, FR-W1803-52L, FR-W1819-52L,
 FR-W2001-52L, FR-W2008-60L, FR-W2201-65L, FR-W2204-58, FR-W2204-70, FR-W2301-70.
-Dropped sheets: FH-W1803-44L, FR-W1803-44L (other size's label), FR-W1801-42L ("(High)" suffix on CFM), FR-W2303-72L (garbled figure).
+Dropped sheets: FH-W1803-44L, FR-W1803-44L (other size's label), FR-W1801-42L ("(High)" suffix on CFM), FR-W2303-72L (AURA, garbled figure; now not a ref: title not recorded).
 Blade sweep equals the ES size on all 15 (no ES conflict).
 ## Importer commands (needs raw/energystar-ceiling-fans/discovery.json)
   python3 -I crawler/adapters/modernforms_fans.py discover

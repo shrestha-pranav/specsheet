@@ -79,7 +79,8 @@ STANDARDS_WRAPS = {"Compliant, Title 20, Energy Star rated", "Compliant, Title 2
 TEMPLATE_GHOST = "FR-W1813-60L"
 SIZE = re.compile(r"(\d{2,3})[”\"] (?:Ceiling|Flush Mounted) Fan")
 HEADER_END = "PRODUCT DESCRIPTION SPECIFICATIONS"
-SERIES = re.compile(r"[A-Z][A-Z0-9]*(?: [A-Z0-9]+)*")
+# the series titles of the sheets read; the title line must be exactly one of them (a new series is added here after reading its sheet)
+SERIES = {"AXIS", "CORONA 44", "CORONA 52", "MYKONOS", "MYKONOS 5", "RENEGADE", "ROBOTO XL", "TIP TOP", "TORQUE", "WYND", "WYNDMILL"}
 MODEL = re.compile(r"F[RH]-W[0-9A-Za-z-]+")
 DIMENSION = re.compile(r"\d[\d.,]*[a-z]?[”\"]?|[”\"]")     # drawing figures; the fraction glyphs extract as a trailing letter
 
@@ -96,7 +97,7 @@ def header(full):
         return None
     head = lines[:lines.index(HEADER_END)]
     size = SIZE.fullmatch(head[2]) if len(head) > 2 else None
-    if not size or not SERIES.fullmatch(head[0]) or not MODEL.fullmatch(head[1]) or head[1] == TEMPLATE_GHOST:
+    if not size or head[0] not in SERIES or not MODEL.fullmatch(head[1]) or head[1] == TEMPLATE_GHOST:
         return None
     if not all(DIMENSION.fullmatch(token) for line in head[3:] for token in line.split()):
         return None

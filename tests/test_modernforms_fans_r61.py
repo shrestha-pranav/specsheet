@@ -19,6 +19,7 @@ import source_policy as SP  # noqa: E402
 MODEL = "FR-W0000-48L"
 PAGE = A.BASE + "product/wynd-52/"
 URL = A.BASE + "images/products/SPECSHEET_PDF/FR-W0000-48_SPSHT.pdf"
+SERIES = "WYND"     # a recorded title; codes and figures stay invented
 FEATURES = [A.SPEEDS, A.DC, "Includes BT remote control", "Compatible with Modern Forms app"]
 AIR = ["Weighted-Average/High Airflow CFM: 1111/2222", "Weighted-Average/High Energy Use (W): 11/22",
        "Estimated Yearly Energy Cost ($): 3", "Weighted-Average/High Efficiency (CFM/W): 111/112", "Max RPM: 99"]
@@ -30,7 +31,7 @@ EXPECT = {"fan.blade_span_in": 48, "fan.airflow_cfm_weighted": 1111, "fan.airflo
 
 
 def texts(model=MODEL, size="48", features=FEATURES, air=AIR, spec=SPEC):
-    full = f"ZORVEX\n{model}\n{size}” Ceiling Fan\n   7a”   12”  \"\n{A.HEADER_END}\n"
+    full = f"{SERIES}\n{model}\n{size}” Ceiling Fan\n   7a”   12”  \"\n{A.HEADER_END}\n"
     left = ["PRODUCT DESCRIPTION", "synthetic prose", "FEATURES", *("•   " + f for f in features), "AIRFLOW/ENERGY EFFICIENCY", *air,
             "ORDER NUMBER", "anything"]
     right = ["SPECIFICATIONS", *spec, "WIRELESS PERFORMANCE", "anything"]
@@ -69,7 +70,8 @@ class Parse(unittest.TestCase):
         for extra in ("(optional)", "FR-W9999-48L", A.TEMPLATE_GHOST, MODEL, "60” Ceiling Fan", "12” optional"):
             bad = full.replace(A.HEADER_END, f"{extra}\n{A.HEADER_END}")
             self.assertEqual(parse((bad, left, right)).claims, [], extra)
-        self.assertEqual(parse((full.replace("ZORVEX", "ZORVEX (optional)"), left, right)).claims, [])
+        for title in (f"{SERIES} (optional)", f"{SERIES} REMOTE SOLD SEPARATELY", f"{SERIES} UL WET RATING PENDING", "ZORVEX"):
+            self.assertEqual(parse((full.replace(SERIES, title, 1), left, right)).claims, [], title)
         self.assertEqual(parse((full.replace(A.HEADER_END, ""), left, right)).claims, [])
 
     def test_template_label_is_never_the_model_and_is_skipped_once(self):
