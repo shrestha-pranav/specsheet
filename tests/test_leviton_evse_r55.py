@@ -22,7 +22,7 @@ ROWS = [("Electrical Specifications", [("Voltage", "208/240 VAC")]),
 OTHER = '<div class="leviton-product-description related-product-description">Other charger, NEMA 14-50P Plug, HARDWIRED ONLY</div>'
 
 
-SUPPLIED = "Invented charger, Includes bracket and pre-attached input cable with NEMA 14-50P Plug, Optional card control"
+SUPPLIED = "Invented charger, Includes bracket and pre-attached input cable with NEMA 14-50P Plug, Optional RFID Control"
 
 
 def page(sku="ZQ100", rows=ROWS, desc="Invented charger, HARDWIRED ONLY", crumb="EV Chargers", ld_url="https://leviton.com/products/zq100"):
@@ -79,6 +79,15 @@ class Parse(unittest.TestCase):
                      "Includes input cable with NEMA 14-50P Plug or NEMA 6-50P Plug", "Includes cable with NEMA 14-50P Plug, sold separately",
                      "Includes cable with NEMA 14-50P Plug adapter", SUPPLIED + ". Also available with NEMA 6-50P Plug",
                      SUPPLIED + ". Includes a second cord with NEMA 6-50P Plug"):
+            for rows in (ROWS, table):
+                v = values(parse(page(desc=desc, rows=rows)))
+                self.assertNotIn("evse.installation", v, desc)
+                self.assertNotIn("evse.input_plug", v, desc)
+        cable = "Includes cable with NEMA 14-50P Plug"
+        for desc in (cable + ", optional accessory sold separately", "Includes cable with NEMA 6-50P plug (optional)",
+                     "Includes cable with NEMA 14-50P plug not included", "NEMA 6-50P plug (optional)", "NEMA 14-50P plug not included",
+                     cable + ", Wi-Fi, sold separately", cable + " (sold separately)", cable + ". Sold separately",
+                     cable + ", Optional RFID Control sold separately", "Does not include a 3 ft. input cable with NEMA 14-50P Plug"):
             for rows in (ROWS, table):
                 v = values(parse(page(desc=desc, rows=rows)))
                 self.assertNotIn("evse.installation", v, desc)
