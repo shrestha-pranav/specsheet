@@ -1,4 +1,5 @@
 # r51 ceiling fans (2026-12-30): ENERGY STAR 2te3-nmxp (1,501 rows; 1 Canada-only). No CFM, motor type, speeds or damp / wet rating in source.
+# r61: maker overlay keys (airflow, motor, speeds, remote, UL location rating), basis maker-stated.
 profile_format: specsheet.category-profile/1
 category: ceiling-fans
 version: 0.1
@@ -276,6 +277,99 @@ specs:
   sources:
   - ES fan_power_consumption_standby_w
   example: 0.7
+- key: fan.airflow_cfm_weighted
+  label: Airflow, weighted average (maker)
+  group: config
+  type: number
+  conditions:
+  - test_procedure
+  basis_conditions:
+  - test_procedure
+  unit: CFM
+  tier: core
+  facet: *id003
+  why: Air moved.
+  traps:
+  - Maker-stated weighted average; never compared with or derived from the high-speed figure or the ENERGY STAR CFM/W.
+  sources:
+  - maker spec sheet
+  example: 4286
+- key: fan.airflow_cfm_high
+  label: Airflow, high speed (maker)
+  group: config
+  type: number
+  conditions:
+  - test_procedure
+  basis_conditions:
+  - test_procedure
+  unit: CFM
+  tier: core
+  facet: *id003
+  why: Peak air moved.
+  traps:
+  - Maker-stated high-speed figure; never compared with or derived from the weighted average.
+  sources:
+  - maker spec sheet
+  example: 6270
+- key: fan.motor_type
+  label: Motor type
+  group: config
+  type: enum
+  enum:
+  - ac
+  - dc
+  unit: null
+  tier: important
+  facet: *id001
+  why: DC motors are quieter and use less power.
+  traps:
+  - As printed by the maker; never inferred from speed count, efficiency or model name.
+  sources:
+  - maker spec sheet
+  example: dc
+- key: fan.speed_count
+  label: Speed settings
+  group: config
+  type: number
+  unit: null
+  tier: important
+  facet: *id003
+  why: Fine control.
+  traps:
+  - Maker-stated count.
+  sources:
+  - maker spec sheet
+  example: 6
+- key: fan.remote_included
+  label: Remote included
+  group: config
+  type: bool
+  unit: null
+  tier: important
+  facet: *id004
+  why: No wall wiring needed.
+  traps:
+  - Positive evidence only; optional or sold-separately remotes make no claim.
+  sources:
+  - maker spec sheet
+  example: true
+- key: fan.location_rating
+  label: UL location rating
+  group: config
+  type: enum
+  enum:
+  - dry
+  - damp
+  - wet
+  unit: null
+  tier: important
+  facet: *id001
+  why: Damp or wet rating for porches and patios.
+  traps:
+  - UL / cUL listing exactly as the maker prints it; ENERGY STAR indoor / outdoor says nothing about it.
+  sources:
+  - maker spec sheet
+  example: wet
 - key: light.output_lm
   label: Light output
   group: light

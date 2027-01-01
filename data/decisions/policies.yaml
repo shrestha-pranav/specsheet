@@ -2529,6 +2529,29 @@ claim_policies:
     require_normalized: true
     keys:
       flo-evse: [cert.safety_mark, conn.wifi, evse.cable_length_ft, evse.connector, evse.enclosure_rating, evse.installation]
+- id: claim/mfr-fan-modernforms@1
+  since: '2027-01-01'
+  rationale: 'A2-modernforms-fans r61. New source modernforms-fans (spec sheet PDFs linked from modernforms.com fan product pages), maker overlay
+    on the ENERGY STAR ceiling-fan records; adapter crawler/adapters/modernforms_fans.py. Only a concrete ENERGY STAR model number printed as the
+    model line of exactly one sheet; no maker-only records, no wildcard decoding. Airflow CFM (weighted and high speed apart, maker-stated), DC
+    motor, speed count, remote (positive only), UL / cUL location rating as printed, blade sweep. Every line of each read block must be a known
+    bullet or a fully parsed row, else the sheet gives nothing. ENERGY STAR conflicts stay surfaced. Facts only, no prose. Silence = unknown.'
+  audit:
+    by: A2-modernforms-fans r61
+    at: '2027-01-01'
+    evidence: 'team/reports/2027-01-01-A2-modernforms-fans-r61.md; tests/test_modernforms_fans_r61.py'
+    parsers: {'modernforms_fans@1': 'sha256:9814f73190959acfe8d7'}
+  approval: {state: pending}
+  match:
+    extractors: [modernforms_fans@1]
+    source_ids: [modernforms-fans]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    require_normalized: true
+    keys:
+      modernforms-fans: [fan.airflow_cfm_high, fan.airflow_cfm_weighted, fan.blade_span_in, fan.location_rating, fan.motor_type, fan.remote_included,
+        fan.speed_count]
 relation_policies:
 - id: rel/appliances-siblings-es-pattern-coverage@1
   since: '2026-11-27'

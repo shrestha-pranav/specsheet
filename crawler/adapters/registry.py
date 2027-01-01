@@ -132,6 +132,7 @@ SOURCES = {
     "wallbox-evse": {"brand": "wallbox", "brand_name": "Wallbox", "category": "ev-chargers", "module": "wallbox_evse", "importer": "model"},   # r58 maker overlay
     "flo-evse": {"brand": "flo", "brand_name": "FLO", "category": "ev-chargers", "module": "flo_evse", "importer": "model"},   # r59 maker overlay
     "energystar-ceiling-fans": {"brand": "energystar", "brand_name": "ENERGY STAR (cross-brand)", "category": "ceiling-fans", "module": "energystar_ceilingfans", "importer": "model"},   # r51 ceiling-fans
+    "modernforms-fans": {"brand": "modern_forms", "brand_name": "Modern Forms", "category": "ceiling-fans", "module": "modernforms_fans", "importer": "model"},   # r61 maker overlay
     "energystar-ups": {"brand": "energystar", "brand_name": "ENERGY STAR (cross-brand)", "category": "ups", "module": "energystar_ups", "importer": "model"},   # r52 ups
     "energystar-printers": {"brand": "energystar", "brand_name": "ENERGY STAR (cross-brand)", "category": "printers", "module": "energystar_printers", "importer": "model"},   # r53 printers
     "energystar-computers": {"brand": "energystar", "brand_name": "ENERGY STAR (cross-brand)", "category": "laptops", "module": "energystar_computers", "importer": "model"},   # r19 A2-escomp

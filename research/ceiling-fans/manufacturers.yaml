@@ -8,7 +8,7 @@ cross_brand_sources:
     note: the Most Efficient (ufj6-xsix) and Connected (a8vq-hx7n) datasets are not used; 2te3-nmxp carries both flags
 manufacturers:
   # r60 probe 2027-01-01: team/reports/2027-01-01-A2-fanmaker-r60.md
-  modern_forms:   {status: probed_pass, url: https://modernforms.com/product-sitemap.xml, how: 'r61 first. Server HTML has inline variant data; spec-sheet PDF /images/products/SPECSHEET_PDF/<style>-<size>_SPSHT.pdf prints CFM, DC motor, speeds, remote, UL wet, sweep.'}
+  modern_forms:   {status: adapter, url: https://modernforms.com/product-sitemap.xml, how: 'r61 crawler/adapters/modernforms_fans.py, raw/modernforms-fans: fan product pages -> SPECSHEET_PDF, page 1 facts for ENERGY STAR-keyed models.'}
   minka_aire:     {status: probed_pass, url: https://www.minka.com/sitemap.xml, how: 'r61 second. Server HTML: DC motor, remote, CFM low / high, sweep, light kit, dry / wet text; 32 of 50 ES strings in sitemap URLs.'}
   visual_comfort: {status: probed_weak, how: 'includes Monte Carlo. Only the new VF* SKUs found in sitemap (old 3xxx / 5xxx strings not); CFM in page JSON, no motor / remote / rating seen.'}
   hunter:         {status: human_only, how: 'agents.md requires Web Bot Auth (r54 ruling). Person may cite.'}
