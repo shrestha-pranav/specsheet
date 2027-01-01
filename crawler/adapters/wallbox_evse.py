@@ -38,8 +38,21 @@ VERSIONS = {"Hardwired": "hardwired", "NEMA 14-50P": "nema_14_50"}
 CONNECTION = {"NEMA 14-50 or hardwired": {"hardwired", "nema_14_50"}, "Hardwired": {"hardwired"}, "NEMA 14-50": {"nema_14_50"}}
 ENCLOSURE = re.compile(r"(?:Indoor & Outdoor: )?(NEMA Type \d[A-Z]?)(?: per UL 50E)?")
 UL_SAID = re.compile(r"UL Certification \(NRTL\) UL 2594 - UL 2231")
-SEGMENTS = {"Model": "model", "Output": "output", "EVC": "connector", "Power": "power", "Version": "version", "Custom": "custom",
-            "Color": "color"}
+SEGMENTS = {"A": ("Model", "model"), "B": ("Output", "output"), "C": ("EVC", "connector"), "D": ("Power", "power"),
+            "E": ("Version", "version"), "F": ("Custom", "custom"), "G": ("Color", "color")}
+CUSTOM = re.compile("Custom")
+PN_SAMPLE = re.compile(r"PN: [A-Z0-9]+(?:-[A-Z0-9]+){5}")
+LEGEND_END = "usceptible to changes."      # the tail of the page footer inside the legend crop
+GENERAL = ("General Specifications", re.compile(r"www\.support\.wallbox\.com\s.*"),
+           {"User Interface & Communications", "Energy Management", "[1] May require power meter accessory"},
+           {"Product", "Model", "Color", "Cable Length", "Cable length", "Charging protocol", "Dimensions", "Weight", "Operating temperature",
+            "Storage temperature", "Environmental rating", "Mounting", "Connectivity", "User identification", "User interface",
+            "Charger status", "ISO-15118", "User Control", "Permission management", "Authentication", "OCPP", "Current adjustment",
+            "Load balancing", "Solar integration", "Schedule planning"}, (2,))
+ELECTRICAL = ("Electrical Specifications", re.compile("Dimensions"), {"Regulation & Safety"},
+              {"Model", "Charging Power", "Charging power", "Rated current", "Connection type", "Rated voltage (AC± 10%)", "Connector type",
+               "Configurable current", "Electrical safety", "EMC", "Current fault protection", "Current fault safety",
+               "Energy Star® certification"}, (2, 3))
 CODE = re.compile(r"[0-9A-Z]{1,4}(?: / [0-9A-Z]{1,4})*")
 VOCAB = {seg: re.compile(x) for seg, x in (      # in part number order
     ("model", r"Pulsar [A-Za-z]+ North America"), ("output", r"\d+ft"), ("connector", "|".join(CONNECTORS)),
@@ -58,32 +71,46 @@ def columns(path):
                                  str(path), "-"], capture_output=True, text=True, check=True).stdout for x, w in CROPS)
 
 
-def rows(text):
-    """'Label    value' rows -> {label lower: [cells]}. A line indented past the label is a wrapped continuation: joined to a one-value row,
-    otherwise (which column?) the row is rejected, as is a row whose label wraps. A label with a rejected or differing row is dropped."""
-    found, cur, adjacent = [], None, False
-    for line in text.splitlines():
-        if not line.strip():
-            adjacent = False
+def rows(text, layout):
+    """Fail-closed spec table: '<label>    value' rows between layout's start and end lines -> {label lower: [cells]}. A row is a known
+    label in the label column with the expected cell count; the only other lines allowed are the known headers. Any other line rejects the
+    row(s) it touches (label kept with [], so it is not mistaken for absent); one that is not directly under a row (no blank line between)
+    could belong to anything, so the table is None. A label printed with differing values is rejected too."""
+    start, end, headers, labels, widths = layout
+    lines = text.splitlines()
+    at = next((i for i, line in enumerate(lines) if line.strip() == start), None)
+    if at is None:
+        return None
+    column = len(lines[at]) - len(lines[at].lstrip())
+    kinds = []
+    for line in lines[at + 1:]:
+        said, cells = line.strip(), re.split(r"\s{2,}", line.strip())
+        if end.fullmatch(said):
+            break
+        row = abs(len(line) - len(line.lstrip()) - column) <= 1 and cells[0] in labels and len(cells) in widths
+        kinds.append((None, None) if not said else ("header", None) if said in headers else ("row", cells) if row else ("other", None))
+    else:
+        return None
+    bad = set()
+    for i, (kind, _) in enumerate(kinds):
+        if kind != "other":
             continue
-        indent, cells = len(line) - len(line.lstrip()), re.split(r"\s{2,}", line.strip())
-        if cur and indent > cur[0] + 1:
-            if len(cur[1]) == 2:
-                cur[1][1] += " " + " ".join(cells)
-            else:
-                cur[2] = False
-        elif len(cells) >= 2:
-            cur = [indent, cells, True]
-            found.append(cur)
-        else:
-            if cur and adjacent:
-                cur[2] = False
-            cur = None
-        adjacent = True
+        up = i - 1
+        while up >= 0 and kinds[up][0] == "other":
+            up -= 1
+        if up < 0 or kinds[up][0] != "row":
+            return None
+        down = i + 1
+        while down < len(kinds) and kinds[down][0] == "other":
+            down += 1
+        bad.add(up)
+        if down < len(kinds) and kinds[down][0] == "row":
+            bad.add(down)
     out = {}
-    for _, cells, ok in found:
-        out.setdefault(cells[0].lower(), set()).add(tuple(cells[1:]) if ok else None)
-    return {k: list(next(iter(v))) for k, v in out.items() if len(v) == 1 and None not in v}
+    for i, (kind, cells) in enumerate(kinds):
+        if kind == "row":
+            out.setdefault(cells[0].lower(), set()).add(None if i in bad else tuple(cells[1:]))
+    return {k: list(next(iter(v))) if len(v) == 1 and None not in v else [] for k, v in out.items()}
 
 
 def one(table, label):
@@ -92,41 +119,48 @@ def one(table, label):
 
 
 def part_table(text):
-    """The 'Part Number Structure' legend -> {segment: {code: every meaning printed}}. Each blank-line-separated block must carry exactly one
-    segment label ('C  EVC'), which its codes are bound to. A code row starts in the code column of the labelled rows ('A  Model  <code>');
-    any other line is a wrapped line and is joined to the meaning above, so that no longer matches. None
-    unless the printed 'PN:' sample has six segments, every code block is labelled and every segment has a code."""
-    if not re.search(r"^\s*PN: [A-Z0-9]+(?:-[A-Z0-9]+){5}\s*$", text, re.M):
+    """Fail-closed 'Part Number Structure' legend -> {segment: {code: every meaning printed}}. From the title to the end line every non-blank
+    line must be a known preamble line, a segment label ('C  EVC'), or a code row in the code column whose meaning fits its segment; anything
+    else (wrapped line, qualifier, footnote, stray text) gives None. Each blank-line-separated block carries exactly one segment label,
+    which its codes are bound to."""
+    lines = text.splitlines()
+    start = next((i for i, line in enumerate(lines) if line.strip() == "Part Number Structure"), None)
+    if start is None:
         return None
-    blocks, last, column = [], None, None
-    for block in re.split(r"\n[ \t]*\n", text):
-        labels, pairs = [], []
-        for line in block.splitlines():
-            if not line.strip():
-                continue
-            indent, cells = len(line) - len(line.lstrip()), re.split(r"\s{2,}", line.strip())
-            if len(cells) in (2, 4) and re.fullmatch(r"[A-G]", cells[0]) and cells[1] in SEGMENTS:      # 'B  Output  U  25ft'
-                labels.append(SEGMENTS[cells[1]])
-                if len(cells) == 2:
-                    continue
-                indent = column = re.match(r"\s*[A-G]\s+\S+\s+", line).end()
-                cells = cells[2:]
-            # position first: a two-cell line outside the code column ('(optional)   [1]') is not a code row
-            if len(cells) == 2 and column is not None and abs(indent - column) <= 2 and CODE.fullmatch(cells[0]):
-                last = cells
-                pairs.append(last)
-            elif last and (pairs or indent >= column):
-                last[1] += " " + " ".join(cells)
-        blocks.append((labels, pairs))
     found = {k: {} for k in VOCAB}
-    for labels, pairs in blocks:
-        if pairs and len(labels) != 1:
+    labels, pairs, column, sample = [], [], None, False
+    for line in lines[start + 1:] + [None]:
+        said = (line or "").strip()
+        done = line is None or said == LEGEND_END
+        if done or not said:
+            if pairs and len(labels) != 1:
+                return None
+            for code, meaning in pairs:
+                seg = labels[0]
+                if not (VOCAB[seg] if seg in VOCAB else CUSTOM).fullmatch(meaning):
+                    return None
+                for c in code.split(" / ") if seg == "model" else [code]:
+                    found.get(seg, {}).setdefault(c, set()).add(meaning)
+            labels, pairs = [], []
+            if done:
+                break
+            continue
+        indent, cells = len(line) - len(line.lstrip()), re.split(r"\s{2,}", said)
+        if column is None and (said in ("C E G", "A B D F") or PN_SAMPLE.fullmatch(said)):
+            sample = sample or bool(PN_SAMPLE.fullmatch(said))
+            continue
+        if len(cells) in (2, 4) and cells[0] in SEGMENTS and SEGMENTS[cells[0]][0] == cells[1]:      # 'B  Output  U  25ft'
+            labels.append(SEGMENTS[cells[0]][1])
+            if len(cells) == 2:
+                continue
+            indent = column = re.match(r"\s*[A-G]\s+\S+\s+", line).end()
+            cells = cells[2:]
+        if not (len(cells) == 2 and column is not None and abs(indent - column) <= 2 and CODE.fullmatch(cells[0])):
             return None
-        for code, meaning in pairs:
-            if labels[0] in found:
-                for c in code.split(" / ") if labels[0] == "model" else [code]:
-                    found[labels[0]].setdefault(c, set()).add(meaning)
-    return found if all(found.values()) else None
+        pairs.append(cells)
+    if line is None:         # no end line
+        return None
+    return found if sample and all(found.values()) else None
 
 
 def decode(model, table):
@@ -150,11 +184,12 @@ def parse_text(snap, cols, observed=None):
     general, electrical, legend = cols
     model = snap.ref.key.upper()
     d = decode(model, part_table(legend))
+    g, e = rows(general, GENERAL), rows(electrical, ELECTRICAL)
     page = snap.ref.hints.get("page")
-    if not d or not page:
-        pr.fingerprints = {"raw": snap.snapshot, "skipped": "model number does not decode from the sheet's part number table", "model": model}
+    if not d or not page or g is None or e is None:
+        pr.fingerprints = {"raw": snap.snapshot, "skipped": "model number does not decode, or a sheet table has an unplaceable line",
+                           "model": model}
         return pr
-    g, e = rows(general), rows(electrical)
     pr.sources = [{"id": "s1", "url": snap.ref.url, "label": "Wallbox datasheet", "source_id": SOURCE, "tier": "manufacturer",
                    "retrieved_at": observed, "snapshot": snap.snapshot, "linked_from": page}]
     pr.identifiers.append({"scheme": "mfr_model", "value": model, "value_raw": model, "issuer": "wallbox", "market": "US"})
@@ -172,8 +207,8 @@ def parse_text(snap, cols, observed=None):
     length = int(d["output"][1].removesuffix("ft"))
     # the general table (and everything read from it) describes only the model prefix its 'Model' row names
     bound = one(g, "model") == d["model"][0] and one(g, "product") == family
-    printed = one(g, "cable length") if bound else ""
-    if length > 0 and printed in ("", f"{length}ft"):
+    printed = g.get("cable length") if bound else None
+    if length > 0 and printed in (None, [f"{length}ft"]):
         put("evse.cable_length_ft", length, "ft", f"{d['output'][0]} = {d['output'][1]}", legend_at, "Output")
 
     powers = e.get("charging power") or []

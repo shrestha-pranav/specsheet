@@ -7,9 +7,11 @@
 - Legend codes are bound to their block's segment label and keep every meaning; a conflicting or unsupported selected code drops the model.
 - Wrapped lines are joined into their cell before exact matching; multi-column rows with a continuation and wrapped labels are rejected.
 Re-review (codex-re-review-r58.out.md): 1 P2, fixed with a test: a legend code row is accepted only in the code column, else it is a wrapped line.
+Re-review 2 (codex-re-review2-r58.out.md): 1 P2. Coordinator ruling: all three sheet tables now parse fail-closed between start and end lines
+(known headers and fully parsed rows only; an unplaceable line drops every claim from the sheet). Both real sheets give the same claims.
 Parser fingerprint re-pinned in the pending policy; the real sheets parse to the same claims as before.
 ## Done
-Adapter, registry entry, 13 tests, manufacturers.yaml status, pending policy claim/mfr-evse-wallbox@1. No new spec keys.
+Adapter, registry entry, 15 tests, manufacturers.yaml status, pending policy claim/mfr-evse-wallbox@1. No new spec keys.
 ## Models: 2 of 3 ENERGY STAR Wallbox rows
 PUP1-U-1-6-C-002, PUP2-U-1-6-C-002. PUP3-*1-1-6-C-*2 is an ES wildcard pattern (its '*1' segment does not fit the Pro sheet's structure): dropped.
 This differs from r57's 3 of 3. No concrete PUP3 number exists in ES, so the Pro sheet yields no record.
@@ -26,7 +28,7 @@ Claim sources are the PDF with linked_from = the wallbox.com product page (docum
 crawl.Net (robots obeyed, 5 s delay): wallbox.com robots (also read once by hand), sitemap.xml, en_us/sitemap.xml, the Pulsar Plus and Pro pages;
 CDN robots and the two PDFs, once each. Discovery was replayed offline from those snapshots (same code). No Bright Data or browser.
 ## Tests (python3 -I)
-test_wallbox_evse_r58 13, test_grizzle_evse_r56 13, test_evse_r49 9, test_leviton_evse_r55 9, test_fixture_hygiene 5, test_source_policy 21,
+test_wallbox_evse_r58 15, test_grizzle_evse_r56 13, test_evse_r49 9, test_leviton_evse_r55 9, test_fixture_hygiene 5, test_source_policy 21,
 test_robots 17, test_independent_sources 10: OK. test_adversarial 23 of 24; the failure is the pending policy missing from policy-lock.jsonl.
 Full suite not run. No import, build, release or push.
 ## Shared files changed

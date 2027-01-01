@@ -1,7 +1,7 @@
 """r58 Wallbox EV charger maker overlay (crawler/adapters/wallbox_evse.py). Pure synthetic fixtures (invented model codes).
   python3 -I tests/test_wallbox_evse_r58.py
 """
-import json, sys, tempfile, types, unittest
+import json, re, sys, tempfile, types, unittest
 from pathlib import Path
 from unittest import mock
 
@@ -24,6 +24,8 @@ GENERAL = {"Product": "Pulsar Plus", "Model": "ZQB", "Cable Length": "25ft",
 ELECTRICAL = {"Charging Power": ("9.6 kW", "11.5 kW"), "Connection type": ("NEMA 14-50 or hardwired", "Hardwired"),
               "Connector type": ("SAE J1772 Type 1 and NACS",), "Electrical safety": ("UL Certification (NRTL) UL 2594 - UL 2231",)}
 LEGEND = """     Part Number Structure
+                     C E G
+                  A B D F
 
           PN: ZQX-U-X-X-N-XX2
 
@@ -46,13 +48,17 @@ LEGEND = """     Part Number Structure
      F    Custom         XX            Custom
 
      G    Color          2             Black
+
+
+usceptible to changes.
 """
 
 
 def cols(general=(), electrical=(), legend=LEGEND):
     g, e = dict(GENERAL, **dict(general)), dict(ELECTRICAL, **dict(electrical))
-    return ("".join(f"{k}      {v}\n\n" for k, v in g.items() if v),
-            "".join(f"   {k}      {'      '.join(v)}\n\n" for k, v in e.items() if v), legend)
+    return ("General Specifications\n" + "".join(f"{k}      {v}\n\n" for k, v in g.items() if v) + "www.support.wallbox.com      x\n",
+            "   Electrical Specifications\n" + "".join(f"   {k}      {'      '.join(v)}\n\n" for k, v in e.items() if v) + "   Dimensions\n",
+            legend)
 
 
 def parse(c=None, key=KEY, page=PAGE):
@@ -95,7 +101,7 @@ class Decode(unittest.TestCase):
             pr = parse(cols(legend=legend))
             self.assertEqual((pr.claims, pr.identifiers), ([], []), other)
         self.assertEqual(parse(cols(legend=LEGEND.replace("Type 1", "Type 2"))).claims, [], "unsupported meaning")
-        self.assertIsNone(A.part_table(LEGEND + "\n" + one), "a code in no labelled block")
+        self.assertIsNone(A.part_table(LEGEND.replace("     C    EVC\n", "")), "a code in no labelled block")
 
     def test_wrapped_qualifier_is_part_of_the_cell(self):
         row = "                         C             Hardwired\n     E    Version\n"
@@ -119,6 +125,39 @@ class Decode(unittest.TestCase):
             self.assertNotIn("cert.safety_mark", values(parse((g, e.replace(safety, safety + gap + " " * 25 + "pending\n"), legend))))
             wifi = "WiFi, Bluetooth\n"
             self.assertNotIn("conn.wifi", values(parse((g.replace(wifi, wifi + gap + "        (optional)\n"), e, legend))))
+
+
+    def test_qualifier_across_a_blank_line_under_another_segment(self):
+        row = "     B    Output         U             25ft\n"
+        legend = LEGEND.replace(row, row + "\n" + " " * 24 + "(optional)      [1]\n")
+        self.assertNotEqual(legend, LEGEND)
+        self.assertEqual(parse(cols(legend=legend)).claims, [])
+
+    def test_unknown_line_anywhere_in_a_table(self):
+        base = cols()
+        for n, (first, last) in enumerate((("General Specifications", "www."), ("Electrical Specifications", "Dimensions"),
+                                           ("Part Number Structure", "usceptible"))):
+            lines = base[n].splitlines()
+            a = next(i for i, x in enumerate(lines) if x.strip() == first)
+            b = next(i for i, x in enumerate(lines) if x.strip().startswith(last))
+            for at in range(a + 1, b + 1):
+                for said in ("*", "(optional)      [1]", "Cable sold separately", " " * 30 + "see note"):
+                    c = list(base)
+                    c[n] = "\n".join(lines[:at] + [said] + lines[at:]) + "\n"
+                    got = values(parse(tuple(c)))
+                    if n == 2 or not lines[at - 1].strip() or at == a + 1:
+                        self.assertEqual(got, {}, (n, at, said))
+                    else:                   # directly under a row: that row's claim is gone, nothing new appears
+                        self.assertTrue(got.items() <= FULL.items(), (n, at, said))
+                        label = re.split(r"\s{2,}", lines[at - 1].strip())[0]
+                        gone = {"Cable Length": "evse.cable_length_ft", "Environmental rating": "evse.enclosure_rating",
+                                "Connectivity": "conn.wifi", "Connector type": "evse.connector", "Electrical safety": "cert.safety_mark",
+                                "Connection type": "evse.installation", "Charging Power": "evse.installation"}.get(label)
+                        self.assertNotIn(gone, got, (n, at, said))
+        for n in range(3):                  # a missing end line = no claims
+            c = list(base)
+            c[n] = c[n].rstrip("\n").rsplit("\n", 1)[0] + "\n"
+            self.assertEqual(parse(tuple(c)).claims, [], n)
 
 
 class Parse(unittest.TestCase):
