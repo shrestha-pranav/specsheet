@@ -6,7 +6,7 @@ brief=$1; sb=$2; out=$3; model=${4:-gpt-6.1-sol}  # astra only for complex desig
 log="reviews/$(basename "$out" .md).log"
 codex exec -m "$model" --skip-git-repo-check -C "$PWD" \
   -c sandbox_mode="\"$sb\"" -c features.multi_agent=true \
-  -o "$out" "$(cat "$brief")" > "$log" 2>&1
+  -o "$out" "$(cat "$brief")" < /dev/null > "$log" 2>&1
 rc=$?
 # Only codex's own error lines count: the log also holds every file the run read (vault notes, briefs), and
 # their text ("outlives usage limits") once queued reset wakes for reviews that had finished fine.
