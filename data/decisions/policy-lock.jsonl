@@ -276,3 +276,4 @@
 {"at": "2026-12-30T19:23:42Z", "id": "claim/ups-es-pattern@1", "sha256": "sha256:4ec8a7b7eec8528ef8909064781bc02a8f06302c8151a524d4e0f464a490be4f"}
 {"at": "2027-01-01T06:20:57Z", "id": "claim/printers-energystar@1", "sha256": "sha256:7b31fb635dcf35457033999f9d58de0380a2b9ab8ce77e4219c1ea939c37bf34"}
 {"at": "2027-01-01T06:20:57Z", "id": "claim/printers-es-pattern@1", "sha256": "sha256:5c534254b89b525c9cfa77b17ce680ff4c70a67fae184703a42b44a76554c528"}
+{"at": "2027-01-01T07:17:35Z", "id": "claim/mfr-evse-leviton@1", "sha256": "sha256:51ec04c903ad8bfebba16d1e8315e58814482a988839b652f3d39268fa6fc2bd"}

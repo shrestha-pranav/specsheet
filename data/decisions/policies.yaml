@@ -2452,7 +2452,7 @@ claim_policies:
     at: '2026-12-31'
     evidence: 'team/reports/2026-12-31-A2-leviton-evse-r55.md; tests/test_leviton_evse_r55.py'
     parsers: {'leviton_evse@1': 'sha256:3dee5af5b088c591dc4e'}
-  approval: {state: pending}
+  approval: {state: approved, by: coordinator-delegated, at: "2026-12-31"}
   match:
     extractors: [leviton_evse@1]
     source_ids: [leviton-evse]
