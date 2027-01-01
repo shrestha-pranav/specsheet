@@ -1,7 +1,7 @@
 {
  "generated_from": "data/source-policy.yaml",
- "policy_version": "2026-12-31.1",
- "policy_sha256": "67b256ad9e841fed07891bd11e528dec5bb757acd019759750fa46f40eece5dc",
+ "policy_version": "2027-01-01.1",
+ "policy_sha256": "ce5cdab7172cbf01bbab4139a5731d63d9e5afdac52b79797e0b8d8bc6f41a61",
  "license_scope": "compilation + values whose sources[] include licence_grant:true; other values are facts with links, not licensed by us",
  "granted": [
   {
@@ -1838,6 +1838,43 @@
    "match": "exact",
    "kind": "maker",
    "credit": "Grizzl-E (United Chargers) official product pages",
+   "categories": [
+    "ev-chargers"
+   ]
+  },
+  {
+   "domain": "wallbox.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "Wallbox official product pages",
+   "categories": [
+    "ev-chargers"
+   ]
+  },
+  {
+   "domain": "www.flo.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "FLO official product pages and spec sheets",
+   "categories": [
+    "ev-chargers"
+   ]
+  },
+  {
+   "domain": "blinkcharging.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "Blink Charging official product pages",
+   "categories": [
+    "ev-chargers"
+   ]
+  },
+  {
+   "domain": "ev-lectron.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "Lectron EV official store",
+   "crawl": "human_only",
    "categories": [
     "ev-chargers"
    ]
