@@ -280,3 +280,4 @@
 {"at": "2027-01-01T07:45:22Z", "id": "claim/mfr-evse-grizzle@1", "sha256": "sha256:2f05bc5a84e49ffcc81173da67337438f6a4df2cd793f1118c17bdbf69c4b78b"}
 {"at": "2027-01-01T16:25:41Z", "id": "claim/mfr-evse-wallbox@1", "sha256": "sha256:11665cf3e3689a895009f24c002e103cd0f51cb3448cba6596a6def910a48b13"}
 {"at": "2027-01-01T16:39:42Z", "id": "claim/mfr-evse-flo@1", "sha256": "sha256:204ca7c158c1a5993f905523554b76e4d2209f0ebfe5348d6ebb26c6422ebb1c"}
+{"at": "2027-01-01T21:34:08Z", "id": "claim/mfr-fan-modernforms@1", "sha256": "sha256:fd00afe0535ed3886cfd4b45458505ab80f84efc10ace716524e9c1181213e36"}

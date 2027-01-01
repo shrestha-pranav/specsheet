@@ -2541,7 +2541,7 @@ claim_policies:
     at: '2027-01-01'
     evidence: 'team/reports/2027-01-01-A2-modernforms-fans-r61.md; tests/test_modernforms_fans_r61.py'
     parsers: {'modernforms_fans@1': 'sha256:a6e9e7c07d4d9c4f7798'}
-  approval: {state: pending}
+  approval: {state: approved, by: coordinator-delegated, at: "2027-01-01"}
   match:
     extractors: [modernforms_fans@1]
     source_ids: [modernforms-fans]
