@@ -1,0 +1,5 @@
+No P1 findings. One remaining P2:
+
+- **P2 — Uppercase header qualifiers pass as series text:** [modernforms_fans.py:99](/home/pranavsh/projects/specsheet/.claude/worktrees/agent-a13f3265babe98439/crawler/adapters/modernforms_fans.py:99). Replacing `ZORVEX` with `ZORVEX REMOTE SOLD SEPARATELY` or `ZORVEX UL WET RATING PENDING` still emits all seven claims, including remote included and wet rating. `SERIES` accepts arbitrary uppercase words. **Fix:** validate the complete series line against recorded titles and reject additions; add these regression cases.
+
+Remote hedges in FEATURES and ghost-plus-competing-model variants fail closed. Ten read-only tests passed; cached discovery remains 19 refs, and all 105 claims across 15 models match the parent exactly. Fingerprint pin matches. No files changed.
