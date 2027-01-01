@@ -1,0 +1,5 @@
+- **P2 — Trailing optional wording still emits supplied-plug claims:** [crawler/adapters/leviton_evse.py:76](/home/pranavsh/projects/specsheet/.claude/worktrees/agent-a40978b18fd3f687e/crawler/adapters/leviton_evse.py:76). Synthetic description `Includes cable with NEMA 14-50P Plug, optional accessory sold separately` emits `plug_in` and `nema_14_50`. `HEDGE` checks only preceding text; `AFTER` accepts this trailing qualifier. Inspect trailing qualification before accepting the plug. The optional/negated-wording P2 remains open.
+
+JSON-LD identity binding is closed in synthetic checks. All 12 stored pages retain identical claims and identifiers; parser/profile, Leviton strips, and fixture-hygiene checks pass. Pending policy pin matches `sha256:cf67dec9d5260e243202`.
+
+No P1 or P3 findings. No files changed.
