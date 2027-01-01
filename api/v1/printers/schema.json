@@ -1,0 +1,412 @@
+{
+ "id": "printers",
+ "schema_version": "0.1",
+ "groups": [
+  {
+   "id": "general",
+   "label": "General & identity",
+   "order": 0
+  },
+  {
+   "id": "config",
+   "label": "Type",
+   "order": 1
+  },
+  {
+   "id": "print",
+   "label": "Printing",
+   "order": 2
+  },
+  {
+   "id": "energy",
+   "label": "Energy & certification",
+   "order": 3
+  }
+ ],
+ "conditions": [
+  {
+   "id": "test_procedure",
+   "label": "Test method",
+   "type": "enum",
+   "enum": [
+    "es_imaging_v3",
+    "maker_unstated"
+   ],
+   "description": "Basis of an energy or power figure. es_imaging_v3 = ENERGY STAR Imaging Equipment V3.x certified filing."
+  }
+ ],
+ "fields": [
+  {
+   "key": "gen.brand",
+   "label": "Brand",
+   "group": "general",
+   "type": "enum",
+   "unit": null,
+   "display_unit": null,
+   "enum": [
+    "epson",
+    "hp",
+    "canon",
+    "brother",
+    "ricoh",
+    "xerox",
+    "lexmark"
+   ],
+   "items": null,
+   "tier": "core",
+   "priority": 10,
+   "column": false,
+   "display": null,
+   "facet": {
+    "kind": "enum",
+    "path": null,
+    "bins": [],
+    "unknown_bucket": true,
+    "default_visible": true
+   },
+   "conditions": null,
+   "headline_condition": null
+  },
+  {
+   "key": "gen.is_pattern",
+   "label": "Certified pattern (covers several SKUs)",
+   "group": "general",
+   "type": "bool",
+   "unit": null,
+   "display_unit": null,
+   "enum": null,
+   "items": null,
+   "tier": "important",
+   "priority": 20,
+   "column": false,
+   "display": null,
+   "facet": {
+    "kind": "bool",
+    "path": null,
+    "bins": [],
+    "unknown_bucket": true,
+    "default_visible": false
+   },
+   "conditions": null,
+   "headline_condition": null
+  },
+  {
+   "key": "config.device_type",
+   "label": "Device type",
+   "group": "config",
+   "type": "enum",
+   "unit": null,
+   "display_unit": null,
+   "enum": [
+    "printer",
+    "mfd",
+    "duplicator"
+   ],
+   "items": null,
+   "tier": "core",
+   "priority": 10,
+   "column": true,
+   "display": null,
+   "facet": {
+    "kind": "enum",
+    "path": null,
+    "bins": [],
+    "unknown_bucket": true,
+    "default_visible": true
+   },
+   "conditions": null,
+   "headline_condition": null
+  },
+  {
+   "key": "print.technology",
+   "label": "Marking technology",
+   "group": "print",
+   "type": "enum",
+   "unit": null,
+   "display_unit": null,
+   "enum": [
+    "laser",
+    "inkjet",
+    "inkjet_high_performance",
+    "solid_ink",
+    "direct_thermal",
+    "thermal_transfer",
+    "dye_sublimation",
+    "impact",
+    "stencil"
+   ],
+   "items": null,
+   "tier": "core",
+   "priority": 10,
+   "column": true,
+   "display": null,
+   "facet": {
+    "kind": "enum",
+    "path": null,
+    "bins": [],
+    "unknown_bucket": true,
+    "default_visible": true
+   },
+   "conditions": null,
+   "headline_condition": null
+  },
+  {
+   "key": "print.color",
+   "label": "Color output",
+   "group": "print",
+   "type": "enum",
+   "unit": null,
+   "display_unit": null,
+   "enum": [
+    "color",
+    "monochrome"
+   ],
+   "items": null,
+   "tier": "core",
+   "priority": 20,
+   "column": true,
+   "display": null,
+   "facet": {
+    "kind": "enum",
+    "path": null,
+    "bins": [],
+    "unknown_bucket": true,
+    "default_visible": true
+   },
+   "conditions": null,
+   "headline_condition": null
+  },
+  {
+   "key": "print.size_format",
+   "label": "Page format class",
+   "group": "print",
+   "type": "enum",
+   "unit": null,
+   "display_unit": null,
+   "enum": [
+    "small",
+    "standard",
+    "large"
+   ],
+   "items": null,
+   "tier": "important",
+   "priority": 30,
+   "column": true,
+   "display": null,
+   "facet": {
+    "kind": "enum",
+    "path": null,
+    "bins": [],
+    "unknown_bucket": true,
+    "default_visible": false
+   },
+   "conditions": null,
+   "headline_condition": null
+  },
+  {
+   "key": "print.speed_mono_ipm",
+   "label": "Print speed, monochrome",
+   "group": "print",
+   "type": "number",
+   "unit": "ipm",
+   "display_unit": "ipm",
+   "enum": null,
+   "items": null,
+   "tier": "core",
+   "priority": 40,
+   "column": true,
+   "display": null,
+   "facet": {
+    "kind": "range",
+    "path": null,
+    "bins": [],
+    "unknown_bucket": true,
+    "default_visible": true
+   },
+   "conditions": null,
+   "headline_condition": null
+  },
+  {
+   "key": "print.auto_duplex",
+   "label": "Automatic two-sided output",
+   "group": "print",
+   "type": "enum",
+   "unit": null,
+   "display_unit": null,
+   "enum": [
+    "included",
+    "optional",
+    "not_included"
+   ],
+   "items": null,
+   "tier": "important",
+   "priority": 50,
+   "column": true,
+   "display": null,
+   "facet": {
+    "kind": "enum",
+    "path": null,
+    "bins": [],
+    "unknown_bucket": true,
+    "default_visible": false
+   },
+   "conditions": null,
+   "headline_condition": null
+  },
+  {
+   "key": "config.professional",
+   "label": "Professional imaging product",
+   "group": "config",
+   "type": "bool",
+   "unit": null,
+   "display_unit": null,
+   "enum": null,
+   "items": null,
+   "tier": "detail",
+   "priority": 20,
+   "column": false,
+   "display": null,
+   "facet": null,
+   "conditions": null,
+   "headline_condition": null
+  },
+  {
+   "key": "energy.tec_kwh_week",
+   "label": "Typical electricity consumption (TEC)",
+   "group": "energy",
+   "type": "number",
+   "unit": "kWh/wk",
+   "display_unit": "kWh/wk",
+   "enum": null,
+   "items": null,
+   "tier": "important",
+   "priority": 10,
+   "column": false,
+   "display": null,
+   "facet": {
+    "kind": "range",
+    "path": null,
+    "bins": [],
+    "unknown_bucket": true,
+    "default_visible": false
+   },
+   "conditions": [
+    "test_procedure"
+   ],
+   "headline_condition": null
+  },
+  {
+   "key": "power.sleep_w",
+   "label": "Power in sleep",
+   "group": "energy",
+   "type": "number",
+   "unit": "W",
+   "display_unit": "W",
+   "enum": null,
+   "items": null,
+   "tier": "important",
+   "priority": 20,
+   "column": false,
+   "display": null,
+   "facet": {
+    "kind": "range",
+    "path": null,
+    "bins": [],
+    "unknown_bucket": true,
+    "default_visible": false
+   },
+   "conditions": [
+    "test_procedure"
+   ],
+   "headline_condition": null
+  },
+  {
+   "key": "power.off_w",
+   "label": "Power when off",
+   "group": "energy",
+   "type": "number",
+   "unit": "W",
+   "display_unit": "W",
+   "enum": null,
+   "items": null,
+   "tier": "detail",
+   "priority": 30,
+   "column": false,
+   "display": null,
+   "facet": {
+    "kind": "range",
+    "path": null,
+    "bins": [],
+    "unknown_bucket": true,
+    "default_visible": false
+   },
+   "conditions": [
+    "test_procedure"
+   ],
+   "headline_condition": null
+  },
+  {
+   "key": "power.sleep_delay_min",
+   "label": "Default delay to sleep",
+   "group": "energy",
+   "type": "number",
+   "unit": "min",
+   "display_unit": "min",
+   "enum": null,
+   "items": null,
+   "tier": "detail",
+   "priority": 40,
+   "column": false,
+   "display": null,
+   "facet": {
+    "kind": "range",
+    "path": null,
+    "bins": [],
+    "unknown_bucket": true,
+    "default_visible": false
+   },
+   "conditions": null,
+   "headline_condition": null
+  },
+  {
+   "key": "cert.energy_star",
+   "label": "ENERGY STAR certified",
+   "group": "energy",
+   "type": "bool",
+   "unit": null,
+   "display_unit": null,
+   "enum": null,
+   "items": null,
+   "tier": "core",
+   "priority": 50,
+   "column": true,
+   "display": null,
+   "facet": {
+    "kind": "bool",
+    "path": null,
+    "bins": [],
+    "unknown_bucket": true,
+    "default_visible": true
+   },
+   "conditions": null,
+   "headline_condition": null
+  },
+  {
+   "key": "cert.es_date",
+   "label": "Certified on",
+   "group": "energy",
+   "type": "date",
+   "unit": null,
+   "display_unit": null,
+   "enum": null,
+   "items": null,
+   "tier": "detail",
+   "priority": 60,
+   "column": false,
+   "display": null,
+   "facet": null,
+   "conditions": null,
+   "headline_condition": null
+  }
+ ]
+}

@@ -1,0 +1,893 @@
+{
+ "id": "water-heaters",
+ "schema_version": "0.1",
+ "groups": [
+  {
+   "id": "general",
+   "label": "General & identity",
+   "order": 0
+  },
+  {
+   "id": "config",
+   "label": "Configuration",
+   "order": 1
+  },
+  {
+   "id": "capacity",
+   "label": "Capacity",
+   "order": 2
+  },
+  {
+   "id": "flow",
+   "label": "Flow",
+   "order": 3
+  },
+  {
+   "id": "energy",
+   "label": "Energy & certification",
+   "order": 4
+  },
+  {
+   "id": "elec",
+   "label": "Electrical",
+   "order": 5
+  },
+  {
+   "id": "hpwh",
+   "label": "Heat pump",
+   "order": 6
+  },
+  {
+   "id": "noise",
+   "label": "Noise",
+   "order": 7
+  },
+  {
+   "id": "dims",
+   "label": "Size & fit",
+   "order": 8
+  },
+  {
+   "id": "refrigerant",
+   "label": "Refrigerant",
+   "order": 9
+  },
+  {
+   "id": "conn",
+   "label": "Connectivity",
+   "order": 10
+  }
+ ],
+ "conditions": [
+  {
+   "id": "test_procedure",
+   "label": "DOE test procedure",
+   "type": "enum",
+   "enum": [
+    "appendix_e",
+    "maker_unstated"
+   ],
+   "description": "Basis of a UEF, first-hour, flow or annual-energy figure: 10 CFR 430 Subpart B Appendix E (UEF, in force since 2015-06-12). Pre-2015 Energy Factor (EF) figures are a different scale and never mix. ES pbpq-swnu rows are current-procedure by construction."
+  },
+  {
+   "id": "draw_pattern",
+   "label": "DOE draw pattern",
+   "type": "enum",
+   "enum": [
+    "very_small",
+    "low",
+    "medium",
+    "high"
+   ],
+   "description": "Appendix E draw pattern a UEF / annual-energy figure was rated at (from first-hour rating or max GPM). Values at different draw patterns never compare; ES rows whose re-filings disagree leave these keys unknown."
+  }
+ ],
+ "fields": [
+  {
+   "key": "gen.brand",
+   "label": "Brand",
+   "group": "general",
+   "type": "enum",
+   "unit": null,
+   "display_unit": null,
+   "enum": [
+    "rheem",
+    "ruud",
+    "richmond",
+    "rinnai",
+    "a_o_smith",
+    "state",
+    "american",
+    "navien",
+    "bradford_white",
+    "noritz",
+    "takagi",
+    "lochinvar",
+    "friedrich",
+    "midea",
+    "ge",
+    "lg",
+    "bosch"
+   ],
+   "items": null,
+   "tier": "core",
+   "priority": 10,
+   "column": false,
+   "display": null,
+   "facet": {
+    "kind": "enum",
+    "path": null,
+    "bins": [],
+    "unknown_bucket": true,
+    "default_visible": true
+   },
+   "conditions": null,
+   "headline_condition": null
+  },
+  {
+   "key": "gen.is_pattern",
+   "label": "Certified pattern (covers several SKUs)",
+   "group": "general",
+   "type": "bool",
+   "unit": null,
+   "display_unit": null,
+   "enum": null,
+   "items": null,
+   "tier": "important",
+   "priority": 20,
+   "column": false,
+   "display": null,
+   "facet": {
+    "kind": "bool",
+    "path": null,
+    "bins": [],
+    "unknown_bucket": true,
+    "default_visible": false
+   },
+   "conditions": null,
+   "headline_condition": null
+  },
+  {
+   "key": "config.es_type",
+   "label": "Type (ENERGY STAR)",
+   "group": "config",
+   "type": "enum",
+   "unit": null,
+   "display_unit": null,
+   "enum": [
+    "heat_pump",
+    "gas_tankless",
+    "gas_storage",
+    "gas_storage_rdc",
+    "solar_electric_backup",
+    "solar_gas_backup"
+   ],
+   "items": null,
+   "tier": "core",
+   "priority": 10,
+   "column": true,
+   "display": null,
+   "facet": {
+    "kind": "enum",
+    "path": null,
+    "bins": [],
+    "unknown_bucket": true,
+    "default_visible": true
+   },
+   "conditions": null,
+   "headline_condition": null
+  },
+  {
+   "key": "config.hpwh_type",
+   "label": "Heat pump configuration",
+   "group": "config",
+   "type": "enum",
+   "unit": null,
+   "display_unit": null,
+   "enum": [
+    "integrated_240v",
+    "integrated_120v",
+    "split"
+   ],
+   "items": null,
+   "tier": "important",
+   "priority": 20,
+   "column": false,
+   "display": null,
+   "facet": {
+    "kind": "enum",
+    "path": null,
+    "bins": [],
+    "unknown_bucket": true,
+    "default_visible": false
+   },
+   "conditions": null,
+   "headline_condition": null
+  },
+  {
+   "key": "config.fuel",
+   "label": "Fuel",
+   "group": "config",
+   "type": "list",
+   "unit": null,
+   "display_unit": null,
+   "enum": [
+    "natural_gas",
+    "propane",
+    "electric"
+   ],
+   "items": "enum",
+   "tier": "core",
+   "priority": 30,
+   "column": false,
+   "display": null,
+   "facet": {
+    "kind": "enum",
+    "path": null,
+    "bins": [],
+    "unknown_bucket": true,
+    "default_visible": true
+   },
+   "conditions": null,
+   "headline_condition": null
+  },
+  {
+   "key": "config.vent_type",
+   "label": "Vent type",
+   "group": "config",
+   "type": "list",
+   "unit": null,
+   "display_unit": null,
+   "enum": [
+    "power_vent",
+    "power_direct_vent",
+    "direct_vent"
+   ],
+   "items": "enum",
+   "tier": "important",
+   "priority": 40,
+   "column": false,
+   "display": null,
+   "facet": {
+    "kind": "enum",
+    "path": null,
+    "bins": [],
+    "unknown_bucket": true,
+    "default_visible": false
+   },
+   "conditions": null,
+   "headline_condition": null
+  },
+  {
+   "key": "config.draw_pattern",
+   "label": "Intended usage (draw pattern)",
+   "group": "config",
+   "type": "enum",
+   "unit": null,
+   "display_unit": null,
+   "enum": [
+    "very_small",
+    "low",
+    "medium",
+    "high"
+   ],
+   "items": null,
+   "tier": "important",
+   "priority": 50,
+   "column": false,
+   "display": null,
+   "facet": {
+    "kind": "enum",
+    "path": null,
+    "bins": [],
+    "unknown_bucket": true,
+    "default_visible": false
+   },
+   "conditions": null,
+   "headline_condition": null
+  },
+  {
+   "key": "capacity.tank_gal",
+   "label": "Tank volume",
+   "group": "capacity",
+   "type": "number",
+   "unit": "gal",
+   "display_unit": "gal",
+   "enum": null,
+   "items": null,
+   "tier": "core",
+   "priority": 10,
+   "column": true,
+   "display": null,
+   "facet": {
+    "kind": "range",
+    "path": null,
+    "bins": [],
+    "unknown_bucket": true,
+    "default_visible": true
+   },
+   "conditions": null,
+   "headline_condition": null
+  },
+  {
+   "key": "capacity.first_hour_gal",
+   "label": "First hour rating",
+   "group": "capacity",
+   "type": "number",
+   "unit": "gal",
+   "display_unit": "gal",
+   "enum": null,
+   "items": null,
+   "tier": "core",
+   "priority": 20,
+   "column": true,
+   "display": null,
+   "facet": {
+    "kind": "range",
+    "path": null,
+    "bins": [],
+    "unknown_bucket": true,
+    "default_visible": true
+   },
+   "conditions": [
+    "test_procedure"
+   ],
+   "headline_condition": null
+  },
+  {
+   "key": "flow.max_gpm",
+   "label": "Maximum flow",
+   "group": "flow",
+   "type": "number",
+   "unit": "gal/min",
+   "display_unit": "gal/min",
+   "enum": null,
+   "items": null,
+   "tier": "core",
+   "priority": 10,
+   "column": true,
+   "display": null,
+   "facet": {
+    "kind": "range",
+    "path": null,
+    "bins": [],
+    "unknown_bucket": true,
+    "default_visible": true
+   },
+   "conditions": [
+    "test_procedure"
+   ],
+   "headline_condition": null
+  },
+  {
+   "key": "flow.min_gpm",
+   "label": "Minimum activation flow",
+   "group": "flow",
+   "type": "number",
+   "unit": "gal/min",
+   "display_unit": "gal/min",
+   "enum": null,
+   "items": null,
+   "tier": "detail",
+   "priority": 20,
+   "column": false,
+   "display": null,
+   "facet": null,
+   "conditions": [
+    "test_procedure"
+   ],
+   "headline_condition": null
+  },
+  {
+   "key": "energy.uef",
+   "label": "Uniform Energy Factor (UEF)",
+   "group": "energy",
+   "type": "number",
+   "unit": null,
+   "display_unit": null,
+   "enum": null,
+   "items": null,
+   "tier": "core",
+   "priority": 10,
+   "column": true,
+   "display": null,
+   "facet": {
+    "kind": "range",
+    "path": null,
+    "bins": [],
+    "unknown_bucket": true,
+    "default_visible": true
+   },
+   "conditions": [
+    "test_procedure",
+    "draw_pattern"
+   ],
+   "headline_condition": null
+  },
+  {
+   "key": "energy.annual_kwh",
+   "label": "Electricity use",
+   "group": "energy",
+   "type": "number",
+   "unit": "kWh/yr",
+   "display_unit": "kWh/yr",
+   "enum": null,
+   "items": null,
+   "tier": "core",
+   "priority": 20,
+   "column": false,
+   "display": null,
+   "facet": {
+    "kind": "range",
+    "path": null,
+    "bins": [],
+    "unknown_bucket": true,
+    "default_visible": true
+   },
+   "conditions": [
+    "test_procedure",
+    "draw_pattern"
+   ],
+   "headline_condition": null
+  },
+  {
+   "key": "energy.annual_therms",
+   "label": "Natural gas use",
+   "group": "energy",
+   "type": "number",
+   "unit": "therm/yr",
+   "display_unit": "therm/yr",
+   "enum": null,
+   "items": null,
+   "tier": "core",
+   "priority": 30,
+   "column": false,
+   "display": null,
+   "facet": {
+    "kind": "range",
+    "path": null,
+    "bins": [],
+    "unknown_bucket": true,
+    "default_visible": true
+   },
+   "conditions": [
+    "test_procedure",
+    "draw_pattern"
+   ],
+   "headline_condition": null
+  },
+  {
+   "key": "energy.annual_propane_gal",
+   "label": "Propane use",
+   "group": "energy",
+   "type": "number",
+   "unit": "gal/yr",
+   "display_unit": "gal/yr",
+   "enum": null,
+   "items": null,
+   "tier": "detail",
+   "priority": 40,
+   "column": false,
+   "display": null,
+   "facet": null,
+   "conditions": [
+    "test_procedure",
+    "draw_pattern"
+   ],
+   "headline_condition": null
+  },
+  {
+   "key": "energy.input_btu_h",
+   "label": "Gas input rate",
+   "group": "energy",
+   "type": "number",
+   "unit": "Btu/h",
+   "display_unit": "Btu/h",
+   "enum": null,
+   "items": null,
+   "tier": "important",
+   "priority": 50,
+   "column": false,
+   "display": null,
+   "facet": {
+    "kind": "range",
+    "path": null,
+    "bins": [],
+    "unknown_bucket": true,
+    "default_visible": false
+   },
+   "conditions": null,
+   "headline_condition": null
+  },
+  {
+   "key": "energy.input_kw",
+   "label": "Electric input",
+   "group": "energy",
+   "type": "number",
+   "unit": "kW",
+   "display_unit": "kW",
+   "enum": null,
+   "items": null,
+   "tier": "detail",
+   "priority": 60,
+   "column": false,
+   "display": null,
+   "facet": null,
+   "conditions": null,
+   "headline_condition": null
+  },
+  {
+   "key": "energy.recovery_eff_pct",
+   "label": "Recovery efficiency",
+   "group": "energy",
+   "type": "number",
+   "unit": "%",
+   "display_unit": "%",
+   "enum": null,
+   "items": null,
+   "tier": "detail",
+   "priority": 70,
+   "column": false,
+   "display": null,
+   "facet": null,
+   "conditions": null,
+   "headline_condition": null
+  },
+  {
+   "key": "elec.voltage",
+   "label": "Voltage",
+   "group": "elec",
+   "type": "number",
+   "unit": "V",
+   "display_unit": "V",
+   "enum": null,
+   "items": null,
+   "tier": "important",
+   "priority": 10,
+   "column": false,
+   "display": null,
+   "facet": {
+    "kind": "range",
+    "path": null,
+    "bins": [],
+    "unknown_bucket": true,
+    "default_visible": false
+   },
+   "conditions": null,
+   "headline_condition": null
+  },
+  {
+   "key": "elec.max_amps",
+   "label": "Maximum amps",
+   "group": "elec",
+   "type": "number",
+   "unit": "A",
+   "display_unit": "A",
+   "enum": null,
+   "items": null,
+   "tier": "detail",
+   "priority": 20,
+   "column": false,
+   "display": null,
+   "facet": null,
+   "conditions": null,
+   "headline_condition": null
+  },
+  {
+   "key": "hpwh.compressor_cutoff_low_f",
+   "label": "Compressor cut-off (low)",
+   "group": "hpwh",
+   "type": "number",
+   "unit": "F",
+   "display_unit": "F",
+   "enum": null,
+   "items": null,
+   "tier": "important",
+   "priority": 10,
+   "column": false,
+   "display": null,
+   "facet": {
+    "kind": "range",
+    "path": null,
+    "bins": [],
+    "unknown_bucket": true,
+    "default_visible": false
+   },
+   "conditions": null,
+   "headline_condition": null
+  },
+  {
+   "key": "hpwh.compressor_cutoff_high_f",
+   "label": "Compressor cut-off (high)",
+   "group": "hpwh",
+   "type": "number",
+   "unit": "F",
+   "display_unit": "F",
+   "enum": null,
+   "items": null,
+   "tier": "detail",
+   "priority": 20,
+   "column": false,
+   "display": null,
+   "facet": null,
+   "conditions": null,
+   "headline_condition": null
+  },
+  {
+   "key": "noise.dba",
+   "label": "Sound level",
+   "group": "noise",
+   "type": "number",
+   "unit": "dBA",
+   "display_unit": "dBA",
+   "enum": null,
+   "items": null,
+   "tier": "important",
+   "priority": 10,
+   "column": false,
+   "display": null,
+   "facet": {
+    "kind": "range",
+    "path": null,
+    "bins": [],
+    "unknown_bucket": true,
+    "default_visible": false
+   },
+   "conditions": null,
+   "headline_condition": null
+  },
+  {
+   "key": "dims.height_in",
+   "label": "Overall height",
+   "group": "dims",
+   "type": "number",
+   "unit": "in",
+   "display_unit": "in",
+   "enum": null,
+   "items": null,
+   "tier": "important",
+   "priority": 10,
+   "column": false,
+   "display": null,
+   "facet": {
+    "kind": "range",
+    "path": null,
+    "bins": [],
+    "unknown_bucket": true,
+    "default_visible": false
+   },
+   "conditions": null,
+   "headline_condition": null
+  },
+  {
+   "key": "dims.width_in",
+   "label": "Width",
+   "group": "dims",
+   "type": "number",
+   "unit": "in",
+   "display_unit": "in",
+   "enum": null,
+   "items": null,
+   "tier": "important",
+   "priority": 20,
+   "column": false,
+   "display": null,
+   "facet": {
+    "kind": "range",
+    "path": null,
+    "bins": [],
+    "unknown_bucket": true,
+    "default_visible": false
+   },
+   "conditions": null,
+   "headline_condition": null
+  },
+  {
+   "key": "dims.depth_in",
+   "label": "Depth",
+   "group": "dims",
+   "type": "number",
+   "unit": "in",
+   "display_unit": "in",
+   "enum": null,
+   "items": null,
+   "tier": "important",
+   "priority": 30,
+   "column": false,
+   "display": null,
+   "facet": {
+    "kind": "range",
+    "path": null,
+    "bins": [],
+    "unknown_bucket": true,
+    "default_visible": false
+   },
+   "conditions": null,
+   "headline_condition": null
+  },
+  {
+   "key": "dims.tank_height_in",
+   "label": "Tank height",
+   "group": "dims",
+   "type": "number",
+   "unit": "in",
+   "display_unit": "in",
+   "enum": null,
+   "items": null,
+   "tier": "important",
+   "priority": 40,
+   "column": false,
+   "display": null,
+   "facet": {
+    "kind": "range",
+    "path": null,
+    "bins": [],
+    "unknown_bucket": true,
+    "default_visible": false
+   },
+   "conditions": null,
+   "headline_condition": null
+  },
+  {
+   "key": "dims.tank_diameter_in",
+   "label": "Tank diameter",
+   "group": "dims",
+   "type": "number",
+   "unit": "in",
+   "display_unit": "in",
+   "enum": null,
+   "items": null,
+   "tier": "important",
+   "priority": 50,
+   "column": false,
+   "display": null,
+   "facet": {
+    "kind": "range",
+    "path": null,
+    "bins": [],
+    "unknown_bucket": true,
+    "default_visible": false
+   },
+   "conditions": null,
+   "headline_condition": null
+  },
+  {
+   "key": "refrigerant.type",
+   "label": "Refrigerant",
+   "group": "refrigerant",
+   "type": "enum",
+   "unit": null,
+   "display_unit": null,
+   "enum": [
+    "r134a",
+    "r744",
+    "r513a",
+    "r1234yf",
+    "r32",
+    "other"
+   ],
+   "items": null,
+   "tier": "detail",
+   "priority": 10,
+   "column": false,
+   "display": null,
+   "facet": {
+    "kind": "enum",
+    "path": null,
+    "bins": [],
+    "unknown_bucket": true,
+    "default_visible": false
+   },
+   "conditions": null,
+   "headline_condition": null
+  },
+  {
+   "key": "refrigerant.gwp",
+   "label": "Refrigerant GWP",
+   "group": "refrigerant",
+   "type": "number",
+   "unit": null,
+   "display_unit": null,
+   "enum": null,
+   "items": null,
+   "tier": "detail",
+   "priority": 20,
+   "column": false,
+   "display": null,
+   "facet": null,
+   "conditions": null,
+   "headline_condition": null
+  },
+  {
+   "key": "conn.connected",
+   "label": "Connected capable",
+   "group": "conn",
+   "type": "bool",
+   "unit": null,
+   "display_unit": null,
+   "enum": null,
+   "items": null,
+   "tier": "important",
+   "priority": 10,
+   "column": false,
+   "display": null,
+   "facet": {
+    "kind": "bool",
+    "path": null,
+    "bins": [],
+    "unknown_bucket": true,
+    "default_visible": false
+   },
+   "conditions": null,
+   "headline_condition": null
+  },
+  {
+   "key": "conn.protocols",
+   "label": "Connectivity",
+   "group": "conn",
+   "type": "list",
+   "unit": null,
+   "display_unit": null,
+   "enum": [
+    "wifi",
+    "bluetooth",
+    "cta2045",
+    "other"
+   ],
+   "items": "enum",
+   "tier": "detail",
+   "priority": 20,
+   "column": false,
+   "display": null,
+   "facet": {
+    "kind": "enum",
+    "path": null,
+    "bins": [],
+    "unknown_bucket": true,
+    "default_visible": false
+   },
+   "conditions": null,
+   "headline_condition": null
+  },
+  {
+   "key": "cert.energy_star",
+   "label": "ENERGY STAR certified",
+   "group": "energy",
+   "type": "bool",
+   "unit": null,
+   "display_unit": null,
+   "enum": null,
+   "items": null,
+   "tier": "core",
+   "priority": 80,
+   "column": true,
+   "display": null,
+   "facet": {
+    "kind": "bool",
+    "path": null,
+    "bins": [],
+    "unknown_bucket": true,
+    "default_visible": true
+   },
+   "conditions": null,
+   "headline_condition": null
+  },
+  {
+   "key": "cert.es_date",
+   "label": "Certified on",
+   "group": "energy",
+   "type": "date",
+   "unit": null,
+   "display_unit": null,
+   "enum": null,
+   "items": null,
+   "tier": "detail",
+   "priority": 90,
+   "column": false,
+   "display": null,
+   "facet": null,
+   "conditions": null,
+   "headline_condition": null
+  }
+ ]
+}
