@@ -43,6 +43,12 @@ SEGMENTS = {"A": ("Model", "model"), "B": ("Output", "output"), "C": ("EVC", "co
 CUSTOM = re.compile("Custom")
 PN_SAMPLE = re.compile(r"PN: [A-Z0-9]+(?:-[A-Z0-9]+){5}")
 LEGEND_END = "usceptible to changes."      # the tail of the page footer inside the legend crop
+# the wrapped rows of the two sheets (label above, remainder lines); none of these rows is read
+WRAPPED = {("Charger status", ("information",)), ("Load balancing", ("Management [1]",)), ("Authentication", ("ULTRALIGHT), Wallbox App",)),
+           ("Configurable current", ("Software configuration: 6A to rated current EMS dynamically", "adjusted - optional")),
+           ("Configurable current", ("Software configuration: 6A to rated current", "EMS dynamically adjusted - optional")),
+           ("Current fault protection", ("20mA) + Ground monitoring, according to UL 2231",)),
+           ("Current fault safety", ("20mA) + Ground monitoring, according to UL 2231",))}
 GENERAL = ("General Specifications", re.compile(r"www\.support\.wallbox\.com\s.*"),
            {"User Interface & Communications", "Energy Management", "[1] May require power meter accessory"},
            {"Product", "Model", "Color", "Cable Length", "Cable length", "Charging protocol", "Dimensions", "Weight", "Operating temperature",
@@ -72,45 +78,33 @@ def columns(path):
 
 
 def rows(text, layout):
-    """Fail-closed spec table: '<label>    value' rows between layout's start and end lines -> {label lower: [cells]}. A row is a known
-    label in the label column with the expected cell count; the only other lines allowed are the known headers. Any other line rejects the
-    row(s) it touches (label kept with [], so it is not mistaken for absent); one that is not directly under a row (no blank line between)
-    could belong to anything, so the table is None. A label printed with differing values is rejected too."""
+    """All-or-nothing spec table: '<label>    value' rows between layout's start and end lines -> {label lower: [cells]}. A row is a known
+    label in the label column with the expected cell count; the only other lines allowed are the known headers and, directly under its row,
+    the exact wrapped remainder of a known row the adapter never reads (WRAPPED). Anything else, or a label printed with differing values,
+    gives None: no claim at all from the sheet."""
     start, end, headers, labels, widths = layout
     lines = text.splitlines()
     at = next((i for i, line in enumerate(lines) if line.strip() == start), None)
     if at is None:
         return None
     column = len(lines[at]) - len(lines[at].lstrip())
-    kinds = []
+    out, label, wrapped = {}, None, []
     for line in lines[at + 1:]:
         said, cells = line.strip(), re.split(r"\s{2,}", line.strip())
-        if end.fullmatch(said):
-            break
         row = abs(len(line) - len(line.lstrip()) - column) <= 1 and cells[0] in labels and len(cells) in widths
-        kinds.append((None, None) if not said else ("header", None) if said in headers else ("row", cells) if row else ("other", None))
-    else:
-        return None
-    bad = set()
-    for i, (kind, _) in enumerate(kinds):
-        if kind != "other":
+        if said and not row and said not in headers and not end.fullmatch(said):
+            if label is None:          # not directly under a row
+                return None
+            wrapped.append(" ".join(said.split()))
             continue
-        up = i - 1
-        while up >= 0 and kinds[up][0] == "other":
-            up -= 1
-        if up < 0 or kinds[up][0] != "row":
+        if wrapped and (label, tuple(wrapped)) not in WRAPPED:
             return None
-        down = i + 1
-        while down < len(kinds) and kinds[down][0] == "other":
-            down += 1
-        bad.add(up)
-        if down < len(kinds) and kinds[down][0] == "row":
-            bad.add(down)
-    out = {}
-    for i, (kind, cells) in enumerate(kinds):
-        if kind == "row":
-            out.setdefault(cells[0].lower(), set()).add(None if i in bad else tuple(cells[1:]))
-    return {k: list(next(iter(v))) if len(v) == 1 and None not in v else [] for k, v in out.items()}
+        label, wrapped = cells[0] if row else None, []
+        if end.fullmatch(said):
+            return {k: list(next(iter(v))) for k, v in out.items()} if all(len(v) == 1 for v in out.values()) else None
+        if row:
+            out.setdefault(cells[0].lower(), set()).add(tuple(cells[1:]))
+    return None
 
 
 def one(table, label):
@@ -187,7 +181,7 @@ def parse_text(snap, cols, observed=None):
     g, e = rows(general, GENERAL), rows(electrical, ELECTRICAL)
     page = snap.ref.hints.get("page")
     if not d or not page or g is None or e is None:
-        pr.fingerprints = {"raw": snap.snapshot, "skipped": "model number does not decode, or a sheet table has an unplaceable line",
+        pr.fingerprints = {"raw": snap.snapshot, "skipped": "model number does not decode, or a sheet table has a line or row it cannot place",
                            "model": model}
         return pr
     pr.sources = [{"id": "s1", "url": snap.ref.url, "label": "Wallbox datasheet", "source_id": SOURCE, "tier": "manufacturer",

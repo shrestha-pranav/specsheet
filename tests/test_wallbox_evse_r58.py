@@ -1,7 +1,7 @@
 """r58 Wallbox EV charger maker overlay (crawler/adapters/wallbox_evse.py). Pure synthetic fixtures (invented model codes).
   python3 -I tests/test_wallbox_evse_r58.py
 """
-import json, re, sys, tempfile, types, unittest
+import json, sys, tempfile, types, unittest
 from pathlib import Path
 from unittest import mock
 
@@ -144,20 +144,33 @@ class Decode(unittest.TestCase):
                 for said in ("*", "(optional)      [1]", "Cable sold separately", " " * 30 + "see note"):
                     c = list(base)
                     c[n] = "\n".join(lines[:at] + [said] + lines[at:]) + "\n"
-                    got = values(parse(tuple(c)))
-                    if n == 2 or not lines[at - 1].strip() or at == a + 1:
-                        self.assertEqual(got, {}, (n, at, said))
-                    else:                   # directly under a row: that row's claim is gone, nothing new appears
-                        self.assertTrue(got.items() <= FULL.items(), (n, at, said))
-                        label = re.split(r"\s{2,}", lines[at - 1].strip())[0]
-                        gone = {"Cable Length": "evse.cable_length_ft", "Environmental rating": "evse.enclosure_rating",
-                                "Connectivity": "conn.wifi", "Connector type": "evse.connector", "Electrical safety": "cert.safety_mark",
-                                "Connection type": "evse.installation", "Charging Power": "evse.installation"}.get(label)
-                        self.assertNotIn(gone, got, (n, at, said))
+                    self.assertEqual(values(parse(tuple(c))), {}, (n, at, said))
         for n in range(3):                  # a missing end line = no claims
             c = list(base)
             c[n] = c[n].rstrip("\n").rsplit("\n", 1)[0] + "\n"
             self.assertEqual(parse(tuple(c)).claims, [], n)
+
+
+    def test_rejected_cable_and_model_rows_do_not_free_the_legend_cable(self):
+        g, e, legend = cols()
+        for label in ("Cable Length      25ft\n", "Model      ZQB\n"):
+            self.assertIn(label, g)
+            g = g.replace(label, label + " " * 24 + "(optional)\n")
+        self.assertEqual(parse((g, e, legend)).claims, [])
+        self.assertEqual(parse(cols(general={"Cable length": "18ft"})).claims, [], "two differing cable rows")
+
+    def test_only_the_exact_known_wraps_are_accepted(self):
+        g, e, legend = cols()
+        for label, rest in sorted(A.WRAPPED):
+            in_general = label in A.GENERAL[3]
+            text, pad, end = (g, "", "www.") if in_general else (e, "   ", "   Dimensions")
+            def sheet(under, more=()):
+                block = f"{pad}{under}      x\n" + "".join(f"{' ' * 30}{x}\n" for x in (*rest, *more)) + "\n"
+                new = text.replace(end, block + end)
+                return (new, e, legend) if in_general else (g, new, legend)
+            self.assertEqual(values(parse(sheet(label))), FULL, (label, rest))
+            self.assertEqual(values(parse(sheet(label, ("(optional)",)))), {}, (label, rest))
+            self.assertEqual(values(parse(sheet("Color" if in_general else "EMC"))), {}, (label, rest))
 
 
 class Parse(unittest.TestCase):
