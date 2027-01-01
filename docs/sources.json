@@ -1,7 +1,7 @@
 {
  "generated_from": "data/source-policy.yaml",
- "policy_version": "2027-01-01.1",
- "policy_sha256": "ce5cdab7172cbf01bbab4139a5731d63d9e5afdac52b79797e0b8d8bc6f41a61",
+ "policy_version": "2027-01-01.2",
+ "policy_sha256": "cfe4e0bedaca98d735b19cf670d4bfe1383bbebc2058b943bb2d7fb4a0b4783a",
  "license_scope": "compilation + values whose sources[] include licence_grant:true; other values are facts with links, not licensed by us",
  "granted": [
   {
@@ -1877,6 +1877,62 @@
    "crawl": "human_only",
    "categories": [
     "ev-chargers"
+   ]
+  },
+  {
+   "domain": "www.hunterfan.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "Hunter Fan official product pages",
+   "crawl": "human_only",
+   "categories": [
+    "ceiling-fans"
+   ]
+  },
+  {
+   "domain": "www.visualcomfort.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "Visual Comfort & Co. (incl. Monte Carlo) official product pages",
+   "categories": [
+    "ceiling-fans"
+   ]
+  },
+  {
+   "domain": "modernforms.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "Modern Forms (WAC) official product pages",
+   "categories": [
+    "ceiling-fans"
+   ]
+  },
+  {
+   "domain": "www.modernforms.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "Modern Forms (WAC) official product pages",
+   "categories": [
+    "ceiling-fans"
+   ]
+  },
+  {
+   "domain": "www.minka.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "Minka Aire (Minka Group) official product pages",
+   "categories": [
+    "ceiling-fans"
+   ]
+  },
+  {
+   "domain": "www.casablancafanco.com",
+   "match": "exact",
+   "kind": "maker",
+   "credit": "Casablanca Fan Co. (Hunter) official product pages",
+   "crawl": "human_only",
+   "categories": [
+    "ceiling-fans"
    ]
   }
  ]
