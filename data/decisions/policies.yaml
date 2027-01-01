@@ -2439,6 +2439,29 @@ claim_policies:
     keys:
       pny-us-ssd: [end.mtbf, end.tbw, end.warranty_years, gen.capacity, gen.device_class, gen.form_factor, hw.nand_type, if.pcie_gen, if.pcie_lanes, if.protocol, if.usb_standard, perf.seq_read, perf.seq_write, therm.temp_operating]
       pny-us-ssd-sheet: [gen.capacity, gen.device_class, gen.form_factor, hw.dram_type, if.pcie_gen, if.pcie_lanes, if.protocol, if.usb_standard, perf.seq_read, perf.seq_write]
+- id: claim/mfr-evse-leviton@1
+  since: '2026-12-31'
+  rationale: 'A2-leviton-evse r55. New source leviton-evse (leviton.com product pages), maker overlay on the ENERGY STAR EV charger records; adapter
+    crawler/adapters/leviton_evse.py. Only Leviton model numbers filed with ENERGY STAR whose exact URL slug is in the products sitemap, on a page
+    under EV Chargers printing that SKU. Connector (SAE J1772 / NACS wording only), cable length, enclosure rating as printed, safety mark from the
+    Listing Mark row only, supply voltage as printed (evse.supply_voltage, not the ES evse.input_voltage_v), hardwired from this product''s own
+    ''HARDWIRED ONLY'', plug-in from its NEMA row / ''NEMA 14-50P Plug''. Related-product cards are never read. Silence = unknown. A cable length
+    that differs from the ENERGY STAR filing stays a conflict.'
+  audit:
+    by: A2-leviton-evse r55
+    at: '2026-12-31'
+    evidence: 'team/reports/2026-12-31-A2-leviton-evse-r55.md; tests/test_leviton_evse_r55.py'
+    parsers: {'leviton_evse@1': 'sha256:20840300bf4fd69b0e31'}
+  approval: {state: pending}
+  match:
+    extractors: [leviton_evse@1]
+    source_ids: [leviton-evse]
+    kinds: [official]
+    tiers: [manufacturer]
+    statuses: [known]
+    require_normalized: true
+    keys:
+      leviton-evse: [cert.safety_mark, evse.cable_length_ft, evse.connector, evse.enclosure_rating, evse.input_plug, evse.installation, evse.supply_voltage]
 relation_policies:
 - id: rel/appliances-siblings-es-pattern-coverage@1
   since: '2026-11-27'
