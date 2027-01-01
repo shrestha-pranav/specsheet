@@ -1,0 +1,7 @@
+- **P2 — Table values can cross variants:** [grizzle_evse.py:91](crawler/adapters/grizzle_evse.py#L91). Ultimate 48’s rendered table names the NACS model `GRS-077-W-HW-25N48-A-GB`, but parsing the J1772 model consumes its cable, enclosure, Wi-Fi, and installation rows. Fix: bind table claims to the printed “Model number”; share values only with explicit evidence that they cover every variant.
+
+- **P2 — Conflicting installation statements produce a plug claim:** [grizzle_evse.py:143](crawler/adapters/grizzle_evse.py#L143). Synthetic description `This charger is hardwired only.` plus a NEMA option/table emits `plug_in` and `nema_14_50`. r55 withholds claims when hardwired and plug evidence coexist. Fix: detect hardwired statements across the checked text and veto contradictory installation/plug claims.
+
+- **P2 — Whole-text hedge check omits other variant titles:** [grizzle_evse.py:128](crawler/adapters/grizzle_evse.py#L128). Only model-matching variants enter `text`. A sibling title `Optional adapter` therefore leaves a hardwired claim intact, contrary to the stated any-variant-title veto. Fix: scan every title in the bound product for hedges while keeping value extraction model-specific.
+
+No P1 findings. Eight r56 parser/policy tests passed; discovery testing was blocked by the read-only sandbox’s temporary-directory restriction. Worktree unchanged.

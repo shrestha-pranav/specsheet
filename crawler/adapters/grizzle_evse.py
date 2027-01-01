@@ -7,12 +7,12 @@ discover : sitemap index + its sitemaps -> /us/products/grizzl-e-* pages; keep a
            never the SKU (they differ). Exact match only.
 fetch    : the product page HTML, stored as-is.
 parse    : pure. The page's one product object (Next.js payload, handle = URL slug) gives the variants and description; the rendered spec
-           rows give the product-level values. Related-product cards are never read.
+           rows are read only for the model the table's 'Model number' row names. Related-product cards are never read.
 Values   : connector from the matched variant (option / metadata), else a single-connector 'Connector' row; cable length '25ft (7.6m)';
            enclosure 'UL Type 4'; safety mark only from a whole description sentence stating UL listing / certification
            (a file number alone is not one); Wi-Fi (positive only); hardwired from 'Hardwire Only';
            plug from the variant's NEMA option (or a single-plug row). Any hedge word anywhere in the description, subtitle or variant
-           titles (leviton_evse.HEDGE) gives no plug / installation claim. Silence = unknown.
+           titles of the product (leviton_evse.HEDGE), or hardwired wording next to a plug, gives no plug / installation claim. Silence = unknown.
 """
 import html, json, re, sys
 from pathlib import Path
@@ -38,6 +38,7 @@ ENCLOSURE = re.compile(r"((?:UL )?Type \d[A-Z0-9]?)(?: Indoor/Outdoor Rating)?")
 UL_SAID = re.compile(r"(?:(?:It|The charger|This charger) is )?(?:(UL(?:/cUL)?) (?:Listed|Certified|Tested and Certified)|(?:Listed|Certified) by UL)[.!]?", re.I)
 WIFI = re.compile(r"Wi-?Fi(?: \([\d.]+ ?GHz\))?(?:; Mobile Application)?", re.I)
 NEMA = re.compile(r"NEMA (14-50|6-50)")
+HARD = re.compile(r"\bhard[ -]?wir", re.I)
 
 
 def es_models(path):
@@ -88,7 +89,9 @@ def parse_text(snap, page, observed=None):
     if not variants or p.get("handle") != slug:
         pr.fingerprints = {"raw": snap.snapshot, "skipped": "no variant with this model number on the page's product", "model": model}
         return pr
-    rows = spec_rows(page)
+    printed = spec_rows(page)
+    # the rendered table describes the one variant its 'Model number' row names; another variant of the product takes nothing from it
+    rows = printed if printed.get("Model number", "").upper() == model else {}
     pr.sources = [{"id": "s1", "url": snap.ref.url, "label": "Grizzl-E product page", "source_id": SOURCE, "tier": "manufacturer",
                    "retrieved_at": observed, "snapshot": snap.snapshot}]
     pr.identifiers.append({"scheme": "mfr_model", "value": model, "value_raw": model, "issuer": "grizzl_e", "market": "US"})
@@ -131,7 +134,10 @@ def parse_text(snap, page, observed=None):
         marks = ["cul", "ul"] if any("/" in (m.group(1) or "") for m in said_ul) else ["ul"]
         put("cert.safety_mark", marks, None, said_ul[0].group(0), {"description": True})
     raw, loc = row("Plug type")
-    if d and raw and not LE.HEDGE.search(text):
+    # a hedge in ANY variant title of the product vetoes; values and mentions are still read for this model only
+    hedged = LE.HEDGE.search("\n".join([text] + [str(v.get("title") or "") for v in p.get("variants") or []]))
+    hard = HARD.search("\n".join([text] + [o for v in variants for o in option_values(v)]))
+    if d and raw and not hedged:
         mentioned = {"nema_" + m.replace("-", "_") for m in re.findall(r"\bNEMA[ -]?(\d{1,2}-\d{2})", text, re.I)}
         chosen = [{m.group(1) for m in map(NEMA.fullmatch, option_values(v)) if m} for v in variants]
         listed = NEMA.findall(raw) if re.fullmatch(r"NEMA (?:14-50|6-50)(?:, NEMA (?:14-50|6-50))*", raw) else []
@@ -140,16 +146,16 @@ def parse_text(snap, page, observed=None):
             plug = next(iter(chosen[0]))
         elif not any(chosen) and len(listed) == 1:
             plug = listed[0]
-        if plug:
+        if plug and not hard:      # hardwired and a plug stated together = neither
             v = "nema_" + plug.replace("-", "_")
             if mentioned <= {v}:
                 put("evse.installation", ["plug_in"], None, raw, loc)
                 put("evse.input_plug", [v], None, f"NEMA {plug}", loc, raw)
-        elif raw == "Hardwire Only" and not any(chosen) and not mentioned:
+        elif not plug and raw == "Hardwire Only" and not any(chosen) and not mentioned:
             put("evse.installation", ["hardwired"], None, raw, loc)
-    pr.fingerprints = {"raw": snap.snapshot, "model": model, "unmapped": {k: v for k, v in rows.items() if k not in mapped},
+    pr.fingerprints = {"raw": snap.snapshot, "model": model, "unmapped": {k: v for k, v in printed.items() if k not in mapped},
                        "title": p.get("title")}
-    if not rows:
+    if not printed:
         pr.absences.append({"key": "*", "reason": "page has no specification rows", "source": "s1"})
     return pr
 

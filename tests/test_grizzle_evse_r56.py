@@ -15,7 +15,7 @@ import grizzle_evse as A  # noqa: E402
 import normalize as N  # noqa: E402
 import registry as R  # noqa: E402
 
-ROWS = {"Connector": "Type 1 (SAE J1772); NACS", "Plug type": "Hardwire Only", "Protection": "UL Type 4 Indoor/Outdoor Rating",
+ROWS = {"Model number": "ZQ-100", "Connector": "Type 1 (SAE J1772); NACS", "Plug type": "Hardwire Only", "Protection": "UL Type 4 Indoor/Outdoor Rating",
         "Certifications": "UL E000000", "Smart function": "Wi-Fi (2.4 GHz); Mobile Application", "Output cable length": "25ft (7.6m)"}
 
 
@@ -86,6 +86,26 @@ class Parse(unittest.TestCase):
                     plug_page(plug="NEMA 14-50 or NEMA 6-50"), plug_page(desc="Ships with a NEMA 6-50P cord."), plug_page(desc="")):
             self.assertNotIn("evse.installation", values(parse(htm)))
             self.assertNotIn("evse.input_plug", values(parse(htm)))
+
+    def test_table_bound_to_its_printed_model_number(self):
+        both = [variant(options=("NACS",), model="ZQ-100N"), variant()]
+        htm = page(rows=dict(ROWS, **{"Model number": "ZQ-100N"}), variants=both)
+        self.assertEqual(values(parse(htm)), {"evse.connector": ["j1772"], "cert.safety_mark": ["ul"]})
+        self.assertIn("evse.cable_length_ft", values(parse(htm, "ZQ-100N")))
+        none = page(rows={k: v for k, v in ROWS.items() if k != "Model number"}, variants=[variant(options=())])
+        self.assertEqual(values(parse(none)), {"cert.safety_mark": ["ul"]})
+
+    def test_hardwired_wording_vetoes_a_plug(self):
+        for htm in (plug_page(desc="This charger is hardwired only."), plug_page(desc="Hard-wired unit."), plug_page(title="Invented Hardwire")):
+            v = values(parse(htm))
+            self.assertNotIn("evse.installation", v)
+            self.assertNotIn("evse.input_plug", v)
+
+    def test_hedge_in_a_sibling_variant_title_vetoes(self):
+        sib = variant(model="ZQ-200", title="Optional adapter")
+        self.assertNotIn("evse.installation", values(parse(page(variants=[variant(), sib]))))
+        htm = page(rows=dict(ROWS, **{"Plug type": "NEMA 14-50"}), variants=[variant(options=("NEMA 14-50",)), sib])
+        self.assertNotIn("evse.input_plug", values(parse(htm)))
 
     def test_whole_text_hedge_veto(self):
         for word in ("Optional cord.", "Black or white.", "Not for DC.", "Adapter sold separately.", "Choose your plug."):
