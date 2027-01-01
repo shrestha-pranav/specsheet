@@ -7,6 +7,12 @@ cross_brand_sources:
     rows: "1,501 rows on 2026-12-30; 1 Canada-only"
     note: the Most Efficient (ufj6-xsix) and Connected (a8vq-hx7n) datasets are not used; 2te3-nmxp carries both flags
 manufacturers:
-  hunter:         {status: not_probed, how: 'largest brand; candidate for a later maker round (airflow CFM, motor type, damp / wet rating).'}
-  visual_comfort: {status: not_probed, how: 'includes Monte Carlo filings; read robots + terms before any fetch.'}
-  modern_forms:   {status: not_probed, how: 'read robots + terms before any fetch.'}
+  # r60 probe 2027-01-01: team/reports/2027-01-01-A2-fanmaker-r60.md
+  modern_forms:   {status: probed_pass, url: https://modernforms.com/product-sitemap.xml, how: 'r61 first. Server HTML has inline variant data; spec-sheet PDF /images/products/SPECSHEET_PDF/<style>-<size>_SPSHT.pdf prints CFM, DC motor, speeds, remote, UL wet, sweep.'}
+  minka_aire:     {status: probed_pass, url: https://www.minka.com/sitemap.xml, how: 'r61 second. Server HTML: DC motor, remote, CFM low / high, sweep, light kit, dry / wet text; 32 of 50 ES strings in sitemap URLs.'}
+  visual_comfort: {status: probed_weak, how: 'includes Monte Carlo. Only the new VF* SKUs found in sitemap (old 3xxx / 5xxx strings not); CFM in page JSON, no motor / remote / rating seen.'}
+  hunter:         {status: human_only, how: 'agents.md requires Web Bot Auth (r54 ruling). Person may cite.'}
+  casablanca:     {status: blocked, how: 'Hunter brand; robots.txt connect timeout 2027-01-01, not retried.'}
+  wac_lighting:   {status: not_probed, how: 'F-* strings; none seen on the two Modern Forms pages.'}
+  rp_lighting_fans: {status: not_probed, how: '70 ES rows.'}
+  globe:          {status: not_probed, how: '65 ES rows.'}
