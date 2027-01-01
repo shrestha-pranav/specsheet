@@ -9,7 +9,8 @@ fetch    : the product page HTML, stored as-is.
 parse    : pure. The page's one product object (Next.js payload, handle = URL slug) gives the variants and description; the rendered spec
            rows are read only for the model the table's 'Model number' row names. Related-product cards are never read.
 Values   : connector from the matched variant (option / metadata), else a single-connector 'Connector' row; cable length '25ft (7.6m)';
-           enclosure 'UL Type 4'; safety mark only from a whole description sentence stating UL listing / certification
+           enclosure 'UL Type 4';
+           Wi-Fi also from the description's 'Connect to Wi-Fi to manage charging from your phone' sentence (unless hedged); safety mark only from a whole description sentence stating UL listing / certification
            (a file number alone is not one); Wi-Fi (positive only); hardwired from 'Hardwire Only';
            plug from the variant's NEMA option (or a single-plug row). Any hedge word anywhere in the description, subtitle or variant
            titles of the product (leviton_evse.HEDGE), or hardwired wording next to a plug, gives no plug / installation claim. Silence = unknown.
@@ -37,6 +38,8 @@ ENCLOSURE = re.compile(r"((?:UL )?Type \d[A-Z0-9]?)(?: Indoor/Outdoor Rating)?")
 # a whole sentence stating the UL listing / certification of the unit; a file number ('UL E510712') or a part's listing is not one
 UL_SAID = re.compile(r"(?:(?:It|The charger|This charger) is )?(?:(UL(?:/cUL)?) (?:Listed|Certified|Tested and Certified)|(?:Listed|Certified) by UL)[.!]?", re.I)
 WIFI = re.compile(r"Wi-?Fi(?: \([\d.]+ ?GHz\))?(?:; Mobile Application)?", re.I)
+# a whole description sentence about the product itself (every variant shares the description), so it needs no table binding
+WIFI_SAID = re.compile(r"Connect to Wi-?Fi to manage charging from your phone(?:: [^.!?]*)?[.!]?", re.I)
 NEMA = re.compile(r"NEMA (14-50|6-50)")
 HARD = re.compile(r"\bhard[ -]?wir", re.I)
 
@@ -137,6 +140,9 @@ def parse_text(snap, page, observed=None):
     # a hedge in ANY variant title of the product vetoes; values and mentions are still read for this model only
     hedged = LE.HEDGE.search("\n".join([text] + [str(v.get("title") or "") for v in p.get("variants") or []]))
     hard = HARD.search("\n".join([text] + [o for v in variants for o in option_values(v)]))
+    said_wifi = [s.strip() for s in re.split(r"(?<=[.!?])\s+|\n", d) if WIFI_SAID.fullmatch(s.strip())]
+    if said_wifi and not hedged and not any(c["key"] == "conn.wifi" for c in pr.claims):
+        put("conn.wifi", True, None, said_wifi[0], {"description": True})
     if d and raw and not hedged:
         mentioned = {"nema_" + m.replace("-", "_") for m in re.findall(r"\bNEMA[ -]?(\d{1,2}-\d{2})", text, re.I)}
         chosen = [{m.group(1) for m in map(NEMA.fullmatch, option_values(v)) if m} for v in variants]

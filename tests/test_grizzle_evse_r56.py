@@ -95,6 +95,16 @@ class Parse(unittest.TestCase):
         none = page(rows={k: v for k, v in ROWS.items() if k != "Model number"}, variants=[variant(options=())])
         self.assertEqual(values(parse(none)), {"cert.safety_mark": ["ul"]})
 
+    def test_product_wide_wifi_sentence_needs_no_table(self):
+        said = "Invented charger. Connect to Wi-Fi to manage charging from your phone: set schedules."
+        both = [variant(options=("NACS",), model="ZQ-100N"), variant()]
+        rows = dict(ROWS, **{"Model number": "ZQ-100N"})
+        self.assertEqual(values(parse(page(rows=rows, variants=both, desc=said))), {"evse.connector": ["j1772"], "conn.wifi": True})
+        for desc in (said + " Optional module.", "Connect to Wi-Fi to manage charging from your phone with the adapter.",
+                     "Does not Connect to Wi-Fi to manage charging from your phone.", "Extends charger Wi-Fi range."):
+            self.assertNotIn("conn.wifi", values(parse(page(rows=rows, variants=both, desc=desc))), desc)
+        self.assertNotIn("conn.wifi", values(parse(page(rows=rows, variants=both + [variant(model="Y", title="Optional")], desc=said))))
+
     def test_hardwired_wording_vetoes_a_plug(self):
         for htm in (plug_page(desc="This charger is hardwired only."), plug_page(desc="Hard-wired unit."), plug_page(title="Invented Hardwire")):
             v = values(parse(htm))

@@ -2467,13 +2467,13 @@ claim_policies:
   rationale: 'A2-grizzle-evse r56. New source grizzl-e-evse (grizzl-e.com US product pages), maker overlay on the ENERGY STAR EV charger records;
     adapter crawler/adapters/grizzle_evse.py. Only ENERGY STAR Grizzl-E model numbers that are the model_number of a variant of the page''s own
     product (never the SKU). Connector from that variant. Table values (cable length, enclosure UL Type 4, Wi-Fi, plug / hardwired) only for the model the table''s Model number row names. Safety mark only from a description sentence stating UL listing / certification (never the bare file number). Wi-Fi
-    positive only, hardwired from ''Hardwire Only'', plug from the variant''s NEMA option; any hedge word in description, subtitle or variant
+    positive only (also from the description''s Connect to Wi-Fi sentence), hardwired from ''Hardwire Only'', plug from the variant''s NEMA option; any hedge word in description, subtitle or variant
     title of the product, or hardwired wording beside a plug, vetoes installation and plug. Related-product cards are never read. Silence = unknown.'
   audit:
     by: A2-grizzle-evse r56
     at: '2026-12-31'
     evidence: 'team/reports/2026-12-31-A2-grizzle-evse-r56.md; tests/test_grizzle_evse_r56.py'
-    parsers: {'grizzle_evse@1': 'sha256:b363eed02bd8a117734c'}
+    parsers: {'grizzle_evse@1': 'sha256:c3ed98a29cf612eeb9e2'}
   approval: {state: pending}
   match:
     extractors: [grizzle_evse@1]
