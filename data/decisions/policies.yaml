@@ -2540,7 +2540,7 @@ claim_policies:
     by: A2-modernforms-fans r61
     at: '2027-01-01'
     evidence: 'team/reports/2027-01-01-A2-modernforms-fans-r61.md; tests/test_modernforms_fans_r61.py'
-    parsers: {'modernforms_fans@1': 'sha256:9814f73190959acfe8d7'}
+    parsers: {'modernforms_fans@1': 'sha256:37e95b70b1b6c9f44bbd'}
   approval: {state: pending}
   match:
     extractors: [modernforms_fans@1]

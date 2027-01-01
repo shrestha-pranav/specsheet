@@ -30,7 +30,7 @@ EXPECT = {"fan.blade_span_in": 48, "fan.airflow_cfm_weighted": 1111, "fan.airflo
 
 
 def texts(model=MODEL, size="48", features=FEATURES, air=AIR, spec=SPEC):
-    full = f"ZORVEX\n{model}\n{size}” Ceiling Fan\n"
+    full = f"ZORVEX\n{model}\n{size}” Ceiling Fan\n   7a”   12”  \"\n{A.HEADER_END}\n"
     left = ["PRODUCT DESCRIPTION", "synthetic prose", "FEATURES", *("•   " + f for f in features), "AIRFLOW/ENERGY EFFICIENCY", *air,
             "ORDER NUMBER", "anything"]
     right = ["SPECIFICATIONS", *spec, "WIRELESS PERFORMANCE", "anything"]
@@ -63,6 +63,25 @@ class Parse(unittest.TestCase):
         self.assertEqual(parse(texts(model=MODEL + "L")).claims, [])
         self.assertEqual(parse(texts(size="48” / 60")).claims, [])
         self.assertEqual(parse(texts(size="60")).claims, [])       # heading and sweep disagree
+
+    def test_whole_header_block(self):
+        full, left, right = texts()
+        for extra in ("(optional)", "FR-W9999-48L", A.TEMPLATE_GHOST, MODEL, "60” Ceiling Fan", "12” optional"):
+            bad = full.replace(A.HEADER_END, f"{extra}\n{A.HEADER_END}")
+            self.assertEqual(parse((bad, left, right)).claims, [], extra)
+        self.assertEqual(parse((full.replace("ZORVEX", "ZORVEX (optional)"), left, right)).claims, [])
+        self.assertEqual(parse((full.replace(A.HEADER_END, ""), left, right)).claims, [])
+
+    def test_template_label_is_never_the_model_and_is_skipped_once(self):
+        ghost = A.TEMPLATE_GHOST
+        self.assertEqual(parse(texts(model=ghost), key=ghost).claims, [])
+        self.assertEqual(parse(texts(model=f"{ghost}\n{MODEL}"), key=ghost).claims, [])
+        self.assertEqual(parse(texts(spec=SPEC + [ghost, ghost])).claims, [])
+
+    def test_qualified_remote_line_cancels_included(self):
+        for said in ("Optional remote control sold separately", "Additional remote control with wall cradle sold separately"):
+            got = values(parse(texts(features=FEATURES + [said])))
+            self.assertEqual(got, {k: v for k, v in EXPECT.items() if k != "fan.remote_included"}, said)
 
     def test_any_unknown_line_drops_the_sheet(self):
         for bad in (texts(features=FEATURES + ["Includes remote control on select models"]), texts(air=AIR + ["(optional)"]),

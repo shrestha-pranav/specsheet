@@ -78,15 +78,29 @@ STANDARDS_WRAPS = {"Compliant, Title 20, Energy Star rated", "Compliant, Title 2
 # a label left in the maker's sheet template: in the text layer of several sheets, not visible on the rendered page. Exactly this line only.
 TEMPLATE_GHOST = "FR-W1813-60L"
 SIZE = re.compile(r"(\d{2,3})[”\"] (?:Ceiling|Flush Mounted) Fan")
+HEADER_END = "PRODUCT DESCRIPTION SPECIFICATIONS"
+SERIES = re.compile(r"[A-Z][A-Z0-9]*(?: [A-Z0-9]+)*")
+MODEL = re.compile(r"F[RH]-W[0-9A-Za-z-]+")
+DIMENSION = re.compile(r"\d[\d.,]*[a-z]?[”\"]?|[”\"]")     # drawing figures; the fraction glyphs extract as a trailing letter
 
 
 def squash(text):
     return [" ".join(line.split()) for line in text.replace("\f", "\n").split("\n") if line.strip()]
 
 
-def model_line(full):
+def header(full):
+    """(model, size) from the whole header block, everything above 'PRODUCT DESCRIPTION SPECIFICATIONS': series, model, one size, then only
+    the line drawing's dimension figures. A qualifier or another model label anywhere in it, or the template label as model, gives None."""
     lines = squash(full)
-    return lines[1] if len(lines) > 2 else None
+    if lines.count(HEADER_END) != 1:
+        return None
+    head = lines[:lines.index(HEADER_END)]
+    size = SIZE.fullmatch(head[2]) if len(head) > 2 else None
+    if not size or not SERIES.fullmatch(head[0]) or not MODEL.fullmatch(head[1]) or head[1] == TEMPLATE_GHOST:
+        return None
+    if not all(DIMENSION.fullmatch(token) for line in head[3:] for token in line.split()):
+        return None
+    return head[1], size.group(1)
 
 
 def block(lines, start, end):
@@ -100,8 +114,10 @@ def block(lines, start, end):
 def rows(lines, patterns, wraps=(), label_ok=None, skip=()):
     """All-or-nothing: {row name: match}, every line one row, each row at most once; or None."""
     out, last = {}, None
+    skip = set(skip)
     for line in lines:
-        if line in skip:
+        if line in skip:        # each at most once
+            skip.remove(line)
             continue
         if label_ok:    # the line drawing's model label shares some rows
             line = re.sub(r"(?: |^)F[RH]-W[0-9A-Z-]+$", lambda m: "" if m.group().strip() in label_ok else m.group(), line)
@@ -136,10 +152,10 @@ def bullets(lines):
 
 def read(full, left, right, model):
     """-> (facts [(key, value, unit, raw, section)], None) or (None, why the sheet gives nothing)."""
-    head = squash(full)
-    size = SIZE.fullmatch(head[2]) if len(head) > 2 else None
-    if not size or head[1] != model:
+    head = header(full)
+    if not head or head[0] != model:
         return None, "header is not series / model / one size"
+    size = head[1]
     left, right = squash(left), squash(right)
     feats = block(left, "FEATURES", "AIRFLOW/ENERGY EFFICIENCY")
     air = block(left, "AIRFLOW/ENERGY EFFICIENCY", "ORDER NUMBER")
@@ -157,9 +173,9 @@ def read(full, left, right, model):
         return None, "unreadable specifications line"
     facts = []
     if "blade" in spec:
-        if spec["blade"].group(1) != size.group(1):
+        if spec["blade"].group(1) != size:
             return None, "sweep and heading size differ"
-        facts.append(("fan.blade_span_in", int(size.group(1)), "in", spec["blade"].group(), "specifications"))
+        facts.append(("fan.blade_span_in", int(size), "in", spec["blade"].group(), "specifications"))
     if "cfm" in air:
         weighted, high = int(air["cfm"].group(1)), int(air["cfm"].group(2))
         if weighted <= high:        # weighted above high speed is a misprint: neither is claimed
@@ -170,7 +186,7 @@ def read(full, left, right, model):
     if SPEEDS in said:
         facts.append(("fan.speed_count", 6, None, SPEEDS, "features"))
     remote = [s for s in said if s in REMOTE]
-    if remote:
+    if remote and not any("remote" in s.lower() for s in said if s not in REMOTE):    # a second, qualified remote line: no claim
         facts.append(("fan.remote_included", True, None, remote[0], "features"))
     if "standards" in spec and spec["standards"].group(1) == "UL/cUL":
         facts.append(("fan.location_rating", spec["standards"].group(2).lower(), None, spec["standards"].group(), "specifications"))
@@ -246,7 +262,8 @@ class ModernFormsFans:
         for url, page in sheets.items():
             rec = self._get(url, ".pdf", net, errors)
             if rec:
-                m = model_line(self.text(self.store.dir / rec["blob"])[0])
+                head = header(self.text(self.store.dir / rec["blob"])[0])
+                m = head[0] if head else None
                 if m in models:
                     found.setdefault(m, []).append((url, page, rec))
         refs = [C.Ref(SOURCE, m, hit[0][0], {"page": hit[0][1], "blob": hit[0][2]["snapshot"], "downloaded_at": hit[0][2]["fetched_at"]})
